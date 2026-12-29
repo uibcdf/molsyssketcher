@@ -33,8 +33,11 @@ and [host checks](../evidence/contact_20261228/receipt.json).
 by task and keeps the draft actions in the workspace header.
 [R3](../READING_PLAN.md#r3-in-the-live-workspace) adds a crop and
 numbered marks for unambiguous single-atom matches. In the application
-use the corresponding buttons under the molecule. The alternative
-interaction diagrams below remain proposals.
+use the corresponding buttons under the molecule.
+[R4](../READING_PLAN.md#r4-in-the-live-workspace) adds selectable
+rows above the existing 1BRS and 4G0C diagrams. The live comparisons
+retain the full recorded values. The drawings in the study remain
+proposals.
 
 **Try the proposal.** Download the [single HTML file](../evidence/reading_20261228/study.html)
 and open it locally. It needs no server or network. Choose occurrence 4,
@@ -114,7 +117,8 @@ needs a way to navigate dense chemistry at a readable scale.
   a line of `bond:0`. Moving that box below the ring in the study clears
   the bond while keeping the anchor. Both numbered badges now clear the
   ligand label masks and bond centerlines. These placements are specific
-  to the examples. No automatic placement improvement has shipped.
+  to the study. [R3](../READING_PLAN.md#r3-in-the-live-workspace) records
+  the separate placement checks in the live workspace.
 
 ## Scope and exclusions
 

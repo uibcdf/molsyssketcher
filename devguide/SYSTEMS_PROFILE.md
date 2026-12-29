@@ -501,7 +501,9 @@ reach 90°. [Receiving rules](INTERACTION_INVESTIGATION_PROFILE.md#physical-doma
 
 ### Compare an observation with its declared limits
 
-Select **leg 2 hydrogen** in the 4G0C bridge and expand **Measurements**.
+In the [4G0C bridge](WORKSPACE_DESIGN.md#follow-a-water-bridge), choose
+**DN4 31** in the second row or select **leg 2 hydrogen** in the
+inspector and expand **Measurements**.
 Read **Declared limits**, then compare the highlighted rows. In a narrow
 inspector each label sits above its reading to keep the last digit and
 unit together. Wider panels show both columns side by side.
@@ -562,6 +564,10 @@ This 3,159-atom model has a separate preparation from the ionic file.
 The control declares the existing edges covalent on a copy, assumes
 complete connectivity and asks MolSysMT for Baker–Hubbard hydrogen bonds.
 The H5MSM stores that declaration in preparation history.
+
+Use [Compare hydrogen bonds](WORKSPACE_DESIGN.md#compare-hydrogen-bonds)
+to see the donor change sides on the second page. The same roles are
+available through the inspector.
 
 1. Search for `atom:431` and select the donor in occurrence 0. The range
    reads **Showing 1–8**. The names of the search sides come from all

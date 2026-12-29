@@ -6,6 +6,8 @@ import {
   sameMolecularContext,
 } from "./assets/share/molsyssketcher/dist/index.js";
 
+import { mountComparison } from "./workspace-comparison.mjs";
+
 export function selectionCaption(view) {
   const { accepted, selection } = view.state;
   if (!selection) return "Selection cleared";
@@ -190,15 +192,21 @@ export function mountContact(
   contact,
   panel,
   workspace,
-  { ready, follow, coordinates },
+  { ready, follow, coordinates, locate },
 ) {
   const { interaction, molecular } = workspace.views;
   const roleTools = contact.querySelector("[data-role-target]");
   const primary = contact.querySelector("[data-contact-reading]");
   const integrity = contact.querySelector("[data-quantity-scope]");
-  let picker, scene, observations;
+  let picker, scene, observations, comparison;
+  const visible = () =>
+    (observations ??= interaction
+      .inspect()
+      .observations.filter((r) => r.visible));
 
   function bind(next) {
+    comparison?.dispose();
+    comparison = undefined;
     if (picker) {
       picker.onchange = null;
       picker.remove();
@@ -207,6 +215,10 @@ export function mountContact(
     observations = undefined;
     picker = undefined;
     if (!scene?.incidences.length) return;
+    comparison = mountComparison(contact, interaction, visible, {
+      ready,
+      locate,
+    });
     picker = document.createElement("select");
     picker.setAttribute("aria-label", "Inspect a role by occurrence");
     picker.append(new Option("Choose a role", ""));
@@ -244,13 +256,11 @@ export function mountContact(
     if (scene !== accepted?.scene) bind(accepted?.scene);
     syncPicker(pick);
     const occurrence = selectedOccurrence(accepted, pick);
-    let row;
-    if (occurrence !== undefined) {
-      observations ??= interaction
-        .inspect()
-        .observations.filter((item) => item.visible);
-      row = observations.find((item) => item.occurrenceIndex === occurrence);
-    }
+    comparison?.mark(pick, occurrence);
+    const row =
+      occurrence === undefined
+        ? undefined
+        : visible().find((item) => item.occurrenceIndex === occurrence);
     const role = pick && workspace.selectedRole;
     const checked = row && coordinates(accepted.document.page, occurrence);
     const verified = accepted?.pageVerifiedByHost === true;
@@ -269,18 +279,19 @@ export function mountContact(
         "Choose a role or select a contact in the drawing to see its measurements.";
     if (row) {
       const value = document.createElement("strong");
-      value.textContent = primaryReading(
-        row,
-        role?.member.role,
-        accepted.document.page,
-      );
+      value.textContent =
+        comparison?.bridge && !role
+          ? "Choose a leg to inspect its measurements."
+          : primaryReading(row, role?.member.role, accepted.document.page);
       if (!role) primary.append("Occurrence " + occurrence);
       primary.append(value);
       const donor =
-        role?.member.role === "acceptor" &&
+        (comparison || role?.member.role === "acceptor") &&
         donorLabel(row, scene.document.parents);
-      if (donor) primary.append("Donor · " + donor);
-      if (verified && checked) primary.append(checked);
+      const notes = [donor && "Donor · " + donor, verified && checked].filter(
+        Boolean,
+      );
+      if (notes.length) primary.append(notes.join(" · "));
     }
     roleTools.replaceChildren();
     roleTools.removeAttribute("data-current");

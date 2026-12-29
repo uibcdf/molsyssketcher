@@ -2,11 +2,12 @@
 
 Development sequence · 2026-12-28 · [Forgejo #80](https://git.uibcdf.org/MolI/molsyssketcher/issues/80)
 
-**3 of 6 steps done.** The [live workspace](WORKSPACE_DESIGN.md#read-a-contact)
+**4 of 6 steps done.** The [live workspace](WORKSPACE_DESIGN.md#read-a-contact)
 shows the selected contact, groups the controls by task and adds a
 [local view of an atom](WORKSPACE_DESIGN.md#inspect-an-atom) beside its
-identity and properties. Next, R4 should make the two-sided 1BRS
-comparison and the two legs of the 4G0C water bridge easier to follow.
+identity and properties. Readers can [compare hydrogen bonds](WORKSPACE_DESIGN.md#compare-hydrogen-bonds)
+and [switch legs on a water bridge](WORKSPACE_DESIGN.md#follow-a-water-bridge).
+R5 checks independent embedding and preservation of scientific output.
 Keep the editor at its [accepted scope](EDITOR.md).
 
 [Visual study and alternatives](pending_proposals/reading_workspace.md) ·
@@ -28,7 +29,7 @@ remain separate maintainer decisions.
 | R1 | done | Show the selected contact beside the existing drawing. | [Chromium and staged Qt](#r1-in-the-live-workspace) switched 3 → 4 → 3 by pointer and keyboard, displayed the acceptor, parent, H ··· A distance, unit and verification state, visited STI from BTS, resolved OD1 by index and ID and refused a replacement with both views intact. |
 | R2 | done | Reorganize the host around the drawings. Move controls into the task that uses them. | [Chromium and staged Qt](#r2-in-the-live-workspace) repeated R1, opened each view independently, retained the cameras and keyboard focus across layout changes, rejected incorrect files and reopened a draft in fresh processes. |
 | R3 | done | Improve molecular reading at fit. | [Chromium and staged Qt](#r3-in-the-live-workspace) checked mapped, isotopic, charged and stereo atoms, the BTS note and mass, the explicit H atoms of STI, both open fragments, crowded structures and keyed fallbacks. |
-| R4 | todo | Offer a row comparison for two-sided source summaries and a leg selector for a water bridge. Keep the full diagram available. | Inspect all 16 historical occurrences, including reversed donors. Change pages and filters. Check all six water roles and ten values, the shared oxygen and the two isotope labels. Keep both legs visible. Locate and restore the full diagram with the same pins and filter. |
+| R4 | done | Offer a row comparison for two-sided source summaries and a leg selector for a water bridge. Keep the full diagram available. | [Chromium and staged Qt](#r4-in-the-live-workspace) checked all 16 historical occurrences, reversed donors, pages and filters, six water roles, ten values, the shared oxygen and both isotope labels. Locating and restoring the original diagram preserved the filter, pins and exports. |
 | R5 | todo | Exercise embedding and scientific output without requiring the application layout. | Mount either view on its own and together with a second instance. Check retirement, late replies, the Sabueso Card and the existing 3D link. Compare saved documents, figures, tables, verification and temporal scope before and after a change of presentation. |
 | R6 | todo | Compare the current baseline and a named candidate on fresh tasks. | Record each first answer, assistance, misinterpretation and recovery. Include a new owner-backed case selected before tuning. Decide which changes to keep on the evidence of each view separately. |
 
@@ -182,6 +183,54 @@ including host repeats. Independent readback checked the native pages in
 nm/ps and pm/fs and compared both complete figures before and after
 locating a selection. These are technical checks. R6 still needs
 first answers from readers.
+
+## R4 in the live workspace
+
+[Repeat the checks](reporting_protocol.md#reading-a-contact-in-the-live-workspace) ·
+[Linux receipt](evidence/comparison_20261228/receipt.json) ·
+[4G0C at 390 px](evidence/comparison_20261228/narrow.png)
+
+On the second page of historical 1BRS, the last two donors belong
+to barstar. Keeping each protein in its own column makes the change
+of direction visible. Each atom button uses the occurrence and role
+in the accepted scene. The original number selects the observation.
+Removing a row retires its actions. A failed page verification kept
+the previous page and selection available.
+
+![Barstar donates to barnase in occurrences 14 and 15, with ND2 2264 selected](evidence/comparison_20261228/reverse.png)
+
+On 4G0C the two appearances of oxygen 32 lead to different targets.
+Choosing a leg keeps the current role and shows the five readings for
+that leg. The inspector retains all ten values. The full precision of
+the second H ··· A distance matters near the 0.25 nm limit. A separate
+three-leg example kept its full diagram and third acceptor.
+
+![The second hydrogen in the 4G0C bridge, both isotope labels and the five measurements for leg 2](evidence/comparison_20261228/water.png)
+
+Both comparisons fit at desktop widths of 1366, 1140, 1139 and 1024
+CSS px at a height of 768 px with the H5MSM controls folded. These
+bounds cover the comparison itself. The original diagram follows it
+on the page. At 390 px, both hosts allowed vertical scrolling with
+14 px role and distance text and with 21 px text at 150%. Neither
+host needed horizontal page scrolling.
+
+The [comparison controls](../examples/workspace-comparison.mjs)
+read the visible records from the existing view. Both unfiltered
+1BRS pages and the 4G0C bridge matched their parsed R3 snapshots.
+All eight CSV downloads matched across hosts. The independent check
+read the native pages and figures in nm/ps and pm/fs.
+
+Saving the diagram before and during **Locate selection** gave
+identical JSON within each host. The SVG comparison allowed fresh
+generated IDs. Pins placed relative to the initial layout landed at
+different drawing coordinates in the two hosts. With identical pins,
+the two hosts wrote byte-identical JSON for each case. The only SVG
+metadata differences were figure bounds and routing metrics.
+
+The comparison journey passed 112 checks in Chromium and 114 in
+staged Qt. These are included in the 882 checks across the recorded
+workspace journeys, including repeats between hosts. R6 still needs
+readers to interpret the arrows and shared atom without directions.
 
 ## What belongs on screen
 

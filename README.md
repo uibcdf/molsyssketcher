@@ -38,6 +38,14 @@ explains source indices, chemical states, empty results and file limits.
 You can [follow a role to its atoms](devguide/SYSTEMS_PROFILE.md#follow-roles-across-structures)
 in a matching drawing or [compare two evaluated structures](devguide/SYSTEMS_PROFILE.md#compare-two-structures)
 and inspect each occurrence with its original measurements.
+In the historical 1BRS H5MSM, [compare hydrogen bonds by row](devguide/WORKSPACE_DESIGN.md#compare-hydrogen-bonds).
+The protein columns stay fixed. Arrows point to the acceptor. Choose
+an atom to follow its exact role, or the number to select the whole
+occurrence. Use **Go to diagram** to see the original drawing.
+For the [4G0C water bridge](devguide/WORKSPACE_DESIGN.md#follow-a-water-bridge),
+choose **Leg 1** or **Leg 2** to compare the five readings for each
+part of the same occurrence.
+
 In the interaction inspector, try [searching the indexed roles](devguide/SYSTEMS_PROFILE.md#find-a-participant-in-a-prepared-system)
 for `OD1` in ionic 1BRS or `isotope 2` in 4G0C. The details distinguish
 the analysis source from the prepared topology and any deposited map.

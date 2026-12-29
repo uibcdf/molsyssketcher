@@ -935,6 +935,194 @@
       font-size: max(14px, 0.9rem);
       overflow-wrap: anywhere;
     }
+    [data-comparison] {
+      margin-block: 6px;
+      font-size: max(14px, 0.875rem);
+      container-type: inline-size;
+    }
+    [data-comparison] > div:first-child {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    [data-comparison] [aria-expanded] {
+      color: #134f45;
+      margin-right: auto;
+      background: #e5f2ef;
+      border-color: transparent;
+    }
+    [data-comparison] [aria-expanded]::before {
+      content: "▸ ";
+    }
+    [data-comparison] [aria-expanded="true"]::before {
+      content: "▾ ";
+    }
+    [data-comparison] table {
+      width: 100%;
+      margin: 4px 0;
+      text-align: center;
+      border-collapse: collapse;
+    }
+    [data-comparison] :is(td, th) {
+      padding: 2px;
+      border-bottom: 1px solid #d4e2e5;
+      vertical-align: middle;
+    }
+    [data-comparison] thead th {
+      font-weight: 600;
+      color: #446472;
+      padding: 6px 2px;
+    }
+    [data-comparison] tbody button {
+      background: transparent;
+      border-color: transparent;
+      padding: 0.22em 0.45em;
+      color: #135849;
+      overflow-wrap: anywhere;
+    }
+    [data-comparison] button span {
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+    }
+    [data-comparison] button small {
+      display: block;
+      font-size: 1em;
+      font-weight: 400;
+    }
+    [data-comparison] [data-selected] {
+      background: #e3f4ef;
+      box-shadow: inset 3px 0 #167665;
+    }
+    [data-comparison] tbody button:enabled:hover {
+      border-color: #397568;
+      background: #e3f4ef;
+      color: #124d42;
+    }
+    [data-comparison] tbody button[aria-pressed="true"],
+    [data-comparison] tbody button[aria-pressed="true"]:hover {
+      background: #0b6257;
+      color: white;
+    }
+    [data-comparison] [data-direction] {
+      font-size: 1.3em;
+      font-weight: 700;
+      color: #106558;
+    }
+    [data-comparison] [data-ha] {
+      font-variant-numeric: tabular-nums;
+    }
+    [data-comparison] p {
+      margin: 4px 0;
+      color: #43616e;
+    }
+    [data-comparison] dl {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 3px 8px;
+      margin: 0;
+    }
+    [data-comparison] dt::first-letter {
+      text-transform: uppercase;
+    }
+    [data-comparison] dd {
+      margin: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    [data-comparison] [data-compare-field$="hydrogen_acceptor_distance"] {
+      font-weight: 650;
+      color: #106558;
+    }
+    @container (max-width: 40rem) {
+      [data-comparison] :is(table, thead, tbody) {
+        display: block;
+      }
+      [data-comparison] tr {
+        display: grid;
+        grid-template-columns: minmax(2em, auto) minmax(0, 1fr) 1.4em minmax(
+            0,
+            1fr
+          );
+        align-items: center;
+        border-bottom: 1px solid #c3d4da;
+      }
+      [data-comparison="bridge"] tr {
+        grid-template-columns: minmax(0, 0.6fr) repeat(3, minmax(0, 1fr));
+      }
+      [data-comparison] :is(th, td) {
+        border: 0;
+      }
+      [data-comparison] [data-ha] {
+        grid-column: 1 / -1;
+      }
+      [data-comparison] [data-ha]::before {
+        content: "H ··· A  ";
+        color: #43616e;
+      }
+      [data-comparison] thead th:last-child {
+        display: none;
+      }
+      [data-comparison] tbody button {
+        padding-inline: 0.25em;
+      }
+    }
+    @container (max-width: 28rem) {
+      [data-comparison] dl {
+        grid-template-columns: 1fr;
+      }
+      [data-comparison] dt {
+        color: #43616e;
+        margin-top: 4px;
+      }
+      [data-comparison] td > span {
+        display: none;
+      }
+      [data-comparison="bonds"] td > button {
+        display: block;
+        margin-inline: auto;
+      }
+      [data-comparison="bridge"] tr {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      [data-comparison="bridge"] thead th:first-child {
+        display: none;
+      }
+      [data-comparison="bridge"] tbody th {
+        grid-column: 1/-1;
+      }
+      [data-comparison="bridge"] [data-compare-leg] {
+        width: 100%;
+        background: #ecf4f7;
+      }
+      [data-comparison="bridge"] [data-compare-leg][aria-pressed="true"] {
+        background: #0b6257;
+      }
+    }
+    @container (max-width: 18rem) {
+      [data-comparison="bridge"] thead {
+        display: none;
+      }
+      [data-comparison="bridge"] tr {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      [data-comparison="bridge"] [data-compare-role] {
+        width: 100%;
+        text-align: left;
+      }
+      [data-comparison="bridge"] [data-compare-role]::before {
+        content: attr(data-label) " · ";
+        font-weight: 400;
+      }
+      [data-comparison="bridge"] small {
+        display: inline;
+      }
+      [data-comparison="bridge"] small::before {
+        content: " · ";
+      }
+      [data-comparison] [data-ha]::before {
+        display: block;
+      }
+    }
     .contact-scope,
     [data-contact-reading]:not([hidden]) {
       display: flex;

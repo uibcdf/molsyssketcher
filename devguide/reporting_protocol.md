@@ -706,8 +706,9 @@ after clearing, filtering by the real diagram and disposal of the search field.
 ### Reading a contact in the live workspace
 
 For [R1](READING_PLAN.md#r1-in-the-live-workspace),
-[R2](READING_PLAN.md#r2-in-the-live-workspace) and
-[R3](READING_PLAN.md#r3-in-the-live-workspace) under
+[R2](READING_PLAN.md#r2-in-the-live-workspace),
+[R3](READING_PLAN.md#r3-in-the-live-workspace) and
+[R4](READING_PLAN.md#r4-in-the-live-workspace) under
 [#80](https://git.uibcdf.org/MolI/molsyssketcher/issues/80), use a fresh
 `$work` directory, the pinned Node and npm, the S13 Python profile with
 [MolSysViewer 0334ce2d](https://git.uibcdf.org/MolI/molsysviewer/commit/0334ce2d6177bc026c064301695519f1e1ed6096)
@@ -724,7 +725,7 @@ python -m devtools.system_catalogue_inputs "$work/inputs" --linked --interface
 python -m devtools.rdkit_adapter.reading "$work/inputs/reading.json"
 python desktop/build.py "$work/app" --stage-only --editor --systems --viewer
 cp -R "$work/app/molsyssketcher_desktop/site" "$work/site"
-for journey in contact detail links interface locate
+for journey in contact detail comparison links interface locate
 do
   node devtools/receive-system-catalogue.mjs "$work/site" \
     "$work/browser-$journey" "$work/inputs" "$journey"
@@ -732,6 +733,15 @@ do
     "$SABUESO" "$journey" "$work/inputs" --staged
 done
 cmp "$work/browser-contact/workspace.json" "$work/qt-contact/workspace.json"
+for case in filtered water
+do
+  cmp "$work/browser-comparison/$case-before.json" "$work/qt-comparison/$case-before.json"
+  cmp "$work/browser-comparison/$case-located.json" "$work/qt-comparison/$case-located.json"
+done
+for table in "$work/browser-interface/"*.csv
+do
+  cmp "$table" "$work/qt-interface/$(basename "$table")"
+done
 cmp "$work/browser-links/ionic.json" "$work/qt-links/ionic.json"
 python -m devtools.check_system_structures --links "$work/inputs" \
   "$work/browser-links" "$work/qt-links"
@@ -743,6 +753,29 @@ node devtools/receive-workspace.mjs qt "$work/site" "$work/qt-part" "$SABUESO" -
 node devtools/receive-workspace-start.mjs "$work/site" "$work/browser-start"
 node devtools/receive-desktop-draft.mjs "$work/app" "$work/qt-start" "$SABUESO" start --staged
 ```
+
+The comparison journey opens historical 1BRS and 4G0C from H5MSM. It
+exercises the 48 hydrogen-bond roles on the two pages and the six roles
+of one water bridge. Check `sizes.json` for the role and distance text
+sizes and panel bounds at four desktop widths and two font sizes at
+390 px. The height is 768 px. Width available for content excludes
+the vertical scrollbar. Pin occurrence 15 at (860, 169) and the water
+bridge at (36, 228) in drawing units. Pinning relative to the initial
+layout produces different coordinates across font engines.
+Each host compares the downloaded JSON bytes
+and the full diagram SVG before and after locating a selection. Only
+generated SVG identifiers are normalized. For the R3 baseline, stage
+[bf67d176](https://git.uibcdf.org/MolI/molsyssketcher/src/commit/bf67d1761e48fdd3c7036b2e40cd817152788191)
+with the same inputs. Open both 1BRS pages and the 4G0C page.
+Compare each parsed interaction snapshot against `first.json`, `last.json`
+and `bridge.json` respectively in each interface directory. The filtered
+and water downloads in the comparison directories retain the original
+documents and also record a filter and a pin.
+Parse the metadata in both `interaction-*-before.svg` files and their
+`-located.svg` counterparts. Match each observation in
+`inspection.observations` to the R3 inspection by native occurrence.
+Only `visible` follows the new filter. Compare the SVG metadata across
+hosts and record differences in figure bounds and route quality.
 
 For the R3 comparison with R2, use the
 [baseline sources](https://git.uibcdf.org/MolI/molsyssketcher/src/commit/2a03dd37eaa9ec9aa0f729dfc83f875fef083079)

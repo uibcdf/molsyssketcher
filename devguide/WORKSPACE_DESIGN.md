@@ -111,6 +111,59 @@ drawing. Its text and atom ID also appear in the complete SVG legend.
 
 ![BTS with the selected carbon, its reference mass and an unobstructed ring](evidence/detail_20261228/bts.png)
 
+## Compare hydrogen bonds
+
+Open `1brs-historical.h5msm` with **Open H5MSM**, then choose **Open
+structure**. The [development recipe](reporting_protocol.md#reading-a-contact-in-the-live-workspace)
+prepares this file and the 4G0C example below. The historical file uses
+a different preparation from ionic 1BRS. The shorter example under
+**Examples** retains only part of the original query.
+
+1. Read **Compare hydrogen bonds**. Barnase stays on the left and
+   barstar on the right. The arrow points from the donor and its
+   hydrogen to the acceptor. **H ··· A** gives the hydrogen–acceptor
+   distance. The numbers beside atom names are prepared indices.
+2. Choose **More observations**. The range **Showing 9–16** corresponds
+   to native occurrences 8–15. Look for the two arrows pointing left.
+   In row 14, select **ND2 2264**. Barstar donates through **HD22 2266**
+   to barnase **O 1563**. The distance is 0.19818877602984777 nm.
+   Select **14** to inspect the whole observation.
+3. Filter the page to two observations. Their original numbers stay
+   with them. The counts above the table distinguish the visible
+   observations, the eight retained on this page and the 16 in the query.
+4. Use **Go to diagram** to focus the original drawing at its current
+   magnification. To bring the selected target into view, use **Locate
+   selection** and then **Restore view**. The filter and pins stay in
+   place. Choose **Compare hydrogen bonds** again to fold the table.
+
+The comparison needs two source summaries on opposite sides and one
+atom per donor, hydrogen and acceptor, with a recorded H ··· A distance
+for each visible bond. A page with no visible rows keeps its coverage
+message. The diagram and inspector remain available for other layouts.
+
+## Follow a water bridge
+
+Open structure 0 of `4g0c-water-bridge.h5msm`. The two rows under
+**Water bridge · Occurrence 0** belong to a single observation.
+
+1. Choose **Leg 1**. With no previous role this selects **D2 34**.
+   Choose **Leg 2** to follow the same role to **DN4 31**. Both
+   hydrogens have the source label **H · isotope 2**.
+2. Compare the three distances and two angles for the active leg.
+   The second H ··· A distance is 0.24994569410173886 nm. Read the
+   [declared limit](SYSTEMS_PROFILE.md#compare-an-observation-with-its-declared-limits)
+   alongside the ten original readings in the inspector.
+3. Select **O 32** on each row. The same water oxygen (`atom:4392`)
+   donates on the first leg and accepts on the second. The diagram
+   highlights a different role each time.
+
+Both rows stay available while changing roles. Narrow screens place
+the distance under each row. Enlarged text may require vertical scrolling.
+The comparison needs one visible two-leg bridge with both distances and
+one shared indexed endpoint. Longer paths use the original diagram.
+Opening a saved diagram through **Open JSON** restores the recorded
+values with **Unverified** status. Reopen the H5MSM to verify its page.
+
 ## Screen and controls
 
 The starting page offers shortcuts to the available sources. Choose

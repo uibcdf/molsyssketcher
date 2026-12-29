@@ -1,0 +1,931 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-28",
+  "sourceBase": "bf67d1761e48fdd3c7036b2e40cd817152788191",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/80",
+  "scope": "R4 visible hydrogen bonds in two source columns and selection of either leg of one water bridge. Development checks on Linux with the same staged site in Chromium and the standalone Qt application.",
+  "selectors": "devguide/reporting_protocol.md#reading-a-contact-in-the-live-workspace",
+  "sourceSha256": {
+    "README.md": "8b26f0616ed10a02d132fbb8f42c894e54b72b44def6c8a6608f9e3a74b0c1fd",
+    "desktop/molsyssketcher_desktop/_site.py": "ecb6a3ebcbae893b2ed012ac5eda36cbb00630b84afc8d20c49da5f3971831b8",
+    "devtools/rdkit_adapter/reading.py": "f8b98bf90bc84004e76a01863fd30f653bf3e27d2bbacc1275c8d71b0249680c",
+    "devtools/receive-desktop-draft.mjs": "0dae61df2fdb8e2bf0ecd41586213c6d1f2465f5b969f8758618001fbe4e5381",
+    "devtools/receive-system-catalogue.mjs": "75931b91102d6b8aafdac00ad4778d8a3d5db94bb1c83798081ee8ca51a8905c",
+    "devtools/receive-system-interface.mjs": "9fc3ac75aea4fd860e220eebf20e7d23768bb6cde4d97fa174f75c86338b1b3f",
+    "devtools/receive-system-links.mjs": "fff973c8f9da9cc8bc6d78fbb6270b00bc13a6f5d0745693fc0c9af5327dc65e",
+    "devtools/receive-system-structures.mjs": "322ce3aea351a56dbc3b7364218ffc9b209222b69f073273ce089035c8f60de0",
+    "devtools/receive-workspace-comparison.mjs": "d318b5fac28a2cc11d6f983bb6883d1a42704ab8c15f6cc216a4851a64ae5403",
+    "devtools/receive-workspace-contact.mjs": "36fab8f91a3d5e217f401be7aa0e47d45bb6fdcf8d70fe674a82e0d9ae953e63",
+    "devtools/receive-workspace-cycle.mjs": "38f44008a26c081e65ad32c7967cc8cfc3e3b217b67e6301436fd863e6411739",
+    "devtools/receive-workspace-detail.mjs": "0f951ec0de0d53bb409b291c423aa2850bcc2713625c6e07b838d65f75a409cc",
+    "devtools/receive-workspace-locator.mjs": "9dfa01b5bb0648b804cedb8b454584e3020dc42cc67c394107ffe0687f032145",
+    "devtools/receive-workspace-navigation.mjs": "7aa75d138b9978c769ca64c5221db51dd59138fba9188928e4cc3e2066dd4e55",
+    "devtools/receive-workspace.mjs": "8172455864fa7085ab37247c5ff17dbfcd4cc97d8e2438afcbc3cd26721078c4",
+    "devtools/stage-workspace.mjs": "ec5fe8a035e743445425274c137383e54da0a44ffdca419e6d4db71f16c7c49a",
+    "devtools/workspace-journeys.mjs": "ab449779c82257c3ee832bbd22fdd513a76b604e683ffdd64131c1d8bcf56e40",
+    "examples/workspace-comparison.mjs": "d2975fe2fe82d85272bcf632499fbc8eb0c8b9188286c5b7055e2cb27c7ce336",
+    "examples/workspace-contact.mjs": "0a5f281dc8ce91e249c8149da02aa8c14f09053d628ffbd13a9038f17e0de0b8",
+    "examples/workspace.html": "795f79639557a8ca8ddce4548ae27e1fdef854949be9cc02d9026cc854253430",
+    "examples/workspace.mjs": "93d73f72734a039f6f4f101d3a9c4d02f49c6cd70136811811e7a297929976ce",
+    "src/inspectors.ts": "31fc97956dd13e9f6b2cab658daab91231029da9ab3e71533dc339a55de4d211",
+    "src/interaction-inspection.ts": "feb03c8f3f0afe2668604a556440238780e2ee0462bde0a24887f4831d39e9ac",
+    "src/interaction-presentation.ts": "775532ebd5d8818c18ba7d2b13b27b56dbe1e4f8ac26d64bf8186cf1a2c35830"
+  },
+  "environment": {
+    "host": "Ixtlilton",
+    "profile": "MolI_dev@3.14",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "python": "3.14.10",
+    "distributionMetadata": {
+      "molsysmt": "0.25.0+71.g39b27d1fe",
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "Pint": "0.25.3",
+      "PySide6": "6.11.2",
+      "numpy": "2.5.5",
+      "h5py": "3.16.0",
+      "rdkit": "2026.9.2",
+      "smonitor": "0.23.0+7.g0319f65",
+      "argdigest": "0.17.1+10.g39e10ff",
+      "depdigest": "0.15.2+7.g60179c1"
+    },
+    "molsysmtReference": "1e838a157f6e836517a00f7f5cd8987281cd4eb1",
+    "molsysmtReaderObjects": {
+      "molsysmt/h5msm.py": "ec3e0d510abbc3bc128e03cae2c55b82c5008bc8",
+      "molsysmt/form/file_h5msm": "1f2b250f83479ed77d7bd3bab427809da23d2bb0",
+      "molsysmt/interactions": "6fdc0608ad1dfff60c6c3ec3a5705902badf1d2b"
+    },
+    "pyunitwizardReference": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "sabuesoStandaloneProbeTree": "3bfcb55ee577355f642acb4780088b9bb74d549f",
+    "molsysviewerArchive": "0334ce2d6177bc026c064301695519f1e1ed6096",
+    "profileScope": "Shared editable dependencies with the archived MolSysViewer package first in a disposable Python prefix. The reference commits and reader objects identify the code used independently of installed metadata. Both application hosts used the same staged site.",
+    "chromium": "159.0.8154.58",
+    "qt": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+    "qtDisplay": "qt-offscreen",
+    "sabuesoParticipantProbeSha256": "568ff7c2895b6b26cfb186065b1da56f347ab706624b2a8b0247e73aa74c4c91",
+    "sabuesoReference": "583c15719d8466c2aab4b7d4f9362d41b2c99d12"
+  },
+  "stageSha256": {
+    "site/handoff-manifest.json": "131884ec7f8ab0e9f6bc749e854958ea9d62687ca9ebb43dbad6f828deeb97f2",
+    "site/viewer.js": "70e310c952853861ad449dea7f8fa4a9e650cff5d8cbdd2f8280bc60ddf18d6a",
+    "system-inventory.pyz": "774b0970f7344280fb0d8d8c00463d63c49cf76912a8488bbfbaf5c1d8a29ae8",
+    "verify-page.pyz": "0f9513c69fbb42ac5fd45b01c991f6f46d4a6c6c673eaf61ae32800095fd83e3",
+    "draft-preparer.pyz": "ca9701fb381991412ee14bc92c4dec60349609b009d5341b7234ccbea26fb4fe",
+    "site/samples.json": "109eceda5b163584b5d502cc1d17f5afc201497cbb7767cebae8b792ae8ed850",
+    "site/index.html": "a4ec496db0b071789ba7154779b86146637eb463d9b1541a73dd1c5b862613ef"
+  },
+  "inputsSha256": {
+    "1brs-historical.h5msm": "2dfa7b929f404398b051c6080095542b03310391b987b776d3682688a468f82e",
+    "1brs-ionic.h5msm": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+    "1iep-cation-pi.h5msm": "71787b4917e2c84cf547cf87766daa8ec2bb5eb8b25c9deff6feb0993602e78c",
+    "4g0c-moved.h5msm": "58f12e6fdc5511d72fd9cae5034f973363d45392bcace8aa45e8614e54472f5f",
+    "4g0c-threshold.h5msm": "aca6add00a0935b0a2f954a01240f67fbc24f92296bd99c89f56da84203c8899",
+    "4g0c-water-bridge.h5msm": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+    "absent.h5msm": "f55dee3cc304c53567295bcf3730e39ede078df133d20bce95fdad40dea0a0d6",
+    "broken.h5msm": "61225d9dcea81817e18f108ff297c41ed52dd59ca4c87820e09d2080c7c648da",
+    "empty.h5msm": "c850d77930e1613b4349332ae8d6127194603e3f7d12621d5accdbca6336cb50",
+    "independent.h5msm": "aa72df65322fcc77a18489c958b6ddddb8bc73370fff6c894a3035d71a2f85a9",
+    "names.h5msm": "3483adf131317e3a3900896860bc5355d99740359ab9b5af3df2f9eab6c09848",
+    "negative-distance.h5msm": "2e677ff2a72251fa31de7c4f06ae4b89e139c87eebf3ecbb8b568409f0e12427",
+    "oversize.h5msm": "4459f957d031a8b782dfee09d2c7070a4b5e6c33130a8f20ac35393fd97fc57a",
+    "synthetic-linked.h5msm": "ab62ae81c2a13a0d5431aa40276a9ebd08099cd530bfb3c81b1126799f24dab3",
+    "synthetic-pages.h5msm": "6a78b3ad045ffa831b8d201fc677d80860437ec26d00458844fb734ac2262332",
+    "synthetic-relations.h5msm": "0302e519cf62b03d2f513cf06a8f5aab3a45a20c98d571b51434e7047895d79a",
+    "temporal-presence.h5msm": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c",
+    "reading.json": "ea40679ee0a29653d7c9dbcb3b539a4d80f0998b04402d2a8f1bf4f8cf6d4375"
+  },
+  "sharedSha256": {
+    "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842",
+    "native/d49-20261203/barnase_barstar.h5msm": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "native/structures-20261212/4g0c-water-bridge.zip": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427"
+  },
+  "imagesSha256": {
+    "narrow.png": "0ed1fc8ba01c9bc1e537f0a08efbb918bc2bf58024bd35c7be43102a1ec76efe",
+    "reverse.png": "3e7382ec29384da952f96ced63fbee3e8d81a2da9bb3dd2f6fc5fe2bfa578d13",
+    "water.png": "026acaef7178f88e2319c6d0a8324e17b168b670c48e53d1020da1b52d3fe614"
+  },
+  "hostChecks": {
+    "write": {
+      "browser": 33,
+      "qt": 33
+    },
+    "reopen": {
+      "browser": 5,
+      "qt": 7
+    },
+    "navigation": {
+      "browser": 26
+    },
+    "participants": {
+      "browser": 55,
+      "sabuesoQt": 61
+    },
+    "comparison": {
+      "browser": 112,
+      "qt": 114
+    },
+    "detail": {
+      "browser": 46,
+      "qt": 48
+    },
+    "contact": {
+      "browser": 41,
+      "qt": 43
+    },
+    "links": {
+      "browser": 33,
+      "qt": 35
+    },
+    "locate": {
+      "browser": 25,
+      "qt": 27
+    },
+    "interface": {
+      "browser": 69,
+      "qt": 69
+    }
+  },
+  "checksTotal": 882,
+  "participantDiagram": {
+    "browser": {
+      "width": 1240,
+      "layout": "split",
+      "before": [
+        540.3125,
+        256.9375,
+        673.6875,
+        442
+      ],
+      "duringVisit": [
+        540.3125,
+        256.9375,
+        673.6875,
+        442
+      ],
+      "afterRefusal": [
+        540.3125,
+        256.9375,
+        673.6875,
+        442
+      ]
+    },
+    "sabuesoQt": {
+      "width": 1280,
+      "layout": "split",
+      "before": [
+        550.8125,
+        256.9375,
+        688.1875,
+        468
+      ],
+      "duringVisit": [
+        550.8125,
+        256.9375,
+        688.1875,
+        468
+      ],
+      "afterRefusal": [
+        550.8125,
+        256.9375,
+        688.1875,
+        468
+      ]
+    }
+  },
+  "comparisonChecks": [
+    "page_0_empty_verified",
+    "occurrence_0",
+    "selected_0_donor",
+    "selected_0_hydrogen",
+    "selected_0_acceptor",
+    "occurrence_1",
+    "selected_1_donor",
+    "selected_1_hydrogen",
+    "selected_1_acceptor",
+    "occurrence_2",
+    "selected_2_donor",
+    "selected_2_hydrogen",
+    "selected_2_acceptor",
+    "occurrence_3",
+    "selected_3_donor",
+    "selected_3_hydrogen",
+    "selected_3_acceptor",
+    "occurrence_4",
+    "selected_4_donor",
+    "selected_4_hydrogen",
+    "selected_4_acceptor",
+    "occurrence_5",
+    "selected_5_donor",
+    "selected_5_hydrogen",
+    "selected_5_acceptor",
+    "occurrence_6",
+    "selected_6_donor",
+    "selected_6_hydrogen",
+    "selected_6_acceptor",
+    "occurrence_7",
+    "selected_7_donor",
+    "selected_7_hydrogen",
+    "selected_7_acceptor",
+    "bad_page_preserves_rows",
+    "old_page_retired",
+    "page_8_empty_verified",
+    "occurrence_8",
+    "selected_8_donor",
+    "selected_8_hydrogen",
+    "selected_8_acceptor",
+    "occurrence_9",
+    "selected_9_donor",
+    "selected_9_hydrogen",
+    "selected_9_acceptor",
+    "occurrence_10",
+    "selected_10_donor",
+    "selected_10_hydrogen",
+    "selected_10_acceptor",
+    "occurrence_11",
+    "selected_11_donor",
+    "selected_11_hydrogen",
+    "selected_11_acceptor",
+    "occurrence_12",
+    "selected_12_donor",
+    "selected_12_hydrogen",
+    "selected_12_acceptor",
+    "occurrence_13",
+    "selected_13_donor",
+    "selected_13_hydrogen",
+    "selected_13_acceptor",
+    "occurrence_14",
+    "selected_14_donor",
+    "selected_14_hydrogen",
+    "selected_14_acceptor",
+    "occurrence_15",
+    "selected_15_donor",
+    "selected_15_hydrogen",
+    "selected_15_acceptor",
+    "keyboard_reversed",
+    "reverse-1366",
+    "reverse-1140",
+    "reverse-1139",
+    "reverse-1024",
+    "reverse-390",
+    "reverse-390-large",
+    "retired_filter_control",
+    "filtered_collapsed",
+    "filtered_expanded",
+    "filtered_diagram",
+    "filtered_located",
+    "filtered_same_exports",
+    "filtered_restore",
+    "removed_selection",
+    "empty_filter",
+    "back_empty_verified",
+    "water_empty_verified",
+    "shared_oxygen",
+    "selected_0_leg_1_donor",
+    "selected_0_leg_1_hydrogen",
+    "selected_0_leg_1_acceptor",
+    "selected_0_leg_2_donor",
+    "selected_0_leg_2_hydrogen",
+    "selected_0_leg_2_acceptor",
+    "switch_keeps_role",
+    "inspector_to_bridge",
+    "second_isotope",
+    "water-1366",
+    "water-1140",
+    "water-1139",
+    "water-1024",
+    "water-390",
+    "water-390-large",
+    "first_hydrogen",
+    "water_collapsed",
+    "water_expanded",
+    "water_diagram",
+    "water_located",
+    "water_same_exports",
+    "water_restore",
+    "reopened_record_is_unverified",
+    "reopened_leg_values",
+    "three_legs_keep_full_path"
+  ],
+  "additionalQtComparisonChecks": [
+    "qt_open_and_save_dialogs",
+    "normal_window_close"
+  ],
+  "identicalDownloadSha256": {
+    "comparison/filtered-before.json": "493374c3c12278cb335d0e74b95ea38a8251c21217be984229bac1ec520be85a",
+    "comparison/filtered-located.json": "493374c3c12278cb335d0e74b95ea38a8251c21217be984229bac1ec520be85a",
+    "comparison/water-before.json": "4845019332eaad3144f4b1598d82a3a9d6e3eb27167694705659c4e21c275d36",
+    "comparison/water-located.json": "4845019332eaad3144f4b1598d82a3a9d6e3eb27167694705659c4e21c275d36",
+    "detail/before.json": "31ff1b35370ee77ab694de9b26cd406c63d237a4f38786ed2dc05ccd1f44c4f9",
+    "detail/after.json": "31ff1b35370ee77ab694de9b26cd406c63d237a4f38786ed2dc05ccd1f44c4f9",
+    "contact/workspace.json": "541818b0e99b606f58100a228c251f5c1899ab59c1035dd396fb92ff6bdcefbd",
+    "write/molecular-draft.json": "0164f245b3898869d225dbf105ae7bdf0ce34df8400a6cab1422b863ae6ab3fc",
+    "write/workspace.json": "541818b0e99b606f58100a228c251f5c1899ab59c1035dd396fb92ff6bdcefbd",
+    "reopen/molecular-draft.json": "0164f245b3898869d225dbf105ae7bdf0ce34df8400a6cab1422b863ae6ab3fc",
+    "links/ionic.json": "c9bf8d0dd788c403847ae67757f30086042c6aca77bf15d40c8ed72bacce544a",
+    "interface/bridge-measurements.csv": "c08a08638f19ea8e4a2598548e361347c459f13ea18233f32f8ecdddc2f83b83",
+    "interface/bridge-participants.csv": "1890514943d3ea2938cc87f3394a5f58b53afb7f11fd53ea47b19b2e149ea106",
+    "interface/filtered-measurements.csv": "52f718180655266a869ff0283a380bd67ee559216590bb99e7097edf616e13cf",
+    "interface/filtered-participants.csv": "1ae0c61ad448b0e241f2f82a9626f9aa36c02bece440023d116b8427d7e396b8",
+    "interface/ionic-measurements.csv": "53ddde1554d07d1ceeda08b246572515417051be902c1560ff173cc2fe1f4fe4",
+    "interface/ionic-participants.csv": "e1f3b4228eb071b5c52fd027b99cf792f6ecd81b8f6484e92a2d03a5ef0172e8",
+    "interface/unverified-measurements.csv": "d44f2d2be4a26a5413ba1a866a847878232c1328bf01c309c9407b87e39f0be4",
+    "interface/unverified-participants.csv": "c909a1585e03752e9ee7731633b0484c850d57d79c3045862469f4436b9ee4aa"
+  },
+  "baseline": {
+    "manifestSha256": "7b2af8bd1bc6d5020fbf3b5a9f250954db643450deec97f22bfee873333c70a1",
+    "browser": "159.0.8154.58",
+    "pageSnapshotSha256": {
+      "first": "70f7482ac543be7f7d0950f634d761dba54a46cd62b318ecadbe120d528f1fb7",
+      "last": "d8d0fb5f2dcbe76b4835d49757770d3ae83e9f9bc720c522a408210ad15b3815",
+      "water": "e201e5e1af97f6a4b9c7dfbd097cebf6448a096246f4657308f6f1e15be2cd82"
+    },
+    "donorColumns": {
+      "left": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "right": [
+        14,
+        15
+      ]
+    },
+    "waterRoles": {
+      "leg_1_donor": {
+        "index": 32,
+        "sourceIndex": 4392,
+        "parentIndex": 2,
+        "atomId": "atom:4392"
+      },
+      "leg_1_hydrogen": {
+        "index": 34,
+        "sourceIndex": 4394,
+        "parentIndex": 2,
+        "atomId": "atom:4394"
+      },
+      "leg_1_acceptor": {
+        "index": 3,
+        "sourceIndex": 3050,
+        "parentIndex": 0,
+        "atomId": "atom:3050"
+      },
+      "leg_2_donor": {
+        "index": 21,
+        "sourceIndex": 4066,
+        "parentIndex": 1,
+        "atomId": "atom:4066"
+      },
+      "leg_2_hydrogen": {
+        "index": 31,
+        "sourceIndex": 4076,
+        "parentIndex": 1,
+        "atomId": "atom:4076"
+      },
+      "leg_2_acceptor": {
+        "index": 32,
+        "sourceIndex": 4392,
+        "parentIndex": 2,
+        "atomId": "atom:4392"
+      }
+    },
+    "waterValues": [
+      {
+        "field": "leg_1_dha_angle",
+        "value": 2.910529684388727,
+        "unit": "radians"
+      },
+      {
+        "field": "leg_1_donor_acceptor_distance",
+        "value": 0.26831641768628317,
+        "unit": "nm"
+      },
+      {
+        "field": "leg_1_donor_hydrogen_distance",
+        "value": 0.09562865679282542,
+        "unit": "nm"
+      },
+      {
+        "field": "leg_1_hda_angle",
+        "value": 0.14935147697163118,
+        "unit": "radians"
+      },
+      {
+        "field": "leg_1_hydrogen_acceptor_distance",
+        "value": 0.17433398980118595,
+        "unit": "nm"
+      },
+      {
+        "field": "leg_2_dha_angle",
+        "value": 2.605288168047515,
+        "unit": "radians"
+      },
+      {
+        "field": "leg_2_donor_acceptor_distance",
+        "value": 0.3450967110825602,
+        "unit": "nm"
+      },
+      {
+        "field": "leg_2_donor_hydrogen_distance",
+        "value": 0.10574095706016663,
+        "unit": "nm"
+      },
+      {
+        "field": "leg_2_hda_angle",
+        "value": 0.3790937739655328,
+        "unit": "radians"
+      },
+      {
+        "field": "leg_2_hydrogen_acceptor_distance",
+        "value": 0.24994569410173886,
+        "unit": "nm"
+      }
+    ],
+    "sameParsedSnapshotInBothHosts": {
+      "first": "b9030fb8eb6c0110bb536541d5c27f770817409256a40d9120653bf0662cebc8",
+      "last": "181606c2a39aed704ee88636eeca579aedf5d8948cc29157dfb6f6e21e5396a7",
+      "water": "6be627e603110ced446acc501acda989b9d858b3b3d79608445c59fb336daf50"
+    }
+  },
+  "comparisonLayout": {
+    "heightCssPx": 768,
+    "scope": "Comparison bounds with H5MSM controls closed. Each narrow measurement starts at the comparison. Large uses 150% root text. The full drawing follows the comparison.",
+    "browser": {
+      "reverse-1366": {
+        "width": 1366,
+        "client": 1366,
+        "overflow": 0,
+        "top": 313,
+        "bottom": 671,
+        "roles": 14,
+        "value": 14,
+        "fits": true
+      },
+      "reverse-1140": {
+        "width": 1140,
+        "client": 1140,
+        "overflow": 0,
+        "top": 379,
+        "bottom": 756,
+        "roles": 14,
+        "value": 14,
+        "fits": true
+      },
+      "reverse-1139": {
+        "width": 1139,
+        "client": 1139,
+        "overflow": 0,
+        "top": 379,
+        "bottom": 756,
+        "roles": 14,
+        "value": 14,
+        "fits": true
+      },
+      "reverse-1024": {
+        "width": 1024,
+        "client": 1024,
+        "overflow": 0,
+        "top": 379,
+        "bottom": 736,
+        "roles": 14,
+        "value": 14,
+        "fits": true
+      },
+      "reverse-390": {
+        "width": 390,
+        "client": 390,
+        "overflow": 0,
+        "top": 0,
+        "bottom": 863,
+        "roles": 14,
+        "value": 14,
+        "fits": true
+      },
+      "reverse-390-large": {
+        "width": 390,
+        "client": 390,
+        "overflow": 0,
+        "top": 0,
+        "bottom": 1747,
+        "roles": 21,
+        "value": 21,
+        "fits": true
+      },
+      "water-1366": {
+        "width": 1366,
+        "client": 1366,
+        "overflow": 0,
+        "top": 313,
+        "bottom": 682,
+        "roles": 14,
+        "value": 14,
+        "fits": true
+      },
+      "water-1140": {
+        "width": 1140,
+        "client": 1140,
+        "overflow": 0,
+        "top": 339,
+        "bottom": 708,
+        "roles": 14,
+        "value": 14,
+        "fits": true
+      },
+      "water-1139": {
+        "width": 1139,
+        "client": 1139,
+        "overflow": 0,
+        "top": 339,
+        "bottom": 708,
+        "roles": 14,
+        "value": 14,
+        "fits": true
+      },
+      "water-1024": {
+        "width": 1024,
+        "client": 1024,
+        "overflow": 0,
+        "top": 319,
+        "bottom": 688,
+        "roles": 14,
+        "value": 14,
+        "fits": true
+      },
+      "water-390": {
+        "width": 390,
+        "client": 390,
+        "overflow": 0,
+        "top": 0,
+        "bottom": 707,
+        "roles": 14,
+        "value": 14,
+        "fits": true
+      },
+      "water-390-large": {
+        "width": 390,
+        "client": 390,
+        "overflow": 0,
+        "top": 0,
+        "bottom": 1367,
+        "roles": 21,
+        "value": 21,
+        "fits": true
+      }
+    },
+    "qt": {
+      "reverse-1366": {
+        "width": 1366,
+        "client": 1351,
+        "overflow": 0,
+        "top": 313,
+        "bottom": 671,
+        "roles": 14,
+        "value": 14,
+        "fits": true
+      },
+      "reverse-1140": {
+        "width": 1140,
+        "client": 1125,
+        "overflow": 0,
+        "top": 379,
+        "bottom": 756,
+        "roles": 14,
+        "value": 14,
+        "fits": true
+      },
+      "reverse-1139": {
+        "width": 1139,
+        "client": 1124,
+        "overflow": 0,
+        "top": 379,
+        "bottom": 756,
+        "roles": 14,
+        "value": 14,
+        "fits": true
+      },
+      "reverse-1024": {
+        "width": 1024,
+        "client": 1009,
+        "overflow": 0,
+        "top": 379,
+        "bottom": 736,
+        "roles": 14,
+        "value": 14,
+        "fits": true
+      },
+      "reverse-390": {
+        "width": 390,
+        "client": 375,
+        "overflow": 0,
+        "top": 0,
+        "bottom": 863,
+        "roles": 14,
+        "value": 14,
+        "fits": true
+      },
+      "reverse-390-large": {
+        "width": 390,
+        "client": 375,
+        "overflow": 0,
+        "top": 0,
+        "bottom": 1776,
+        "roles": 21,
+        "value": 21,
+        "fits": true
+      },
+      "water-1366": {
+        "width": 1366,
+        "client": 1351,
+        "overflow": 0,
+        "top": 313,
+        "bottom": 682,
+        "roles": 14,
+        "value": 14,
+        "fits": true
+      },
+      "water-1140": {
+        "width": 1140,
+        "client": 1125,
+        "overflow": 0,
+        "top": 339,
+        "bottom": 708,
+        "roles": 14,
+        "value": 14,
+        "fits": true
+      },
+      "water-1139": {
+        "width": 1139,
+        "client": 1124,
+        "overflow": 0,
+        "top": 339,
+        "bottom": 708,
+        "roles": 14,
+        "value": 14,
+        "fits": true
+      },
+      "water-1024": {
+        "width": 1024,
+        "client": 1009,
+        "overflow": 0,
+        "top": 339,
+        "bottom": 708,
+        "roles": 14,
+        "value": 14,
+        "fits": true
+      },
+      "water-390": {
+        "width": 390,
+        "client": 375,
+        "overflow": 0,
+        "top": 0,
+        "bottom": 707,
+        "roles": 14,
+        "value": 14,
+        "fits": true
+      },
+      "water-390-large": {
+        "width": 390,
+        "client": 375,
+        "overflow": 0,
+        "top": 0,
+        "bottom": 1396,
+        "roles": 21,
+        "value": 21,
+        "fits": true
+      }
+    }
+  },
+  "scientificReadback": {
+    "filtered": {
+      "filter": {
+        "occurrenceIndices": [
+          9,
+          15
+        ]
+      },
+      "pins": [
+        {
+          "kind": "observation",
+          "occurrenceIndex": 15,
+          "position": {
+            "x": 860,
+            "y": 169
+          }
+        }
+      ],
+      "identicalToBaselineExcept": [
+        "filter",
+        "pins"
+      ],
+      "retained": 8,
+      "visible": [
+        9,
+        15
+      ],
+      "matchedBaselineObservationFields": [
+        "occurrenceIndex",
+        "relationIndex",
+        "interactionType",
+        "evidence",
+        "visible",
+        "participants",
+        "measurements"
+      ],
+      "matchingObservationDigest": "de2ae34f11371e1978cdf7f55bb1b4bec52ac72b5f632d1b87ed86cb307950fb",
+      "figureBounds": {
+        "browser": {
+          "x": -582.560546875,
+          "y": -159,
+          "width": 1656.560546875,
+          "height": 468
+        },
+        "qt": {
+          "x": -641.171875,
+          "y": -159,
+          "width": 1715.171875,
+          "height": 468
+        }
+      },
+      "figureMetadataDifferencesAcrossHosts": [
+        "inspection.routeQuality.baseline.sharedLength",
+        "inspection.routeQuality.baseline.length",
+        "inspection.routeQuality.baseline.score",
+        "inspection.routeQuality.coordinated.length",
+        "inspection.routeQuality.coordinated.score",
+        "inspection.routeQuality.received.length",
+        "inspection.routeQuality.received.score",
+        "routeQuality.baseline.sharedLength",
+        "routeQuality.baseline.length",
+        "routeQuality.baseline.score",
+        "routeQuality.coordinated.length",
+        "routeQuality.coordinated.score",
+        "routeQuality.received.length",
+        "routeQuality.received.score",
+        "figure.bounds.x",
+        "figure.bounds.width"
+      ]
+    },
+    "water": {
+      "filter": {
+        "occurrenceIndices": [
+          0
+        ]
+      },
+      "pins": [
+        {
+          "kind": "observation",
+          "occurrenceIndex": 0,
+          "position": {
+            "x": 36,
+            "y": 228
+          }
+        }
+      ],
+      "identicalToBaselineExcept": [
+        "filter",
+        "pins"
+      ],
+      "retained": 1,
+      "visible": [
+        0
+      ],
+      "matchedBaselineObservationFields": [
+        "occurrenceIndex",
+        "relationIndex",
+        "interactionType",
+        "evidence",
+        "visible",
+        "participants",
+        "measurements"
+      ],
+      "matchingObservationDigest": "88580b99178bc5df685804880d9a2812304d0c1da99ef3704ef131224f2e3d0f",
+      "figureBounds": {
+        "browser": {
+          "x": -563.212890625,
+          "y": -218,
+          "width": 1282.42578125,
+          "height": 677
+        },
+        "qt": {
+          "x": -619.65625,
+          "y": -218,
+          "width": 1395.5625,
+          "height": 677
+        }
+      },
+      "figureMetadataDifferencesAcrossHosts": [
+        "inspection.routeQuality.baseline.sharedLength",
+        "inspection.routeQuality.baseline.length",
+        "inspection.routeQuality.baseline.score",
+        "inspection.routeQuality.coordinated.length",
+        "inspection.routeQuality.coordinated.bends",
+        "inspection.routeQuality.coordinated.score",
+        "inspection.routeQuality.received.length",
+        "inspection.routeQuality.received.bends",
+        "inspection.routeQuality.received.score",
+        "routeQuality.baseline.sharedLength",
+        "routeQuality.baseline.length",
+        "routeQuality.baseline.score",
+        "routeQuality.coordinated.length",
+        "routeQuality.coordinated.bends",
+        "routeQuality.coordinated.score",
+        "routeQuality.received.length",
+        "routeQuality.received.bends",
+        "routeQuality.received.score",
+        "figure.bounds.x",
+        "figure.bounds.width"
+      ]
+    }
+  },
+  "readback": {
+    "check-links": [
+      "Verified 5 native pages and ionic workspace from 2 hosts under nm/ps.",
+      "Verified 5 native pages and ionic workspace from 2 hosts under pm/fs."
+    ],
+    "check-interface": [
+      "Verified 6 native pages and JSON/SVG pairs from 2 hosts under nm/ps.",
+      "Verified locator figures from 2 hosts before and after.",
+      "Verified 6 native pages and JSON/SVG pairs from 2 hosts under pm/fs.",
+      "Verified locator figures from 2 hosts before and after."
+    ],
+    "brcycle-check": [
+      "Source pairs, draft, memberships, two verified pages and four SVG figures passed."
+    ],
+    "qtcycle-check": [
+      "Source pairs, draft, memberships, two verified pages and four SVG figures passed."
+    ]
+  },
+  "evidenceNotes": [
+    "Checks count per journey and host, including repeats. Qt ran offscreen, using emulated viewport sizes and automated file dialogs. The participant review alone used the Sabueso Qt driver as the application host.",
+    "Desktop bounds cover the comparison with the source controls folded. At 390 CSS pixels the document scrolls vertically. The first Qt sizing probe compared scrollWidth to innerWidth, counting a 15 px scrollbar. The accepted probe uses clientWidth.",
+    "The first cross-host comparison placed each pin relative to the initial drawing. The only differences in those JSON files were pin positions. Replaying at identical drawing coordinates isolates presentation from data.",
+    "Within each host and case the receiver compared the complete SVG before and during Locate selection after normalizing fresh SVG IDs. Saved diagram JSON is byte-identical across camera changes and hosts for the same input pin.",
+    "R3 documents are compared after JSON parsing. Observation digests use sorted compact UTF-8 JSON in Python with ensure_ascii=False. Only visibility follows the filter. The source snapshots and figure metadata retain all participating atoms and measurements.",
+    "Figures can differ across font engines. The cross-host metadata comparison lists every differing field. No comparison table, leg choice or camera is saved in the scientific data.",
+    "The two-column comparison requires complete visible single-atom hydrogen bonds. The bridge control requires one visible two-leg path and one shared indexed endpoint. A longer path retains its own drawing and role picker.",
+    "Offscreen Qt reported OpenGL context and D-Bus warnings. This development run provides no physical display, hardware acceleration or reader acceptance. R5, R6, W14 and S16 remain open."
+  ],
+  "limits": {
+    "cpuQuotaPercent": 100,
+    "memoryHighMiB": 1536,
+    "memoryMaxMiB": 2048,
+    "swapMaxMiB": 0,
+    "tasksMax": 128,
+    "scope": "Sequential transient Linux units for automated host runs.",
+    "measuredPeaksBytesAndTasks": {
+      "comparisonAndWorkspaceJourneys": [
+        775061504,
+        108
+      ],
+      "linksLocateInterfaceAndReadback": [
+        897118208,
+        110
+      ],
+      "repeatWithSamePins": [
+        749416448,
+        108
+      ],
+      "independentBrowserAndGeometry": [
+        407961600,
+        102
+      ]
+    }
+  },
+  "independentChecks": {
+    "npm run test:browser": {
+      "tests": 66,
+      "passed": 66,
+      "failed": 0
+    },
+    "test_desktop_admits_the_optional_viewer_only_as_a_complete_matching_set": "passed",
+    "rdkitGeometry": {
+      "rdkit": "2026.09.2",
+      "received": {
+        "methanol": "CO",
+        "benzene": "c1ccccc1",
+        "salt": "[Cl-].[Na+]",
+        "isotope": "[13CH3]O",
+        "explicit-hydrogen": "[H]OC",
+        "tetra-a": "C[C@H](N)C(=O)O",
+        "tetra-b": "C[C@@H](N)C(=O)O",
+        "alkene-a": "F/C=C/F",
+        "alkene-b": "F/C=C\\F",
+        "pyrrole": "c1cc[nH]c1",
+        "fused": "c1ccc2ccccc2c1",
+        "macrocycle": "C1CCCCCCCCCCC1"
+      },
+      "mirrorControls": 4
+    }
+  }
+}

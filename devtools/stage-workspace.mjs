@@ -266,6 +266,9 @@ stageExample(site, {
     "app.mjs": readFileSync(
       new URL("../examples/workspace.mjs", import.meta.url),
     ),
+    "workspace-comparison.mjs": readFileSync(
+      new URL("../examples/workspace-comparison.mjs", import.meta.url),
+    ),
     "workspace-contact.mjs": readFileSync(
       new URL("../examples/workspace-contact.mjs", import.meta.url),
     ),

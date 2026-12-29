@@ -4,11 +4,18 @@ Updated **2026-12-28** · Forgejo `main` · Linux `MolI_dev@3.14`
 
 ## Restart from here
 
-**Next development task.** R4 in the [reading plan](READING_PLAN.md)
+**Next development task.** R5 in the [reading plan](READING_PLAN.md)
 under [Forgejo #80](https://git.uibcdf.org/MolI/molsyssketcher/issues/80).
-**3 of 6 steps done.** Compare the 16 two-sided 1BRS observations in
-rows, including donors on either side. Then follow the two legs of one
-4G0C bridge. Preserve the full diagram, role identities, filter and pins.
+**4 of 6 steps done.** Exercise independent and concurrent views,
+retirement and late replies, the Sabueso Card and the existing 3D
+link. Compare scientific documents, figures, tables, verification
+and temporal scope across presentation changes. R6 awaits readers.
+
+[R4](READING_PLAN.md#r4-in-the-live-workspace) compares the 16 historical
+1BRS hydrogen bonds in two pages and follows both legs of one 4G0C
+bridge. Chromium and staged Qt checked the 48 hydrogen-bond roles,
+six bridge roles, ten readings, filtering, selection and return to
+the original drawing. See the [Linux receipt](evidence/comparison_20261228/receipt.json).
 
 [R3](READING_PLAN.md#r3-in-the-live-workspace) adds a local drawing
 and properties for the selected atom. The BTS note clears the ring.

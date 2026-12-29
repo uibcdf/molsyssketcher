@@ -767,6 +767,7 @@ function mountMolecularSession(
   initialDraft,
   syncPanes,
   locate,
+  locateRole,
 ) {
   const views = workspace.views;
   const { molecular, interaction } = views;
@@ -801,6 +802,7 @@ function mountMolecularSession(
   );
   const reading = mountContact(contact, interactionPanel, workspace, {
     ready: () => ready(),
+    locate: locateRole,
     coordinates: (page, id) => catalogue?.coordinates(page, id),
     follow(parent, atom, current) {
       if (current) selectAtom(atom);
@@ -1262,7 +1264,7 @@ function mountViews(restoredDraft) {
     '[data-workspace-panel="interaction"]',
   );
   let molecularMounted = false;
-  let locateAtom;
+  let locateAtom, locateRole;
   let interactionMounted = false;
 
   function syncPanes(source, diagram) {
@@ -1309,6 +1311,7 @@ function mountViews(restoredDraft) {
         interaction,
         "Interaction View",
       );
+      locateRole = navigation.onLocate;
       const boundaries = document.createElement("section");
       boundaries.dataset.depositedBoundaries = "";
       const heading = document.createElement("h2");
@@ -1335,6 +1338,7 @@ function mountViews(restoredDraft) {
     restoredDraft,
     syncPanes,
     () => locateAtom(),
+    () => locateRole(),
   );
   controls.push(session);
 }
