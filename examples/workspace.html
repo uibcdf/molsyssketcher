@@ -53,52 +53,43 @@
       opacity: 0.55;
       cursor: default;
     }
-    #examples,
-    #actions,
-    #view-tools,
-    .examples-picker {
+    #workspace-bar,
+    #open-tools,
+    #exports,
+    #actions {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       font-size: 14px;
     }
-    #examples {
+    #workspace-bar,
+    #actions {
+      margin-inline: -16px;
+      padding: 9px 16px;
+    }
+    #workspace-bar {
       background: #12343d;
       color: white;
-      margin: 0 -16px;
-      padding: 11px 16px;
+      gap: 8px 18px;
     }
     h1 {
       font-size: 19px;
       letter-spacing: -0.5px;
-      margin: 0 12px 0 0;
+      margin: 0;
       display: inline-flex;
       align-items: center;
       gap: 9px;
     }
-    .examples-picker {
-      margin-inline-start: auto;
-      max-width: 100%;
+    #exports {
+      margin: 0 0 0 auto;
     }
-    #examples select,
-    #examples button {
-      color: #17323b;
-    }
-    #sample {
-      width: min(32ch, 100%);
+    #open-tools,
+    #exports {
       min-width: 0;
-    }
-    #examples label,
-    #layout-tools label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
     .file-action {
       position: relative;
-      background: #204751;
-      border-color: #62848b;
     }
     .file-action input {
       position: absolute;
@@ -108,65 +99,119 @@
       opacity: 0;
       cursor: pointer;
     }
-    #examples :focus-visible,
+    .file-action,
+    #workspace-bar > div > button {
+      background: #204751;
+      border-color: #62848b;
+      color: white;
+    }
+    #exports:has(#save-active-draft[hidden]) > #save:enabled,
+    #exports > #save-active-draft:enabled {
+      background: #b6ecda;
+      border-color: #b6ecda;
+      color: #103c36;
+    }
+    #workspace-bar > div > button:enabled:hover,
+    #workspace-bar .file-action:hover {
+      background: #e3f4ef;
+      color: #124d42;
+    }
+    #workspace-bar [popovertarget]::after {
+      content: "";
+      display: inline-block;
+      margin: 0 0 3px 8px;
+      width: 5px;
+      height: 5px;
+      border: solid currentColor;
+      border-width: 0 1.5px 1.5px 0;
+      transform: rotate(45deg);
+    }
+    #workspace-bar :focus-visible,
     .file-action:focus-within {
       outline: 3px solid #9ae7ce;
       outline-offset: 2px;
     }
-    #examples #open-example,
-    #save:enabled,
-    #save-active-draft:enabled,
+    #workspace-bar [popovertarget]:has(+ :popover-open) {
+      anchor-name: --active-tool;
+    }
+    .task-panel {
+      --width: min(21rem, 100vw - 20px);
+      position: fixed;
+      position-anchor: --active-tool;
+      inset: auto;
+      top: anchor(bottom, 3.5rem);
+      left: clamp(10px, anchor(left, 10px), 100% - var(--width) - 10px);
+      margin: 6px 0 0;
+      box-sizing: border-box;
+      width: var(--width);
+      max-height: 60vh;
+      overflow: auto;
+      border: 1px solid #afc6ca;
+      border-radius: 9px;
+      background: white;
+      color: #17323b;
+      box-shadow: 0 8px 28px #12343d30;
+      padding: 14px;
+    }
+    .task-panel:popover-open {
+      display: grid;
+      gap: 12px;
+    }
+    #workspace-bar .task-panel :focus-visible {
+      outline-color: #167665;
+    }
+    .task-panel label {
+      font-weight: 550;
+      min-width: 0;
+    }
+    .task-panel select {
+      display: block;
+      width: 100%;
+      margin-top: 4px;
+      font-weight: 400;
+    }
+    #figure-tools {
+      --width: min(16rem, 100vw - 20px);
+    }
+    #figure-tools button:disabled,
+    #cancel:disabled,
+    #undo:disabled {
+      display: none;
+    }
+    #open-example,
     #import-submit:enabled {
       background: #136958;
       color: white;
       border-color: #136958;
     }
-    #examples #open-example {
-      color: #103c36;
-      background: #b6ecda;
-      border-color: #b6ecda;
-    }
-    #examples #open-example:hover,
-    :is(#save, #save-active-draft, #import-submit):enabled:hover {
+    #open-example:hover,
+    #import-submit:enabled:hover {
       background: #0b5448;
-      color: white;
-    }
-    #cancel:disabled,
-    #undo:disabled {
-      display: none;
     }
     #actions {
-      margin: 0 -16px;
-      padding: 8px 16px;
       background: white;
+      /* Keep short refusals from displacing a selected contact. */
+      min-height: 2lh;
       border-bottom: 1px solid #d0dee1;
-      column-gap: 20px;
+      gap: 6px 18px;
+      padding-block: 3px;
+      margin-bottom: 10px;
     }
-    #exports {
-      margin: 0 0 0 auto;
-      gap: 8px;
-    }
-    #view-tools {
-      margin-block: 8px;
-      row-gap: 4px;
-    }
-    /* Keep short notices and refusal details in the same row, independent
-       of the width of the layout controls. Longer messages can wrap. */
     #workspace-notice {
-      flex: 1 1 100%;
+      flex: 1 1 14rem;
       min-width: 0;
       overflow-wrap: anywhere;
-      padding: 2px 8px;
+      padding-inline: 8px;
       border-inline-start: 4px solid transparent;
       color: #33535d;
     }
     #workspace-notice:has(#status:empty):has(#open-problem:empty) {
       display: none;
     }
-    #workspace-notice > span:not(:empty) {
-      display: inline-block;
-      max-width: 100%;
-      vertical-align: top;
+    #draft-notice {
+      color: #784407;
+      overflow-wrap: anywhere;
+      font-weight: 550;
     }
     #save-recovery {
       padding: 12px 16px;
@@ -189,6 +234,7 @@
     }
     #actions > details {
       min-width: 0;
+      overflow-wrap: anywhere;
       color: #185744;
       padding-block: 4px;
     }
@@ -566,11 +612,8 @@
       max-width: 100%;
       box-sizing: border-box;
     }
-    #examples label {
-      min-width: 0;
-      max-width: 100%;
-    }
     #verification {
+      margin-inline-start: auto;
       color: #744706;
       background: #fff2d3;
       padding: 4px 8px;
@@ -580,7 +623,7 @@
       color: #105840;
       background: #d2f1e7;
     }
-    form,
+    form:not([popover]),
     .exports {
       display: flex;
       align-items: baseline;
@@ -639,14 +682,18 @@
         );
       gap: 12px;
     }
-    #layout-tools {
-      margin: 0;
-      gap: 6px 16px;
-      align-items: center;
-    }
     #layout-tools input {
       vertical-align: middle;
       accent-color: #185744;
+    }
+    #split {
+      display: block;
+      margin: 6px 0 0;
+      width: 100%;
+    }
+    #split-value {
+      float: right;
+      font-variant-numeric: tabular-nums;
     }
     #workspace:not([data-layout="split"]) [data-molsyssketcher-workspace] {
       grid-template-columns: minmax(0, 1fr);
@@ -746,7 +793,7 @@
       height: clamp(340px, 52vh, 720px);
     }
     #workspace[data-layout="split"] [data-workspace-panel="interaction"] > svg {
-      height: clamp(330px, min(52vh, 100vh - 435px), 720px);
+      height: clamp(330px, min(52vh, 100vh - 383px), 720px);
     }
     .drawing-tools {
       grid-column: 2;
@@ -1047,17 +1094,33 @@
       font-size: 0.875em;
     }
     [data-molecular-draft] fieldset {
-      margin-block: 8px;
+      margin: 8px 0;
+      padding: 4px 12px;
+      font-size: 14px;
       border: 1px solid #b9cccc;
       border-radius: 6px;
     }
-    [data-molecular-draft] label {
-      display: inline-block;
-      vertical-align: bottom;
-      margin: 4px;
+    #draft-tools legend {
+      font-weight: 650;
     }
-    [data-molecular-draft] button {
-      margin: 4px;
+    #draft-tools [role="group"] {
+      display: flex;
+      align-items: end;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-block: 10px;
+    }
+    #draft-tools [role="group"] + [role="group"] {
+      border-top: 1px solid #d0dee1;
+    }
+    #draft-tools label {
+      min-width: 0;
+      max-width: 100%;
+    }
+    #draft-validate:enabled {
+      background: #136958;
+      border-color: #136958;
+      color: white;
     }
     [data-draft-preview] svg {
       width: 100%;
@@ -1075,35 +1138,32 @@
       }
     }
     @media (min-width: 1024px) and (max-width: 1280px) {
-      #examples {
-        padding-block: 7px;
-        row-gap: 5px;
+      #workspace-bar {
+        column-gap: 10px;
       }
-      #actions {
-        padding-block: 6px;
-      }
-      #actions,
-      #exports {
+      #workspace-bar h1 {
+        font-size: 16px;
         gap: 6px;
       }
-      #exports button {
-        padding-inline: 0.3em;
-      }
-      #view-tools {
-        row-gap: 0;
-        margin-block: 6px;
+      #workspace-bar > div > :is(button, .file-action) {
+        padding-inline: 0.35em;
       }
       #workspace[data-layout="split"] [data-workspace-panel] {
         row-gap: 5px;
         padding: 9px;
       }
       #workspace[data-layout="split"] [data-workspace-panel] > svg {
-        height: clamp(330px, min(52vh, 100vh - 435px), 720px);
+        height: clamp(330px, min(52vh, 100vh - 383px), 720px);
       }
     }
-    @media (max-width: 1140px) {
-      .examples-picker {
-        margin-inline-start: 0;
+    @media (min-width: 1024px) and (min-height: 640px) {
+      html {
+        scroll-padding-top: 6rem;
+      }
+      #workspace-bar {
+        position: sticky;
+        top: 0;
+        z-index: 2;
       }
     }
     @container (max-width: 29rem) {
@@ -1124,12 +1184,12 @@
       #exports {
         margin-inline-start: 0;
       }
-      #split {
-        max-width: 32vw;
+      #verification {
+        margin-inline-start: 0;
       }
     }
   </style>
-  <form id="examples">
+  <header id="workspace-bar">
     <h1>
       <svg
         aria-hidden="true"
@@ -1149,34 +1209,101 @@
       </svg>
       MolSysSketcher
     </h1>
-    <label class="file-action"
-      >Open workspace or view
-      <input id="open-file" type="file" accept=".json,application/json" />
-    </label>
-    <label class="file-action" id="open-draft-label" hidden
-      >Open draft
-      <input id="open-draft-file" type="file" accept=".json,application/json" />
-    </label>
-    <button type="button" id="cancel" disabled>Cancel opening</button>
-    <div class="examples-picker">
-      <label
-        >Example
-        <select id="sample">
-          <option value="interface">Interface · water-mediated path</option>
-          <option value="ligand">Ligand · ring interaction</option>
-          <option value="historical">1BRS · source summaries</option>
-        </select>
+    <div id="open-tools">
+      <label class="file-action" title="Open workspace or view"
+        >Open JSON
+        <input id="open-file" type="file" accept=".json,application/json" />
       </label>
-      <label
-        ><select id="example-scope" aria-label="Example views">
-          <option value="workspace">Both views</option>
-          <option value="molecular">Molecular View</option>
-          <option value="interaction">Interaction View</option>
-        </select>
+      <label class="file-action" id="open-draft-label" hidden
+        >Open draft
+        <input
+          id="open-draft-file"
+          type="file"
+          accept=".json,application/json"
+        />
       </label>
-      <button id="open-example">Open example</button>
+      <button type="button" id="cancel" disabled>Cancel opening</button>
+      <button type="button" id="show-examples" popovertarget="examples">
+        Examples
+      </button>
+      <form
+        id="examples"
+        popover
+        class="task-panel"
+        aria-label="Open an example"
+      >
+        <label
+          >Example
+          <select id="sample">
+            <option value="interface">Interface · water-mediated path</option>
+            <option value="ligand">Ligand · ring interaction</option>
+            <option value="historical">1BRS · source summaries</option>
+          </select>
+        </label>
+        <label
+          >Open in<select id="example-scope">
+            <option value="workspace">Both views</option>
+            <option value="molecular">Molecular View</option>
+            <option value="interaction">Interaction View</option>
+          </select>
+        </label>
+        <button id="open-example">Open example</button>
+      </form>
     </div>
-  </form>
+    <div class="exports" id="exports" hidden>
+      <button id="undo" disabled>Undo opening</button>
+      <button id="save" disabled>Save workspace</button>
+      <button id="save-active-draft" hidden>Save draft</button>
+      <button type="button" id="show-figures" popovertarget="figure-tools">
+        Export SVG
+      </button>
+      <div
+        id="figure-tools"
+        popover
+        class="task-panel"
+        role="group"
+        aria-label="Export a complete figure"
+      >
+        <button id="molecular-svg" disabled>Export molecular SVG</button>
+        <button id="interaction-svg" disabled>Export interaction SVG</button>
+      </div>
+      <button type="button" id="show-layout" popovertarget="layout-tools">
+        Layout
+      </button>
+      <div
+        id="layout-tools"
+        popover
+        class="task-panel"
+        role="group"
+        aria-label="View settings"
+      >
+        <label
+          >Drawing layout
+          <select id="layout">
+            <option value="auto">Automatic</option>
+            <option value="split">Split</option>
+            <option value="stacked">Stacked</option>
+            <option value="molecular">Molecular only</option>
+            <option value="interaction">Interaction only</option>
+          </select>
+        </label>
+        <label
+          >Molecular width <output id="split-value" for="split"></output>
+          <input type="range" id="split" min="32" max="68" value="42"
+        /></label>
+        <label
+          ><input id="compact" type="checkbox" /> Active inspector only</label
+        >
+        <label id="inspect-pane" hidden
+          >Inspect
+          <select id="active-pane">
+            <option value="molecular">Molecular</option>
+            <option value="interaction">Interaction</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </header>
   <div id="actions">
     <details id="systems">
       <summary>Open H5MSM<span id="system-active-file"></span></summary>
@@ -1232,20 +1359,19 @@
         <button type="button" id="import-cancel" disabled>Cancel import</button>
       </form>
     </details>
-    <div class="exports" id="exports" hidden>
-      <button id="undo" disabled>Undo opening</button>
-      <button id="save" disabled>Save workspace</button>
-      <button
-        id="save-session"
-        hidden
-        title="Save the current analysis, accepted sample and views. Keep the H5MSM file and any draft separately."
-      >
-        Save session
-      </button>
-      <button id="save-active-draft" hidden>Save draft</button>
-      <button id="molecular-svg" disabled>Export molecular SVG</button>
-      <button id="interaction-svg" disabled>Export interaction SVG</button>
+    <button
+      id="save-session"
+      hidden
+      title="Save the current analysis, accepted sample and views. Keep the H5MSM file and any draft separately."
+    >
+      Save session
+    </button>
+    <span id="draft-notice" hidden></span>
+    <div id="workspace-notice">
+      <span id="status" role="status" aria-atomic="true"></span>
+      <span id="open-problem" role="alert"></span>
     </div>
+    <span id="verification"></span>
   </div>
   <form id="system-navigation" hidden>
     <label
@@ -1378,39 +1504,6 @@
       <button id="save-diagram-only">Save diagram separately</button>
     </div>
   </section>
-  <div id="view-tools">
-    <div id="layout-tools" class="exports">
-      <label
-        >Layout
-        <select id="layout">
-          <option value="auto">Automatic</option>
-          <option value="split">Split</option>
-          <option value="stacked">Stacked</option>
-          <option value="molecular">Molecular only</option>
-          <option value="interaction">Interaction only</option>
-        </select>
-      </label>
-      <label
-        >Split width
-        <input type="range" id="split" min="32" max="68" value="42"
-      /></label>
-      <label
-        ><input id="compact" type="checkbox" /> Active inspector only</label
-      >
-      <label id="inspect-pane" hidden
-        >Inspect
-        <select id="active-pane">
-          <option value="molecular">Molecular</option>
-          <option value="interaction">Interaction</option>
-        </select>
-      </label>
-      <span id="verification"></span>
-    </div>
-    <div id="workspace-notice">
-      <span id="status" role="status" aria-atomic="true"></span>
-      <span id="open-problem" role="alert"></span>
-    </div>
-  </div>
   <section id="start-hint">
     <h2>Explore a molecule or an interaction</h2>
     <p>
@@ -1418,8 +1511,8 @@
       leaves the other drawing in place.
     </p>
     <p>
-      Choose an example and the views you want above, or start with one of these
-      pairs.
+      Choose <strong>Examples</strong> to open either view on its own, or start
+      with a pair below.
     </p>
     <div id="quick-start" class="exports"></div>
   </section>

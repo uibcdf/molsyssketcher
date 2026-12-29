@@ -10,7 +10,8 @@ completes both views and the scoped editor for the accepted development
 profiles. GitHub access, mirroring and new package publication remain paused.
 See the [checkpoint](devguide/CHECKPOINT.md) for the current Linux scope.
 
-**Try a contact.** Open **1IEP · Hydrogen bonds**. Above the interaction
+**Try a contact.** Choose **1IEP · Hydrogen bonds** on the starting page
+or open **1IEP · ligand STI** from **Examples**. Above the interaction
 drawing, choose **Occurrence 3 · Acceptor** and then **Occurrence 4 · Acceptor**.
 Watch the donor, ligand atom and H ··· A distance change together.
 **Select atom in Molecular View** highlights that atom in the left drawing.
@@ -55,7 +56,8 @@ beside each view and in the exported figure distinguish the analysis row,
 source index, stored structure and chemical state. A partial interaction
 figure also identifies the rows it retains from the original query.
 Use [Filter and export](devguide/SYSTEMS_PROFILE.md#print-the-measurements-of-selected-observations)
-to show one contact or compare several. **Export interaction SVG** prints
+to show one contact or compare several. Under **Export SVG**, choose
+**Export interaction SVG** to print
 their original occurrence and relation IDs, measured values and units.
 **Measurements CSV** and **Participants CSV** export the visible rows.
 The saved page retains the other observations. Under **Temporal presence**,
@@ -78,8 +80,8 @@ For a multi-structure file, expand [Temporal presence](devguide/SYSTEMS_PROFILE.
 to request uniform and weighted results from MolSysMT. Check which structures
 contributed to the denominator and open any original occurrence from the table.
 To resume navigation later, choose [Save session](devguide/SYSTEMS_PROFILE.md#resume-a-system-session).
-Keep the H5MSM file and any molecular draft separately. Choose **Open
-workspace, view or session** and locate the original file or a renamed
+Keep the H5MSM file and any molecular draft separately. Choose **Open JSON**
+and locate the original file or a renamed
 copy. The host verifies the source and measurements and recomputes the
 accepted sample before showing the session.
 
@@ -123,9 +125,12 @@ The [Linux desktop development app](desktop/README.md) opens the same two-view
 workspace in its own Qt window. [Run it from source](desktop/README.md#try-the-current-source-on-a-linux-desktop)
 or use `molsyssketcher` after installing the local development wheel.
 Start with an empty workspace, then open a molecule,
-an interaction diagram or both. **Open workspace or view** accepts saved
-JSON files. Try the **1BRS** shortcut in the comparison gallery or choose
-an example and the views to open. If a pair exceeds the combined file
+an interaction diagram or both. **Open JSON** accepts a saved workspace
+or a single view. Try the **1BRS** shortcut in the comparison gallery or
+choose **Examples** and set **Open in** to the views you want.
+Use **Layout** to resize or stack a pair. With editing enabled, keep
+changes with **Save draft** and resume with **Open draft**. **Save workspace**
+keeps the original sources. If a pair exceeds the combined file
 limit, [save each view separately](devguide/SYSTEMS_PROFILE.md#save-a-large-pair).
 If a file contains [two values for the same field](devguide/SYSTEMS_PROFILE.md#repeated-fields-in-a-saved-file),
 the workspace points to both locations and keeps your current work open.

@@ -130,29 +130,35 @@ export function mountMolecularDraftEditor(
     <p role="status" id="draft-status" hidden></p>
     <fieldset id="draft-tools" hidden>
       <legend>Molecular draft</legend>
-      <label>Atom <select id="draft-atom"></select></label>
-      <button type="button" id="draft-remove-atom">Remove atom</button>
-      <label>New atom <select id="draft-element">
-        <option>C</option><option>N</option><option>O</option>
-      </select></label>
-      <button type="button" id="draft-add-atom">Add atom</button>
-      <br>
-      <label>Bond <select id="draft-bond"></select></label>
-      <label>Bond order <select id="draft-order">
-        <option value="1">Single</option><option value="2">Double</option><option value="3">Triple</option>
-      </select></label>
-      <button type="button" id="draft-change-bond">Change bond order</button>
-      <button type="button" id="draft-remove-bond">Remove bond</button>
-      <br>
-      <label>Bond partner <select id="draft-partner"></select></label>
-      <button type="button" id="draft-add-bond">Add bond</button>
-      <button type="button" id="draft-validate">Validate with RDKit</button>
-      <button type="button" id="draft-export-smiles">Export draft SMILES</button>
-      <button type="button" id="draft-export-mol">Export draft MOL</button>
-      <button type="button" id="draft-export-owner">Export for MolSysMT</button>
-      <button type="button" id="draft-save">Save draft</button>
-      <button type="button" id="draft-undo">Undo edit</button>
-      <button type="button" id="draft-redo">Redo edit</button>
+      <div role="group" aria-label="Draft history and file">
+        <button type="button" id="draft-undo">Undo edit</button>
+        <button type="button" id="draft-redo">Redo edit</button>
+        <button type="button" id="draft-save">Save draft</button>
+      </div>
+      <div role="group" aria-label="Atoms">
+        <label>Atom <select id="draft-atom"></select></label>
+        <button type="button" id="draft-remove-atom">Remove atom</button>
+        <label>New atom <select id="draft-element">
+          <option>C</option><option>N</option><option>O</option>
+        </select></label>
+        <button type="button" id="draft-add-atom">Add atom</button>
+      </div>
+      <div role="group" aria-label="Bonds">
+        <label>Bond <select id="draft-bond"></select></label>
+        <label>Bond order <select id="draft-order">
+          <option value="1">Single</option><option value="2">Double</option><option value="3">Triple</option>
+        </select></label>
+        <button type="button" id="draft-change-bond">Change bond order</button>
+        <button type="button" id="draft-remove-bond">Remove bond</button>
+        <label>Bond partner <select id="draft-partner"></select></label>
+        <button type="button" id="draft-add-bond">Add bond</button>
+      </div>
+      <div role="group" aria-label="Validation and chemical exports">
+        <button type="button" id="draft-validate">Validate with RDKit</button>
+        <button type="button" id="draft-export-smiles">Export draft SMILES</button>
+        <button type="button" id="draft-export-mol">Export draft MOL</button>
+        <button type="button" id="draft-export-owner">Export for MolSysMT</button>
+      </div>
     </fieldset>
     <div data-draft-preview aria-label="Validated draft drawing" hidden></div>`;
   panel.querySelector(":scope > svg").after(section);

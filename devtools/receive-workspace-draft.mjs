@@ -1,3 +1,4 @@
+import { workspaceClick } from "./workspace-journeys.mjs";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -14,7 +15,7 @@ export async function receiveWorkspaceDraft(
   { page, check, receipt, output, receiveDownload },
   send,
 ) {
-  async function click(selector) {
+  const click = workspaceClick(page, async (selector) => {
     const { x, y } = await page.evaluate((selector) => {
       const target = document.querySelector(selector);
       if (!target || target.disabled || !target.getClientRects().length)
@@ -38,7 +39,7 @@ export async function receiveWorkspaceDraft(
         cause: error,
       });
     }
-  }
+  });
   const choose = (selector, value) =>
     page.evaluate(
       ({ selector, value }) => {
@@ -489,7 +490,15 @@ export async function receiveWorkspaceDraft(
   check(
     "refusing_a_source_file_as_a_draft_preserves_unsaved_edits",
     (await unchangedDraft()) &&
-      (await page.evaluate(() => !document.querySelector("#draft-guard").open)),
+      (await page.evaluate(
+        () =>
+          !document.querySelector("#draft-guard").open &&
+          document
+            .querySelector("#open-problem")
+            .innerText.includes("Open JSON") &&
+          document.querySelector("#draft-notice").innerText ===
+            "Unsaved draft changes.",
+      )),
   );
   for (const [name, start] of [
     ["undo", () => click("#undo")],

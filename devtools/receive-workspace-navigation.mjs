@@ -206,6 +206,7 @@ async function receive({ page, check }) {
       (await camera(0)) === beforeRefusal &&
       (await selection(0))?.semanticId === "atom:0",
   );
+  await page.locator("#show-examples").click();
   await page.locator("#sample").selectOption("missing-mass");
   await page.locator("#open-example").click();
   await page.waitForFunction(

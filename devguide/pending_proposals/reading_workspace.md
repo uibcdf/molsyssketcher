@@ -29,6 +29,8 @@ out of the frame.
 now shows the contact above the existing diagram and keeps the full
 precision in view. See the [application walkthrough](../WORKSPACE_DESIGN.md#read-a-contact)
 and [host checks](../evidence/contact_20261228/receipt.json).
+[R2](../READING_PLAN.md#r2-in-the-live-workspace) groups the live controls
+by task and keeps the draft actions in the workspace header.
 The crop, numbered marks and alternative diagrams below remain proposals.
 
 **Try the proposal.** Download the [single HTML file](../evidence/reading_20261228/study.html)

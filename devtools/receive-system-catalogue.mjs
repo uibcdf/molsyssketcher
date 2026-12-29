@@ -1,3 +1,4 @@
+import { workspaceClick } from "./workspace-journeys.mjs";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -379,6 +380,7 @@ if (import.meta.main) {
               "no Python host",
             ),
         );
+        await page.locator("#show-examples").click();
         await page.locator("#open-example").click();
         await page.waitForFunction(
           () =>
@@ -389,6 +391,44 @@ if (import.meta.main) {
           "no_host_keeps_prepared_views",
           await page.locator("#save").isEnabled(),
         );
+        // A snapshots-only site may already contain the comparison gallery.
+        // Its shortcuts submit the same selection as the Examples menu.
+        const shortcuts = page.locator("#quick-start button");
+        const expected = await page.evaluate(() =>
+          ["1brs-asp", "1iep-sti", "interface", "ligand"]
+            .filter((key) => Object.hasOwn(workspaceExample.samples, key))
+            .slice(0, 3),
+        );
+        check(
+          "no_host_prepared_shortcuts",
+          (await shortcuts.count()) === expected.length,
+        );
+        for (const [i, key] of expected.entries()) {
+          await page.reload();
+          await page.waitForFunction(() => !!window.workspaceExample);
+          await shortcuts.nth(i).click();
+          await page.waitForFunction(() => {
+            const status = document.querySelector("#status").textContent;
+            return (
+              status === "Workspace opened." ||
+              !!document.querySelector("#open-problem").textContent
+            );
+          });
+          const { selected, source, opened } = await page.evaluate((key) => {
+            const { samples, workspace } = workspaceExample;
+            return {
+              selected: document.querySelector("#sample").value,
+              source: samples[key],
+              opened: document.querySelector("#open-problem").textContent
+                ? null
+                : workspace.exportSnapshot(),
+            };
+          }, key);
+          check(
+            "no_host_shortcut_" + key,
+            selected === key && isDeepStrictEqual(opened, source),
+          );
+        }
       },
     });
   } else
@@ -401,7 +441,7 @@ if (import.meta.main) {
         loopbackUrl,
         async receive(ctx) {
           const { page } = ctx;
-          const click = (s) => page.locator(s).click();
+          const click = workspaceClick(page, (s) => page.locator(s).click());
           await journey({
             ...ctx,
             click,

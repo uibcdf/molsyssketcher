@@ -6,15 +6,18 @@ workspace. The launcher uses PySide6 and Qt WebEngine to load the packaged UI
 and examples locally. The app can run independently of Sabueso, MolSysViewer,
 an external browser, Node.js and a running scientific provider.
 
-- The workspace opens empty. Choose an example, its views and **Open example**
-  or use **Open workspace or view** to open a saved JSON file. A single
-  view replaces just that drawing. A refused file keeps the current selection.
+- The workspace opens empty. In **Examples**, choose an example and set
+  **Open in** before pressing **Open example**. Use **Open JSON** for a saved
+  workspace or view. The systems profile also accepts session files here.
+  With the editor enabled, use **Open draft** for edits. A single view
+  replaces just that drawing. A refused file keeps the current selection.
 - Use the wheel to scroll the workspace. Select **Explore drawing** in a figure
   to use its wheel zoom and right-button drag. **Expand** puts the inspector
   beside the drawing on wide screens. **Both views** restores the layout.
 - Use **Save molecule** or **Save diagram** for a single view. With both
-  views open, **Save workspace** writes a pair. Use **Export molecular SVG**
-  or **Export interaction SVG** to save either two-dimensional figure.
+  views open, **Save workspace** writes a pair. Use **Save draft** to keep
+  edits. **Export SVG** offers a figure for each open view. Use **Layout**
+  to adjust the split or focus on one of two drawings.
   For a large pair, follow the [separate save and recovery steps](../devguide/SYSTEMS_PROFILE.md#save-a-large-pair).
 - Use Tab to reach each inspector. Choose a target, then activate
   **Select target** or **Clear selection** to update the visible details.
@@ -152,7 +155,7 @@ the full axis with equal weights (up to 64 structures). See the
 for custom weights and links to the verified pages.
 
 Before closing the catalogue, use **Save session** to resume navigation
-later. In a new `--systems` window, choose **Open workspace, view or session**,
+later. In a new `--systems` window, choose **Open JSON**,
 select `system-session.json`, then use **Choose H5MSM** to locate the same
 bytes. Both steps use the native file dialog. A different filename is fine.
 The [session guide](../devguide/SYSTEMS_PROFILE.md#resume-a-system-session)

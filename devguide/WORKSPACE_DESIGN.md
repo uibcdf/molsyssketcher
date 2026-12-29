@@ -43,7 +43,7 @@ remains open.
 ## Read a contact
 
 Open **1IEP · Hydrogen bonds** from the starting page or choose
-**1IEP · ligand STI** under **Example**. The two drawings start with
+**1IEP · ligand STI** under **Examples**. The two drawings start with
 no selection. Above the diagram, read the analysis name, structure,
 visible count, retained count and original query total.
 
@@ -62,7 +62,7 @@ visible count, retained count and original query total.
    **Clear selection** retires the reading. Filtering a contact out
    removes its role choices.
 
-![Occurrence 3 on STI with its donor, hydrogen–acceptor distance and the nitrogen selected in both views](evidence/contact_20261228/1iep.png)
+![Occurrence 3 on STI with its donor, hydrogen–acceptor distance and the nitrogen selected in both views](evidence/controls_20261228/1iep.png)
 
 For a comparison, open **1IEP · independent BTS** and pin the reference.
 Select the same acceptor. **Inspect temporarily** opens STI and selects
@@ -77,19 +77,26 @@ also identify the closest pair by stored index. The ordinary gallery
 JSON leaves the quantities unverified. The [index and ID guide](SYSTEMS_PROFILE.md#find-an-atom-by-index-or-id)
 explains why searching for `2896` finds two different oxygens.
 
-![Ionic 1BRS with OD1 selected, the three group members and the group minimum distance](evidence/contact_20261228/1brs.png)
+![Ionic 1BRS with OD1 selected, the three group members and the group minimum distance](evidence/controls_20261228/1brs.png)
 
 ## Screen and controls
 
-The current workspace starts with example shortcuts for the available
-sources. **Automatic** shows two drawings side by side from 1024 CSS
+The starting page offers shortcuts to the available sources. Choose
+**Examples** to see the full list and pick which views to open. The
+header stays in reach as you scroll on screens at least 1024 × 640 CSS
+pixels. **Export SVG** offers a complete figure for each open view.
+Use Tab to move through a menu and Escape to close it and return to its
+button. The drawings stay in place as you browse the controls.
+
+With both views open, **Layout** sets their arrangement.
+**Automatic** shows two drawings side by side from 1024 CSS
 pixels and stacks them below that width. **Layout** also offers **Split**,
-**Stacked**, **Molecular only** and **Interaction only**. Split width ranges
+**Stacked**, **Molecular only** and **Interaction only**. **Molecular width** ranges
 from 32 to 68 percent for the molecular pane. At 740 CSS pixels or less a
 manual split also stacks.
 
-The workspace uses one row below the layout controls for progress and
-file errors. Long text can wrap. The [participant visit checks](evidence/system_lifetime_20261226.json)
+The row below the header shows progress, verification, unsaved edits and
+file errors. Long text can wrap. The [participant visit checks](evidence/controls_20261228/receipt.json)
 record the document coordinates and size of the interaction drawing at
 1240 and 1280 CSS pixels. Visiting STI from BTS, refusing a file and
 returning to BTS preserve its position, selection, filter, camera and pin.
@@ -197,7 +204,9 @@ coordinates is needed.
 
 ## Opening, editing and saving
 
-- **Open workspace or view** restores the displayed source pair. The default
+- **Open JSON** restores a saved view or source pair. **Open draft** restores
+  edits saved with **Save draft** in the editor profile. Using the wrong
+  button gives directions and keeps the current views. The default
   browser and desktop stages say **Schema checked · page quantities
   unverified**. A server or local Qt app staged with `--verify-quantities` checks the
   current page's original qrec/0.3 records on each open. PyUnitWizard
@@ -254,7 +263,7 @@ directory belongs to this session and disappears when the server exits.
 ```
 
 Read the private access file and use [loopback forwarding](RESUMING.md#browser-workspace-for-remote-review)
-if needed. In **Example**, choose each entry under **Compare prepared
+if needed. In **Examples**, choose each entry under **Compare prepared
 workspaces** and press **Open example**. Compare BTS with STI, then BTS
 with ARG and ASP. Save ASP, undo the opening and reopen the saved file.
 These are five preassembled pairs. Only the three matching pairs should

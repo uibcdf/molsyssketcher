@@ -1,0 +1,950 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-28",
+  "sourceBase": "920813dbe9982c47e4888955ef58900493d28cd9",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/80",
+  "scope": "R2 in the live workspace. Source and draft actions, keyboard menus, layout, individual views, linked structures, recovery and both hosts on one staged application.",
+  "selectors": "devguide/reporting_protocol.md#reading-a-contact-in-the-live-workspace",
+  "sourceSha256": {
+    "README.md": "85e295761f28df6a36309ff093c6aab177df70c888e10ada8c0b5803f70b0b82",
+    "desktop/molsyssketcher_desktop/_site.py": "f77f2f70e4f672652eea87791573b6e318c9e15ecd2c70208cae826528816bb7",
+    "devtools/receive-desktop-draft.mjs": "218967f9c9679472c6c82fc510504556b14d59924d33a937f9a5ed93b8037efd",
+    "devtools/receive-system-catalogue.mjs": "654963167bc132b6b36d4dd90cb7dda72e16dae0c4211d0758dcef8c91258ec2",
+    "devtools/receive-system-interface.mjs": "9fc3ac75aea4fd860e220eebf20e7d23768bb6cde4d97fa174f75c86338b1b3f",
+    "devtools/receive-system-links.mjs": "fff973c8f9da9cc8bc6d78fbb6270b00bc13a6f5d0745693fc0c9af5327dc65e",
+    "devtools/receive-system-session.mjs": "8a9145567f00d02f648f3fd89382244e80ff5f2f0d4d433234448ce606510fcc",
+    "devtools/receive-workspace-contact.mjs": "2540c36399cb773aa8cde7f5abd029609796bdbed43c61419bc31370634cc2a8",
+    "devtools/receive-workspace-cycle.mjs": "38f44008a26c081e65ad32c7967cc8cfc3e3b217b67e6301436fd863e6411739",
+    "devtools/receive-workspace-draft.mjs": "53ef79441ef7c86fbc7b786e1e77585e35015026e7e5d8b34ae169746f0b4ea7",
+    "devtools/receive-workspace-history.mjs": "a696abda002b2bf02508f4b71b9356f447b46819fc683ad30e2b9e2095f61d38",
+    "devtools/receive-workspace-navigation.mjs": "7aa75d138b9978c769ca64c5221db51dd59138fba9188928e4cc3e2066dd4e55",
+    "devtools/receive-workspace-start.mjs": "1cecb4ffcd9bef1ee3e3f6929fb31f3fc8216dbb0ca90ad073868d7e387b2f42",
+    "devtools/receive-workspace.mjs": "8172455864fa7085ab37247c5ff17dbfcd4cc97d8e2438afcbc3cd26721078c4",
+    "devtools/stage-workspace.mjs": "58836135a64bbf209a35c39187d655b5cc9316d4df3a0e60c9a41ea333151a42",
+    "devtools/workspace-journeys.mjs": "ab449779c82257c3ee832bbd22fdd513a76b604e683ffdd64131c1d8bcf56e40",
+    "examples/workspace-contact.mjs": "a089068b83dbd93d68db96af88a75446305aebac9bae6e1c2f1909a0268963ad",
+    "examples/workspace-draft.mjs": "074db8c383581a9dafac3980b7fb22af3d58a748386c60b7038228126140f33a",
+    "examples/workspace.html": "6eab9d4aaab4813da2a6adb92ee5cf2390e1b14ff2d90eca8544ee3cc320a83f",
+    "examples/workspace.mjs": "a57890f920d7416d9d3b61c74c87f76d4eac33275f34e769b1c68c4867b254ff",
+    "src/inspectors.ts": "31fc97956dd13e9f6b2cab658daab91231029da9ab3e71533dc339a55de4d211",
+    "src/view.ts": "3c40d5226eb0a8515bfa98ac4d7e996e1b0c59627ffe43f32bf06d0a0b526b41"
+  },
+  "environment": {
+    "host": "Ixtlilton",
+    "profile": "MolI_dev@3.14",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "python": "3.14.10",
+    "distributionMetadata": {
+      "molsysmt": "0.25.0+71.g39b27d1fe",
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "Pint": "0.25.3",
+      "PySide6": "6.11.2",
+      "numpy": "2.5.5",
+      "h5py": "3.16.0",
+      "rdkit": "2026.9.2",
+      "smonitor": "0.23.0+7.g0319f65",
+      "argdigest": "0.17.1+10.g39e10ff",
+      "depdigest": "0.15.2+7.g60179c1"
+    },
+    "molsysmtReference": "922550d1d65ce7dd6dae3275733a16afd32ec760",
+    "molsysmtReaderObjects": {
+      "molsysmt/h5msm.py": "ec3e0d510abbc3bc128e03cae2c55b82c5008bc8",
+      "molsysmt/form/file_h5msm": "1f2b250f83479ed77d7bd3bab427809da23d2bb0",
+      "molsysmt/interactions": "6fdc0608ad1dfff60c6c3ec3a5705902badf1d2b"
+    },
+    "pyunitwizardReference": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "sabuesoStandaloneProbeTree": "3bfcb55ee577355f642acb4780088b9bb74d549f",
+    "molsysviewerArchive": "0334ce2d6177bc026c064301695519f1e1ed6096",
+    "profileScope": "Shared editable dependencies with the archived MolSysViewer package first in a disposable Python prefix. The reference commits and reader objects identify the code used independently of installed metadata. Both application hosts used the same staged site.",
+    "chromium": "159.0.8154.58",
+    "qt": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+    "qtDisplay": "qt-offscreen",
+    "sabuesoParticipantProbeSha256": "568ff7c2895b6b26cfb186065b1da56f347ab706624b2a8b0247e73aa74c4c91",
+    "sabuesoReference": "7c1a562fd4f01e41138863deb4728e3ed3c50806"
+  },
+  "stageSha256": {
+    "site/handoff-manifest.json": "9f97708701e1ae05cb1adcf5de9cbe4a34f1b857c7fdc0caeef720493cbb6ebf",
+    "site/viewer.js": "70e310c952853861ad449dea7f8fa4a9e650cff5d8cbdd2f8280bc60ddf18d6a",
+    "system-inventory.pyz": "774b0970f7344280fb0d8d8c00463d63c49cf76912a8488bbfbaf5c1d8a29ae8",
+    "verify-page.pyz": "0f9513c69fbb42ac5fd45b01c991f6f46d4a6c6c673eaf61ae32800095fd83e3",
+    "draft-preparer.pyz": "ca9701fb381991412ee14bc92c4dec60349609b009d5341b7234ccbea26fb4fe",
+    "site/samples.json": "109eceda5b163584b5d502cc1d17f5afc201497cbb7767cebae8b792ae8ed850",
+    "site/index.html": "a31bd221352fa4008a888af0bf59801078013e02d771aabf4d5eee8069129330"
+  },
+  "inputsSha256": {
+    "1brs-historical.h5msm": "e4ab3efa845c874390fb5976fd37f730bc1ba1c847dce8654d35610030a5059a",
+    "1brs-ionic.h5msm": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+    "1iep-cation-pi.h5msm": "71787b4917e2c84cf547cf87766daa8ec2bb5eb8b25c9deff6feb0993602e78c",
+    "4g0c-moved.h5msm": "e51773ecfb0def729945433ce7314714c4217b2e1ed71c22b9a4c6777fd4f398",
+    "4g0c-threshold.h5msm": "259142ee0b7929875f03656aa66bea442dcfd0debbbdf9e1464ca1547337b0a2",
+    "4g0c-water-bridge.h5msm": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+    "absent.h5msm": "0365140da3a317d5eb7694a29f3577a07718b6ea61deca51ab0e5cebbdcaafe3",
+    "broken.h5msm": "61225d9dcea81817e18f108ff297c41ed52dd59ca4c87820e09d2080c7c648da",
+    "empty.h5msm": "faac3a7d9b24b50c470fb6d531379e141643c562bad4c0c88db629c0c40a39a2",
+    "independent.h5msm": "da4a2b3ddd9454a9f26e0b4a087865381d97830966eb8ca862456ab4c712df65",
+    "names.h5msm": "3b3e7b7fea2bdc7a492f1a1e968c0fab46112d57cab77aba5ceab50ca9dad2af",
+    "negative-distance.h5msm": "178b3315ceb84fdc37ce5cc285309b20eedd2aef3f66daf62eff8f78651bdadf",
+    "oversize.h5msm": "4459f957d031a8b782dfee09d2c7070a4b5e6c33130a8f20ac35393fd97fc57a",
+    "synthetic-linked.h5msm": "bdcb2db5d46954355156b088a20e70d2781f4c47699e1e9a3f52add84dce5363",
+    "synthetic-pages.h5msm": "0af7cbe673b21f4b2430646e79b2fb2d579e4e2d17fc23803021cc1b4a07188a",
+    "synthetic-relations.h5msm": "26b7df552ff9ce98f35c2d389ded062af09fcdbafa1affad29785c7e8ff33053",
+    "temporal-presence.h5msm": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c"
+  },
+  "sharedSha256": {
+    "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842",
+    "native/d49-20261203/barnase_barstar.h5msm": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "native/structures-20261212/4g0c-water-bridge.zip": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427"
+  },
+  "imagesSha256": {
+    "1brs.png": "bd4d7101334bd3afa9ff22b9beda3ddb15aa4b18cccb4eb491d4ce81c3724eb4",
+    "1iep.png": "28274d3991768646b1ff43b3d9f5d4806cdc6b02f9f2fb107e0cca1e4ea68b7c",
+    "editing.png": "78b19b67c0a866e302d7e0708cb5f75dfbb675839c9f21077afbb062a92dd40b",
+    "layout.png": "24e2eb214e1b594c21ff9be23c43ebd809b74f1acc0e7a70f44105563f921f0f"
+  },
+  "hostChecks": {
+    "contact": {
+      "browser": 41,
+      "qt": 43
+    },
+    "draft": {
+      "browser": 50,
+      "qt": 46
+    },
+    "write": {
+      "browser": 33,
+      "qt": 33
+    },
+    "reopen": {
+      "browser": 5,
+      "qt": 7
+    },
+    "navigation": {
+      "browser": 26
+    },
+    "history": {
+      "browser": 4
+    },
+    "participants": {
+      "browser": 55,
+      "sabuesoQt": 61
+    },
+    "interface": {
+      "browser": 69,
+      "qt": 69
+    },
+    "links": {
+      "browser": 33,
+      "qt": 35
+    },
+    "locate": {
+      "browser": 25,
+      "qt": 27
+    },
+    "start": {
+      "browser": 37,
+      "qt": 51
+    },
+    "session": {
+      "browser": 14,
+      "qt": 16
+    },
+    "read": {
+      "browser": 27,
+      "qt": 29
+    },
+    "snapshotsOnlyAll": {
+      "browser": 6
+    },
+    "snapshotsOnlyBasic": {
+      "browser": 5
+    },
+    "snapshotsOnlyPartial": {
+      "browser": 6
+    }
+  },
+  "checksTotal": 853,
+  "contactChecks": [
+    "empty_pick_with_scope",
+    "pointer_0_3",
+    "pointer_1_4",
+    "pointer_2_3",
+    "keyboard_0_3",
+    "keyboard_1_4",
+    "keyboard_2_3",
+    "tab_reaches_action",
+    "both_highlights",
+    "1iep-1366",
+    "1iep-1140",
+    "1iep-1139",
+    "1iep-1024",
+    "1iep-390",
+    "1iep-390-large",
+    "show-examples_keyboard_1366",
+    "show-examples_escape_1366",
+    "show-figures_keyboard_1366",
+    "show-figures_escape_1366",
+    "show-layout_keyboard_1366",
+    "show-layout_escape_1366",
+    "show-examples_keyboard_390",
+    "show-examples_escape_390",
+    "show-figures_keyboard_390",
+    "show-figures_escape_390",
+    "show-layout_keyboard_390",
+    "show-layout_escape_390",
+    "unrelated_atom_number",
+    "independent_pick",
+    "exact_return",
+    "retired_controls",
+    "deposited_index_and_id",
+    "1brs-1366",
+    "1brs-1140",
+    "1brs-1139",
+    "1brs-1024",
+    "1brs-390",
+    "1brs-390-large",
+    "group_measurement",
+    "same_export",
+    "refusal_preserves_panes"
+  ],
+  "additionalQtContactChecks": [
+    "qt_open_and_save_dialogs",
+    "normal_window_close"
+  ],
+  "participantDiagram": {
+    "browser": {
+      "width": 1240,
+      "layout": "split",
+      "before": [
+        540.3125,
+        256.9375,
+        673.6875,
+        442
+      ],
+      "duringVisit": [
+        540.3125,
+        256.9375,
+        673.6875,
+        442
+      ],
+      "afterRefusal": [
+        540.3125,
+        256.9375,
+        673.6875,
+        442
+      ]
+    },
+    "sabuesoQt": {
+      "width": 1280,
+      "layout": "split",
+      "before": [
+        550.8125,
+        256.9375,
+        688.1875,
+        468
+      ],
+      "duringVisit": [
+        550.8125,
+        256.9375,
+        688.1875,
+        468
+      ],
+      "afterRefusal": [
+        550.8125,
+        256.9375,
+        688.1875,
+        468
+      ]
+    }
+  },
+  "identicalDownloadSha256": {
+    "contact/workspace.json": "541818b0e99b606f58100a228c251f5c1899ab59c1035dd396fb92ff6bdcefbd",
+    "draft/molecular-draft.json": "01507f67c7eeb8b186099df46a61f385d8ea0c7e1515bd6f09735071cf822963",
+    "write/molecular-draft.json": "0164f245b3898869d225dbf105ae7bdf0ce34df8400a6cab1422b863ae6ab3fc",
+    "write/workspace.json": "541818b0e99b606f58100a228c251f5c1899ab59c1035dd396fb92ff6bdcefbd",
+    "reopen/molecular-draft.json": "0164f245b3898869d225dbf105ae7bdf0ce34df8400a6cab1422b863ae6ab3fc",
+    "links/ionic.json": "c9bf8d0dd788c403847ae67757f30086042c6aca77bf15d40c8ed72bacce544a",
+    "session/temporal.json": "7f36c26289059f2271d24f3907009bfb147dcee675b63721b1a14831e2934713",
+    "session/empty.json": "f7c7b245cd7d9200acb91a88207600e7f8f4a99b8ebf1f30f1f2d30117aae247",
+    "session/paged.json": "7b0091eb1c0de38027777185dbd9f4eba66546e609ba934c30d2c0d2892f89ab",
+    "session/changed-state.json": "03b6cbcf0c3c8e29113e56a4c7817512c00c4a0267c76f95dc4bccea3a161b29",
+    "session/ionic.json": "ff84626e6c9fe5e6acefc93118e1556ae951c974e2a10451402399fc9df387fc",
+    "session/workspace.json": "c9bf8d0dd788c403847ae67757f30086042c6aca77bf15d40c8ed72bacce544a"
+  },
+  "reopenedFigures": {
+    "asp.svg": {
+      "metadataApartFromBoundsAndRouteQuality": true,
+      "equalTextTitleAndDescription": true,
+      "differentBounds": true,
+      "differentRouteQuality": false
+    },
+    "ionic.svg": {
+      "metadataApartFromBoundsAndRouteQuality": true,
+      "equalTextTitleAndDescription": true,
+      "differentBounds": true,
+      "differentRouteQuality": true
+    },
+    "historical.svg": {
+      "metadataApartFromBoundsAndRouteQuality": true,
+      "equalTextTitleAndDescription": true,
+      "differentBounds": true,
+      "differentRouteQuality": true
+    },
+    "missing.svg": {
+      "metadataApartFromBoundsAndRouteQuality": true,
+      "equalTextTitleAndDescription": true,
+      "differentBounds": true,
+      "differentRouteQuality": false
+    }
+  },
+  "snapshotsOnly": {
+    "previous": "A site staged from the full samples.json without --participant-review had a 1BRS shortcut but lacked its option. The new shortcut check found no accepted molecule on opening it.",
+    "previousStageToolSha256": "81b36c88ceb9eb382ad4ad93ad619f40be4ca143df90180e99c0885e6de95fb9",
+    "beforeManifestSha256": "246c9d5f8a71341cc71b04ed6f7f6e89b46d9bde775598d028d95effbd91d1d2",
+    "restaging": "Deriving the menu from the available pairs left the full desktop site manifest, viewer, samples and Python workers byte-identical. Only the no-host path of the catalogue receiver was extended after the contact, linked, interface and locator checks.",
+    "previousCatalogueReceiverSha256": "9cd3659e7b5b90c01fc52b6f6461fb602f3c73f7457d4d7e77de5b8dbbb75909",
+    "chromium": {
+      "all": {
+        "manifestSha256": "608876883f64697bd30f7fef279bd64948f1f97a4c0886d8d583fb4828bfa914",
+        "checks": {
+          "no_host_explains_unavailability": true,
+          "no_host_keeps_prepared_views": true,
+          "no_host_prepared_shortcuts": true,
+          "no_host_shortcut_1brs-asp": true,
+          "no_host_shortcut_1iep-sti": true,
+          "no_host_shortcut_interface": true
+        }
+      },
+      "basic": {
+        "manifestSha256": "1c54809f1739dcfc95e072aa19c160050df0de45f76c25d6ef5f04e6332b9e6b",
+        "checks": {
+          "no_host_explains_unavailability": true,
+          "no_host_keeps_prepared_views": true,
+          "no_host_prepared_shortcuts": true,
+          "no_host_shortcut_interface": true,
+          "no_host_shortcut_ligand": true
+        }
+      },
+      "partial": {
+        "manifestSha256": "276e9a6a3299a1719a37e48ef5428d164e529cb054af59b0db86fdb77658a37b",
+        "checks": {
+          "no_host_explains_unavailability": true,
+          "no_host_keeps_prepared_views": true,
+          "no_host_prepared_shortcuts": true,
+          "no_host_shortcut_1iep-sti": true,
+          "no_host_shortcut_interface": true,
+          "no_host_shortcut_ligand": true
+        }
+      }
+    }
+  },
+  "independentImports": "Each CCO draft retained its own exact molecular source. The only differences between hosts were the generation ID in original.source, depiction, context.molecule and context.preparation.",
+  "readback": {
+    "links": [
+      "Verified 5 native pages and ionic workspace from 2 hosts under nm/ps.",
+      "Verified 5 native pages and ionic workspace from 2 hosts under pm/fs."
+    ],
+    "whole": [
+      "Verified 6 native pages and JSON/SVG pairs from 2 hosts under nm/ps.",
+      "Verified locator figures from 2 hosts before and after.",
+      "Verified 6 native pages and JSON/SVG pairs from 2 hosts under pm/fs.",
+      "Verified locator figures from 2 hosts before and after."
+    ],
+    "brcycle-check": [
+      "Source pairs, draft, memberships, two verified pages and four SVG figures passed."
+    ],
+    "qtcycle-check": [
+      "Source pairs, draft, memberships, two verified pages and four SVG figures passed."
+    ],
+    "resumed": [
+      "Verified 5 sessions in both directions, temporal presence, seven interaction figures, two molecular figures and independent draft under nm/ps.",
+      "Verified 5 sessions in both directions, temporal presence, seven interaction figures, two molecular figures and independent draft under pm/fs."
+    ]
+  },
+  "resources": {
+    "profile": "Task-owned transient Linux checks, sequential runs. CPUQuota 100%, MemoryHigh 1536 MiB, MemoryMax 2048 MiB, TasksMax 128, swap disabled. No remote CI or package release.",
+    "sampledPeaksBytesTasks": {
+      "menusDraftHistoryAndParticipants": [
+        719872000,
+        108
+      ],
+      "interfaceLinksLocateStartAndReadback": [
+        899973120,
+        110
+      ],
+      "snapshotsOnlyAndRestaging": [
+        278540288,
+        100
+      ],
+      "sessionsAndReadback": [
+        674394112,
+        74
+      ]
+    },
+    "budgetEvents": "No tasks limit hits in these runs."
+  },
+  "limits": [
+    "Automated Chromium and staged standalone Qt on Linux. Qt was offscreen. The participant check used Sabueso Qt. Physical reviews W14, S16 and R6 remain separate.",
+    "Joint draft and gallery exports use shared sources. The SVG comparison checks normalized text, titles, descriptions and parsed metadata. Geometry and route metrics vary across hosts.",
+    "The 390 px view stacks the panes. Reading a full diagram with enlarged text still needs vertical scrolling. Small labels and annotation overlap remain for R3."
+  ],
+  "viewportBounds": {
+    "browser": {
+      "1iep-1366": {
+        "width": 1366,
+        "height": 768,
+        "scroll": 0,
+        "header": 50,
+        "panelsClosed": true,
+        "overflow": 0,
+        "contact": [
+          197,
+          300
+        ],
+        "outline": [
+          663,
+          672
+        ],
+        "molecule": [
+          212,
+          611
+        ],
+        "diagram": 385,
+        "rolePx": 14,
+        "measurementPx": 14.4
+      },
+      "1iep-1140": {
+        "width": 1140,
+        "height": 768,
+        "scroll": 0,
+        "header": 50,
+        "panelsClosed": true,
+        "overflow": 0,
+        "contact": [
+          188,
+          291
+        ],
+        "outline": [
+          627,
+          635
+        ],
+        "molecule": [
+          216,
+          601
+        ],
+        "diagram": 385,
+        "rolePx": 14,
+        "measurementPx": 14.4
+      },
+      "1iep-1139": {
+        "width": 1139,
+        "height": 768,
+        "scroll": 0,
+        "header": 50,
+        "panelsClosed": true,
+        "overflow": 0,
+        "contact": [
+          188,
+          291
+        ],
+        "outline": [
+          626,
+          635
+        ],
+        "molecule": [
+          216,
+          601
+        ],
+        "diagram": 385,
+        "rolePx": 14,
+        "measurementPx": 14.4
+      },
+      "1iep-1024": {
+        "width": 1024,
+        "height": 768,
+        "scroll": 0,
+        "header": 50,
+        "panelsClosed": true,
+        "overflow": 0,
+        "contact": [
+          203,
+          342
+        ],
+        "outline": [
+          663,
+          670
+        ],
+        "molecule": [
+          216,
+          601
+        ],
+        "diagram": 385,
+        "rolePx": 14,
+        "measurementPx": 14.4
+      },
+      "1iep-390": {
+        "width": 390,
+        "height": 768,
+        "scroll": 1591,
+        "header": 165,
+        "panelsClosed": true,
+        "overflow": 0,
+        "contact": [
+          0,
+          204
+        ],
+        "outline": [
+          486,
+          490
+        ],
+        "molecule": [
+          -1156,
+          -757
+        ],
+        "diagram": 399,
+        "rolePx": 14,
+        "measurementPx": 14.4
+      },
+      "1iep-390-large": {
+        "width": 390,
+        "height": 768,
+        "scroll": 1781,
+        "header": 165,
+        "panelsClosed": true,
+        "overflow": 0,
+        "contact": [
+          0,
+          443
+        ],
+        "outline": [
+          725,
+          730
+        ],
+        "molecule": [
+          -1297,
+          -898
+        ],
+        "diagram": 399,
+        "rolePx": 21,
+        "measurementPx": 21.6
+      },
+      "1brs-1366": {
+        "width": 1366,
+        "height": 768,
+        "scroll": 0,
+        "header": 50,
+        "panelsClosed": true,
+        "overflow": 0,
+        "contact": [
+          197,
+          338
+        ],
+        "outline": [
+          677,
+          694
+        ],
+        "molecule": [
+          254,
+          653
+        ],
+        "diagram": 385,
+        "rolePx": 14,
+        "measurementPx": 14.4
+      },
+      "1brs-1140": {
+        "width": 1140,
+        "height": 768,
+        "scroll": 0,
+        "header": 50,
+        "panelsClosed": true,
+        "overflow": 0,
+        "contact": [
+          188,
+          349
+        ],
+        "outline": [
+          661,
+          675
+        ],
+        "molecule": [
+          262,
+          647
+        ],
+        "diagram": 385,
+        "rolePx": 14,
+        "measurementPx": 14.4
+      },
+      "1brs-1139": {
+        "width": 1139,
+        "height": 768,
+        "scroll": 0,
+        "header": 50,
+        "panelsClosed": true,
+        "overflow": 0,
+        "contact": [
+          188,
+          349
+        ],
+        "outline": [
+          661,
+          675
+        ],
+        "molecule": [
+          262,
+          647
+        ],
+        "diagram": 385,
+        "rolePx": 14,
+        "measurementPx": 14.4
+      },
+      "1brs-1024": {
+        "width": 1024,
+        "height": 768,
+        "scroll": 0,
+        "header": 50,
+        "panelsClosed": true,
+        "overflow": 0,
+        "contact": [
+          203,
+          364
+        ],
+        "outline": [
+          664,
+          676
+        ],
+        "molecule": [
+          262,
+          647
+        ],
+        "diagram": 385,
+        "rolePx": 14,
+        "measurementPx": 14.4
+      },
+      "1brs-390": {
+        "width": 390,
+        "height": 768,
+        "scroll": 1681,
+        "header": 165,
+        "panelsClosed": true,
+        "overflow": 0,
+        "contact": [
+          0,
+          310
+        ],
+        "outline": [
+          579,
+          587
+        ],
+        "molecule": [
+          -1218,
+          -819
+        ],
+        "diagram": 399,
+        "rolePx": 14,
+        "measurementPx": 14.4
+      },
+      "1brs-390-large": {
+        "width": 390,
+        "height": 768,
+        "scroll": 1953,
+        "header": 165,
+        "panelsClosed": true,
+        "overflow": 0,
+        "contact": [
+          0,
+          623
+        ],
+        "outline": [
+          893,
+          900
+        ],
+        "molecule": [
+          -1340,
+          -940
+        ],
+        "diagram": 399,
+        "rolePx": 21,
+        "measurementPx": 21.6
+      }
+    },
+    "qt": {
+      "1iep-1366": {
+        "width": 1366,
+        "height": 768,
+        "scroll": 0,
+        "header": 50,
+        "panelsClosed": true,
+        "overflow": 0,
+        "contact": [
+          197,
+          300
+        ],
+        "outline": [
+          657,
+          667
+        ],
+        "molecule": [
+          212,
+          611
+        ],
+        "diagram": 385,
+        "rolePx": 14,
+        "measurementPx": 14.4
+      },
+      "1iep-1140": {
+        "width": 1140,
+        "height": 768,
+        "scroll": 0,
+        "header": 50,
+        "panelsClosed": true,
+        "overflow": 0,
+        "contact": [
+          188,
+          291
+        ],
+        "outline": [
+          618,
+          626
+        ],
+        "molecule": [
+          216,
+          601
+        ],
+        "diagram": 385,
+        "rolePx": 14,
+        "measurementPx": 14.4
+      },
+      "1iep-1139": {
+        "width": 1139,
+        "height": 768,
+        "scroll": 0,
+        "header": 50,
+        "panelsClosed": true,
+        "overflow": 0,
+        "contact": [
+          188,
+          291
+        ],
+        "outline": [
+          618,
+          626
+        ],
+        "molecule": [
+          216,
+          601
+        ],
+        "diagram": 385,
+        "rolePx": 14,
+        "measurementPx": 14.4
+      },
+      "1iep-1024": {
+        "width": 1024,
+        "height": 768,
+        "scroll": 0,
+        "header": 50,
+        "panelsClosed": true,
+        "overflow": 0,
+        "contact": [
+          203,
+          342
+        ],
+        "outline": [
+          655,
+          662
+        ],
+        "molecule": [
+          216,
+          601
+        ],
+        "diagram": 385,
+        "rolePx": 14,
+        "measurementPx": 14.4
+      },
+      "1iep-390": {
+        "width": 390,
+        "height": 768,
+        "scroll": 1635,
+        "header": 165,
+        "panelsClosed": true,
+        "overflow": 0,
+        "contact": [
+          0,
+          224
+        ],
+        "outline": [
+          500,
+          504
+        ],
+        "molecule": [
+          -1200,
+          -801
+        ],
+        "diagram": 399,
+        "rolePx": 14,
+        "measurementPx": 14.4
+      },
+      "1iep-390-large": {
+        "width": 390,
+        "height": 768,
+        "scroll": 1898,
+        "header": 165,
+        "panelsClosed": true,
+        "overflow": 0,
+        "contact": [
+          0,
+          442
+        ],
+        "outline": [
+          718,
+          722
+        ],
+        "molecule": [
+          -1379,
+          -980
+        ],
+        "diagram": 399,
+        "rolePx": 21,
+        "measurementPx": 21.6
+      },
+      "1brs-1366": {
+        "width": 1366,
+        "height": 768,
+        "scroll": 0,
+        "header": 50,
+        "panelsClosed": true,
+        "overflow": 0,
+        "contact": [
+          197,
+          338
+        ],
+        "outline": [
+          676,
+          692
+        ],
+        "molecule": [
+          254,
+          653
+        ],
+        "diagram": 385,
+        "rolePx": 14,
+        "measurementPx": 14.4
+      },
+      "1brs-1140": {
+        "width": 1140,
+        "height": 768,
+        "scroll": 0,
+        "header": 50,
+        "panelsClosed": true,
+        "overflow": 0,
+        "contact": [
+          188,
+          349
+        ],
+        "outline": [
+          660,
+          674
+        ],
+        "molecule": [
+          255,
+          640
+        ],
+        "diagram": 385,
+        "rolePx": 14,
+        "measurementPx": 14.4
+      },
+      "1brs-1139": {
+        "width": 1139,
+        "height": 768,
+        "scroll": 0,
+        "header": 50,
+        "panelsClosed": true,
+        "overflow": 0,
+        "contact": [
+          188,
+          349
+        ],
+        "outline": [
+          660,
+          673
+        ],
+        "molecule": [
+          255,
+          640
+        ],
+        "diagram": 385,
+        "rolePx": 14,
+        "measurementPx": 14.4
+      },
+      "1brs-1024": {
+        "width": 1024,
+        "height": 768,
+        "scroll": 0,
+        "header": 50,
+        "panelsClosed": true,
+        "overflow": 0,
+        "contact": [
+          188,
+          349
+        ],
+        "outline": [
+          647,
+          659
+        ],
+        "molecule": [
+          262,
+          647
+        ],
+        "diagram": 385,
+        "rolePx": 14,
+        "measurementPx": 14.4
+      },
+      "1brs-390": {
+        "width": 390,
+        "height": 768,
+        "scroll": 1702,
+        "header": 165,
+        "panelsClosed": true,
+        "overflow": 0,
+        "contact": [
+          0,
+          310
+        ],
+        "outline": [
+          577,
+          584
+        ],
+        "molecule": [
+          -1239,
+          -840
+        ],
+        "diagram": 399,
+        "rolePx": 14,
+        "measurementPx": 14.4
+      },
+      "1brs-390-large": {
+        "width": 390,
+        "height": 768,
+        "scroll": 1974,
+        "header": 165,
+        "panelsClosed": true,
+        "overflow": 0,
+        "contact": [
+          0,
+          653
+        ],
+        "outline": [
+          920,
+          927
+        ],
+        "molecule": [
+          -1361,
+          -961
+        ],
+        "diagram": 399,
+        "rolePx": 21,
+        "measurementPx": 21.6
+      }
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { workspaceClick } from "./workspace-journeys.mjs";
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -39,8 +40,15 @@ export async function receiveStart({
     page.evaluate((pane) => {
       const { molecular, interaction } = workspaceExample.workspace.views;
       const enabled = (id) => !document.getElementById(id).disabled;
+      const shown = (id) =>
+        !!document.getElementById(id).getClientRects().length;
       const populated = (key) => pane === key || pane === "both";
       return (
+        shown("show-examples") &&
+        shown("show-layout") === (pane === "both") &&
+        shown("show-figures") === !!pane &&
+        shown("save") === !!pane &&
+        shown("verification") === populated("interaction") &&
         [molecular, interaction].every((view, i) => {
           const key = i === 0 ? "molecular" : "interaction";
           const root = document.querySelector(
@@ -53,7 +61,8 @@ export async function receiveStart({
             !!root.querySelector(":scope > fieldset") === populated(key) &&
             enabled(key + "-svg") === populated(key)
           );
-        }) && enabled("save") === !!pane
+        }) &&
+        enabled("save") === !!pane
       );
     }, pane);
   const prepare = async (data) => {
@@ -118,6 +127,19 @@ export async function receiveStart({
     ),
   );
   await edit();
+  check(
+    "molecular_draft_has_separate_actions_and_visible_state",
+    await page.evaluate(() => {
+      const get = (id) => document.getElementById(id);
+      return (
+        get("draft-notice").innerText === "Unsaved draft changes." &&
+        get("save").innerText === "Save molecule (sources only)" &&
+        ["save-active-draft", "open-draft-file", "draft-notice"].every(
+          (id) => !!get(id).getClientRects().length,
+        )
+      );
+    }),
+  );
   let prompts = 0;
   if (desktop) {
     await desktop("close", "Cancel");
@@ -185,6 +207,16 @@ export async function receiveStart({
       isDeepStrictEqual(draft.molecular, molecule) &&
       draft.draft.graph.atoms.length === 2,
   );
+  await open("molecular-draft.json", "The workspace could not be opened.");
+  check(
+    "draft_in_source_picker_points_to_the_draft_action",
+    (await visible(null)) &&
+      (await page.evaluate(() =>
+        document
+          .querySelector("#open-problem")
+          .innerText.includes("Open draft"),
+      )),
+  );
   await open("molecular-draft.json", "Draft opened.", "#open-draft-file");
   check(
     "recover_single_draft_without_revalidating",
@@ -192,8 +224,11 @@ export async function receiveStart({
       (await page.evaluate(
         () =>
           !document.querySelector("#draft-tools").hidden &&
+          !document.querySelector("#open-problem").textContent &&
           !document.querySelector('#draft-atom option[value="atom:0"]') &&
           document.querySelector("#draft-export-owner").disabled &&
+          document.querySelector("#draft-notice").innerText ===
+            "No unsaved changes." &&
           document
             .querySelector("#draft-save-state")
             .textContent.startsWith("No unsaved changes."),
@@ -514,7 +549,7 @@ if (import.meta.main) {
       loopbackUrl,
       async receive(ctx) {
         const { page } = ctx;
-        const click = (s) => page.locator(s).click();
+        const click = workspaceClick(page, (s) => page.locator(s).click());
         await receiveStart({
           ...ctx,
           click,

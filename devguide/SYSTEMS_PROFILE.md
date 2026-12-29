@@ -4,11 +4,11 @@
 
 ## Start with one view
 
-The browser workspace and local Qt app open empty. Use **Open workspace
-or view** with a saved JSON file. With `--systems` the same control reads
-**Open workspace, view or session**. To explore a prepared case, choose
-**Molecular View**, **Interaction View** or **Both views** beside the example
-name, then press **Open example**. With RDKit enabled, you can also
+The browser workspace and local Qt app open empty. Use **Open JSON**
+with a saved view, a pair or, with `--systems`, a system session.
+To explore a prepared case, choose **Examples**, set **Open in** to
+**Molecular View**, **Interaction View** or **Both views**, then press
+**Open example**. With RDKit enabled, you can also
 start by importing a SMILES, MOL or single-record SDF.
 
 | Open views | Save action | JSON kind |
@@ -74,8 +74,8 @@ and offer individual files. Both drawings and edits stay open.
    the accepted source.
 2. Choose **Save diagram separately**. Check both files on the client
    before leaving. A download request alone cannot confirm a file write.
-3. Restore the molecular file with **Open draft** or **Open workspace or
-   view**, as appropriate. Then use **Open workspace or view** for the
+3. Restore the molecular file with **Open draft** or **Open JSON**,
+   as appropriate. Then use **Open JSON** for the
    diagram. The relationship and any historical context are checked again.
 
 The individual files must each fit their own limits. Splitting the
@@ -265,7 +265,7 @@ The retained query rows are numbered 9–16.
    occurrence 15** and check **Occurrence 9**. Each choice keeps all the
    participants of that observation together. A selected role remains
    selected while its occurrence stays visible.
-3. Choose **Export interaction SVG**. Read columns **Occurrence 9** and
+3. In **Export SVG**, choose **Export interaction SVG**. Read columns **Occurrence 9** and
    **Occurrence 15**. Each column identifies its native relation. The
    figure reports 2 shown, 8 retained and 16 in the native query.
 4. **Show all on page** restores the eight observations. Unchecking
@@ -339,7 +339,7 @@ Qt app built with `--systems`. Start with a trusted H5MSM file.
 2. Choose **Save session** before closing the catalogue. Keep
    `system-session.json` and the original H5MSM file. Use **Save draft**
    separately for edits. The session contains the original molecule.
-3. In either host choose **Open workspace, view or session**, select
+3. In either host choose **Open JSON**, select
    the JSON file and use **Choose H5MSM**. The prompt shows the expected
    name and SHA-256. You can move or rename the H5MSM file. If its
    contents differ, choose another copy or cancel. A missing source

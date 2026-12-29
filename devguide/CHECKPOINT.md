@@ -4,11 +4,19 @@ Updated **2026-12-28** · Forgejo `main` · Linux `MolI_dev@3.14`
 
 ## Restart from here
 
-**Next development task.** R2 in the [reading plan](READING_PLAN.md)
+**Next development task.** R3 in the [reading plan](READING_PLAN.md)
 under [Forgejo #80](https://git.uibcdf.org/MolI/molsyssketcher/issues/80).
-**1 of 6 steps done.** Group the controls by task and repeat the
-[contact checks](reporting_protocol.md#reading-a-contact-in-the-live-workspace)
-with both views and an unsaved draft.
+**2 of 6 steps done.** Improve the legibility of molecular labels and
+annotations at fit. Start with the BTS collision and the explicit
+hydrogens of STI. Preserve the original chemical geometry and picks
+and include a crowded molecule outside the study.
+
+[R2](READING_PLAN.md#r2-in-the-live-workspace) groups examples, figure
+exports and layout settings around the two drawings. The header keeps
+source and draft files separate. Chromium and standalone Qt reopened
+the same draft and preserved selections through rejected replacements.
+See the [Linux receipt](evidence/controls_20261228/receipt.json) and
+[repeatable checks](reporting_protocol.md#reading-a-contact-in-the-live-workspace).
 
 R1 puts the [selected contact](WORKSPACE_DESIGN.md#read-a-contact),
 atom or summary, source, coverage, original reading and verification

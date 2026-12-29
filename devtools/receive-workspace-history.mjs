@@ -23,6 +23,7 @@ await receiveBrowserExample({
     const initial = await page.evaluate(() =>
       JSON.stringify(workspaceExample.workspace.exportSnapshot()),
     );
+    await page.locator("#show-examples").click();
     await page.locator("#sample").selectOption("historical");
     await page.locator("#open-example").click();
     await page.waitForFunction(
@@ -32,8 +33,8 @@ await receiveBrowserExample({
     );
     for (const pane of ["molecular", "interaction"]) {
       await page
-        .locator(`[data-workspace-panel="${pane}"] fieldset button`)
-        .first()
+        .locator(`[data-workspace-panel="${pane}"]`)
+        .getByRole("button", { name: "Select target", exact: true })
         .click();
     }
     await page.evaluate(() => {

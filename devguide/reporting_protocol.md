@@ -705,7 +705,8 @@ after clearing, filtering by the real diagram and disposal of the search field.
 
 ### Reading a contact in the live workspace
 
-For [R1](READING_PLAN.md#r1-in-the-live-workspace) under
+For [R1](READING_PLAN.md#r1-in-the-live-workspace) and
+[R2](READING_PLAN.md#r2-in-the-live-workspace) under
 [#80](https://git.uibcdf.org/MolI/molsyssketcher/issues/80), use a fresh
 `$work` directory, the pinned Node and npm, the S13 Python profile with
 [MolSysViewer 0334ce2d](https://git.uibcdf.org/MolI/molsysviewer/commit/0334ce2d6177bc026c064301695519f1e1ed6096)
@@ -742,7 +743,8 @@ node devtools/receive-desktop-draft.mjs "$work/app" "$work/qt-start" "$SABUESO" 
 ```
 
 Compare the two `contact.json` files with the
-[Linux receipt](evidence/contact_20261228/receipt.json). Check the
+[R1 baseline](evidence/contact_20261228/receipt.json) and the
+[R2 controls](evidence/controls_20261228/receipt.json). Check the
 reading and the transformed selection outline separately. On narrow
 screens the receiver scrolls to the interaction pane. At 390 CSS px
 it also repeats the measurement at 150% root font size. The Qt runs
@@ -751,6 +753,73 @@ and the other Qt journeys use the staged standalone application.
 Repeat the [inspector browser checks](#locating-a-selection-in-either-view)
 for library changes. The [manual example](WORKSPACE_DESIGN.md#read-a-contact)
 is available independently of these automated checks.
+
+For R2, keep the same stage and exercise the draft and source actions,
+including an incorrect file choice in each direction. Reopen in a
+fresh process for each host. Check the exact saved files, the historical
+diagram context and the source-only label during editing.
+
+```bash
+node devtools/receive-workspace-history.mjs "$work/site" "$work/history"
+node devtools/receive-workspace-draft.mjs chromium "$work/site" "$work/browser-draft"
+node devtools/receive-desktop-draft.mjs "$work/app" "$work/qt-draft" "$SABUESO" --staged
+node devtools/receive-workspace-cycle.mjs "$work/site" "$work/browser-cycle"
+mkdir "$work/qt-cycle"
+node devtools/receive-desktop-draft.mjs "$work/app" "$work/qt-cycle/write" "$SABUESO" write --staged
+node devtools/receive-desktop-draft.mjs "$work/app" "$work/qt-cycle/reopen" "$SABUESO" reopen "$work/qt-cycle/write" --staged
+cmp "$work/browser-draft/molecular-draft.json" "$work/qt-draft/molecular-draft.json"
+cmp "$work/browser-cycle/write/molecular-draft.json" "$work/browser-cycle/reopen/molecular-draft.json"
+cmp "$work/browser-cycle/write/molecular-draft.json" "$work/qt-cycle/write/molecular-draft.json"
+cmp "$work/browser-cycle/reopen/molecular-draft.json" "$work/qt-cycle/reopen/molecular-draft.json"
+python -m devtools.check_workspace_cycle "$work/site/samples.json" "$work/browser-cycle"
+python -m devtools.check_workspace_cycle "$work/site/samples.json" "$work/qt-cycle"
+```
+
+The above comparisons use shared sources. In `start`, each host imports
+`CCO` separately. Check each draft against its own `molecular.json` as
+the receiver does. The two preparations have distinct generation IDs.
+For each of the four reopened figures, compare the whitespace-normalized
+SVG text, titles and descriptions. Compare the parsed metadata separately.
+Report differences in figure bounds and routing scores independently
+from differences in the scientific data.
+
+In `contact`, each menu must sit below its button at 1366 CSS px and at
+390 CSS px with enlarged text. Check the first Tab stop, Escape, focus
+return and the original selection, cameras and reading position.
+In the participant runs, compare `temporaryDiagram` before the visit,
+during it and after the refused file. These are document coordinates.
+
+To check the shortcuts in a site without Python, reuse the entire
+`samples.json`, then restrict it to the three required snapshots and
+repeat with just one additional comparison. Each visible shortcut must
+open the corresponding pair and set the same choice in **Examples**.
+
+```bash
+for kind in all basic partial
+do
+  samples="$work/site/samples.json"
+  if [ "$kind" != all ]; then
+    python -B - "$samples" "$kind" <<'PY' > "$work/$kind.json"
+import json, sys
+from pathlib import Path
+pairs = json.loads(Path(sys.argv[1]).read_bytes())
+keys = ["interface", "ligand", "historical"]
+if sys.argv[2] == "partial":
+    keys.append("1iep-sti")
+print(json.dumps({key: pairs[key] for key in keys}))
+PY
+    samples="$work/$kind.json"
+  fi
+  node devtools/stage-workspace.mjs "$work/plain-$kind" --snapshots "$samples"
+  node devtools/receive-system-catalogue.mjs "$work/plain-$kind" "$work/shortcuts-$kind"
+done
+```
+
+For **Save session** and **Open JSON**, repeat the four S14 writer and
+reader commands and `devtools.check_system_session` in
+[Executable selectors](#executable-selectors). Use the same R2 stage
+at `$work/app` and `$work/site` for those commands. Each reader takes
+the other host's writer directory.
 
 ### Locating a selection in either view
 

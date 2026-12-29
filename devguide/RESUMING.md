@@ -256,7 +256,7 @@ python -B -m devtools.system_review "$work/system-review.zip"
 
 Transfer the archive to the workstation running the browser or Qt app
 and unzip it there. The file chooser reads that workstation's files.
-In **Open workspace, view or session**, choose `temporal.json`. When
+In **Open JSON**, choose `temporal.json`. When
 prompted, choose `temporal-presence.h5msm`. Explore the summary and
 its original structures. Then open `ionic.json` with `1brs-ionic.h5msm`
 and inspect a participant. See the [review prompts](reporting_protocol.md#executable-selectors).

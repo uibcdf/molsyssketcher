@@ -19,12 +19,19 @@ function measure() {
     width: innerWidth,
     height: innerHeight,
     scroll: scrollY,
+    header: Math.round(
+      document.querySelector("#workspace-bar").getBoundingClientRect().height,
+    ),
+    panelsClosed: [
+      ...document.querySelectorAll("#workspace-bar [popover]"),
+    ].every((node) => !node.getClientRects().length),
     overflow:
       document.documentElement.scrollWidth -
       document.documentElement.clientWidth,
     contact: [scope.top, scope.bottom].map(Math.round),
     outline: [outline.top, outline.bottom].map(Math.round),
     molecule: [molecular.top, molecular.bottom].map(Math.round),
+    diagram: Math.round(box(":scope > svg").height),
     rolePx: size(".contact-scope select"),
     measurementPx: size("[data-contact-reading] strong"),
   };
@@ -105,6 +112,7 @@ export async function receiveContact({
         label,
         info.width === width &&
           info.height === 768 &&
+          info.panelsClosed &&
           info.overflow === 0 &&
           info.rolePx >= 14 &&
           info.measurementPx >= 14 &&
@@ -112,6 +120,7 @@ export async function receiveContact({
           info.contact[1] <= 768 &&
           (width < 1024 ||
             (info.scroll === 0 &&
+              info.header <= 60 &&
               info.outline[1] <= 768 &&
               info.molecule[0] > 0 &&
               info.molecule[1] <= 768)),
@@ -121,6 +130,70 @@ export async function receiveContact({
     }
     await resize(1366);
   };
+
+  async function tryTools(width) {
+    await resize(width, width === 390);
+    await page.evaluate(() => {
+      scrollTo(0, 0);
+      const views = Object.values(workspaceExample.workspace.views);
+      const before = views.map((view) => view.state);
+      const contact = document.querySelector(".diagram-key");
+      const top = contact.getBoundingClientRect().top;
+      window.sameReading = () =>
+        contact.getBoundingClientRect().top === top &&
+        views.every((view, i) =>
+          ["accepted", "viewport", "selection"].every(
+            (k) => before[i][k] === view.state[k],
+          ),
+        );
+    });
+    for (const [button, first] of [
+      ["show-examples", "sample"],
+      ["show-figures", "molecular-svg"],
+      ["show-layout", "layout"],
+    ]) {
+      await page.evaluate((id) => document.getElementById(id).focus(), button);
+      await key("Enter", 13);
+      await key("Tab", 9);
+      check(
+        button + "_keyboard_" + width,
+        await page.evaluate((id) => {
+          const panel = document.querySelector(":popover-open");
+          if (!panel || document.activeElement.id !== id) return false;
+          const rect = panel.getBoundingClientRect();
+          const trigger = panel.previousElementSibling.getBoundingClientRect();
+          return (
+            rect.left < trigger.right &&
+            rect.right > trigger.left &&
+            Math.abs(rect.top - trigger.bottom - 6) <= 1 &&
+            rect.left >= 0 &&
+            rect.right <= innerWidth &&
+            rect.top >= 0 &&
+            rect.bottom <= innerHeight &&
+            panel.scrollWidth <= panel.clientWidth &&
+            document.documentElement.scrollWidth ===
+              document.documentElement.clientWidth
+          );
+        }, first),
+      );
+      if (page.setViewportSize && width === 1366 && button === "show-layout")
+        await page.screenshot({ path: join(output, "layout.png") });
+      await key("Escape", 27);
+      check(
+        button + "_escape_" + width,
+        await page.evaluate(
+          (id) =>
+            document.activeElement.id === id &&
+            !document.querySelector(":popover-open") &&
+            !document.activeElement.popoverTargetElement.getClientRects()
+              .length &&
+            window.sameReading(),
+          button,
+        ),
+      );
+    }
+    await page.evaluate(() => delete window.sameReading);
+  }
 
   await page.waitForFunction(() => !!window.workspaceExample);
   await resize(1366);
@@ -231,6 +304,9 @@ export async function receiveContact({
     ),
   );
   await sizes("1iep");
+  await tryTools(1366);
+  await tryTools(390);
+  await resize(1366);
   await open("1iep-bts", "molecular");
   await click("[data-pin]");
   check(

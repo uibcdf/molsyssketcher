@@ -1,3 +1,4 @@
+import { workspaceClick } from "./workspace-journeys.mjs";
 import assert from "node:assert/strict";
 import { once } from "node:events";
 import { createHash } from "node:crypto";
@@ -277,7 +278,7 @@ try {
     assert(existsSync(path), "The Qt save dialog did not deliver " + path);
   };
   if (cycle) {
-    const click = async (selector) => {
+    const click = workspaceClick(page, async (selector) => {
       await page.waitForFunction((s) => {
         const node = document.querySelector(s);
         return !!node && !node.disabled && node.getClientRects().length > 0;
@@ -299,7 +300,7 @@ try {
           buttons: type === "mousePressed" ? 1 : 0,
           clickCount: 1,
         });
-    };
+    });
     const choose = async (selector, path) => {
       const command = join(output, "choose.txt");
       writeFileSync(command, resolve(path), { flag: "wx" });

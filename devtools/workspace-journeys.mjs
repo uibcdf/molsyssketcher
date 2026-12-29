@@ -1,4 +1,23 @@
 // Shared Chromium and Qt checks for the scientific workspace.
+// Go through the visible button even when a journey already knows which
+// example or figure it wants. Keep the host's native input and download path.
+export function workspaceClick(page, activate) {
+  return async (selector) => {
+    if (
+      ["#open-example", "#molecular-svg", "#interaction-svg"].includes(selector)
+    ) {
+      const trigger = await page.evaluate((selector) => {
+        const panel = document.querySelector(selector).closest("[popover]");
+        return panel && !panel.matches(":popover-open")
+          ? `[popovertarget="${panel.id}"]`
+          : null;
+      }, selector);
+      if (trigger) await activate(trigger);
+    }
+    await activate(selector);
+  };
+}
+
 export async function openInterfaceExample(page) {
   await page.waitForFunction(() => !!window.workspaceExample);
   await page.evaluate(() => {

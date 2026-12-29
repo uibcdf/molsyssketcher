@@ -2,17 +2,18 @@
 
 Development sequence · 2026-12-28 · [Forgejo #80](https://git.uibcdf.org/MolI/molsyssketcher/issues/80)
 
-**1 of 6 steps done.** The [live workspace](WORKSPACE_DESIGN.md#read-a-contact)
-shows the selected contact beside the existing drawings. Next, R2 should
-make the relevant controls easier to find while keeping the measurements,
-verification state, both cameras and unsaved work in place.
+**2 of 6 steps done.** The [live workspace](WORKSPACE_DESIGN.md#read-a-contact)
+shows the selected contact beside the drawings and groups the controls
+by task. Next, R3 should make fitted molecules easier to read, starting
+with the annotation that obscures part of BTS and the explicit H labels
+on STI. Test a crowded example outside the study too.
 Keep the editor at its [accepted scope](EDITOR.md).
 
 [Visual study and alternatives](pending_proposals/reading_workspace.md) ·
 [Downloadable HTML](evidence/reading_20261228/study.html) ·
 [Measured limits](evidence/reading_20261228/receipt.json)
 
-![The live 1IEP workspace with occurrence 3 and its acceptor selected](evidence/contact_20261228/1iep.png)
+![The live 1IEP workspace with occurrence 3 and its acceptor selected](evidence/controls_20261228/1iep.png)
 
 The study answers a layout question with fixed examples. The six steps
 below concern the application and library. They have no assigned version.
@@ -25,7 +26,7 @@ remain separate maintainer decisions.
 | Step | State | Change | Evidence needed |
 | --- | --- | --- | --- |
 | R1 | done | Show the selected contact beside the existing drawing. | [Chromium and staged Qt](#r1-in-the-live-workspace) switched 3 → 4 → 3 by pointer and keyboard, displayed the acceptor, parent, H ··· A distance, unit and verification state, visited STI from BTS, resolved OD1 by index and ID and refused a replacement with both views intact. |
-| R2 | todo | Reorganize the host around the drawings. Move controls into the task that uses them. | Repeat R1 with all real controls available in Chromium and standalone Qt. Save and reopen an unsaved draft through its own actions. Check navigation lock, both cameras, focus, error recovery and each view on its own. |
+| R2 | done | Reorganize the host around the drawings. Move controls into the task that uses them. | [Chromium and staged Qt](#r2-in-the-live-workspace) repeated R1, opened each view independently, retained the cameras and keyboard focus across layout changes, rejected incorrect files and reopened a draft in fresh processes. |
 | R3 | todo | Improve molecular reading at fit. Try the local crop and collision-aware placement for labels and occurrence marks. | Inspect charged, isotopic, mapped and stereo labels, BTS mass and anchored marks, 69-atom STI and both open fragments. Compare the original chemical geometry, masks, mark anchors and picks. Check a crowded example outside the study. |
 | R4 | todo | Offer a row comparison for two-sided source summaries and a leg selector for a water bridge. Keep the full diagram available. | Inspect all 16 historical occurrences, including reversed donors. Change pages and filters. Check all six water roles and ten values, the shared oxygen and the two isotope labels. Keep both legs visible. Locate and restore the full diagram with the same pins and filter. |
 | R5 | todo | Exercise embedding and scientific output without requiring the application layout. | Mount either view on its own and together with a second instance. Check retirement, late replies, the Sabueso Card and the existing 3D link. Compare saved documents, figures, tables, verification and temporal scope before and after a change of presentation. |
@@ -70,6 +71,63 @@ to 150%. At that size the ionic outline is further down the page.
 The fitted diagram still has small embedded labels. The larger text
 is in the host, outside the SVG. Molecular cropping, placement, dense
 comparisons and unguided evaluation remain open.
+
+## R2 in the live workspace
+
+[Repeat the checks](reporting_protocol.md#reading-a-contact-in-the-live-workspace) ·
+[Linux receipt](evidence/controls_20261228/receipt.json) ·
+[Layout menu](evidence/controls_20261228/layout.png) ·
+[Editing ethanol](evidence/controls_20261228/editing.png)
+
+**Open JSON**, **Open draft** and the applicable save actions stay in
+the header. An edited pair offers **Save workspace (sources only)** and
+**Save draft**. A browser download request leaves the edits protected.
+A standalone Qt save clears the warning after the write succeeds.
+Opening the wrong kind of file points to the appropriate button and
+keeps the work in place. The editor groups history, atoms, bonds and
+validation below the original molecule.
+
+**Examples**, **Export SVG** and **Layout** open over the page. At 1366
+and at 390 with 150% root text, the first Tab reached the appropriate
+control. Escape closed the menu and restored focus to its button.
+The contact position, selection and cameras stayed fixed. A short file
+refusal during the visit from BTS to STI also kept the diagram at the
+same document coordinates in Chromium and Sabueso Qt.
+
+The starting page and **Examples** now use the comparisons present in
+the staged snapshots. Previously, a site built without Python from the
+full gallery offered 1BRS but had no matching menu entry. Chromium opened
+every shortcut in the full, partial and basic galleries and compared
+both views with the corresponding source pair.
+
+After reopening the draft and the saved pair, the four exported figures
+matched the source identities, memberships and readings. Chromium and Qt
+produced the same titles, descriptions and labels. Figure bounds and
+the interaction routing scores differed. The [receipt](evidence/controls_20261228/receipt.json)
+records these differences separately.
+
+The automated Linux runs passed 853 checks across the recorded
+journeys, including repeats in different hosts. Each host also reopened
+five sessions written by the other. The independent readback checked
+the accepted temporal sample, seven interaction figures, two molecular
+figures and a separate draft with Pint under nm/ps and pm/fs.
+
+At a height of 768 CSS px, both application hosts used a 50 px header
+at the four desktop widths below. The fitted interaction diagram gained
+52 px in height, from 333 to 385. Compare these contact bounds with
+[R1](#r1-in-the-live-workspace).
+
+| Width | STI acceptor in Chromium and Qt | ASP group in Chromium | ASP group in Qt |
+| ---: | ---: | ---: | ---: |
+| 1366 | 197–300 | 197–338 | 197–338 |
+| 1140 | 188–291 | 188–349 | 188–349 |
+| 1139 | 188–291 | 188–349 | 188–349 |
+| 1024 | 203–342 | 203–364 | 188–349 |
+
+At 390 the header wraps and scrolls away with the page. Reaching the
+whole drawing still requires vertical scrolling with enlarged text.
+These checks cover the working controls. R6 will test whether readers
+can find the answers without guidance.
 
 ## What belongs on screen
 

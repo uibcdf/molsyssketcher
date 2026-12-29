@@ -184,14 +184,25 @@ let html = readFileSync(
 if (review) {
   const { participantReview } = await import("./participant-review.mjs");
   Object.assign(samples, participantReview(review));
+}
+// A site staged from saved snapshots can already contain these pairs.
+// Keep the Examples menu in sync with the starting page in either case.
+const comparisons = [
+  ["1iep-bts", "1IEP · independent BTS"],
+  ["1iep-sti", "1IEP · ligand STI"],
+  ["1brs-bts", "1BRS · independent BTS"],
+  ["1brs-arg", "1BRS · barnase ARG A83"],
+  ["1brs-asp", "1BRS · barstar ASP D39"],
+].filter(([key]) => Object.hasOwn(samples, key));
+if (comparisons.length) {
+  const options = comparisons.map(([key, title]) => {
+    prepareSketcherWorkspaceSnapshot(samples[key]);
+    return `          <option value="${key}">${title}</option>`;
+  });
   html = html.replace(
     /(<select id="sample">[\s\S]*?)<\/select>/u,
     `$1<optgroup label="Compare prepared workspaces">
-          <option value="1iep-bts">1IEP · independent BTS</option>
-          <option value="1iep-sti">1IEP · ligand STI</option>
-          <option value="1brs-bts">1BRS · independent BTS</option>
-          <option value="1brs-arg">1BRS · barnase ARG A83</option>
-          <option value="1brs-asp">1BRS · barstar ASP D39</option>
+${options.join("\n")}
         </optgroup>
       </select>`,
   );

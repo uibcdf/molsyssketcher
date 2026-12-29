@@ -41,6 +41,21 @@ const host = element("workspace");
 const layout = element("layout");
 const compact = element("compact");
 const activePane = element("active-pane");
+// Keep the native popover's Escape and outside-click handling. Tabbing
+// beyond its controls should also uncover the drawing underneath.
+for (const trigger of document.querySelectorAll(
+  "#workspace-bar [popovertarget]",
+)) {
+  const panel = trigger.popoverTargetElement;
+  panel.onfocusout = ({ relatedTarget }) => {
+    if (
+      relatedTarget &&
+      relatedTarget !== trigger &&
+      !panel.contains(relatedTarget)
+    )
+      panel.hidePopover();
+  };
+}
 const narrow = matchMedia("(max-width: 740px)");
 const roomForBoth = matchMedia("(min-width: 1024px)");
 let previousLayout = "auto";
@@ -55,6 +70,7 @@ function applyLayout() {
   if (single) activePane.value = mode;
   element("split").disabled = !split;
   const width = element("split").valueAsNumber;
+  element("split-value").value = split ? width + "%" : "Split only";
   host.style.setProperty("--left", width + "fr");
   host.style.setProperty("--right", 100 - width + "fr");
   host.toggleAttribute("data-compact", compact.checked);
@@ -92,7 +108,24 @@ for (const type of ["focusin", "pointerdown"])
   });
 const status = element("status");
 const openProblem = element("open-problem");
-function explainRefusal(error) {
+function explainRefusal(error, action, fileKind) {
+  if (
+    action === "workspace" &&
+    ["molecular-view-draft", "sketcher-workspace-draft"].includes(fileKind)
+  )
+    return draftEditor
+      ? "Choose Open draft to restore the edits in this file."
+      : "Open this draft in a workspace with the editor enabled.";
+  if (
+    action === "draft" &&
+    [
+      "molecular-view-snapshot",
+      "interaction-diagram-snapshot",
+      "sketcher-workspace-snapshot",
+      "sketcher-system-session",
+    ].includes(fileKind)
+  )
+    return "Choose Open JSON for this file. It has no draft.";
   if (error.message === "session-host")
     return "Open this session in a workspace with H5MSM support.";
   if (error instanceof SyntaxError)
@@ -121,10 +154,9 @@ function explainRefusal(error) {
     }
     if (error.code === "input-limit")
       return "The file exceeds the supported limits. Try opening the two views separately.";
-    if (error.code === "unsupported-schema")
-      return "This file version is unsupported. Check which version of MolSysSketcher saved it.";
+    if (error.code === "unsupported-schema") return "Unsupported file version.";
     if (error.code === "invalid-input")
-      return "Check the file type and the saved source references. Use Open draft for files that include edits.";
+      return "Check the file type and the saved source references.";
   }
   return "Check the selected file and the availability of its preparation or verification service.";
 }
@@ -296,6 +328,8 @@ function updateDraftActions(active, state) {
   if (state.dirty) window.addEventListener("beforeunload", protectDraft);
   else window.removeEventListener("beforeunload", protectDraft);
   element("save-active-draft").hidden = !active;
+  element("draft-notice").hidden = !active;
+  element("draft-notice").textContent = active ? state.message : "";
   updateSaveLabel();
   element("save-active-draft").disabled = state.saving;
   element("save-draft-only").hidden = !active;
@@ -1081,7 +1115,7 @@ function mountMolecularSession(
     catalogue?.cancelStructure();
     switchingMolecule = true;
     pendingRole = atom && rolePick;
-    element("examples").inert = true;
+    element("open-tools").inert = true;
     element("undo").disabled = true;
     mountedDraft?.setOpening?.(true);
     try {
@@ -1164,7 +1198,7 @@ function mountMolecularSession(
       cancelImport.disabled = true;
       pendingRole = undefined;
       switchingMolecule = false;
-      element("examples").inert = false;
+      element("open-tools").inert = false;
       element("undo").disabled = !workspace.canUndo;
       mountedDraft?.setOpening?.(false);
       refresh();
@@ -1221,15 +1255,12 @@ function mountViews(restoredDraft) {
           : undefined;
     host.hidden = !source && !diagram;
     element("exports").hidden = host.hidden;
-    element("layout-tools").hidden = !diagram;
+    element("show-layout").hidden = !both;
+    if (!both) element("layout-tools").hidePopover();
     element("start-hint").hidden = !host.hidden;
     element("save").disabled = host.hidden;
     element("molecular-svg").disabled = !source;
     element("interaction-svg").disabled = !diagram;
-    for (const label of element("layout-tools").querySelectorAll(
-      ":scope > label",
-    ))
-      if (label.id !== "inspect-pane") label.hidden = !both;
     element("verification").hidden = !diagram;
     updateSaveLabel();
     applyLayout();
@@ -1418,9 +1449,11 @@ async function open(input, kind = "workspace") {
   element("undo").disabled = true;
   status.textContent =
     kind === "draft" ? "Opening draft…" : "Opening workspace…";
+  let fileKind;
   try {
     const supplied = input && (await input());
     if (request !== intent) return;
+    fileKind = supplied?.kind;
     const draftFile =
       kind !== "draft"
         ? null
@@ -1546,8 +1579,9 @@ async function open(input, kind = "workspace") {
           ? "The draft could not be opened."
           : "The workspace could not be opened.";
       openProblem.textContent =
-        explainRefusal(error) +
+        explainRefusal(error, kind, fileKind) +
         (host.hidden ? "" : " Your current work is still open.");
+      openProblem.scrollIntoView({ block: "nearest" });
     }
   } finally {
     if (request === intent) {
@@ -1561,6 +1595,7 @@ async function open(input, kind = "workspace") {
 
 element("examples").onsubmit = (event) => {
   event.preventDefault();
+  element("examples").hidePopover();
   const sample = samples[element("sample").value];
   const scope = element("example-scope").value;
   void open(() => (scope === "workspace" ? sample : sample[scope]));
@@ -1716,13 +1751,16 @@ element("save-session").onclick = () => {
 };
 element("save-molecule-only").onclick = () => saveSources("molecular");
 element("save-diagram-only").onclick = () => saveSources("interaction");
-element("molecular-svg").onclick = () =>
+element("molecular-svg").onclick = () => {
+  element("figure-tools").hidePopover();
   download(
     workspace.views.molecular.exportFigureSvg(),
     "molecular.svg",
     "image/svg+xml",
   );
-element("interaction-svg").onclick = () =>
+};
+element("interaction-svg").onclick = () => {
+  element("figure-tools").hidePopover();
   download(
     workspace.views.interaction.exportFigureSvg({
       draftContext: draftInteractionContext,
@@ -1730,6 +1768,7 @@ element("interaction-svg").onclick = () =>
     "interaction.svg",
     "image/svg+xml",
   );
+};
 mountViews();
 window.workspaceExample = {
   workspace,

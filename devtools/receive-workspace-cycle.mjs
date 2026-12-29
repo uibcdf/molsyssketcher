@@ -5,7 +5,10 @@ import {
   receiveBrowserExample,
   withLoopbackExample,
 } from "./browser-example.mjs";
-import { receiveWorkspaceLinks } from "./workspace-journeys.mjs";
+import {
+  workspaceClick,
+  receiveWorkspaceLinks,
+} from "./workspace-journeys.mjs";
 import { receiveImports } from "./receive-workspace-providers.mjs";
 
 export async function receiveCycle({
@@ -116,6 +119,8 @@ export async function receiveCycle({
         (await page.evaluate(
           () =>
             !!document.querySelector('[data-draft-context="historical"]') &&
+            document.querySelector("#draft-notice").innerText ===
+              "No unsaved changes." &&
             document.querySelector("#draft-export-owner").disabled,
         )),
     );
@@ -208,6 +213,7 @@ export async function receiveCycle({
       );
     }),
   );
+  await click("#show-layout");
   check(
     "layouts_preserve_live_cameras_picks_and_keyboard_focus",
     await page.evaluate(async () => {
@@ -267,6 +273,7 @@ export async function receiveCycle({
       );
     }),
   );
+  await click("#show-layout");
   const bad = join(output, "invalid.json");
   writeFileSync(bad, '{"schemaVersion":99}');
   await page.evaluate(() => {
@@ -346,6 +353,31 @@ export async function receiveCycle({
   await page.waitForFunction(
     () => !!document.querySelector('[data-draft-context="historical"]'),
   );
+  check(
+    "editing_keeps_both_draft_actions_above_the_fold",
+    await page.evaluate(() => {
+      const get = (id) => document.getElementById(id);
+      get("draft-tools").scrollIntoView({ block: "center" });
+      return (
+        get("draft-notice").innerText === "Unsaved draft changes." &&
+        get("save").innerText === "Save workspace (sources only)" &&
+        ["open-draft-file", "save-active-draft"].every((id) => {
+          const el = get(id);
+          const { x, y, width, height } = el.getBoundingClientRect();
+          return (
+            !el.disabled &&
+            width > 0 &&
+            height > 0 &&
+            (!matchMedia("(min-width: 1024px) and (min-height: 640px)")
+              .matches ||
+              document.elementFromPoint(x + width / 2, y + height / 2) === el)
+          );
+        })
+      );
+    }),
+  );
+  if (page.setViewportSize)
+    await page.screenshot({ path: join(output, "editing.png") });
   await save("#save-active-draft", "molecular-draft.json");
   check("saved_draft_keeps_historical_context", await same("ethanol-water"));
   check(
@@ -382,7 +414,7 @@ if (import.meta.main) {
           loopbackUrl,
           ...options,
           receive: async ({ page, check }) => {
-            const click = (s) => page.locator(s).click();
+            const click = workspaceClick(page, (s) => page.locator(s).click());
             const save = async (selector, name) => {
               const [download] = await Promise.all([
                 page.waitForEvent("download"),

@@ -13,6 +13,7 @@ import {
 } from "./frame-latency/lifecycle.mjs";
 import { receiveQtExample } from "./qt-example.mjs";
 import {
+  workspaceClick,
   openInterfaceExample,
   receiveWorkspaceLinks,
 } from "./workspace-journeys.mjs";
@@ -327,7 +328,7 @@ async function receive({ page, check, output, receipt }, send) {
         clickCount: 1,
       });
   }
-  async function click(selector) {
+  const click = workspaceClick(page, async (selector) => {
     await clickPoint(
       await page.evaluate((selector) => {
         const node = document.querySelector(selector);
@@ -336,7 +337,7 @@ async function receive({ page, check, output, receipt }, send) {
         return { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
       }, selector),
     );
-  }
+  });
   async function key(name, number) {
     for (const type of ["keyDown", "keyUp"])
       await send("Input.dispatchKeyEvent", {

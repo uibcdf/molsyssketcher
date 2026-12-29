@@ -387,7 +387,7 @@ draft** retains the molecular source and the edits in one file. Save
 the interaction diagram separately before leaving. Follow the
 [recovery sequence](SYSTEMS_PROFILE.md#save-a-large-pair) to reopen both.
 
-**Open example**, **Open workspace or view**, **Open draft** and **Undo opening** ask
+**Open example**, **Open JSON**, **Open draft** and **Undo opening** ask
 before replacing a modified draft. **Cancel** or Escape keeps the editor,
 selection and edit history. **Discard and continue** releases them only when
 the replacement is ready. Opening an interaction diagram alone leaves the
@@ -547,7 +547,8 @@ editor ready. Exploration can ship under its own scope beforehand.
 
 Use the editor-enabled workspace with `Ethanol · water hydrogen bond`.
 
-1. Open the example. Check the ethanol source in Molecular View and the
+1. Choose **Examples**, select the ethanol case and press **Open example**.
+   Check the ethanol source in Molecular View and the
    ethanol–water hydrogen bond in Interaction View. In the inspector select
    the observation and read its donor–acceptor distance of 0.3 nm.
 2. Choose **Edit molecule**, select `C · atom:0` under **Atom**, and choose
@@ -557,7 +558,7 @@ Use the editor-enabled workspace with `Ethanol · water hydrogen bond`.
    **Historical interactions · original molecular context** with the same
    observation and distance.
 3. Choose **Save draft** and select its JSON file with **Open draft** in
-   the workspace header beside **Open workspace**. If prompted, verify the
+   the workspace header beside **Open JSON**. If prompted, verify the
    download and choose **I saved a copy, continue**. Check the two remaining
    atom IDs, retained source, and historical observation.
    **Export for MolSysMT** becomes available after another validation.

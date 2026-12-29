@@ -13,7 +13,9 @@ tracks the [visual review](pending_proposals/reading_workspace.md)
 and [implementation](READING_PLAN.md). The [R1 receipt](evidence/contact_20261228/receipt.json)
 covers the live contact in Chromium and standalone Qt. It extends
 [deposited atom search](https://git.uibcdf.org/MolI/molsyssketcher/issues/76)
-to the retained maps of ordinary gallery drawings. R2 is next. Keep the BTS
+to the retained maps of ordinary gallery drawings. The
+[R2 receipt](evidence/controls_20261228/receipt.json) covers the task menus,
+independent views and recovery of edits. R3 is next. Keep the BTS
 annotation collision and the two-sided historical page as regression
 cases. The [offline study](evidence/reading_20261228/study.html) can be
 reviewed independently of the [workspace](WORKSPACE_PLAN.md) and
