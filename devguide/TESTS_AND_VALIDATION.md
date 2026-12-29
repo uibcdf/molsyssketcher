@@ -263,13 +263,14 @@ file. The first run stopped at an inline alert with zero `clientHeight`.
 The receiver now checks its visible bounds, text and retained selections.
 
 The two [system sessions](RESUMING.md#prepare-the-system-session-review)
-require the saved MolSysMT reader version. An unstamped source archive
+required the saved MolSysMT reader version in this run. An unstamped source archive
 reported `0+unknown` and was refused. With the installed reader both
 hosts reopened and saved the same data. A separate change to the saved
 version now checks the explanation in the prompt and preservation of
 the selected group and live model. The session receiver passed 11
 checks in Chromium and 13 in Qt. These automated checks leave R6,
-W14 and S16 for human review.
+W14 and S16 for human review. The later [version check](#recovering-a-session-with-different-software)
+covers the choice of creating a separate session.
 
 ## Checking the physical meaning of measurements
 
@@ -656,6 +657,53 @@ use Chromium and staged standalone Qt with software rendering.
 
 These checks exercise file admission and retention of current work.
 They leave W14 and S16 for human review.
+
+## Recovering a session with different software
+
+[Forgejo #84](https://git.uibcdf.org/MolI/molsyssketcher/issues/84) ·
+[Linux receipt](evidence/session_recovery_20261229/receipt.json) ·
+[Repeat the checks](reporting_protocol.md#executable-selectors)
+
+The two [review sessions](RESUMING.md#prepare-the-system-session-review)
+identify MolSysMT `0.25.0+71.g39b27d1fe`. Reading their original files
+with the unstamped archive at `2e5613fb` returned `0+unknown`.
+Chrome and standalone Qt displayed the saved and current labels before
+changing either view. The host compares a separate candidate with the
+complete fresh documents using the same strict public validator.
+The original session still fails that comparison when versions differ.
+
+With explicit consent, both hosts recovered the occurrence filter,
+sample `2,0,1,0`, weights `2,1,50`, fractions 1/2 and 2/3 and the
+linked 1BRS drawing and layout in their respective sessions. The
+new files matched fresh saves from the current reader byte for byte.
+The new ionic file reopened directly. The two suggested names were
+`new-system-session.json` after recovery and `system-session.json`
+after exact replay.
+
+Only the reader changed between environments. To exercise the RDKit
+choice, the receiver changed the saved version on a copy. A second
+copy changed a drawing coordinate as well and was refused. A different
+file, changed quantity record, inconsistent reader during a summary
+and a bad seal sent to PyUnitWizard all left OD1 and the interaction
+selection intact. Canceling the draft prompt kept the modified molecule
+and temporal sample. Pressing Enter on the initial focus of the
+version prompt canceled the operation.
+
+The [cross-host check](reporting_protocol.md#executable-selectors)
+reopened five sessions from the other writer after relocation. Native
+readback under Pint nm/ps and pm/fs covered the independent draft, seven
+interaction SVGs and two molecular SVGs in each direction. With the
+matching reader, the sorted JSON check retained the selected 1BRS
+group and the existing 3D model when the user canceled a version change.
+
+Compare the [regular prompt](evidence/session_recovery_20261229/chromium-choice.png)
+with the 360 × 640 CSS pixel checks in
+[Chromium](evidence/session_recovery_20261229/chromium-narrow.png) and
+[Qt](evidence/session_recovery_20261229/qt-narrow.png). The first Chromium
+capture retained the previous image dimensions. The receiver now
+resizes the browser viewport itself and waits for painting.
+These are technical checks. [Reader observation](READING_PLAN.md#repeat-the-usability-audit)
+remains pending.
 
 ## Reopening sessions with reordered JSON keys
 

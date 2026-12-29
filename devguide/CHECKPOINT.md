@@ -12,6 +12,18 @@ staged revisions. Record the first answers before offering help.
 The [preflight](reporting_protocol.md#independent-views-and-scientific-output)
 passed on both versions in Chromium and Qt. W14 and S16 remain separate.
 
+**After R6.** [Repeat the usability audit](READING_PLAN.md#repeat-the-usability-audit)
+on the then-current workspace. [Forgejo #85](https://git.uibcdf.org/MolI/molsyssketcher/issues/85)
+tracks first opening, reading, recovery after an error and sharing a filtered
+result. Keep the two R6 builds and files fixed.
+
+**Session recovery.** [Forgejo #84](https://git.uibcdf.org/MolI/molsyssketcher/issues/84)
+adds [Open as new session](SYSTEMS_PROFILE.md#when-software-versions-differ)
+when only the MolSysMT reader or RDKit drawing versions differ.
+The [host checks](TESTS_AND_VALIDATION.md#recovering-a-session-with-different-software)
+use a different MolSysMT source and a controlled RDKit label change.
+Use the original environment for S16.
+
 **Sharing filtered observations.** [Export SVG](SYSTEMS_PROFILE.md#print-the-measurements-of-selected-observations)
 shows how many hidden observations the file retains. The exported
 legend also identifies this case. The CSV tables contain just the visible
@@ -22,12 +34,9 @@ cover the change after the two R6 builds were fixed.
 **Scientific checks after R5.** [Integer lengths](TESTS_AND_VALIDATION.md#integer-lengths-and-the-exact-range-of-measurements)
 now use the corrected PyUnitWizard path when available. The shared
 editable revision still needs the compatibility conversion. Both
-readers refuse unsafe measurements in mixed numeric columns. When a
-[saved session](RESUMING.md#prepare-the-system-session-review) requires
-a different MolSysMT reader, the prompt identifies the version mismatch.
+readers refuse unsafe measurements in mixed numeric columns.
 [Linux receipt](evidence/integer_lengths_20261228.json) ·
 [Forgejo #81](https://git.uibcdf.org/MolI/molsyssketcher/issues/81).
-Keep the two named R6 builds fixed for the comparison.
 
 [R5](READING_PLAN.md#r5-in-the-library-and-hosts) checked simultaneous
 independent drawings, late replies, the current workspace with 3D and

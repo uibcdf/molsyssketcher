@@ -1505,15 +1505,15 @@ async function open(input, kind = "workspace") {
     let restore;
     if (kind === "workspace" && file?.kind === "sketcher-system-session") {
       if (!catalogue) throw Error("session-host");
-      const snapshot = prepareSystemSessionSnapshot(file);
+      const saved = prepareSystemSessionSnapshot(file);
       sessionOpening = new AbortController();
       status.textContent = "Opening system session…";
-      const commit = await catalogue.openSession(
-        snapshot,
+      const candidate = await catalogue.openSession(
+        saved,
         sessionOpening.signal,
       );
       if (request !== intent) return;
-      if (!commit) {
+      if (!candidate) {
         status.textContent = "Opening canceled.";
         return;
       }
@@ -1530,7 +1530,7 @@ async function open(input, kind = "workspace") {
           node.dataset.sessionLocked = "";
         }
       }
-      const { molecular, interaction, presentation } = snapshot;
+      const { molecular, interaction, presentation } = candidate.snapshot;
       file = molecular
         ? {
             kind: "sketcher-workspace-snapshot",
@@ -1540,13 +1540,15 @@ async function open(input, kind = "workspace") {
           }
         : interaction;
       restore = () => {
-        commit(workspace.views);
+        candidate.commit(workspace.views);
         layout.value = presentation.layout;
         element("split").value = String(presentation.split);
         compact.checked = presentation.compact;
         activePane.value = presentation.active;
         applyLayout();
-        status.textContent = "System session opened. Source and page verified.";
+        status.textContent = candidate.changes.length
+          ? "New session opened with current versions. Source and page verified. Save it separately."
+          : "System session opened. Source and page verified.";
       };
     }
     const policy = restore ? { verifyPage } : undefined;
@@ -1778,7 +1780,7 @@ element("save-session").onclick = () => {
     const text = JSON.stringify(snapshot) + "\n";
     if (new TextEncoder().encode(text).length > 6_500_000)
       throw new SketcherError("input-limit", "Session exceeds the size limit.");
-    download(text, "system-session.json", "application/json");
+    download(text, catalogue.sessionFilename, "application/json");
     status.textContent =
       "Session download requested. Keep the H5MSM file and save any edits with Save draft.";
     openProblem.textContent = "";

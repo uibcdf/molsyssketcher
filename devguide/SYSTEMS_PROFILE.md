@@ -349,9 +349,9 @@ Qt app built with `--systems`. Start with a trusted H5MSM file.
    the JSON file and use **Choose H5MSM**. The prompt shows the expected
    name and SHA-256. You can move or rename the H5MSM file. If its
    contents differ, choose another copy or cancel. A missing source
-   leaves the current views available. If the MolSysMT reader version
-   differs, cancel and resume with the original reader. To work with the
-   new reader, open the H5MSM separately and start a new analysis.
+   leaves the current views available. If you see **Software versions
+   differ**, [check the saved and current versions](#when-software-versions-differ)
+   before continuing.
 4. Check the selected structure, coverage and page. Expand **Temporal
    presence** if needed. For the reference sample `2,0,1,0` with weights
    `2,1,50`, the uniform result is 1/2 and the weighted result is 2/3.
@@ -407,6 +407,29 @@ The previous workspace remains open. Retry **Choose H5MSM** with the
 original file after checking the source and reader. If the problem
 persists, cancel and report the analysis name, file digest and index
 shown in the warning.
+
+### When software versions differ
+
+The prompt lists the saved and current version of each changed tool.
+`0+unknown` means the build could not be identified. A version label
+alone cannot establish which source revision was used.
+
+- To resume with the original software, choose **Cancel** and use the
+  original environment. Your current views, selections and edits stay open.
+- To continue here, choose **Open as new session**. The usual draft
+  prompt and PyUnitWizard checks still apply. Use **Save session** and
+  keep the suggested `new-system-session.json` separate from the original.
+  The new file records the versions used for this run. Keep both files
+  if you need the earlier version labels.
+
+This choice appears only after the H5MSM bytes, frame and prepared
+documents match apart from the MolSysMT reader version or the RDKit
+version of a drawing regenerated from that system. The host repeats any
+accepted sample with MolSysMT and checks its consistency with the page.
+An independent molecule keeps its original provider. A change to a
+drawing coordinate, the native software record, measurement text or a
+participant prevents recovery this way. To investigate changed results,
+open the H5MSM separately and start a new analysis.
 
 ## Find an atom by index or ID
 

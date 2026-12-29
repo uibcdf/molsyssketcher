@@ -103,6 +103,10 @@ The [JSON order regression](TESTS_AND_VALIDATION.md#reopening-sessions-with-reor
 also exercises the summary, native occurrence and 3D link after reformatting.
 [Repeated names in one object](TESTS_AND_VALIDATION.md#opening-files-with-repeated-fields)
 are refused before a source prompt or draft replacement in S05 and S14.
+The [version check](TESTS_AND_VALIDATION.md#recovering-a-session-with-different-software)
+adds an explicit option to start a new session when the fresh documents
+match apart from the two permitted software labels. Exact replay and
+the original S16 inputs stay fixed.
 [S15](evidence/system_lifetime_20261226.json) checks independent runs,
 native readback and disposal with a pending reply, including separate
 Sabueso Qt checks. A separate [automated display check](TESTS_AND_VALIDATION.md#embedded-3d-panels-on-ixtlilton)

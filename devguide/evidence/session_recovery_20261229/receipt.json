@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-29",
+  "sourceBase": "a8c09c6b3adeb416e70c0ba414e15912593074b1",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/84",
+  "scope": "Exact replay and explicit recovery as a separate verified session in both Linux development hosts. No schema change.",
+  "selectors": "devguide/reporting_protocol.md#executable-selectors",
+  "sourceSha256": {
+    "desktop/molsyssketcher_desktop/_window.py": "77f22d3f14fdba411ac439642a95015d4847660c730f5e14d8c0022a917491c1",
+    "devtools/check_system_session.py": "6c652b08cac0f1d01a73775c404f408f7eda16d0508b449b49d7b9da89fd9104",
+    "devtools/receive-desktop-draft.mjs": "60659feb7083a3a12656f35eebef941ac7eed1f068a654532a7944653efc7d5e",
+    "devtools/receive-session-rebuild.mjs": "26a52c16f78b005fe1f245fdd75705ae92afc4fd71bdc4bcaf49a165d5310322",
+    "devtools/receive-system-catalogue.mjs": "22827155f961b9770d561516b23faa32a7508b8ee19c6afff9dca33d43460cfb",
+    "devtools/receive-system-session.mjs": "5df5284bf66c4be039ae2933024cdd9471a3ab91afd2747b481689f134ed82e0",
+    "devtools/receive-system-structures.mjs": "dcfc8761b914bdb35a78f87acdc64937672f36420b0b6dfb0c4f93a7762136a5",
+    "examples/system-catalogue.mjs": "8c48d8c2aa5763d88e64c0e97bb7e315fc0c4232c7b9c6441c0742e95f3797ac",
+    "examples/system-session.mjs": "2c8987de31e3c1145e88d41922616c94d650043ae1a71485e9ad526c448ad3c2",
+    "examples/workspace.html": "d237e83d3355eff4db3efb06b1d497274607172dd0f81dc323bbc652e7f82112",
+    "examples/workspace.mjs": "949a8a6f85bd556353cae32fb575ad5e11664835c6335070bc1055445ac5dc0c",
+    "src/system-session.ts": "d7d477fecf4e4bcf9035a7f5401da576a05845687d258d169c616925e8c19589",
+    "tests/interaction-snapshot.test.mjs": "15262cacfe345054b48e385e8e81c7487d753435406aadacc993f3efc8d4746c"
+  },
+  "sharedSha256": {
+    "benchmark/system-session-20261226/ionic.json": "ff84626e6c9fe5e6acefc93118e1556ae951c974e2a10451402399fc9df387fc",
+    "benchmark/system-session-20261226/temporal.json": "7f36c26289059f2271d24f3907009bfb147dcee675b63721b1a14831e2934713",
+    "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427"
+  },
+  "reviewZipSha256": "3f7ccb7a162f401099a90e3baa6b65ba3fa1a7ffef4914822f6f7f675e4f2320",
+  "reviewH5msmSha256": {
+    "1brs-ionic.h5msm": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+    "temporal-presence.h5msm": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c"
+  },
+  "runtime": {
+    "host": "Ixtlilton, Linux x86-64, MolI_dev@3.14 with isolated source overlays",
+    "python": "3.14.10",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "rdkit": "2026.09.2",
+    "pint": "0.25.3",
+    "chromium": "159.0.8154.58",
+    "qt": "PySide6 and Qt WebEngine 6.11.2, offscreen",
+    "pyUnitWizardArchive": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "molSysViewerArchive": "0334ce2d6177bc026c064301695519f1e1ed6096",
+    "viewerSha256": "70e310c952853861ad449dea7f8fa4a9e650cff5d8cbdd2f8280bc60ddf18d6a",
+    "sabuesoDriverTree": "3bfcb55ee577355f642acb4780088b9bb74d549f",
+    "manifestSha256": "0eab1434aaf85860187ec6f1b6da06f94603e05a45bb008ddf9eb00f79ed85d5",
+    "systemWorkerSha256": "db724d380352f1aefcf189980248a8598ce4470ef86ff787118a8ca7120683f0",
+    "verifierSha256": "5433c70b6956988b0e21ac19c435b9383d541564dce21dd13f630cfda88ed63b",
+    "limits": {
+      "cpuQuotaPercent": 100,
+      "memoryHighMiB": 1536,
+      "memoryMaxMiB": 2048,
+      "swapMaxMiB": 0,
+      "tasksMax": 128
+    }
+  },
+  "molSysMT": {
+    "commonRustExtensionSha256": "ccc6c90705b87ffd1a0d453fcbbbc0ad92e3221216a751e582ede35831b81fdf",
+    "recoveryAndCrossHost": {
+      "archive": "2e5613fb2770b9b229ff7504e7cd22c5862c42f2",
+      "readerVersion": "0+unknown",
+      "stamp": "Absent in the source archive. The UI identifies this as an unidentified build."
+    },
+    "strictOrder": {
+      "archive": "831c0f7a06627a4804da7af121b94323a35a1f0e",
+      "packageTree": "b562e9578a88e789ce1c0f28fc8edb3119375165",
+      "readerVersion": "0.25.0+71.g39b27d1fe",
+      "stampSha256": "0aa3bd13ec9c90dafb29eb600230fdf75c601a9dbbfa293472876d92fbb627bf",
+      "stampSource": "Package-local file from the editable installation, verified against the earlier receipt for this tree. A build label is not a source fingerprint."
+    }
+  },
+  "sessionRebuild": {
+    "passed": {
+      "chromium": 16,
+      "qt": 18
+    },
+    "newSessionSha256": {
+      "ionic.json": "a0353ff171b8c5557964e7837edccb2c15fb7f7f7c2acf33c154d1de3b2ce5c5",
+      "temporal.json": "5bc58414a775bc2e42d9dadb4f1b1ba305e6aced95153fa80760c09725e3785e"
+    },
+    "agreement": "Byte-identical across hosts and independent fresh writers. The only parsed change from each reference is interaction.document.page.reader.version. Exact ionic replay and the RDKit control also returned the same bytes.",
+    "checks": [
+      "fresh_summary_and_filter",
+      "temporal_only_the_reader_changed",
+      "both_versions_fit_a_narrow_dialog",
+      "new_pair_still_requires_draft_consent",
+      "cancel_keeps_draft_and_sample",
+      "new_pair_restores_binding_and_layout",
+      "ionic_only_the_reader_changed",
+      "new_copy_reopens_strictly",
+      "enter_cancels_by_default",
+      "wrong_retry_retires_offer",
+      "changed_reader_and_measurement_refused",
+      "reader_change_between_page_and_summary_refused",
+      "fresh_verification_refusal_keeps_both_selections",
+      "different_drawing_refused",
+      "drawing_version_alone_needs_consent",
+      "fresh_drawing_matches_original"
+    ],
+    "drawingControl": "A saved copy reported RDKit 0.0.0+control. Only RDKit 2026.09.2 ran. Moving one drawn atom by 0.01 drawing units prevented the offer.",
+    "scope": "The accepted sample was recomputed with MolSysMT, retaining filter [1], sample [2,0,1,0], weights [2,1,50] and results 1/2 and 2/3. Both scopes retained the original native software record and literal quantity records.",
+    "peak": {
+      "memoryBytes": 715030528,
+      "tasks": 95
+    },
+    "capturesSha256": {
+      "chromium-choice.png": "4de2b8acf411faadb7b5128faedc46113c35b10dae9862cfcb643fea3d2c31b3",
+      "chromium-narrow.png": "2ee7f31e9611b9ea21c7236f236908f68b8ffcf03ed3c1e4f1d922264c3a3b10",
+      "qt-narrow.png": "35746c904547688e3d3e47a4c5952e380aa8cffa3b11db3dd48ebf8ae56479ae"
+    }
+  },
+  "sessionOrder": {
+    "passed": {
+      "chromium": 11,
+      "qt": 13
+    },
+    "savedSha256": {
+      "ionic.json": "d9df17e380e1fabbb6d0f643fb6952349912a03b99ea6724ff641316a42c5118",
+      "temporal.json": "efc4c20b080a4f1fdd3cfa7645e7bdb272b96bbf519e429a0d93fc94c916cb49"
+    },
+    "control": "Sorted keys preserve the same parsed values. Canceling a version change keeps OD1, the original model and selected group 16–18.",
+    "peak": {
+      "memoryBytes": 1064456192,
+      "tasks": 65
+    }
+  },
+  "node": {
+    "passed": 18,
+    "scope": "Synthetic inputs covering strict replay, version-only candidates, changed native software and measurement, literal records, frames, mappings and drawing preparation."
+  },
+  "crossHost": {
+    "writers": {
+      "chromium": 14,
+      "qt": 16
+    },
+    "readers": {
+      "chromium": 27,
+      "qt": 29
+    },
+    "writerStage": "Earlier stage of this change before simplifying the version dialog. Inventory, verifier, editor, catalogue and workspace controller were unchanged.",
+    "writerManifestSha256": "fdeab30baffa91607615f4ff2fab80f2306366470d9c85b62edb8cc86ad24217",
+    "writerPeak": {
+      "memoryBytes": 582017024,
+      "tasks": 110
+    },
+    "readersAndReadbackPeak": {
+      "memoryBytes": 675590144,
+      "tasks": 101
+    },
+    "inputsSha256": {
+      "temporal-presence": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c",
+      "synthetic-linked": "1905782b64313cdc1a49e64faa8087b31153972d09888d622f56c17cf98b23a8",
+      "synthetic-pages": "0bac83ffccc17a95cee77eade0ebb0f58e5b40fbb347222b8c4953fbc2e98ddf",
+      "1brs-ionic": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751"
+    },
+    "identicalWriterFilesSha256": {
+      "temporal": "5bc58414a775bc2e42d9dadb4f1b1ba305e6aced95153fa80760c09725e3785e",
+      "empty": "6f4495eaccfb6d73d11e034d1b2919bf6e3c53a40047fb8aebf7321974b37aca",
+      "paged": "5a481f9cc483f06fe4d9c1f0d619a4acc1cae6da081c09b7929a68296dddfb51",
+      "changed-state": "f1ff540f2ab0e1ca74bc596b1307676a7667e43de85dd64ce362f696622120a0",
+      "ionic": "a0353ff171b8c5557964e7837edccb2c15fb7f7f7c2acf33c154d1de3b2ce5c5",
+      "workspace": "cc1d787d59f0dcc54f580c54d9173c90606ed3fbc12fdd12430135f5f1e75551"
+    },
+    "readback": "devtools.check_system_session verified five sessions per direction, the draft, temporal sample, two molecular and seven interaction SVGs per reader under Pint nm/ps and pm/fs.",
+    "limits": "Linked and paged sources are synthetic controls. Temporal presence and ionic 1BRS use the original references."
+  },
+  "limits": "Local source checks only. No second RDKit installation, general migration, physical display review, new package or release. R6, W14 and S16 are separate."
+}

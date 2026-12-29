@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { prepareSessionReplay } from "../examples/system-session.mjs";
 import {
   prepareInteractionDiagramSnapshot,
   prepareSystemSessionSnapshot,
@@ -93,6 +94,65 @@ test("system sessions retain an immutable sampling request and compare the exact
   assert.throws(() => prepareSystemSessionSnapshot(original, replay), {
     path: "$.replay",
   });
+});
+
+test("a version change needs a separate candidate and an otherwise exact replay", () => {
+  const original = session();
+  const saved = prepareSystemSessionSnapshot(original);
+  const replay = {
+    frame: saved.frame,
+    diagram: structuredClone(saved.interaction.document),
+    drawing: null,
+  };
+  const stage = () =>
+    prepareSessionReplay(saved, replay, prepareSystemSessionSnapshot);
+  assert.deepEqual(stage(), { snapshot: original, changes: [] });
+  const reader = replay.diagram.page.reader;
+  const previous = reader.version;
+  reader.version = "0.26.0";
+  assert.throws(() => prepareSystemSessionSnapshot(saved, replay), {
+    path: "$.replay",
+  });
+  const { snapshot: candidate, changes } = stage();
+  assert.deepEqual(changes, [
+    { provider: "MolSysMT", saved: previous, current: "0.26.0" },
+  ]);
+  assert.deepEqual(candidate.interaction.document, replay.diagram);
+  assert.deepEqual(candidate.summary, original.summary);
+  assert.deepEqual(saved, original);
+  assert(Object.isFrozen(candidate.interaction.document.page.reader));
+  for (const value of ["bad label", "0".repeat(65), "1\n2", 55]) {
+    reader.version = value;
+    assert.throws(stage, /unsupported-version/);
+  }
+  reader.version = "0.26.0";
+  replay.frame = { ...saved.frame, structureIndex: 2 };
+  assert.throws(stage, { path: "$.replay" });
+  replay.frame = saved.frame;
+  replay.diagram.page.native.quantityRecordsText += " ";
+  assert.throws(stage, { path: "$.replay" });
+});
+
+test("the current reader cannot replace the recorded producer or measurement", () => {
+  const saved = prepareSystemSessionSnapshot(session());
+  for (const change of [
+    (native) => (native.page.software.molsysmt = "0.26.0"),
+    (native) => {
+      native.page.measurements.distance[0] = 0.36;
+      native.quantityRecords.distance.values[0] = 0.36;
+      native.quantityRecordsText = JSON.stringify(native.quantityRecords);
+    },
+  ]) {
+    const diagram = structuredClone(saved.interaction.document);
+    diagram.page.reader.version = "0.26.0";
+    change(diagram.page.native);
+    const replay = { frame: saved.frame, diagram, drawing: null };
+    // The mismatch must reach document comparison before any live seal check.
+    assert.throws(
+      () => prepareSessionReplay(saved, replay, prepareSystemSessionSnapshot),
+      { path: "$.replay" },
+    );
+  }
 });
 
 test("system sessions reject stale axes, unsafe names, unverifiable pages and unsupported presentation", () => {

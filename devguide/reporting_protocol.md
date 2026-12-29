@@ -404,6 +404,29 @@ for name in ionic temporal; do
 done
 ```
 
+For [#84](https://git.uibcdf.org/MolI/molsyssketcher/issues/84), reuse
+the same review pairs and stage with a **different MolSysMT reader**.
+Use a private Python environment with the [recorded revisions](evidence/session_recovery_20261229/receipt.json).
+Check both ordinary and isolated Python imports. Keep the RDKit build
+fixed. The receiver requires a real change in the MolSysMT version
+reported for both files. It writes additional RDKit and geometry
+controls only in the output directory.
+
+```bash
+node devtools/receive-system-catalogue.mjs "$work/viewer-site" \
+  "$work/browser-rebuild" "$work/review" session-rebuild
+node devtools/receive-desktop-draft.mjs "$work/viewer" "$work/qt-rebuild" \
+  "$SABUESO" session-rebuild "$work/review" --staged
+for name in new-temporal new-ionic strict drawing; do
+  cmp "$work/browser-rebuild/$name.json" "$work/qt-rebuild/$name.json"
+done
+```
+
+Check the suggested names, original draft and both picks, as well as
+the regenerated page, drawing and sample. Confirm the exact second
+opening and inspect both `choice.png` and `narrow.png`. Use the matching
+reader for the separate `session-order` control above.
+
 For [S15](evidence/system_lifetime_20261226.json) keep the S14 files.
 Repeat S12 with its six pages and S13
 with its live 3D controls on the same `--systems --editor --viewer`

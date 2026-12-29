@@ -40,6 +40,15 @@ export async function intercept(mode) {
       void intercept("summary-relation").then(() => send(text));
       return;
     }
+    if (mode === "replay-reader") {
+      void intercept("summary-reader").then(() => send(text));
+      return;
+    }
+    if (mode === "summary-reader") {
+      result.reader.version = "0.0.0+other";
+      send(JSON.stringify(result));
+      return;
+    }
     if (mode === "summary-occurrence") {
       const w = result.window;
       w.structures[0].occurrenceIndices[0] = 0;

@@ -37,7 +37,7 @@ if (
   !["write", "reopen", "start", "verify"].includes(cycle)
 )
   throw Error(
-    "Use write, reopen, start, systems, structures, molecules, links, presence, interface, contact, comparison, review, detail, locate, viewer, session, session-open, session-order, session-lifetime or verify.",
+    "Use write, reopen, start, systems, structures, molecules, links, presence, interface, contact, comparison, review, detail, locate, viewer, session, session-open, session-order, session-rebuild, session-lifetime or verify.",
   );
 if (!installedArg || !outputArg || !sabuesoArg)
   throw Error(
@@ -146,6 +146,8 @@ def receive():
         command.unlink()
         if path.name == "failure.json":
             (root / "fail-write").touch()
+        if dialog.acceptMode() == QFileDialog.AcceptMode.AcceptSave:
+            (root / "suggestion.txt").write_text(Path(dialog.selectedFiles()[0]).name)
         dialog.setDirectory(str(path.parent))
         dialog.selectFile(path.name)
         # The visible save dialog already has a focused suggested name.
@@ -370,6 +372,7 @@ try {
       save: async (selector, name) => {
         const path = join(output, name);
         await receiveDownload(() => choose(selector, path), path);
+        return readFileSync(join(output, "suggestion.txt"), "utf8");
       },
     });
     receipt.dialogs = readFileSync(join(output, "dialogs.txt"), "utf8")

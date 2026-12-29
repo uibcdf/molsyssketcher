@@ -661,13 +661,21 @@
       margin: 0;
       font-size: 1.15rem;
     }
+    #session-picker button,
     #draft-guard button {
       padding: 0.4rem 0.6rem;
       margin-block: 0.2rem;
     }
     #session-picker strong,
+    #session-message,
     #session-picker code {
       overflow-wrap: anywhere;
+    }
+    #session-request[hidden] + #session-message {
+      border-inline-start: 3px solid #32756a;
+      background: #eff7f5;
+      padding: 0.6rem 0.8rem;
+      white-space: pre-line;
     }
     #session-picker .file-action {
       display: inline-block;
@@ -676,6 +684,7 @@
     #session-picker .file-action:hover {
       color: #124d42;
     }
+    #session-rebuild:enabled,
     #draft-guard-save:enabled {
       background: #185744;
       color: white;
@@ -1833,16 +1842,30 @@
   </template>
   <dialog id="session-picker" aria-labelledby="session-title">
     <h2 id="session-title">Locate the session's H5MSM file</h2>
-    <p>
-      Choose <strong id="session-name"></strong> or an identical copy. The name
-      and folder can change.
-    </p>
-    <p>Expected SHA-256 <code id="session-digest"></code></p>
+    <div id="session-request">
+      <p>
+        Choose <strong id="session-name"></strong> or an identical copy. The
+        name and folder can change.
+      </p>
+      <p>Expected SHA-256 <code id="session-digest"></code></p>
+    </div>
     <p id="session-message" role="status">
       Your current work stays open until verification succeeds.
     </p>
+    <div id="session-offer" hidden>
+      <p>
+        The H5MSM file and saved data match. MolSysSketcher will verify the
+        measurements before replacing your views.
+      </p>
+      <p>
+        Save the new session separately, or cancel to use the original versions.
+      </p>
+    </div>
     <div class="exports">
-      <label class="file-action"
+      <button type="button" id="session-rebuild" hidden>
+        Open as new session
+      </button>
+      <label class="file-action" id="session-choose"
         >Choose H5MSM
         <input id="session-source" type="file" accept=".h5msm" />
       </label>

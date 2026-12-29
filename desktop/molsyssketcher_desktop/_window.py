@@ -11,6 +11,7 @@ START_URL = ORIGIN + "/index.html"
 OUTPUTS = {
     "workspace.json": ("Save workspace", "Workspace (*.json)"),
     "system-session.json": ("Save system session", "System session (*.json)"),
+    "new-system-session.json": ("Save new system session", "System session (*.json)"),
     "molecular.json": ("Save molecule", "Molecular view (*.json)"),
     "interaction.json": ("Save diagram", "Interaction diagram (*.json)"),
     "molecular-draft.json": ("Save draft", "Molecular draft (*.json)"),

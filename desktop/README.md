@@ -158,6 +158,9 @@ Before closing the catalogue, use **Save session** to resume navigation
 later. In a new `--systems` window, choose **Open JSON**,
 select `system-session.json`, then use **Choose H5MSM** to locate the same
 bytes. Both steps use the native file dialog. A different filename is fine.
+If only the software versions differ, **Open as new session** uses the
+current versions. **Save session** then suggests `new-system-session.json`.
+Choose an unused name to keep the original.
 The [session guide](../devguide/SYSTEMS_PROFILE.md#resume-a-system-session)
 explains the checks, summary scope and separate draft recovery.
 

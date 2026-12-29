@@ -18,6 +18,7 @@ import {
   openSession,
   reopenSorted,
 } from "./receive-system-session.mjs";
+import { rebuildSession } from "./receive-session-rebuild.mjs";
 import { receiveLifetime } from "./receive-system-lifetime.mjs";
 import {
   browserDisplayArgs,
@@ -406,6 +407,7 @@ export const systemJourneys = new Map([
   ["session", writeSession],
   ["session-open", openSession],
   ["session-order", reopenSorted],
+  ["session-rebuild", rebuildSession],
   ["session-lifetime", receiveLifetime],
 ]);
 
@@ -505,6 +507,7 @@ if (import.meta.main) {
                 click(s),
               ]);
               await download.saveAs(join(output, name));
+              return download.suggestedFilename();
             },
           });
         },

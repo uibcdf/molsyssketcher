@@ -258,7 +258,8 @@ Use the MolSysMT reader version saved in these sessions,
 `0.25.0+71.g39b27d1fe`. A source archive missing its version stamp
 can report `0+unknown`. If the versions differ, the app keeps the
 current views and shows the mismatch. Restore the original reader for
-the review. Opening the H5MSM alone starts a separate analysis.
+the review. The [new session option](SYSTEMS_PROFILE.md#when-software-versions-differ)
+is a separate check. Opening the H5MSM alone starts a separate analysis.
 
 Transfer the archive to the workstation running the browser or Qt app
 and unzip it there. The file chooser reads that workstation's files.

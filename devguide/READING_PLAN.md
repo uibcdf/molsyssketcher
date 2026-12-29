@@ -361,3 +361,31 @@ two views separately. A wrong scientific answer or loss of a saved result
 requires investigation even if the task was faster. Recheck the failed
 task after correction. Use results to decide whether this presentation
 should become the default.
+
+## Repeat the usability audit
+
+[Forgejo #85](https://git.uibcdf.org/MolI/molsyssketcher/issues/85) · Planned after R6
+
+Capture the R6 first answers before showing these tasks to the same
+readers. Then pin the current workspace revision and use new files.
+Start with the empty workspace and give a research goal without naming
+the controls. Cover the browser on a laptop and the local Qt application.
+
+| Task | What to observe before giving help |
+| --- | --- |
+| Open one source and locate a specified atom | First file action tried, wrong picks, ability to distinguish the atom and its property at fit |
+| Find a contact and report the evidence | Participant, preparation, original value and unit, interpretation of missing data |
+| Resume work with a changed file, then with different software | What the reader expects to change, whether the previous selection and draft survive, which version the saved copy represents |
+| Share a filtered result and reopen it | Predicted and actual contents of the chosen file, including observations hidden from the drawing |
+
+Record the host, viewport, zoom, input method and file hashes. For each
+task log the first answer verbatim, time to completion or abandonment,
+wrong turns, help and recovery. Include keyboard focus, scrolling past
+the canvas and reading at increased zoom. Check clipping and focus order
+automatically before the reader session.
+
+Prioritize lost work and incorrect scientific conclusions. For each
+problem try removing a step or clarifying existing wording first.
+Repeat the task with an equivalent unseen example and compare unaided
+correctness and effort separately for each view. Record unresolved
+findings and the decision on each change in #85.

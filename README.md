@@ -94,7 +94,9 @@ To resume navigation later, choose [Save session](devguide/SYSTEMS_PROFILE.md#re
 Keep the H5MSM file and any molecular draft separately. Choose **Open JSON**
 and locate the original file or a renamed
 copy. The host verifies the source and measurements and recomputes the
-accepted sample before showing the session.
+accepted sample before showing the session. If only the MolSysMT or
+RDKit versions differ, you can [open a new session](devguide/SYSTEMS_PROFILE.md#when-software-versions-differ)
+and save it separately.
 
 An extensible scientific 2D component for molecular exploration and
 molecular interaction diagrams. The workspace also provides a chemical

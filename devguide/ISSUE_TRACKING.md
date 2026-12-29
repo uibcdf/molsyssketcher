@@ -31,6 +31,8 @@ reviewed independently of the [workspace](WORKSPACE_PLAN.md) and
 clarifies [what a filtered interaction figure contains](TESTS_AND_VALIDATION.md#what-a-filtered-figure-contains).
 The [receipt](evidence/export_scope_20261229/receipt.json) covers the
 current export menu, printed legend and files separately from R6.
+[Forgejo #85](https://git.uibcdf.org/MolI/molsyssketcher/issues/85)
+tracks the next [usability audit](READING_PLAN.md#repeat-the-usability-audit) after R6.
 
 ## Prepared systems — 2026-12-12
 
@@ -112,6 +114,8 @@ verification, independent draft recovery and native readback of the figures.
 The [reordered session check](evidence/session_order_20261227.json)
 tracks false refusals in the temporal summary and 3D binding after a
 JSON writer reordered object keys.
+[Forgejo #84](https://git.uibcdf.org/MolI/molsyssketcher/issues/84)
+checks [session recovery across software versions](TESTS_AND_VALIDATION.md#recovering-a-session-with-different-software).
 [S15](evidence/system_lifetime_20261226.json) covers disposal, repeat
 file and viewer checks, the embedded Sabueso window and the interaction
 drawing's position during participant visits. S16 awaits maintainer

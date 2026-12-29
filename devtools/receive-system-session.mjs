@@ -460,13 +460,16 @@ export async function reopenSorted(ctx) {
   await reader.prompt("reader-mismatch");
   await load("#session-source", join(previous, "temporal-presence.h5msm"));
   const mismatch = await reader.finish();
+  const offered = await page.evaluate(
+    () => !document.querySelector("#session-rebuild").hidden,
+  );
   await reader.cancel();
   check(
     "different_reader_explained_without_losing_the_link",
     mismatch.includes(
-      `MolSysMT reader version differs from this session (saved ${savedReader.version}, current ${current})`,
+      `MolSysMT\nSaved · ${savedReader.version}\nCurrent · ${current}`,
     ) &&
-      mismatch.includes("use the original reader") &&
+      offered &&
       isDeepStrictEqual(await reader.state(), selected) &&
       (await page.evaluate(() => window.sameModel())),
   );
@@ -507,22 +510,7 @@ export async function openSession(ctx) {
   });
   await click("#import-submit");
   await status(page, "Molecule prepared.");
-  async function edit() {
-    await click("#draft-start");
-    await page.waitForFunction(
-      () => !!document.querySelector('#draft-atom option[value="atom:0"]'),
-    );
-    await page.evaluate(() => {
-      const a = document.querySelector("#draft-atom");
-      a.value = "atom:0";
-      a.dispatchEvent(new Event("change", { bubbles: true }));
-    });
-    await click("#draft-remove-atom");
-    await page.waitForFunction(
-      () => !document.querySelector("#draft-undo").disabled,
-    );
-  }
-  await edit();
+  await editAtom(ctx);
   await save("#save-active-draft", "molecular-draft.json");
   await restore("temporal");
   let s = await state();
@@ -619,7 +607,7 @@ export async function openSession(ctx) {
   check("page_navigation_after_relocation", (await state()).offset === 0);
   await save("#save-session", "first.json");
   await save("#interaction-svg", "first.svg");
-  await edit();
+  await editAtom(ctx);
   await prompt("changed-state");
   await source("changed-state");
   check("modified_draft_requires_confirmation", (await finish()) === "guard");
@@ -745,6 +733,24 @@ export async function openSession(ctx) {
   await prompt("ionic");
   // Alter only the seal on the way to the actual Python verifier. At this
   // point the saved and freshly prepared documents match byte for byte.
+  await alterVerification(page);
+  await source("ionic");
+  check(
+    "fresh_verifier_refusal_preserves_both_picks",
+    (await finish()) === refused &&
+      (await page.evaluate(() => window.changedVerifierRequest === true)) &&
+      (await intact()),
+  );
+  await file("workspace");
+  await status(page, "Workspace opened.");
+  s = await state();
+  check(
+    "ordinary_file_does_not_inherit_verification_or_link",
+    !s.verified && !s.system && s.link !== "mapped",
+  );
+}
+
+export async function alterVerification(page) {
   await page.evaluate(async () => {
     const change = (body) => {
       const req = JSON.parse(body);
@@ -779,18 +785,20 @@ export async function openSession(ctx) {
       };
     }
   });
-  await source("ionic");
-  check(
-    "fresh_verifier_refusal_preserves_both_picks",
-    (await finish()) === refused &&
-      (await page.evaluate(() => window.changedVerifierRequest === true)) &&
-      (await intact()),
+}
+
+export async function editAtom({ page, click }) {
+  await click("#draft-start");
+  await page.waitForFunction(
+    () => !!document.querySelector('#draft-atom option[value="atom:0"]'),
   );
-  await file("workspace");
-  await status(page, "Workspace opened.");
-  s = await state();
-  check(
-    "ordinary_file_does_not_inherit_verification_or_link",
-    !s.verified && !s.system && s.link !== "mapped",
+  await page.evaluate(() => {
+    const a = document.querySelector("#draft-atom");
+    a.value = "atom:0";
+    a.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  await click("#draft-remove-atom");
+  await page.waitForFunction(
+    () => !document.querySelector("#draft-undo").disabled,
   );
 }

@@ -1,3 +1,63 @@
+// Compare a separate candidate with the complete fresh provider output.
+// Only these two version fields may differ from the saved session. In
+// particular, keep the native software record and the sealed text intact.
+export function prepareSessionReplay(saved, replay, prepareSession) {
+  const changes = [];
+  function changed(provider, previous, current) {
+    if (previous.version === current.version) return false;
+    const safe = (value) =>
+      typeof value === "string" && /^[0-9][A-Za-z0-9.+_-]{0,63}$/.test(value);
+    if (
+      previous.name !== provider ||
+      current.name !== provider ||
+      !safe(previous.version) ||
+      !safe(current.version)
+    )
+      throw Error("unsupported-version");
+    changes.push({
+      provider,
+      saved: previous.version,
+      current: current.version,
+    });
+    return true;
+  }
+  const reader = replay.diagram.page.reader;
+  const newReader = changed(
+    "MolSysMT",
+    saved.interaction.document.page.reader,
+    reader,
+  );
+  const newDrawing =
+    saved.systemDrawing &&
+    changed(
+      "RDKit",
+      saved.molecular.document.provider,
+      replay.drawing.provider,
+    );
+  const candidate = changes.length ? structuredClone(saved) : saved;
+  if (newReader)
+    candidate.interaction.document.page.reader.version = reader.version;
+  if (newDrawing)
+    candidate.molecular.document.provider.version =
+      replay.drawing.provider.version;
+  return { snapshot: prepareSession(candidate, replay), changes };
+}
+
+function showVersions(notice, changes) {
+  const label = (value) =>
+    value === "0+unknown" ? "0+unknown (build unidentified)" : value;
+  notice.replaceChildren();
+  for (const { provider, saved, current } of changes) {
+    const name = document.createElement("strong");
+    name.textContent = provider;
+    if (notice.childNodes.length) notice.append("\n\n");
+    notice.append(
+      name,
+      `\nSaved · ${label(saved)}\nCurrent · ${label(current)}`,
+    );
+  }
+}
+
 // Browser and Qt use the same explicit file picker. The session name is a
 // display hint. Never fetch a location supplied by a JSON document.
 export function chooseSessionSource(snapshot, signal, stage, explain) {
@@ -5,22 +65,33 @@ export function chooseSessionSource(snapshot, signal, stage, explain) {
   const field = (id) => document.getElementById("session-" + id);
   const dialog = field("picker"),
     input = field("source"),
-    notice = field("message");
+    notice = field("message"),
+    rebuild = field("rebuild");
   field("name").textContent = snapshot.source.name;
   field("digest").textContent = snapshot.source.sha256;
+  const showOffer = (offer) => {
+    field("request").hidden = field("choose").hidden = offer;
+    field("offer").hidden = rebuild.hidden = !offer;
+    field("title").textContent = offer
+      ? "Software versions differ"
+      : "Locate the session's H5MSM file";
+    rebuild.onclick = null;
+  };
+  showOffer(false);
   notice.textContent =
     "Your current work stays open until verification succeeds.";
   input.disabled = false;
   dialog.showModal();
   return new Promise((resolve) => {
     const lifetime = new AbortController();
-    const finish = (commit) => {
+    const finish = (candidate) => {
       if (lifetime.signal.aborted) return;
       lifetime.abort();
       signal.removeEventListener("abort", cancel);
       input.onchange = dialog.oncancel = field("cancel").onclick = null;
+      showOffer(false);
       dialog.close();
-      resolve(commit);
+      resolve(candidate);
     };
     function cancel(event) {
       event.preventDefault();
@@ -31,7 +102,7 @@ export function chooseSessionSource(snapshot, signal, stage, explain) {
     input.onchange = async () => {
       const file = input.files[0];
       input.value = "";
-      if (!file || input.disabled) return;
+      if (!file || input.disabled || !rebuild.hidden) return;
       input.disabled = true;
       notice.textContent = "Checking file, analysis and saved views…";
       const deadline = AbortSignal.any([
@@ -39,9 +110,14 @@ export function chooseSessionSource(snapshot, signal, stage, explain) {
         AbortSignal.timeout(60_000),
       ]);
       try {
-        const commit = await stage(snapshot, file, deadline);
+        const candidate = await stage(snapshot, file, deadline);
         deadline.throwIfAborted();
-        finish(commit);
+        if (!candidate.changes.length) return finish(candidate);
+        showOffer(true);
+        showVersions(notice, candidate.changes);
+        input.disabled = false;
+        rebuild.onclick = () => finish(candidate);
+        field("cancel").focus();
       } catch (error) {
         if (lifetime.signal.aborted) return;
         input.disabled = false;
@@ -50,7 +126,7 @@ export function chooseSessionSource(snapshot, signal, stage, explain) {
           : error.message === "wrong-file"
             ? "Different file contents. Choose a copy with the expected SHA-256."
             : (explain(error) ??
-              "The saved session does not match the freshly prepared source. Check the file and provider versions.");
+              "The saved session does not match the freshly prepared source. Cancel and use the original software versions, or open the H5MSM separately to start a new analysis.");
       }
     };
   });

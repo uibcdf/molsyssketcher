@@ -14,6 +14,10 @@ The [0.4.0 proposal](SYSTEMS_PLAN.md) has three early boundaries to test.
   [S14](evidence/system_session_20261226.json) rechecks the file bytes,
   frame and documents before restoring live links. A provider upgrade
   that changes a prepared drawing can prevent session replay.
+  [Starting a new session](SYSTEMS_PROFILE.md#when-software-versions-differ)
+  requires all prepared data except the supported version labels to match.
+  Identical version labels alone cannot identify an editable checkout.
+  Archive the exact environment separately for studies that require it.
 - A small H5MSM file may require substantially more memory when decoded.
   [S08](evidence/system_catalogue_20261214.json) limits the catalogue
   worker and tests cleanup. S07 and S09–S12 share the same worker limits

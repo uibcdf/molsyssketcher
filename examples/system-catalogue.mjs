@@ -13,7 +13,10 @@ import {
   sameField,
 } from "./system-links.mjs";
 import { mountPresence, pageSize } from "./system-presence.mjs";
-import { chooseSessionSource } from "./system-session.mjs";
+import {
+  chooseSessionSource,
+  prepareSessionReplay,
+} from "./system-session.mjs";
 
 const limit = 8 * 1024 ** 2;
 const failures = new Map([
@@ -54,27 +57,18 @@ const failures = new Map([
   ["provider-busy", "The Python host is busy. Try again."],
   ["provider-unavailable", "The Python host is unavailable."],
   ["input-limit", "Choose a nonempty H5MSM file of at most 8 MiB."],
+  [
+    "unsupported-version",
+    "The provider version could not be compared. Cancel and use the original software.",
+  ],
+  [
+    "reader-changed",
+    "The MolSysMT reader changed during verification. Try again with one reader.",
+  ],
 ]);
 
-class ReaderVersionMismatch extends Error {
-  constructor(saved, current) {
-    const version = /^[0-9][A-Za-z0-9.+_-]{0,63}$/;
-    const detail =
-      version.test(saved) && version.test(current)
-        ? ` (saved ${saved}, current ${current})`
-        : "";
-    super(
-      `The MolSysMT reader version differs from this session${detail}. Cancel and use the original reader, or open the H5MSM separately for a new analysis.`,
-    );
-  }
-}
-
 function explain(error) {
-  if (
-    error.path === "$.native.page.measurements" ||
-    error instanceof ReaderVersionMismatch
-  )
-    return error.message;
+  if (error.path === "$.native.page.measurements") return error.message;
   return error instanceof RecordConflict
     ? error.description
     : (measurementProblem(error.message) ?? failures.get(error.message));
@@ -487,6 +481,7 @@ export function mountCatalogue({
   let accepted;
   let source;
   let sourceName;
+  let rebuilt = false;
   let readingPage = false;
   let readingMolecule = false;
   let readingPresence = false;
@@ -861,7 +856,13 @@ export function mountCatalogue({
       field(item).textContent = "";
   };
 
-  function install(result, buffer, name, selectedIndex = 0) {
+  function install(
+    result,
+    buffer,
+    name,
+    selectedIndex = 0,
+    newSession = false,
+  ) {
     const options = result.analyses.map(
       ({ analysis }, index) =>
         new Option(
@@ -874,6 +875,7 @@ export function mountCatalogue({
     accepted = result;
     source = buffer;
     sourceName = name;
+    rebuilt = newSession;
     field("name").textContent = name;
     field("active-file").textContent = " · " + name;
     field("reader").textContent = "MolSysMT " + result.reader.version;
@@ -949,10 +951,17 @@ export function mountCatalogue({
     const { buffer, digest } = await sourceBytes(file, signal);
     if (digest !== snapshot.source.sha256) throw Error("wrong-file");
     const { page } = snapshot.interaction.document;
+    let readerVersion;
     const read = async (request) => {
       signal.throwIfAborted();
       const result = await readCatalogue(buffer, signal, request);
       signal.throwIfAborted();
+      if (
+        readerVersion !== undefined &&
+        result?.reader &&
+        result.reader.version !== readerVersion
+      )
+        throw Error("reader-changed");
       return result;
     };
     const request = {
@@ -962,6 +971,7 @@ export function mountCatalogue({
     };
     const result = await read(request);
     checkCatalogue(result, digest);
+    readerVersion = result.reader.version;
     const selectedIndex = result.analyses.findIndex(
       (row) => row.analysis.id === page.analysis.id,
     );
@@ -972,11 +982,6 @@ export function mountCatalogue({
       entry,
       request,
     );
-    if (page.reader.version !== result.reader.version)
-      throw new ReaderVersionMismatch(
-        page.reader.version,
-        result.reader.version,
-      );
     const fresh = snapshot.systemDrawing
       ? await replayDrawing(
           snapshot.molecular.document.provider.options.h5msm,
@@ -984,7 +989,11 @@ export function mountCatalogue({
           read,
         )
       : null;
-    prepareSession(snapshot, { diagram, drawing: fresh, frame });
+    const candidate = prepareSessionReplay(
+      snapshot,
+      { diagram, drawing: fresh, frame },
+      prepareSession,
+    );
     let restoreSummary;
     if (snapshot.summary) {
       const summary = { analysis: entry.analysis, presence: snapshot.summary };
@@ -997,8 +1006,14 @@ export function mountCatalogue({
       });
     }
     const { window: unused, ...inventory } = result;
-    return (views) => {
-      install(inventory, buffer, file.name, selectedIndex);
+    function commit(views) {
+      install(
+        inventory,
+        buffer,
+        file.name,
+        selectedIndex,
+        candidate.changes.length > 0,
+      );
       if (snapshot.systemDrawing)
         drawing = views.molecular.state.accepted.document;
       showPage(
@@ -1011,10 +1026,14 @@ export function mountCatalogue({
       resetIndex();
       restoreSummary?.(true);
       field("temporal").open = snapshot.presentation.summaryOpen;
-    };
+    }
+    return { ...candidate, commit };
   }
   return {
     cancel,
+    get sessionFilename() {
+      return rebuilt ? "new-system-session.json" : "system-session.json";
+    },
     saveSession(views, presentation) {
       const { molecular, interaction } = views;
       const page = interaction.state.accepted;
