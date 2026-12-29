@@ -452,6 +452,24 @@ export async function reopenSorted(ctx) {
         window.sameModel(),
     )) && isDeepStrictEqual(await reader.state(), selected),
   );
+  const changed = json(previous, "temporal");
+  const { reader: savedReader } = changed.interaction.document.page;
+  const current = savedReader.version;
+  savedReader.version = "0.0.0+other";
+  writeFileSync(join(output, "reader-mismatch.json"), JSON.stringify(changed));
+  await reader.prompt("reader-mismatch");
+  await load("#session-source", join(previous, "temporal-presence.h5msm"));
+  const mismatch = await reader.finish();
+  await reader.cancel();
+  check(
+    "different_reader_explained_without_losing_the_link",
+    mismatch.includes(
+      `MolSysMT reader version differs from this session (saved ${savedReader.version}, current ${current})`,
+    ) &&
+      mismatch.includes("use the original reader") &&
+      isDeepStrictEqual(await reader.state(), selected) &&
+      (await page.evaluate(() => window.sameModel())),
+  );
   await reader.prompt("temporal-sorted");
   await page.evaluate(intercept, "alter");
   await load("#session-source", join(previous, "temporal-presence.h5msm"));

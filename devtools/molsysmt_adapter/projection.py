@@ -1,6 +1,7 @@
 """Receive an existing native result; never classify or calculate an interaction."""
 
 import json
+from functools import cache
 
 from argdigest import arg_digest
 from depdigest import check_dependency
@@ -18,6 +19,8 @@ from ._private.smonitor import (
     UnsupportedProfileError,
 )
 
+INTEGER_LIMIT = 2**53
+
 
 def _json(value, np):
     if isinstance(value, np.ndarray):
@@ -29,25 +32,36 @@ def _json(value, np):
     if isinstance(value, (list, tuple)):
         return [_json(item, np) for item in value]
     if value is None or type(value) in (str, bool, int, float):
-        if type(value) is int and abs(value) > 9007199254740991:
+        if type(value) is int and abs(value) >= INTEGER_LIMIT:
             raise UnsupportedProfileError(reason="integers outside exact JavaScript range")
         return value
     raise UnsupportedProfileError(reason="non-JSON native metadata")
 
 
-def _numeric_column(quantity, values):
-    """Use PyUnitWizard's single-rounding length route even for integer JSON arrays."""
+@cache
+def _integer_lengths_round_once():
+    """Check PyUnitWizard #95 once, including editable installs with older version metadata."""
+    import pyunitwizard as puw
+
+    probe = puw.quantity([250], "pm", form="pint", parser="pint")
+    return puw.get_value(probe, to_unit="nm")[0] == 0.25
+
+
+def _numeric_column(quantity, values, unit):
+    """Keep the original magnitude when the provider supports its numeric type."""
     import numpy as np
     import pyunitwizard as puw
 
     array = np.asarray(values)
     if array.dtype.kind not in "iuf" or array.ndim != 1:
         raise ValueError("physical column type")
-    if (
-        array.dtype.kind in "iu"
-        and ((array < -9007199254740991) | (array > 9007199254740991)).any()
-    ):
+    if ((array <= -INTEGER_LIMIT) | (array >= INTEGER_LIMIT)).any():
         raise ValueError("physical column outside exact integer range")
+    if array.dtype == np.float64 or (
+        unit == "nm" and array.dtype.kind in "iu" and _integer_lengths_round_once()
+    ):
+        return quantity
+    # Older Pint readers need a binary64 column for the same cutoff decision.
     return puw.change_value(quantity, array.astype(np.float64, copy=False))
 
 
@@ -69,10 +83,11 @@ def verify_quantity_records(page, records):
         columns = {}
         for name, unit in units.items():
             values = page["measurements"][name]
+            # A mixed JSON list can lose an integer during the first NumPy conversion.
             if isinstance(values, (list, tuple)) and any(
-                type(v) not in (int, float) for v in values
+                type(v) not in (int, float) or abs(v) >= INTEGER_LIMIT for v in values
             ):
-                raise ValueError("physical column type")
+                raise ValueError("physical column type or range")
             record = puw.QuantityRecord.from_dict(records[name])
             dimensionality = puw.get_dimensionality(puw.unit(unit, form="pint", parser="pint"))
             # Verify field and dimension in the sealed unit. Convert both
@@ -82,8 +97,8 @@ def verify_quantity_records(page, records):
             native = puw.quantity(values, page["measure_units"][name], form="pint", parser="pint")
             if puw.has_unit(native, record.unit) and not np.array_equal(values, record.values):
                 raise ValueError("original physical column correspondence")
-            native = _numeric_column(native, values)
-            verified = _numeric_column(verified, record.values)
+            native = _numeric_column(native, values, unit)
+            verified = _numeric_column(verified, record.values, unit)
             expected = np.asarray(puw.get_value(native, to_unit=unit))
             observed = np.asarray(puw.get_value(verified, to_unit=unit))
             if (

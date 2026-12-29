@@ -12,6 +12,16 @@ staged revisions. Record the first answers before offering help.
 The [preflight](reporting_protocol.md#independent-views-and-scientific-output)
 passed on both versions in Chromium and Qt. W14 and S16 remain separate.
 
+**Scientific checks after R5.** [Integer lengths](TESTS_AND_VALIDATION.md#integer-lengths-and-the-exact-range-of-measurements)
+now use the corrected PyUnitWizard path when available. The shared
+editable revision still needs the compatibility conversion. Both
+readers refuse unsafe measurements in mixed numeric columns. When a
+[saved session](RESUMING.md#prepare-the-system-session-review) requires
+a different MolSysMT reader, the prompt identifies the version mismatch.
+[Linux receipt](evidence/integer_lengths_20261228.json) ·
+[Forgejo #81](https://git.uibcdf.org/MolI/molsyssketcher/issues/81).
+Keep the two named R6 builds fixed for the comparison.
+
 [R5](READING_PLAN.md#r5-in-the-library-and-hosts) checked simultaneous
 independent drawings, late replies, the current workspace with 3D and
 the existing Sabueso Card. The source records survived a change of
@@ -108,8 +118,8 @@ The [declared limit checks](TESTS_AND_VALIDATION.md#checking-the-limits-of-saved
 compare ionic and Baker–Hubbard readings, including each water bridge leg,
 with the original method parameters. The inspector and SVG show the limits.
 The Python host checks sampled observations before requesting temporal presence.
-The [three provider proposals](INTERACTION_INVESTIGATION_PROFILE.md#reusable-checks-proposed-to-the-providers)
-identify which checks still depend on local code and when to retire it.
+The [provider follow-up](INTERACTION_INVESTIGATION_PROFILE.md#reusable-checks-proposed-to-the-providers)
+records the two outstanding MolSysMT proposals and PyUnitWizard acceptance.
 S12 adds [indexed participant details](SYSTEMS_PROFILE.md#find-a-participant-in-a-prepared-system)
 and tests the four references plus a separate 3,159-atom historical
 1BRS control. The [receipt](evidence/system_interface_20261226.json)

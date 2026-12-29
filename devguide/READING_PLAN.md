@@ -302,7 +302,7 @@ matching atom numbers.
 
 Avoid introducing a second document, public schema or renderer for the
 study. Use existing delegated chemistry, native observations and quantity
-records. The [three provider proposals](INTERACTION_INVESTIGATION_PROFILE.md#reusable-checks-proposed-to-the-providers)
+records. The [provider checks](INTERACTION_INVESTIGATION_PROFILE.md#reusable-checks-proposed-to-the-providers)
 remain separate. If a reusable rendering primitive becomes necessary,
 show its independent consumer and test it outside the workspace first.
 

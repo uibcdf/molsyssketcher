@@ -56,8 +56,25 @@ const failures = new Map([
   ["input-limit", "Choose a nonempty H5MSM file of at most 8 MiB."],
 ]);
 
+class ReaderVersionMismatch extends Error {
+  constructor(saved, current) {
+    const version = /^[0-9][A-Za-z0-9.+_-]{0,63}$/;
+    const detail =
+      version.test(saved) && version.test(current)
+        ? ` (saved ${saved}, current ${current})`
+        : "";
+    super(
+      `The MolSysMT reader version differs from this session${detail}. Cancel and use the original reader, or open the H5MSM separately for a new analysis.`,
+    );
+  }
+}
+
 function explain(error) {
-  if (error.path === "$.native.page.measurements") return error.message;
+  if (
+    error.path === "$.native.page.measurements" ||
+    error instanceof ReaderVersionMismatch
+  )
+    return error.message;
   return error instanceof RecordConflict
     ? error.description
     : (measurementProblem(error.message) ?? failures.get(error.message));
@@ -955,6 +972,11 @@ export function mountCatalogue({
       entry,
       request,
     );
+    if (page.reader.version !== result.reader.version)
+      throw new ReaderVersionMismatch(
+        page.reader.version,
+        result.reader.version,
+      );
     const fresh = snapshot.systemDrawing
       ? await replayDrawing(
           snapshot.molecular.document.provider.options.h5msm,

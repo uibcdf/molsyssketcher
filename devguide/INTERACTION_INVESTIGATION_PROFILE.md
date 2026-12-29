@@ -223,6 +223,15 @@ it compares the original values as well. It then extracts both columns
 through `puw.get_value(..., to_unit=...)` with the same explicit target
 and requires exact equality. Saved values and units remain unchanged.
 
+A native measurement must be finite and its absolute value must be
+less than 2⁵³ in the supplied unit. Above the safe integer limit a
+JSON reader can silently change an integer. The TypeScript reader
+checks the page even without a verifier. Python checks each item in
+the input list before building a numeric array, then checks both
+the page array and the decoded record before conversion. For values
+outside this range, the producer must choose a suitable unit and
+issue a matching record. [Mixed-column control](archive/mixed_measurement_range.md)
+
 The [received method profiles](INTERACTION_TOPOLOGY_PROFILE.md) supply
 the physical meaning. The following checks apply after conversion.
 
@@ -263,10 +272,10 @@ Browsing the inventory alone does not verify the observations.
 The threshold records have fixed native units, `nm` and `radians`.
 The measurement columns and their seals can use other compatible units.
 After checking the original values in like units, the reader uses
-binary64 arrays for the PyUnitWizard conversions. This selects its
-single-rounding route for Pint nm, Å and pm, including integer input
-such as 250 pm. It also checks the bound in the original units when
-they differ. A conversion that rounds a boundary into the accepted
+PyUnitWizard for both conversions. With the corrected Pint length
+path it passes the original integer columns through directly. The
+host checks the bound in the original units too when they differ.
+A conversion that rounds a boundary into the accepted
 range cannot turn equality into a strict inequality. No coordinate
 tolerance is applied to these tests. Empty pages still require valid
 declarations, but have no measured rows to compare.
@@ -326,15 +335,15 @@ on replay. [Executed controls](TESTS_AND_VALIDATION.md#matching-participants-to-
 
 The [workspace host](https://git.uibcdf.org/MolI/molsyssketcher/issues/67)
 uses MolSysMT for detection, distances, angles, charge centers and temporal
-presence. PyUnitWizard handles quantities and conversion. Three operations
-still require consumer code. The following proposals are open for review
-as of 2026-12-27.
+presence. PyUnitWizard handles quantities and conversion. As of
+2026-12-28 both MolSysMT proposals remain open. The PyUnitWizard
+correction passed the [consumer checks](TESTS_AND_VALIDATION.md#integer-lengths-and-the-exact-range-of-measurements).
 
 | Provider proposal | Current consumer work and condition for removal |
 | --- | --- |
 | [MolSysMT #787](https://git.uibcdf.org/MolI/molsysmt/issues/787) | [Compare saved measurements with the declared method](../devtools/molsysmt_adapter/_private/profiles.py). Replace the local comparisons when the provider can check bounded pages without coordinates and distinguish the four valid controls from the eight contradictions in the [limit checks](evidence/declared_limits_20261227.json). |
 | [MolSysMT #788](https://git.uibcdf.org/MolI/molsysmt/issues/788) | [Assemble geometry queries by role](../devtools/molsysmt_adapter/_private/system_geometry.py). Delegate this step when an occurrence can be measured on the linked model with its original indices, chemical state and reference atoms. Repeat the [coordinate checks](evidence/stored_geometry_20261227.json), including changed coordinates and permuted axes. |
-| [PyUnitWizard #95](https://git.uibcdf.org/MolI/pyunitwizard/issues/95) | [Promote checked integer columns to binary64](../devtools/molsysmt_adapter/projection.py) before converting. Retire the promotion when integer lists and arrays preserve the same cutoff as scalars and float64 arrays. Keep the original record and range checks. |
+| [PyUnitWizard #95](https://git.uibcdf.org/MolI/pyunitwizard/issues/95) | Accepted on [3c23d7c](https://git.uibcdf.org/MolI/pyunitwizard/commit/3c23d7c8963802320223e3512dd8fc1af9dd588a) and [9438a91](https://git.uibcdf.org/MolI/pyunitwizard/commit/9438a918b25ea453e5ccfd63a9b161aa2bf9f1c7). The [adapter](../devtools/molsysmt_adapter/projection.py) checks once per process that an integer array containing 250 pm gives exactly 0.25 nm. Remove this check and the old length promotion when all supported host environments provide the fix. |
 
 The first two questions are independent. For a 0.30 nm ionic observation
 with a maximum of 0.40 nm, lowering the maximum to 0.20 nm creates a
@@ -344,8 +353,8 @@ For the unit case, the strict comparison must reject 250 pm at 0.25 nm.
 Run the [measurement controls](../devtools/molsysmt_adapter/tests/test_measurements.py)
 under both Pint policies before switching paths.
 
-The MolSysSketcher maintainers own the temporary paths. The proposed
-review date is 2027-01-27, or earlier if a provider offers a supported
-operation. The host keeps source selection, verification of the original
+The MolSysSketcher maintainers own the remaining temporary paths.
+Review them on 2027-01-27 or when a provider or host update arrives.
+The host keeps source selection, verification of the original
 records, display and recovery after refusal. Independent numerical
 checks in test fixtures remain separate from application calculations.

@@ -343,7 +343,9 @@ Qt app built with `--systems`. Start with a trusted H5MSM file.
    the JSON file and use **Choose H5MSM**. The prompt shows the expected
    name and SHA-256. You can move or rename the H5MSM file. If its
    contents differ, choose another copy or cancel. A missing source
-   leaves the current views available.
+   leaves the current views available. If the MolSysMT reader version
+   differs, cancel and resume with the original reader. To work with the
+   new reader, open the H5MSM separately and start a new analysis.
 4. Check the selected structure, coverage and page. Expand **Temporal
    presence** if needed. For the reference sample `2,0,1,0` with weights
    `2,1,50`, the uniform result is 1/2 and the weighted result is 2/3.

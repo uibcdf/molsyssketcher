@@ -71,6 +71,12 @@ links [MolSysMT #787](https://git.uibcdf.org/MolI/molsysmt/issues/787)
 for declared limits, [MolSysMT #788](https://git.uibcdf.org/MolI/molsysmt/issues/788)
 for geometry on the linked model and [PyUnitWizard #95](https://git.uibcdf.org/MolI/pyunitwizard/issues/95)
 for length conversions on integer arrays.
+On 2026-12-28 the [consumer checks](evidence/integer_lengths_20261228.json)
+accepted the [PyUnitWizard correction](https://git.uibcdf.org/MolI/pyunitwizard/commit/3c23d7c8963802320223e3512dd8fc1af9dd588a)
+and its later main revision. The earlier editable source still takes
+the compatibility path. [Forgejo #81](https://git.uibcdf.org/MolI/molsyssketcher/issues/81)
+covers the separate [mixed-column defect](archive/mixed_measurement_range.md)
+in the TypeScript reader and Python host.
 On 2026-12-27 MolSysMT reproduced the [limit contradiction](https://git.uibcdf.org/MolI/molsysmt/issues/787#issuecomment-18607)
 and the [change in stored geometry](https://git.uibcdf.org/MolI/molsysmt/issues/788#issuecomment-18609).
 Both operations remain proposals. Keep checking declarations on empty

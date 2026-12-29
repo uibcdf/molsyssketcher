@@ -81,8 +81,10 @@ pair in ionic 1BRS.
 The [declared limit checks](TESTS_AND_VALIDATION.md#checking-the-limits-of-saved-observations)
 cover S09, S11 and S12. They include strict and inclusive boundaries,
 sampled structures, water bridge legs and the printed criteria.
-The [provider proposals](INTERACTION_INVESTIGATION_PROFILE.md#reusable-checks-proposed-to-the-providers)
-track reuse of the current checks independently of S16.
+The [integer length checks](TESTS_AND_VALIDATION.md#integer-lengths-and-the-exact-range-of-measurements)
+cover both sides of a page and record comparison. The
+[provider follow-up](INTERACTION_INVESTIGATION_PROFILE.md#reusable-checks-proposed-to-the-providers)
+tracks two remaining MolSysMT proposals independently of S16.
 [S12](evidence/system_interface_20261226.json) verifies indexed source
 details and both pages of the historical interface in Chromium and Qt.
 The [figure checks](TESTS_AND_VALIDATION.md#printed-measurements-and-observation-filters)

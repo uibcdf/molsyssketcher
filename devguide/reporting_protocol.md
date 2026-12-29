@@ -370,6 +370,10 @@ receivers write reformatted copies into their own output directories.
 They exercise the actual source picker, model and temporal query.
 The repeated `source` control must fail before the H5MSM prompt while
 the current 1BRS model and its selected group remain attached.
+Use the [matching MolSysMT reader](RESUMING.md#prepare-the-system-session-review).
+The receiver changes only the version in a copy of the temporal session,
+chooses the original H5MSM and checks that the prompt identifies both
+versions. Canceling must retain the original 1BRS selection in 2D and 3D.
 The final refusal changes one measurement record after the worker
 returns. Keep the same MolSysViewer revision for both commands.
 
@@ -1259,7 +1263,8 @@ above and a single input directory generated with `--linked --interface`.
 Run the two strict hosts separately with the same Python environment.
 The strict test changes the D–H–A angle unit on the 1IEP page to a bare
 ratio. Separate controls change only the angular cutoff, the 1BRS ionic
-cutoff or its unit. Both a diagram and a workspace must fail. Check the
+cutoff or its unit. The range control sets a distance to 2⁵³ with the
+original record intact. Both a diagram and a workspace must fail. Check the
 specific advice and both retained selections. The same checks can run
 without the display arguments for local software rendering.
 
@@ -1296,6 +1301,39 @@ for units in (["nm", "ps"], ["pm", "fs"]):
         _page(_read(work / "qt-verify/verified.svg"), original)
 PY
 ```
+
+To [compare integer conversions](TESTS_AND_VALIDATION.md#integer-lengths-and-the-exact-range-of-measurements),
+set `PUW_SOURCE` to a local PyUnitWizard repository with the revisions in
+the [receipt](evidence/integer_lengths_20261228.json). Run this subshell
+once per revision in a fresh temporary directory under `$work`. The
+same interpreter must load the selected module in isolated mode for the
+worker. Use the source revision and import path to identify it, since
+the installed distribution metadata can still describe the shared copy.
+
+```bash
+(
+  set -eu -o pipefail
+  prefix="$work/units-$revision"
+  python -m venv --system-site-packages --without-pip "$prefix"
+  export VIRTUAL_ENV="$prefix" PATH="$prefix/bin:$PATH"
+  site=$(python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
+  git -C "$PUW_SOURCE" archive "$revision" pyunitwizard | tar -x -C "$site"
+  python -I -B -c 'import pathlib, sys, pyunitwizard as p; assert pathlib.Path(p.__file__).is_relative_to(sys.prefix)'
+  python -B -m pytest --receptor=llm -p no:cacheprovider \
+    devtools/molsysmt_adapter/tests/test_measurements.py
+  if git -C "$PUW_SOURCE" grep -q 'def test_integer_length_arrays_round_once' "$revision" -- tests/pint/test_length_rounding.py; then
+    git -C "$PUW_SOURCE" archive "$revision" tests/pint/test_length_rounding.py | tar -x -C "$prefix"
+    python -B -m pytest --receptor=llm -p no:cacheprovider \
+      "$prefix/tests/pint/test_length_rounding.py::test_integer_length_arrays_round_once"
+  fi
+)
+```
+
+For the old and latest readers run the strict commands above inside
+the corresponding subshell with separate output paths. Omit `--desktop`
+and `--single-process` for the headless and offscreen profiles. Compare
+the four verified workspace files byte for byte. The independent reader
+guard runs with `node --test tests/interaction-page.test.mjs` after a build.
 
 ### Opening files with repeated fields
 

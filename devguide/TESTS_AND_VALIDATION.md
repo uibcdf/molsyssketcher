@@ -228,6 +228,49 @@ isolated queries, including the three intended refusals. Both digests
 are recorded separately. W14 and S16 still require human review.
 [Repeat the checks](reporting_protocol.md#running-the-system-checks-on-a-connected-display)
 
+## Integer lengths and the exact range of measurements
+
+On 2026-12-28, the [consumer checks](evidence/integer_lengths_20261228.json)
+received [PyUnitWizard #95](https://git.uibcdf.org/MolI/pyunitwizard/issues/95)
+on Ixtlilton. With the earlier editable revision, a list of integers
+containing 250 pm gave 0.24999999999999994 nm. Scalars and binary64
+arrays gave 0.25 nm. Removing the compatibility conversion on that
+revision also rejected valid pairs at 249 and 400 pm when the page and
+record used different units. The host now passes integer lengths through
+directly on the corrected revisions and retains the earlier conversion
+where needed.
+
+| PyUnitWizard source | 250 pm as an integer list or int64 array | Measurement tests | Provider integer array tests |
+| --- | --- | ---: | ---: |
+| `e26492d` | 0.24999999999999994 nm | 87 | Selector absent |
+| `3c23d7c` | 0.25 nm | 87 | 36 |
+| `9438a91` | 0.25 nm | 87 | 36 |
+
+Under Pint nm/ps and pm/fs, with pm on either side of the comparison,
+the H–A control accepted 249 pm and rejected 250 and 251 pm. The ionic
+control accepted 400 pm and rejected 401 pm. The [mixed-column tests](archive/mixed_measurement_range.md)
+cover a separate loss of precision before conversion. An additional
+control keeps the page within range while the sealed column exceeds
+the safe integer limit in its own unit. The eight selected adapter
+modules passed 248 tests, including the 87 measurement tests. All
+three warnings concerned the legacy H5MSM 0.4 fixture.
+
+The [strict checks](reporting_protocol.md#measurement-verification-on-both-hosts)
+passed with both the earlier source and `9438a91`. Each run passed 33
+checks in Chromium and 36 in Qt. The four saved workspaces matched byte
+for byte, as did the two Qt SVGs. Both selections survived each refused
+file. The first run stopped at an inline alert with zero `clientHeight`.
+The receiver now checks its visible bounds, text and retained selections.
+
+The two [system sessions](RESUMING.md#prepare-the-system-session-review)
+require the saved MolSysMT reader version. An unstamped source archive
+reported `0+unknown` and was refused. With the installed reader both
+hosts reopened and saved the same data. A separate change to the saved
+version now checks the explanation in the prompt and preservation of
+the selected group and live model. The session receiver passed 11
+checks in Chromium and 13 in Qt. These automated checks leave R6,
+W14 and S16 for human review.
+
 ## Checking the physical meaning of measurements
 
 At `a99c42f`, the Python host accepted eight controlled changes to test

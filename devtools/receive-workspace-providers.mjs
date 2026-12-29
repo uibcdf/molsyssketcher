@@ -239,6 +239,22 @@ export async function verify({ page, check, output }, records) {
     join(output, "verified.workspace.json"),
     JSON.stringify(accepted),
   );
+  const kept = (...reasons) =>
+    page.evaluate((parts) => {
+      const note = document.querySelector("#open-problem");
+      // Inline alerts have zero clientHeight even when their lines are visible.
+      const rect = note.getBoundingClientRect();
+      return (
+        preserved() &&
+        rect.width > 0 &&
+        rect.height > 0 &&
+        rect.top < innerHeight &&
+        rect.bottom > 0 &&
+        getComputedStyle(note).visibility === "visible" &&
+        note.innerText.includes("Your current work is still open.") &&
+        parts.every((text) => note.innerText.includes(text))
+      );
+    }, reasons);
   // Use raw file text. A round trip through an object would drop the first limit.
   const repeatedRecord = structuredClone(saved);
   const record = repeatedRecord.interaction.document.page.native;
@@ -279,16 +295,7 @@ export async function verify({ page, check, output }, records) {
       "reject_" + name + "_and_keep_verified_pair",
       (await reopen(raw)) === "The workspace could not be opened." &&
         (await current()) &&
-        (await page.evaluate((reason) => {
-          const note = document.querySelector("#open-problem");
-          return (
-            preserved() &&
-            note.clientHeight > 0 &&
-            note.innerText.includes(reason) &&
-            note.innerText.includes("First occurrence at line") &&
-            note.innerText.includes("Your current work is still open.")
-          );
-        }, reason)),
+        (await kept(reason, "First occurrence at line")),
     );
     if (name === "repeated_cutoff")
       await page
@@ -304,6 +311,7 @@ export async function verify({ page, check, output }, records) {
     "limit_unit",
     "missing",
     "distance",
+    "unsafe_integer",
     "scope",
     "source_map",
   ]) {
@@ -325,6 +333,8 @@ export async function verify({ page, check, output }, records) {
       ).sourceIndex = n.page.atom_source_indices[16];
     }
     if (variant === "distance") n.page.measurements.distance[0] = 0.88;
+    if (variant === "unsafe_integer")
+      n.page.measurements.distance[0] = Number.MAX_SAFE_INTEGER + 1;
     // The original qrec is intact. Pint can convert a ratio to radians
     // without changing the number, but this column no longer names an angle.
     if (variant === "angle") n.page.measure_units.dha_angle = "dimensionless";
@@ -349,33 +359,25 @@ export async function verify({ page, check, output }, records) {
     const reason =
       {
         scope: "evaluated atom sets",
+        unsafe_integer: "safe integer range",
         source_map: "same source index",
         angle: "radians or degrees",
         ionic_limit: "ionic distance exceeds",
         angle_limit: "D–H–A angle must be above",
         limit_unit: "declared limits, units and comparison rules",
       }[variant] ?? "page measurements";
-    const kept = () =>
-      page.evaluate((reason) => {
-        const note = document.querySelector("#open-problem");
-        return (
-          preserved() &&
-          note.clientHeight > 0 &&
-          note.textContent.includes(reason)
-        );
-      }, reason);
     check(
       "reject_" + variant + "_and_keep_verified_pair",
       (await reopen(candidate)) === "The workspace could not be opened." &&
         (await current()) &&
-        (await kept()),
+        (await kept(reason)),
     );
     check(
       "reject_single_diagram_" + variant + "_and_keep_verified_pair",
       (await reopen(candidate.interaction)) ===
         "The workspace could not be opened." &&
         (await current()) &&
-        (await kept()),
+        (await kept(reason)),
     );
   }
   check(

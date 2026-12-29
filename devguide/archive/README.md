@@ -10,6 +10,10 @@ guide, checkpoint and living plan for current scope.
 
 <!-- generated: devguide_index -->
 
+### Resolved (1)
+
+- [`mixed_measurement_range.md`](mixed_measurement_range.md) — [#81](https://git.uibcdf.org/MolI/molsyssketcher/issues/81) — Refuse measurements that can lose integer precision in a mixed column. *(resolved, reproduced)*
+
 ### Superseded (3)
 
 - [`checkpoint_020_20261210.md`](checkpoint_020_20261210.md) — [#66](https://git.uibcdf.org/MolI/molsyssketcher/issues/66) — Completed 0.2.0 development checkpoint and original 69-step history. *(superseded, inspected)*

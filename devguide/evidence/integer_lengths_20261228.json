@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-28",
+  "sourceBase": "71f61aa8f6cc497c20afb16c9b106b455f9578ec",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/81",
+  "related": [
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/67",
+    "https://git.uibcdf.org/MolI/pyunitwizard/issues/95"
+  ],
+  "scope": "Receive integer lengths under two Pint policies. Refuse native measurements outside the safe range and identify a different MolSysMT session reader.",
+  "sourceSha256": {
+    "devtools/molsysmt_adapter/projection.py": "e0c749ab3288d33243940654ca43fbfc865acf631628920bb9cc110e1e4993ec",
+    "devtools/molsysmt_adapter/tests/test_measurements.py": "e02c4d66082cc851d769a87d8c02e37eb99455ee2364d77ffd3e7867faf0e4a6",
+    "devtools/receive-system-session.mjs": "0c486f1449cc480bd814c147ad768e02bf3d1a1283d6ae4750feebd9d6740fba",
+    "devtools/receive-workspace-providers.mjs": "e69c0500b5d21d7d34ac6ba1faa13fb123619fc675bf33728ed36bd512520564",
+    "examples/system-catalogue.mjs": "31d338aa204047c9d999346a70633dc232e987a439f76c45c5a5b2dd8ffab316",
+    "src/interaction-page.ts": "f3d32a94051135558ea082c7cef21284153907fd9089abbbf9c92bf904d7a873",
+    "tests/interaction-page.test.mjs": "a086cd35b677b12709aa18d60e525d213cbdd0f5a452950bfc4931248ca702fc"
+  },
+  "runtime": {
+    "host": "Ixtlilton, Linux x86_64, MolI_dev@3.14 and disposable venv overlays",
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "pint": "0.25.3",
+    "pyunitwizardDistributionMetadata": "0.29.5+5.g4b68ca4",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "chromiumHeadless": "159.0.8154.58",
+    "qtWebEngineOffscreen": "6.11.2",
+    "limits": {
+      "cpuQuotaPercent": 100,
+      "memoryHighMiB": 1536,
+      "memoryMaxMiB": 2048,
+      "swapMaxMiB": 0,
+      "tasksMax": 128
+    }
+  },
+  "sharedInputSha256": {
+    "benchmark/reading-review-20261228/a.json": "377c4b20ef9597c55ee12a3d7e7603bf9828c7cbdc51764cc4b5486cbfa6aed1",
+    "benchmark/reading-review-20261228/b.json": "c42f2ec8363e6a69e53116eb720a172ca1f004851faede0b54c75b68609cef84",
+    "benchmark/system-session-20261226/ionic.json": "ff84626e6c9fe5e6acefc93118e1556ae951c974e2a10451402399fc9df387fc",
+    "benchmark/system-session-20261226/temporal.json": "7f36c26289059f2271d24f3907009bfb147dcee675b63721b1a14831e2934713",
+    "native/d49-20261203/662-fragments.zip": "d5546073aa6ec44037eacebc893582dd8cc481129be3f73ae22b2697355dd2d7",
+    "native/d49-20261203/barnase_barstar.h5msm": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "native/d49-20261203/proline_dipeptide.h5msm": "c2c8ae1b6b5324185a94c16dfebb588d7abf6c7df08e4b111af7fa53cc69c03f",
+    "native/structures-20261212/4g0c-water-bridge.zip": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427"
+  },
+  "integerLengths": {
+    "profiles": {
+      "prior": "e26492d6eace02d64307b99e214d533be41fffe6",
+      "fix": "3c23d7c8963802320223e3512dd8fc1af9dd588a",
+      "current": "9438a918b25ea453e5ccfd63a9b161aa2bf9f1c7"
+    },
+    "sourceCheck": "The selected PyUnitWizard package files matched their Git blobs. Both normal and isolated worker imports used the selected prefix. Distribution metadata alone did not identify the sources.",
+    "policies": [
+      "nm/ps",
+      "pm/fs"
+    ],
+    "inputOrder": [
+      "scalar",
+      "integer list",
+      "int64 array",
+      "float64 array"
+    ],
+    "direct250pmInNmBothPolicies": {
+      "prior": [
+        0.25,
+        0.24999999999999994,
+        0.24999999999999994,
+        0.25
+      ],
+      "fix": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "current": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "passesOriginalIntegerQuantity": {
+      "prior": false,
+      "fix": true,
+      "current": true
+    },
+    "oldReaderWithoutPromotion": "On the prior source, dropping promotion in a temporary copy refused valid 249 and 400 pm pairs against nm, in either direction, under both policies.",
+    "bothPoliciesAndBothPageRecordDirections": {
+      "249": "pass",
+      "250": "MSS-MSM-HYDROGEN-DISTANCE",
+      "251": "MSS-MSM-HYDROGEN-DISTANCE",
+      "400": "pass",
+      "401": "MSS-MSM-IONIC-DISTANCE"
+    },
+    "unitOfKeys": "pm",
+    "isolatedWorkerPerRevision": "Two acceptances at 249 pm and four MSS-MSM-HYDROGEN-DISTANCE refusals at 250 and 251 pm, with the pm and nm columns interchanged.",
+    "providerTest": "tests/pint/test_length_rounding.py::test_integer_length_arrays_round_once",
+    "providerPassed": {
+      "fix": 36,
+      "current": 36
+    },
+    "consumerMeasurementTestsPassed": {
+      "prior": 87,
+      "fix": 87,
+      "current": 87,
+      "editable": 87
+    }
+  },
+  "mixedColumn": {
+    "syntheticPositiveChargeValues": [
+      "9007199254740993",
+      "1.25"
+    ],
+    "priorRoundedFirstValue": "9007199254740992",
+    "before": "Both signed Python controls and the public reader guard failed to raise.",
+    "after": "Absolute native magnitudes below 2^53 only. Both signs tested at the boundary. A safe kJ/mol page with a sealed 2^53 J/mol column also fails.",
+    "publicPageAndJsonTestsPassed": 26
+  },
+  "adapter": {
+    "molSysMTArchive": "2e5613fb2770b9b229ff7504e7cd22c5862c42f2",
+    "readerVersion": "0+unknown",
+    "rustExtensionSha256": "ccc6c90705b87ffd1a0d453fcbbbc0ad92e3221216a751e582ede35831b81fdf",
+    "pyunitwizard": "current",
+    "selectors": "devguide/reporting_protocol.md#measurement-verification-on-both-hosts",
+    "passedIncludingMeasurements": 248,
+    "legacyH5MSM04Warnings": 3
+  },
+  "strictReopen": {
+    "profiles": [
+      "prior",
+      "current"
+    ],
+    "checksPerProfile": {
+      "chromium": 33,
+      "qt": 36
+    },
+    "manifestSha256": "d558bf9ecd4ec33b4d7005f9512384cc52277c76968c18ae437a47928b1c9252",
+    "verifyPageSha256": "5433c70b6956988b0e21ac19c435b9383d541564dce21dd13f630cfda88ed63b",
+    "identicalFourWorkspacesSha256": "f4c3cefe7d385193d31de0e714b1063162aa532f1db0a4897e45b0a85e6d2632",
+    "identicalQtFiguresSha256": "fe0d0da8a8db62e84d75048246a3bf8a5e8b2ae3762443f60bcd28ec024f7ae3",
+    "recheckedUnderBothPolicies": [
+      "Chromium workspace",
+      "Qt workspace",
+      "Qt SVG metadata"
+    ],
+    "refusal": "An unsafe distance in a single diagram or a whole workspace leaves both selections intact.",
+    "receiverCorrection": "An inline alert had zero clientHeight. The receiver now checks visible bounds and the specific refusal text."
+  },
+  "systemReopen": {
+    "pyunitwizard": "current",
+    "molSysMTReader": "0.25.0+71.g39b27d1fe",
+    "molSysMTEditable": {
+      "headBefore": "7d2b45ed772de48aec7dab40d23a8479f013a37d",
+      "headAfter": "831c0f7a06627a4804da7af121b94323a35a1f0e",
+      "unchangedPackageTree": "b562e9578a88e789ce1c0f28fc8edb3119375165",
+      "stampSha256": "0aa3bd13ec9c90dafb29eb600230fdf75c601a9dbbfa293472876d92fbb627bf",
+      "rustExtensionSha256": "ccc6c90705b87ffd1a0d453fcbbbc0ad92e3221216a751e582ede35831b81fdf"
+    },
+    "molSysViewer": "0334ce2d6177bc026c064301695519f1e1ed6096",
+    "viewerSha256": "70e310c952853861ad449dea7f8fa4a9e650cff5d8cbdd2f8280bc60ddf18d6a",
+    "manifestSha256": "bdf07e62219c5e0df37cc6eb32f3f94e93bdd885bfa3f1cf3ab70b4623f76fdb",
+    "inventoryWorkerSha256": "db724d380352f1aefcf189980248a8598ce4470ef86ff787118a8ca7120683f0",
+    "reviewArchiveSha256": "3f7ccb7a162f401099a90e3baa6b65ba3fa1a7ffef4914822f6f7f675e4f2320",
+    "identicalSavedSessionsSha256": {
+      "ionic": "d9df17e380e1fabbb6d0f643fb6952349912a03b99ea6724ff641316a42c5118",
+      "temporal": "efc4c20b080a4f1fdd3cfa7645e7bdb272b96bbf519e429a0d93fc94c916cb49"
+    },
+    "sessionOrderPassed": {
+      "chromium": 11,
+      "qt": 13
+    },
+    "readingFileSmokePassed": {
+      "chromium": 6,
+      "qt": 8
+    },
+    "negativeControl": "Unstamped archive reported 0+unknown. Both hosts refused the original session with the saved and current versions. A separate control edited the saved version and kept the 1BRS selection and existing 3D model after cancellation."
+  },
+  "browserSuite": {
+    "passed": 68,
+    "molecularCases": 12,
+    "mirrorControls": 4,
+    "interactionFragments": 130,
+    "rdkit": "2026.09.2",
+    "scope": "Native RDKit checks on SVG bonds and coordinates. These checks do not repeat scientific detection."
+  },
+  "limits": "Local source checks only. No changes to the shared installation, blind review pair, release or package status. W14, S16 and R6 await human review."
+}

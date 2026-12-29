@@ -95,6 +95,57 @@ def test_an_equal_boolean_is_not_a_numeric_measurement():
         verify_request(request)
 
 
+@pytest.mark.parametrize("sign,field", [(1, "positive_charge"), (-1, "negative_charge")])
+def test_mixed_columns_keep_the_exact_integer_limit(sign, field):
+    def column(first):
+        return _request("observed", field, [sign * first, sign * 1.25], "e")
+
+    verify_request(column(2**53 - 1))
+    for outside in (2**53, 2**53 + 1):
+        with pytest.raises(QuantityError):
+            verify_request(column(outside))
+
+
+def test_record_range_is_checked_before_converting_to_a_smaller_magnitude():
+    def request(joules):
+        return _request("energy", "potential_energy", [joules / 1000], "kJ/mol", "J/mol", [joules])
+
+    verify_request(request(2.0**52))
+    # The page magnitude fits either way. Only the sealed J/mol column is outside.
+    with pytest.raises(QuantityError):
+        verify_request(request(2.0**53))
+
+
+@pytest.mark.parametrize("policy", [["nm", "ps"], ["pm", "fs"]])
+@pytest.mark.parametrize("reverse", [False, True])
+@pytest.mark.parametrize(
+    "name,field,pm,nm,problem",
+    [
+        ("hydrogen-bonds", "hydrogen_acceptor_distance", 249, 0.249, None),
+        ("hydrogen-bonds", "hydrogen_acceptor_distance", 250, 0.25, "HYDROGEN"),
+        ("hydrogen-bonds", "hydrogen_acceptor_distance", 251, 0.251, "HYDROGEN"),
+        ("observed", "distance", 400, 0.4, None),
+        ("observed", "distance", 401, 0.401, "IONIC"),
+    ],
+)
+def test_integer_lengths_on_either_side_of_the_record(
+    policy, reverse, name, field, pm, nm, problem
+):
+    with puw.context(default_form="pint", default_parser="pint", standard_units=policy):
+        page, record = ("pm", [200, pm]), ("nm", [0.2, nm])
+        if reverse:
+            page, record = record, page
+        request = _request(name, field, page[1], page[0], record[0], record[1])
+        original = deepcopy(request)
+        if problem:
+            with pytest.raises(QuantityError) as caught:
+                verify_request(request)
+            assert caught.value.code == f"MSS-MSM-{problem}-DISTANCE"
+        else:
+            verify_request(request)
+        assert request == original
+
+
 @pytest.mark.parametrize("policy", [["nm", "ps"], ["pm", "fs"]])
 def test_picometers_use_one_conversion_path_without_tolerating_changes(policy):
     with puw.context(default_form="pint", default_parser="pint", standard_units=policy):

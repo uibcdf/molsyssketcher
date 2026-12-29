@@ -861,6 +861,15 @@ export function prepareInteractionPage(input: unknown): InteractionPage {
       values.some((v) => typeof v !== "number" || !Number.isFinite(v))
     )
       fail("Invalid native quantity values.");
+    if (
+      values.some(
+        (v) => typeof v === "number" && Math.abs(v) > Number.MAX_SAFE_INTEGER,
+      )
+    )
+      fail(
+        "A measurement exceeds the safe integer range. Check its original value and unit.",
+        "$.native.page.measurements",
+      );
     text(units[name]);
     const record = object(records[name]),
       manifest = object(record.manifest);

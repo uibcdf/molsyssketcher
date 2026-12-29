@@ -21,6 +21,27 @@ const corpus = JSON.parse(
 const fixture = (id = "observed") =>
   structuredClone(corpus.cases.find((c) => c.id === id).projection);
 
+test("mixed measurement columns reject unsafe integers even after JSON rounding", () => {
+  for (const sign of [1, -1]) {
+    const page = fixture();
+    const field = sign > 0 ? "positive_charge" : "negative_charge";
+    page.native.page.measurements[field] = [
+      sign * Number.MAX_SAFE_INTEGER,
+      sign * 1.25,
+    ];
+    assert.deepEqual(prepareInteractionPage(page), page);
+    const raw = JSON.stringify(page).replace(
+      "9007199254740991",
+      "9007199254740993",
+    );
+    assert.throws(() => prepareInteractionPage(JSON.parse(raw)), {
+      code: "invalid-input",
+      path: "$.native.page.measurements",
+      message: /safe integer range/,
+    });
+  }
+});
+
 test("measurement labels retain the bridge leg and distinguish angle vertices", () => {
   for (const [field, label] of [
     ["leg_2_dha_angle", "leg 2 D–H–A angle"],
