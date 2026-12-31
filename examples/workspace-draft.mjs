@@ -221,6 +221,7 @@ export function mountMolecularDraftEditor(
   let view = null;
   let active = null;
   let refreshTimer;
+  let preparation;
   let revision = 0;
   let layout = null;
   let validatedSnapshot = null;
@@ -427,6 +428,7 @@ export function mountMolecularDraftEditor(
     refreshTimer = undefined;
     active?.abort();
     active = null;
+    preparation = undefined;
     delete preview.dataset.pending;
   }
 
@@ -598,8 +600,12 @@ export function mountMolecularDraftEditor(
       }
     };
 
-  async function prepare(submitted, sourcePick) {
-    if (active) return;
+  function prepare(submitted, sourcePick) {
+    if (!active) preparation = prepareRevision(submitted, sourcePick);
+    return preparation;
+  }
+
+  async function prepareRevision(submitted, sourcePick) {
     const automatic = refreshTimer !== undefined;
     const initialFocus = document.activeElement;
     clearTimeout(refreshTimer);
@@ -808,6 +814,11 @@ export function mountMolecularDraftEditor(
     },
     fileState,
     save: saveCurrent,
+    settlePreparation() {
+      // The session reader and the draft share a single Qt worker.
+      if (refreshTimer !== undefined) return prepare(graph);
+      return preparation;
+    },
     setOpening(opening) {
       entry.inert = section.inert = opening;
     },

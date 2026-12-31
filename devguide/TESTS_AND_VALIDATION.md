@@ -665,6 +665,15 @@ They leave W14 and S16 for human review.
 
 ## Recovering a session with different software
 
+On `15262e9`, two Qt runs returned **The Python host is busy** when
+opening the ionic session immediately after removing a carbon from
+ethanol. The automatic RDKit check and the H5MSM reader use the same
+worker. The workspace now waits for the current preparation before
+requesting the source in Qt. A canceled opening retires its intent.
+The [follow-up](https://git.uibcdf.org/MolI/molsyssketcher/issues/93)
+checks that the current draft finishes validation, the version prompt
+appears and canceling replacement keeps the draft and sample.
+
 [Forgejo #84](https://git.uibcdf.org/MolI/molsyssketcher/issues/84) ·
 [Linux receipt](evidence/session_recovery_20261229/receipt.json) ·
 [Repeat the checks](reporting_protocol.md#executable-selectors)

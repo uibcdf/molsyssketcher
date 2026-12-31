@@ -28,6 +28,7 @@ preserves the pre-migration controls and source identities.
 | [Integration](INTEGRATION.md) | How do web, desktop, notebook and suite consumers connect? |
 | [Interaction diagrams](INTERACTION_DIAGRAMS.md) | What does the second primary pillar do, and how is its scientific/visual scope received? |
 | [Editor](EDITOR.md) | How do validated drafts preserve the source and its interaction records? |
+| [Proposed editor scope](EDITOR_SCOPE.md) | Which next operations have evidence from the chemical providers? |
 | [Workspace design](WORKSPACE_DESIGN.md) | How should a researcher move between a molecule and an observation? |
 | [Reading study and plan](READING_PLAN.md) | How can a researcher keep the molecule, selected role and measurement in sight together? |
 | [Workspace plan](WORKSPACE_PLAN.md) | What is the proposed 0.3.0 scope and what has been demonstrated? |

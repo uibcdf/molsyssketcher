@@ -542,6 +542,13 @@ selection and drawing intact.
 
 [Forgejo #85](https://git.uibcdf.org/MolI/molsyssketcher/issues/85) · Planned after R6
 
+The [technical preflight](evidence/lab_review_20261230.json) checked
+contact reading and the filtered export paths in both hosts. It exposed
+an immediate session opening during automatic draft validation in Qt.
+The [corrected receiver](TESTS_AND_VALIDATION.md#recovering-a-session-with-different-software)
+checked the version prompt, cancellation and four matching saved files.
+Use fresh inputs and the revision selected after R6 for the reader audit.
+
 Capture the R6 first answers before showing these tasks to the same
 readers. Then pin the current workspace revision and use new files.
 Start with the empty workspace and give a research goal without naming

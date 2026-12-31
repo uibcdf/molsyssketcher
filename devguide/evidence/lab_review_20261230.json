@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-30",
+  "scope": "Technical preparation for the laboratory reviews. Human responses and acceptance are pending.",
+  "sourceBase": "15262e9391be1250f4ba192fb42db6ca8d3486dc",
+  "kit": "benchmark/lab-review-20261230.zip",
+  "kitSha256": "f22fb778ad48ae5aed46c8b3bc8d9a4351ce3cfe1746f2a933bbdb34d5d62616",
+  "sites": {
+    "r6-first": {
+      "revision": "ba58b538e2a6d994616ee7ed148ac3e4b6ba206e",
+      "manifestSha256": "985e8b06c4795be3cb2ad691b7b8f20e4f7db2ee232cc7d03c23b237fd0511d5",
+      "checks": {
+        "chromium": 6,
+        "qt": 8
+      }
+    },
+    "r6-second": {
+      "revision": "295ff3b1f7a966e52201a3eabed1cad0b567f7b4",
+      "manifestSha256": "131884ec7f8ab0e9f6bc749e854958ea9d62687ca9ebb43dbad6f828deeb97f2",
+      "checks": {
+        "chromium": 6,
+        "qt": 8
+      }
+    },
+    "w14": {
+      "revision": "d1075f998e3ffa2b4daec2f7cd69a82553a7bdbb",
+      "manifestSha256": "d06c9ab77d2c037b629eb7eeb1349f87acd785b0925efb81d9f417c156529cd5",
+      "checks": {
+        "chromium": 53,
+        "qt": 59
+      }
+    },
+    "s16": {
+      "revision": "15262e9391be1250f4ba192fb42db6ca8d3486dc",
+      "manifestSha256": "e20d6195195e7480d8aff07f2a37b749de0ef2d9eecd7f0697b485958ff27dad",
+      "checks": {
+        "chromium": 11,
+        "qt": 13
+      }
+    }
+  },
+  "reviewInputs": {
+    "r6-inputs/a.json": "377c4b20ef9597c55ee12a3d7e7603bf9828c7cbdc51764cc4b5486cbfa6aed1",
+    "r6-inputs/b.json": "c42f2ec8363e6a69e53116eb720a172ca1f004851faede0b54c75b68609cef84",
+    "system-review.zip": "3f7ccb7a162f401099a90e3baa6b65ba3fa1a7ffef4914822f6f7f675e4f2320"
+  },
+  "environment": {
+    "host": "Ixtlilton, Linux, MolI_dev@3.14",
+    "python": "3.14.10",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "chromium": "159.0.8154.58",
+    "qt": "6.11.2 offscreen",
+    "sabuesoDriverTree": "3bfcb55ee577355f642acb4780088b9bb74d549f",
+    "viewer": "0334ce2d6177bc026c064301695519f1e1ed6096",
+    "s16Reader": "0.25.0+71.g39b27d1fe",
+    "s16Source": "39b27d1fe4f9b6c5952efe9dc8dacb9c5bc1a1ca",
+    "s16PyUnitWizard": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "nativeExtensionSha256": "b28804316ade486876b974a310fe9b0466c3cddc826225888bd255934a24cfbe"
+  },
+  "limits": [
+    "The S16 reader uses a versioningit stamp from its own checkout and a compatible native extension from the shared development environment. The host journey reopens reordered copies of the sessions. The review kit contains the untouched originals.",
+    "The W14 automated controls use the pinned gallery. The two R6 sites reproduce their earlier manifests exactly. The audit will use the current revision at the time of review."
+  ],
+  "issues": {
+    "R6": "https://git.uibcdf.org/MolI/molsyssketcher/issues/80",
+    "W14": "https://git.uibcdf.org/MolI/molsyssketcher/issues/66",
+    "S16": "https://git.uibcdf.org/MolI/molsyssketcher/issues/67",
+    "audit": "https://git.uibcdf.org/MolI/molsyssketcher/issues/85"
+  },
+  "auditPreflight": {
+    "revision": "15262e9391be1250f4ba192fb42db6ca8d3486dc",
+    "checks": {
+      "br-contact": 42,
+      "qt-contact": 44,
+      "br-interface": 92,
+      "qt-interface": 91
+    },
+    "interface": "Six native page and SVG pairs in nm/ps and pm/fs. CSV files matched across hosts.",
+    "editor": "Use the editing controls from #91 and repeat on the revision chosen for the audit.",
+    "sessionRecovery": {
+      "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/93",
+      "firstQtRuns": "Two busy responses during automatic draft validation.",
+      "correctedManifest": "3f0e21df54a45e02a254de490f36e8d30a60098ce63f7aeff9794816d32c3ddf",
+      "files": {
+        "new-ionic.json": "480fd547bd53085cac765d0fc737df072e4d7159b4f726b0f297f0cd65cb4041",
+        "new-temporal.json": "5d9be31ebcaa1a1b639697f64c3191d3ddc4f92952bc4cd067730bc57194cef8",
+        "strict.json": "480fd547bd53085cac765d0fc737df072e4d7159b4f726b0f297f0cd65cb4041",
+        "drawing.json": "480fd547bd53085cac765d0fc737df072e4d7159b4f726b0f297f0cd65cb4041"
+      },
+      "checks": {
+        "br": 16,
+        "qt": 19
+      },
+      "sourceSha256": {
+        "examples/workspace.mjs": "8dac4f43184c55d90d171c9a5a2cac1b6da9651541f2cb005d853276b5f0d4c1",
+        "examples/workspace-draft.mjs": "928636b04f8b6bc522eaf03551543331234da5a0dae4b5cdcd4e811816c75c3d",
+        "devtools/receive-session-rebuild.mjs": "e7a515838d01372b1a6fa2c9a678fa1dea7473784c934343c9288f0e34299db4"
+      }
+    }
+  }
+}

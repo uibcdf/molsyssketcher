@@ -404,6 +404,13 @@ for name in ionic temporal; do
 done
 ```
 
+For [#93](https://git.uibcdf.org/MolI/molsyssketcher/issues/93) repeat
+the #84 commands with a fresh stage and the current code. After removing
+`atom:0`, open the ionic session immediately. Qt must complete
+the automatic draft validation before offering the session choice.
+Check the original draft on cancellation and compare both hosts' saved
+files. The laboratory kit retains the earlier S16 candidate.
+
 For [#84](https://git.uibcdf.org/MolI/molsyssketcher/issues/84), reuse
 the same review pairs and stage with a **different MolSysMT reader**.
 Use a private Python environment with the [recorded revisions](evidence/session_recovery_20261229/receipt.json).

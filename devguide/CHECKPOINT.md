@@ -1,8 +1,22 @@
 # Current checkpoint
 
-Updated **2026-12-30** · Forgejo `main` · Linux `MolI_dev@3.14`
+Updated **2026-12-31** · Forgejo `main` · Linux `MolI_dev@3.14`
 
 ## Restart from here
+
+**Laboratory session.** The maintainer deferred human reviews until the
+next visit. Use the [verified review kit](RESUMING.md#laboratory-reviews)
+for the frozen R6 pair, S16 sessions and W14 gallery. The
+[preflight receipt](evidence/lab_review_20261230.json) records the
+technical checks. Collect R6 answers before the audit with the same readers.
+
+**Editing proposal.** [Forgejo #92](https://git.uibcdf.org/MolI/molsyssketcher/issues/92)
+tracks the [0.5.0 scope decision](EDITOR_SCOPE.md) on terminal replacement
+and neutral halogens. The provider evidence is ready for maintainer review.
+
+**Session opening during editing.** [Forgejo #93](https://git.uibcdf.org/MolI/molsyssketcher/issues/93)
+coordinates the Qt draft and session requests. The [audit preflight](READING_PLAN.md#repeat-the-usability-audit)
+exercises an immediate opening after removing an atom.
 
 **Next task.** R6 in the [reading plan](READING_PLAN.md) under
 [Forgejo #80](https://git.uibcdf.org/MolI/molsyssketcher/issues/80).

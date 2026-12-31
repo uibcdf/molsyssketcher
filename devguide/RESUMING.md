@@ -238,6 +238,41 @@ ssh -N -o ExitOnForwardFailure=yes \
 Open the access URL in the browser while the tunnel is active. Keep the access
 file inside the review session and stop the server when the session ends.
 
+## Laboratory reviews
+
+Use the [verified kit](evidence/lab_review_20261230.json) on Ixtlilton
+or an authorized mount. The four sites are ready to serve. The kit
+contains only their declared files, two R6 inputs and the S16 archive.
+Keep the review files private. Use the pinned Node and Python tools
+and a new directory for each session.
+
+```bash
+python -B -m devtools.lab_review "$work/lab"
+```
+
+For R6 use `r6-first` and `r6-second` with the files in `r6-inputs`.
+Assign the first reader `a.json` in the first site and `b.json` in the
+second. For the next reader reverse the order of the sites. For the
+following two readers exchange the file assignments and repeat both
+orders. Record prior exposure and keep the viewport and input method
+fixed for each pair. Give only the current file to the reader. Capture
+the first answers before help or the later audit. Follow the
+[unguided review](READING_PLAN.md#unguided-review).
+
+Start the relevant site's `server.mjs` with the
+[private access procedure](#browser-workspace-for-remote-review).
+For example, start the first R6 site from the checkout with
+`node "$work/lab/r6-first/server.mjs"`. For W14 use `w14` with
+`MOLSYSSKETCHER_PROVIDER_ROOT` pointing at a disposable source copy
+of `d1075f9`. On Nauta follow the
+[physical review](WORKSPACE_DESIGN.md#review-on-nauta).
+
+For S16 use the `s16` site with the original reader and
+`$work/lab/system-review.zip`. The site was staged from `15262e9`.
+For the [usability audit](READING_PLAN.md#repeat-the-usability-audit),
+stage the then-current revision after R6 with fresh inputs. Stop the
+servers and remove the private extraction after the session.
+
 ## Prepare the system session review
 
 The maintainer can use a local Qt app or a remote browser. Use the
@@ -260,6 +295,13 @@ can report `0+unknown`. If the versions differ, the app keeps the
 current views and shows the mismatch. Restore the original reader for
 the review. The [new session option](SYSTEMS_PROFILE.md#when-software-versions-differ)
 is a separate check. Opening the H5MSM alone starts a separate analysis.
+
+The December 30 preflight used a private checkout of MolSysMT at
+`39b27d1fe` and ran `versioningit --write` there. The isolated Python
+prefix used that package, the recorded PyUnitWizard and MolSysViewer
+sources and the compatible native extension from Ixtlilton. Check the
+imported `molsysmt.__version__` before starting the server. The
+[receipt](evidence/lab_review_20261230.json) records the extension digest.
 
 Transfer the archive to the workstation running the browser or Qt app
 and unzip it there. The file chooser reads that workstation's files.

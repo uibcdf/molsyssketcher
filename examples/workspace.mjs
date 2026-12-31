@@ -1576,6 +1576,10 @@ async function open(input) {
     if (file?.kind === "sketcher-system-session") {
       if (!catalogue) throw Error("session-host");
       const saved = prepareSystemSessionSnapshot(file);
+      if (window.molsyssketcherProvider) {
+        await mountedDraft?.settlePreparation?.();
+        if (request !== intent) return;
+      }
       sessionOpening = new AbortController();
       status.textContent = "Opening system session…";
       const candidate = await catalogue.openSession(

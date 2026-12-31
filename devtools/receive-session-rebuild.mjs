@@ -95,6 +95,20 @@ export async function rebuildSession(ctx) {
   both.molecular.document.provider.version = "0.0.0+control";
   writeFileSync(join(output, "both.json"), JSON.stringify(both));
   const changes = await offer("ionic", "both");
+  if (await page.evaluate(() => !!window.molsyssketcherDraftChannel))
+    check(
+      "qt_session_waits_for_current_draft_validation",
+      await page.evaluate(
+        () =>
+          document
+            .querySelector("#draft-status")
+            .textContent.startsWith("Draft validated by RDKit") &&
+          !document.querySelector("#draft-export-owner").disabled &&
+          document.querySelector("#draft-counts").textContent ===
+            "2 explicit atoms · 1 bond" &&
+          document.querySelector("#session-picker").open,
+      ),
+    );
   const originalSize = page.viewportSize?.();
   const narrow = { width: 360, height: 640 };
   if (originalSize) await page.setViewportSize(narrow);

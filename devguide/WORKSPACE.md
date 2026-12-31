@@ -97,8 +97,9 @@ The D49 qualification records their identities and historical inputs.
 | Nauta linked Qt repeat and process trace | `benchmark/linked-qt-lifetime-20261205/` | 329,267 | Complete and prepared Sabueso 0.17.0 runs and a separate 70-phase process-memory trace. [Repeat and replay](TESTS_AND_VALIDATION.md#connected-qt-repeat-and-separated-process-memory) |
 | Two workspaces for the reading comparison | `benchmark/reading-review-20261228/` | 109,359 | `a.json` and `b.json` from `devtools.reading_review` with RDKit and the checked historical 1BRS pages. [R6 preparation and checks](reporting_protocol.md#independent-views-and-scientific-output) |
 | Two saved sessions for maintainer review | `benchmark/system-session-20261226/` | 50,276 | The [S14 writers](evidence/system_session_20261226.json) produced identical `ionic.json` and `temporal.json` in both clients. [Prepare a review copy](RESUMING.md#prepare-the-system-session-review) using the existing MolSysMT archive. |
+| Laboratory review kit | `benchmark/lab-review-20261230.zip` | 6,551,615 | Four staged sites, the two original R6 files and the S16 archive. [Verify and extract](RESUMING.md#laboratory-reviews) into private scratch. |
 
-The catalog has 176 paths with 164 distinct payloads. Byte-identical archives
+The catalog has 177 paths with 165 distinct payloads. Byte-identical archives
 and capture receipts share storage. The offline Conda inputs document the
 preflight under its historical scope. D53 governs current package activity.
 The two BindingMT 1IEP files and its four-ion source are tracked by BindingMT

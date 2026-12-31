@@ -1,0 +1,364 @@
+{
+  "rdkit": "2026.09.2",
+  "molsysmt": "0.25.0+240.g02cc0e455",
+  "cases": {
+    "control": {
+      "smiles": "CCO",
+      "sourceDraft": "accepted",
+      "smilesRoundTrip": true,
+      "molRoundTrip": true,
+      "molAxis": true,
+      "directSmiles": "CCO",
+      "directAxis": true,
+      "inputMaps": [
+        0,
+        0,
+        0
+      ],
+      "directMaps": [
+        0,
+        0,
+        0
+      ],
+      "structures": 0,
+      "returnedSmiles": "CCO",
+      "reopenedMaps": [
+        0,
+        0,
+        0
+      ],
+      "roundTrip": true,
+      "returnedAxis": true
+    },
+    "fluorine": {
+      "smiles": "CCF",
+      "sourceDraft": "UnsupportedFeatureError",
+      "smilesRoundTrip": true,
+      "molRoundTrip": true,
+      "molAxis": true,
+      "directSmiles": "CCF",
+      "directAxis": true,
+      "inputMaps": [
+        0,
+        0,
+        0
+      ],
+      "directMaps": [
+        0,
+        0,
+        0
+      ],
+      "structures": 0,
+      "returnedSmiles": "CCF",
+      "reopenedMaps": [
+        0,
+        0,
+        0
+      ],
+      "roundTrip": true,
+      "returnedAxis": true
+    },
+    "chlorine": {
+      "smiles": "CCCl",
+      "sourceDraft": "UnsupportedFeatureError",
+      "smilesRoundTrip": true,
+      "molRoundTrip": true,
+      "molAxis": true,
+      "directSmiles": "CCCl",
+      "directAxis": true,
+      "inputMaps": [
+        0,
+        0,
+        0
+      ],
+      "directMaps": [
+        0,
+        0,
+        0
+      ],
+      "structures": 0,
+      "returnedSmiles": "CCCl",
+      "reopenedMaps": [
+        0,
+        0,
+        0
+      ],
+      "roundTrip": true,
+      "returnedAxis": true
+    },
+    "bromine": {
+      "smiles": "CCBr",
+      "sourceDraft": "UnsupportedFeatureError",
+      "smilesRoundTrip": true,
+      "molRoundTrip": true,
+      "molAxis": true,
+      "directSmiles": "CCBr",
+      "directAxis": true,
+      "inputMaps": [
+        0,
+        0,
+        0
+      ],
+      "directMaps": [
+        0,
+        0,
+        0
+      ],
+      "structures": 0,
+      "returnedSmiles": "CCBr",
+      "reopenedMaps": [
+        0,
+        0,
+        0
+      ],
+      "roundTrip": true,
+      "returnedAxis": true
+    },
+    "iodine": {
+      "smiles": "CCI",
+      "sourceDraft": "UnsupportedFeatureError",
+      "smilesRoundTrip": true,
+      "molRoundTrip": true,
+      "molAxis": true,
+      "directSmiles": "CCI",
+      "directAxis": true,
+      "inputMaps": [
+        0,
+        0,
+        0
+      ],
+      "directMaps": [
+        0,
+        0,
+        0
+      ],
+      "structures": 0,
+      "returnedSmiles": "CCI",
+      "reopenedMaps": [
+        0,
+        0,
+        0
+      ],
+      "roundTrip": true,
+      "returnedAxis": true
+    },
+    "isotope": {
+      "smiles": "[13CH3]CO",
+      "sourceDraft": "UnsupportedFeatureError",
+      "smilesRoundTrip": true,
+      "molRoundTrip": true,
+      "molAxis": true,
+      "directSmiles": "[13CH3]CO",
+      "directAxis": true,
+      "inputMaps": [
+        0,
+        0,
+        0
+      ],
+      "directMaps": [
+        0,
+        0,
+        0
+      ],
+      "structures": 0,
+      "returnedSmiles": "[13CH3]CO",
+      "reopenedMaps": [
+        0,
+        0,
+        0
+      ],
+      "roundTrip": true,
+      "returnedAxis": true
+    },
+    "charge": {
+      "smiles": "C[NH3+]",
+      "sourceDraft": "UnsupportedFeatureError",
+      "smilesRoundTrip": true,
+      "molRoundTrip": true,
+      "molAxis": true,
+      "directSmiles": "C[NH3+]",
+      "directAxis": true,
+      "inputMaps": [
+        0,
+        0
+      ],
+      "directMaps": [
+        0,
+        0
+      ],
+      "structures": 0,
+      "returnedSmiles": "C[NH3+]",
+      "reopenedMaps": [
+        0,
+        0
+      ],
+      "roundTrip": true,
+      "returnedAxis": true
+    },
+    "aromatic": {
+      "smiles": "c1ccccc1",
+      "sourceDraft": "UnsupportedFeatureError",
+      "smilesRoundTrip": true,
+      "molRoundTrip": true,
+      "molAxis": true,
+      "directSmiles": "c1ccccc1",
+      "directAxis": false,
+      "inputMaps": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "directMaps": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "structures": 0,
+      "returnedSmiles": "c1ccccc1",
+      "reopenedMaps": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "roundTrip": true,
+      "returnedAxis": false
+    },
+    "stereo": {
+      "smiles": "C[C@H](O)Cl",
+      "sourceDraft": "UnsupportedDraftStereoError",
+      "smilesRoundTrip": true,
+      "molRoundTrip": true,
+      "molAxis": true,
+      "directSmiles": "C[C@H](O)Cl",
+      "directAxis": true,
+      "inputMaps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "directMaps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "structures": 0,
+      "returnedSmiles": "C[C@H](O)Cl",
+      "reopenedMaps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "roundTrip": true,
+      "returnedAxis": true
+    },
+    "unknown": {
+      "smiles": "CC=CC",
+      "sourceDraft": "UnsupportedDraftStereoError",
+      "smilesRoundTrip": true,
+      "molRoundTrip": true,
+      "molAxis": true,
+      "directSmiles": "CC=CC",
+      "directAxis": true,
+      "inputMaps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "directMaps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "structures": 0,
+      "returnedSmiles": "CC=CC",
+      "reopenedMaps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "roundTrip": true,
+      "returnedAxis": true
+    },
+    "mapped": {
+      "smiles": "[CH3:1]CO",
+      "sourceDraft": "UnsupportedFeatureError",
+      "smilesRoundTrip": true,
+      "molRoundTrip": true,
+      "molAxis": true,
+      "directSmiles": "CCO",
+      "directAxis": false,
+      "inputMaps": [
+        1,
+        0,
+        0
+      ],
+      "directMaps": [
+        0,
+        0,
+        0
+      ],
+      "structures": 0,
+      "returnedSmiles": "CCO",
+      "reopenedMaps": [
+        0,
+        0,
+        0
+      ],
+      "roundTrip": false,
+      "returnedAxis": false,
+      "sourceMapsAfterMol": [
+        1,
+        0,
+        0
+      ],
+      "directFromSmilesMaps": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "replaceWithSameId": "UnsupportedFeatureError",
+  "replaceWithFreshIds": {
+    "isomericSmiles": "CCN",
+    "atomIndices": {
+      "atom:0": 0,
+      "atom:1": 1,
+      "draft-atom:1": 2
+    },
+    "bondIndices": {
+      "bond:0": 0,
+      "draft-bond:1": 1
+    },
+    "nStructures": 0
+  },
+  "sourceFormats": {
+    "mol": "UnsupportedFeatureError",
+    "sdf": "UnsupportedFeatureError"
+  },
+  "date": "2026-12-31",
+  "sourceBase": "15262e9391be1250f4ba192fb42db6ca8d3486dc",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/92",
+  "mapFollowup": "https://git.uibcdf.org/MolI/molsysmt/issues/828",
+  "molsysmtCheckout": "2c39e89a5ab63f556704617a3dc2de297ff032c2",
+  "pyunitwizardCheckout": "0185077ff7654830a2f58be71b4d999e76f034a1",
+  "python": "3.14.10",
+  "host": "Ixtlilton, MolI_dev@3.14",
+  "probeSha256": "7b6425b80ed5a0ca0fa36cac5da8f2d0a87399c9f3827a63a3dc522133ea33a6",
+  "scope": "Native controls and existing draft admission. The proposed workflow remains subject to maintainer review."
+}

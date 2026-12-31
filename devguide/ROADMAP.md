@@ -68,7 +68,7 @@ These are possible priorities for discussion. The versions are provisional.
 
 | Horizon | Question to answer before expanding scope |
 | --- | --- |
-| 0.5.0 | Which additional editing operations and chemical classes can RDKit and MolSysMT validate, export and reopen without silent loss? |
+| 0.5.0 | [Proposed scope](EDITOR_SCOPE.md) for terminal atom replacement and neutral halogens, with provider round trips and explicit limits. |
 | 0.6.0 | Which measured bottlenecks and installation problems affect the accepted journeys, and which profiles can be supported reproducibly? |
 
 Additional scientific profiles such as ADMET or allostery need an owner,
