@@ -276,6 +276,7 @@ export function mountComparison(
   visit,
   renderMeasurements,
   cancelVisit,
+  exportComparison,
 ) {
   const panel = field("comparison"),
     pin = field("compare"),
@@ -291,7 +292,54 @@ export function mountComparison(
     atom = field("pair-atom");
   const reset = field("pair-reset"),
     reverse = field("reverse");
-  let reference, other, active, report, selected, back;
+  const share = field("pair-share"),
+    scope = field("pair-scope");
+  const evidence = field("pair-evidence"),
+    measurements = field("pair-measurements"),
+    figure = field("pair-figure");
+  let reference, other, active, report, selected, back, listed;
+
+  for (const [button, table] of [
+    [evidence, "evidence"],
+    [measurements, "measurements"],
+    [figure, "figure"],
+  ]) {
+    button.onclick = () => {
+      if (listed && !button.disabled && !body.hidden && button.isConnected)
+        exportComparison(listed, table);
+    };
+  }
+
+  function updateExports(visible) {
+    listed = visible;
+    evidence.disabled = measurements.disabled = figure.disabled = true;
+    scope.textContent = "";
+    if (!visible || (!visible.groups.length && visible.totalGroups)) {
+      if (report)
+        scope.textContent = "Choose matching groups before exporting.";
+      return;
+    }
+    let observed = 0,
+      absent = 0,
+      values = 0;
+    for (const group of visible.groups) {
+      for (const rows of group.observations) {
+        if (!rows.length) absent++;
+        observed += rows.length;
+        for (const row of rows) values += row.measurements.length;
+      }
+    }
+    const count = (n, what) => n + " " + what + (n === 1 ? "" : "s");
+    scope.textContent =
+      count(observed, "occurrence") +
+      " · " +
+      count(absent, "evaluated absence") +
+      " · " +
+      count(values, "measurement");
+    evidence.disabled = !observed;
+    measurements.disabled = !values;
+    figure.disabled = false;
+  }
 
   function button(target, text, occurrence, participant) {
     const item = element("button", text);
@@ -317,10 +365,6 @@ export function mountComparison(
   function renderGroup(group) {
     const li = element("li");
     li.dataset.pairGroup = String(group.number);
-    const roles = group.roles.map(
-      ({ role, sourceAtomIndices }) =>
-        role.replaceAll("_", " ") + " [" + sourceAtomIndices.join(", ") + "]",
-    );
     const label =
       group.presence === "both"
         ? "Present in both"
@@ -331,7 +375,6 @@ export function mountComparison(
         "strong",
         group.number + " · " + typeLabel(group.type) + " · " + label,
       ),
-      " · Source atoms · " + roles.join(" · "),
     );
     const columns = element("div");
     columns.className = "pair-columns";
@@ -421,6 +464,7 @@ export function mountComparison(
     list.replaceChildren();
     const visible =
       report && filterPair(report, presence.value, role.value, atom.value);
+    updateExports(visible);
     atom.setAttribute("aria-invalid", String(visible === null));
     if (!report) count.textContent = "";
     else if (!visible)
@@ -431,10 +475,10 @@ export function mountComparison(
         ? "Both structures were evaluated with no observations."
         : !n
           ? "No groups match these filters. Reset filters to see the pair."
-          : n +
-            " of " +
-            report.totalGroups +
-            " groups · Includes observations hidden in the drawing.";
+          : (report.totalGroups === 1
+              ? "1 group"
+              : n + " of " + report.totalGroups + " groups") +
+            " · Source atom indices in brackets · Diagram filter is separate.";
       list.append(...visible.groups.map(renderGroup));
     }
     mark();
@@ -449,13 +493,14 @@ export function mountComparison(
     active = current;
     if (previous?.diagram !== active?.diagram) selected = undefined;
     report = undefined;
-    body.hidden = true;
+    body.hidden = reverse.hidden = true;
     context.replaceChildren();
     status.textContent = "";
     render();
     panel.hidden =
       !current || current.diagram.page.native.page.n_structures < 2;
     if (panel.hidden) {
+      share.open = false;
       reference = other = undefined;
       return;
     }
@@ -484,20 +529,22 @@ export function mountComparison(
     const pair = [reference, other];
     const alternate = current === reference ? other : reference;
     const result = compareFrames(reference, other, compare);
-    status.textContent =
-      pair
-        .map(
-          (v) =>
-            "Structure " + v.index + " (source " + v.frame.sourceIndex + ")",
-        )
-        .join(" vs ") + " · ";
+    if (result.status !== "mapped")
+      status.textContent =
+        pair
+          .map(
+            (v) =>
+              "Structure " + v.index + " (source " + v.frame.sourceIndex + ")",
+          )
+          .join(" vs ") + " · ";
     status.append(button(alternate, "View structure " + alternate.index));
     if (result.status !== "mapped") {
       status.append(" · Comparison unavailable. " + result.reason);
       return;
     }
     report = describePair(pair, result);
-    body.hidden = false;
+    body.hidden = reverse.hidden = false;
+    field("pair-tools").hidden = !report.totalGroups;
     for (const [i, frame] of report.frames.entries()) {
       const title =
         (i ? "Other" : "Reference") + " · Structure " + frame.analysisIndex;
@@ -530,7 +577,10 @@ export function mountComparison(
       ...[...roles].map((name) => new Option(name.replaceAll("_", " "), name)),
     );
     if (samePair) role.value = prior;
-    else resetFilters();
+    else {
+      resetFilters();
+      share.open = false;
+    }
     render();
   }
   reset.onclick = () => {
@@ -557,11 +607,13 @@ export function mountComparison(
     if (!active || pin.disabled || pin.hidden) return;
     reference = active;
     show(active);
+    clear.focus({ preventScroll: true });
   };
   clear.onclick = () => {
     cancelVisit();
     reference = other = undefined;
     show(active);
+    if (!pin.disabled) pin.focus({ preventScroll: true });
   };
   return {
     show,

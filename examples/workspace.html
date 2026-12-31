@@ -490,6 +490,15 @@
       border-color: #0b5d51;
       background: #e1f1e9;
     }
+    #system-pair-share summary {
+      color: #0b5d51;
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    #system-pair-share p {
+      margin: 4px 0;
+    }
     #system-relations {
       margin: 0;
       padding: 0;
@@ -1910,10 +1919,10 @@
       Clear comparison
     </button>
     <span id="system-comparison-status"></span>
+    <button type="button" id="system-reverse" hidden>Swap reference</button>
     <div id="system-pair" hidden>
       <div id="system-pair-context" class="pair-columns"></div>
-      <div class="pair-tools">
-        <button type="button" id="system-reverse">Swap reference</button>
+      <div id="system-pair-tools" class="pair-tools">
         <label
           >Show
           <select id="system-pair-presence">
@@ -1939,6 +1948,24 @@
         <button type="button" id="system-pair-reset">Reset filters</button>
       </div>
       <p id="system-pair-count"></p>
+      <details id="system-pair-share">
+        <summary>Export comparison</summary>
+        <p>
+          Files include the listed groups from both original H5MSM pages,
+          independent of diagram filters or molecular edits. Saved sessions omit
+          this comparison.
+        </p>
+        <p id="system-pair-scope"></p>
+        <button id="system-pair-evidence" type="button" disabled>
+          Evidence CSV
+        </button>
+        <button id="system-pair-measurements" type="button" disabled>
+          Measurements CSV
+        </button>
+        <button id="system-pair-figure" type="button" disabled>
+          Comparison SVG
+        </button>
+      </details>
       <ul id="system-relations"></ul>
     </div>
     <p id="system-observation"></p>

@@ -142,10 +142,7 @@ export function temporalCsv(result, request, table) {
 
 // Keep a standalone figure bounded horizontally. Long labels wrap, including
 // unbroken identifiers. The complete accepted declaration travels with it.
-export function temporalFigure(result, request, doc) {
-  const { summary, uniformDenominator, weightedDenominator } = result.presence;
-  const { source, report } = summary;
-  const { frames } = result.attachment;
+function figureCanvas(doc, title, description, metadata) {
   const svg = doc.createElementNS("http://www.w3.org/2000/svg", "svg");
   const add = (tag, attrs, content) => {
     const node = doc.createElementNS(svg.namespaceURI, tag);
@@ -159,24 +156,12 @@ export function temporalFigure(result, request, doc) {
     svg.append(node);
     return node;
   };
-  add("title", {}, "Temporal presence · " + source.id);
-  add(
-    "desc",
-    {},
-    "Uniform and weighted presence per relation, followed by the sampled structures and their evaluation status.",
-  );
+  add("title", {}, title);
+  add("desc", {}, description);
   add(
     "metadata",
     {},
-    JSON.stringify({
-      schemaVersion: 1,
-      kind: "temporal-presence-figure",
-      request,
-      presence: result.presence,
-      frames,
-      evaluationScope: result.evaluationScope,
-      relationIndices: result.structures.map((row) => row.relationIndices),
-    }).replace(/[\ufffe\uffff]/gu, (c) =>
+    JSON.stringify(metadata).replace(/[\ufffe\uffff]/gu, (c) =>
       c === "\uffff" ? "\\uffff" : "\\ufffe",
     ),
   );
@@ -216,8 +201,41 @@ export function temporalFigure(result, request, doc) {
       i = end;
     }
   };
+  function move(delta) {
+    y += delta;
+  }
+  function finish() {
+    y += 32;
+    background.setAttribute("height", String(y));
+    svg.setAttribute("viewBox", "0 0 " + width + " " + y);
+    svg.setAttribute("width", String(width));
+    svg.setAttribute("height", String(y));
+    return new XMLSerializer().serializeToString(svg);
+  }
+  return { navy, teal, muted, width, rect, text, wrap, move, finish };
+}
+
+export function temporalFigure(result, request, doc) {
+  const { summary, uniformDenominator, weightedDenominator } = result.presence;
+  const { source, report } = summary;
+  const { frames } = result.attachment;
+  const { navy, teal, muted, width, rect, text, wrap, move, finish } =
+    figureCanvas(
+      doc,
+      "Temporal presence · " + source.id,
+      "Uniform and weighted presence per relation, followed by the sampled structures and their evaluation status.",
+      {
+        schemaVersion: 1,
+        kind: "temporal-presence-figure",
+        request,
+        presence: result.presence,
+        frames,
+        evaluationScope: result.evaluationScope,
+        relationIndices: result.structures.map((row) => row.relationIndices),
+      },
+    );
   rect(0, 0, width, 76, navy);
-  y = 48;
+  move(48);
   text(40, "Temporal presence", "white", 28, true);
   text(
     735,
@@ -229,7 +247,7 @@ export function temporalFigure(result, request, doc) {
     18,
     true,
   );
-  y = 88;
+  move(40);
   wrap(source.owner + " · " + source.id, 224, "Analysis");
   wrap(report.source_id ?? "unspecified", 224, "Source");
   wrap(report.method, 224, "Method");
@@ -239,7 +257,7 @@ export function temporalFigure(result, request, doc) {
     224,
     "Weights in local order",
   );
-  y += 39;
+  move(39);
   text(40, "Relations", navy, 21, true);
   wrap("Each relation counts at most once per evaluated structure.");
   wrap("Repeated indices count once. Unevaluated rows are excluded.");
@@ -273,7 +291,7 @@ export function temporalFigure(result, request, doc) {
     }
   }
   for (const relation of report.relations) {
-    y += 30;
+    move(30);
     rect(40, -10, 1000, 1, "#d2e0e7");
     wrap(
       "Relation " + relation.relation_index + " · " + relation.interaction_type,
@@ -285,14 +303,14 @@ export function temporalFigure(result, request, doc) {
         relation.presence_structure_indices.join(", "),
       56,
     );
-    y += 30;
+    move(30);
     bar(56, "Uniform", relation.uniform, "#235a99");
     bar(560, "Weighted", relation.weighted, teal);
   }
-  y += 52;
+  move(52);
   text(40, "Sample coverage", navy, 21, true);
   const columns = [48, 148, 260, 370, 470, 728];
-  y += 34;
+  move(34);
   rect(40, -22, 1000, 32, navy);
   ["Local", "Source", "Stored", "State", "Weight", "Evaluation"].forEach(
     (name, i) => text(columns[i], name, "white", 15, true),
@@ -309,7 +327,7 @@ export function temporalFigure(result, request, doc) {
           (row.occurrence_indices.length === 1
             ? " occurrence"
             : " occurrences");
-    y += 34;
+    move(34);
     rect(40, -22, 1000, 32, i % 2 ? "#f4f8fa" : "#e8f2f1");
     [
       row.structure_index,
@@ -331,20 +349,191 @@ export function temporalFigure(result, request, doc) {
     if (row.occurrence_indices.length)
       wrap("Occurrence indices · " + row.occurrence_indices.join(", "), 56);
   });
-  y += 42;
+  move(42);
   text(
     40,
     "State = chemical state index. Weights follow the local structure axis.",
     muted,
     15,
   );
-  y += 30;
+  move(30);
   text(40, "H5MSM SHA-256", teal, 14, true);
   text(224, source.generation, muted, 14);
-  y += 32;
-  background.setAttribute("height", String(y));
-  svg.setAttribute("viewBox", "0 0 " + width + " " + y);
-  svg.setAttribute("width", String(width));
-  svg.setAttribute("height", String(y));
-  return new XMLSerializer().serializeToString(svg);
+  return finish();
+}
+
+// A blank observation on an evaluated side is evidence of absence for
+// this group. It contributes no synthetic measurement to the second table.
+export function comparisonCsv(report, table) {
+  if (!["evidence", "measurements"].includes(table))
+    throw Error("Unknown comparison table");
+  const { analysis, frames, filter, groups } = report;
+  const scope = {
+    owner: analysis.owner,
+    analysis: analysis.id,
+    generation: analysis.generation,
+    source_id: report.sourceId,
+    method: report.method,
+    molecular_context: report.molecularContext,
+    reference_structure_index: frames[0].analysisIndex,
+    other_structure_index: frames[1].analysisIndex,
+    frames: JSON.stringify(frames),
+    filter: JSON.stringify(filter),
+    total_groups: report.totalGroups,
+    listed_groups: groups.length,
+  };
+  const { add, finish } = csvTable();
+  for (const group of groups) {
+    for (const [i, rows] of group.observations.entries()) {
+      const frame = frames[i];
+      const identity = {
+        ...scope,
+        group_number: group.number,
+        interaction_type: group.type,
+        roles: JSON.stringify(group.roles),
+        side: i === 0 ? "reference" : "other",
+        structure_index: frame.analysisIndex,
+        source_structure_index: frame.sourceIndex,
+        stored_structure_index: frame.structureIndex,
+        chemical_state_index: frame.chemicalStateIndex,
+        evaluated_total: frame.total,
+        status: rows.length ? "present" : "absent",
+      };
+      for (const row of rows.length ? rows : [null]) {
+        const fields = {
+          ...identity,
+          occurrence_index: row?.occurrenceIndex,
+          relation_index: row?.relationIndex,
+          evidence: row?.evidence,
+          participants: row ? JSON.stringify(row.participants) : null,
+        };
+        if (table === "evidence") add(fields);
+        else if (row)
+          for (const { field, value, unit } of row.measurements)
+            add({ ...fields, field, value, unit });
+      }
+    }
+  }
+  return finish();
+}
+
+// A filtered comparison is a report of the listed groups. It carries
+// the source identity, scope and original values without embedding hidden
+// observations from the two pages.
+export function comparisonFigure(report, doc, typeLabel) {
+  const { analysis, frames, groups, filter } = report;
+  const { navy, teal, muted, width, rect, text, wrap, move, finish } =
+    figureCanvas(
+      doc,
+      "Structure comparison · " + analysis.id,
+      "Two complete evaluated pages. Repeated observations are listed separately.",
+      { schemaVersion: 1, kind: "structure-comparison-figure", report },
+    );
+  rect(0, 0, width, 76, navy);
+  move(48);
+  text(40, "Structure comparison", "white", 28, true);
+  text(
+    776,
+    "Groups shown · " + groups.length + " / " + report.totalGroups,
+    "white",
+    18,
+    true,
+  );
+  move(40);
+  wrap(analysis.owner + " · " + analysis.id, 224, "Analysis");
+  wrap(report.sourceId ?? "unspecified", 224, "Source");
+  wrap(report.method, 224, "Method");
+  wrap(
+    "Original H5MSM" +
+      (report.molecularContext === "historical"
+        ? " · historical interactions before editing"
+        : ""),
+    224,
+    "Context",
+  );
+  const presence = {
+    all: "All groups",
+    both: "Present in both",
+    "left-only": "Reference only",
+    "right-only": "Other only",
+  };
+  wrap(
+    [
+      presence[filter.presence],
+      filter.role?.replaceAll("_", " ") ?? "any role",
+      filter.sourceAtomIndex === null
+        ? "any source atom"
+        : "source atom " + filter.sourceAtomIndex,
+    ].join(" · "),
+    224,
+    "Group filters",
+  );
+  wrap("Diagram visibility does not restrict these groups.");
+  for (const [i, f] of frames.entries()) {
+    move(32);
+    rect(40, -20, 1000, 29, i ? "#e8eff7" : "#e1f1e9");
+    text(52, i ? "Other" : "Reference", teal, 15, true);
+    const label =
+      "Structure " +
+      f.analysisIndex +
+      " · Source " +
+      f.sourceIndex +
+      " · Stored " +
+      f.structureIndex +
+      " · Chemical state " +
+      f.chemicalStateIndex +
+      " · Evaluated · " +
+      f.total +
+      (f.total === 1 ? " observation" : " observations");
+    const line = text(224, label, navy, 15);
+    if (label.length > 92) {
+      line.setAttribute("textLength", "800");
+      line.setAttribute("lengthAdjust", "spacingAndGlyphs");
+    }
+  }
+  move(22);
+  if (!report.totalGroups)
+    wrap("Both structures were evaluated with no observations.");
+  for (const group of groups) {
+    move(20);
+    rect(40, -10, 1000, 1, "#c4d8dd");
+    wrap(
+      typeLabel(group.type) + " · " + presence[group.presence],
+      224,
+      "Group " + group.number,
+    );
+    for (const part of group.roles)
+      wrap(
+        part.role.replaceAll("_", " ") +
+          " [" +
+          part.sourceAtomIndices.join(", ") +
+          "]",
+        224,
+        "Source atoms",
+      );
+    for (const [i, rows] of group.observations.entries()) {
+      const label = "Structure " + frames[i].analysisIndex;
+      if (!rows.length) wrap("Absent", 224, label);
+      for (const row of rows) {
+        wrap(
+          "Occurrence " +
+            row.occurrenceIndex +
+            " · Relation " +
+            row.relationIndex,
+          224,
+          label,
+        );
+        if (!row.measurements.length) wrap("No measurements supplied", 224);
+        for (const m of row.measurements)
+          wrap(
+            m.field.replaceAll("_", " ") + " · " + m.value + " " + m.unit,
+            224,
+          );
+      }
+    }
+  }
+  move(38);
+  text(40, "H5MSM SHA-256", teal, 14, true);
+  text(224, analysis.generation, muted, 14);
+  return finish();
 }

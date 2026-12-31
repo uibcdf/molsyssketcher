@@ -76,6 +76,16 @@ export async function receiveLinks({
         ),
         member: pick?.member,
         status: text("#system-comparison-status"),
+        frames: Array.from(
+          document.querySelectorAll("#system-pair-context>div"),
+          (b) => b.innerText,
+        ),
+        roles: Array.from(
+          document.querySelectorAll(
+            "#system-relations [data-pair-participant]",
+          ),
+          (b) => b.textContent,
+        ),
         groups: Array.from(
           document.querySelectorAll("#system-relations li"),
           (li) => li.textContent,
@@ -159,9 +169,15 @@ export async function receiveLinks({
     "one_presence_two_original_occurrences",
     s.groups.length === 1 &&
       s.groups[0].includes("Present only in structure 0") &&
-      s.groups[0].includes("donor [7] · hydrogen [8] · acceptor [12]") &&
+      isDeepStrictEqual(
+        s.roles,
+        Array(2).fill(["donor [7]", "hydrogen [8]", "acceptor [12]"]).flat(),
+      ) &&
       s.groups[0].includes("Structure 1 · Absent") &&
-      s.status.includes("0 (source 4) vs Structure 1 (source 9)") &&
+      s.frames[0].includes("Reference · Structure 0") &&
+      s.frames[0].includes("Source 4 ·") &&
+      s.frames[1].includes("Other · Structure 1") &&
+      s.frames[1].includes("Source 9 ·") &&
       s.observations.join() === "0,1",
   );
   check(

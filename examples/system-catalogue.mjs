@@ -466,6 +466,7 @@ export function mountCatalogue({
   inspectSummary,
   renderSummary,
   exportSummary,
+  exportComparison,
   typeLabel,
   refresh,
   inspect,
@@ -504,6 +505,7 @@ export function mountCatalogue({
     () => {
       if (visitRequest && active === visitRequest) cancel("");
     },
+    exportComparison,
   );
   const presence = mountPresence(
     field,

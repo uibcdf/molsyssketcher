@@ -36,6 +36,8 @@ import {
   selectionCaption,
 } from "./workspace-contact.mjs";
 import {
+  comparisonCsv,
+  comparisonFigure,
   interactionCsv,
   temporalCsv,
   temporalFigure,
@@ -202,6 +204,27 @@ const catalogue = document.querySelector('meta[name="system-inventory"]')
       renderMeasurements,
       inspectSummary: inspectInteractionTemporalSummary,
       renderSummary: renderInteractionTemporalSummary,
+      exportComparison(visible, table) {
+        const report = {
+          ...visible,
+          molecularContext: draftInteractionContext ?? "original",
+        };
+        if (table === "figure")
+          download(
+            comparisonFigure(report, document, interactionTypeLabel),
+            "comparison.svg",
+            "image/svg+xml",
+          );
+        else {
+          const text = comparisonCsv(report, table);
+          if (text)
+            download(
+              text,
+              "comparison-" + table + ".csv",
+              "text/csv;charset=utf-8",
+            );
+        }
+      },
       exportSummary: (accepted, request, table) =>
         table === "figure"
           ? download(

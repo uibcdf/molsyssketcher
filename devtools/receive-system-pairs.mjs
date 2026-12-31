@@ -77,6 +77,81 @@ export async function receivePairs(ctx) {
     await wait();
   };
 
+  const share = async (name, scope, empty = false) => {
+    if (
+      !(await page.evaluate(
+        () => document.querySelector("#system-pair-share").open,
+      ))
+    )
+      await click("#system-pair-share summary");
+    const expected = await page.evaluate(() => ({
+      counts: document.querySelector("#system-pair-scope").textContent,
+      tables: ["evidence", "measurements"].every(
+        (k) => document.querySelector("#system-pair-" + k).disabled,
+      ),
+    }));
+    check(
+      name + "_export_scope",
+      expected.counts === scope && expected.tables === empty,
+    );
+    const outputs = empty ? ["figure"] : ["evidence", "measurements", "figure"];
+    for (const table of outputs) {
+      const suffix = table === "figure" ? ".svg" : "-" + table + ".csv";
+      check(
+        name + "_download_" + table,
+        (await ctx.save("#system-pair-" + table, name + suffix)) ===
+          "comparison" + suffix,
+      );
+    }
+    await click("#system-pair-share summary");
+    // Check measured text boxes with each host's actual fonts. The Python
+    // reader checks the strings and records separately against H5MSM.
+    const svg = readFileSync(join(ctx.output, name + ".svg"), "utf8");
+    check(
+      name + "_figure_bounds",
+      await page.evaluate((text) => {
+        const xml = new DOMParser().parseFromString(text, "image/svg+xml");
+        const node = document.importNode(xml.documentElement, true);
+        node.style.cssText = "position:absolute;left:-2000px;visibility:hidden";
+        document.body.append(node);
+        try {
+          const box = node.viewBox.baseVal;
+          const lines = Array.from(node.querySelectorAll("text"), (t) =>
+            t.getBBox(),
+          );
+          return (
+            lines.length > 0 &&
+            lines.every(
+              (r, i) =>
+                r.width > 0 &&
+                r.height > 0 &&
+                r.x >= 0 &&
+                r.y >= 0 &&
+                r.x + r.width <= box.width &&
+                r.y + r.height <= box.height &&
+                lines
+                  .slice(0, i)
+                  .every(
+                    (b) =>
+                      b.x + b.width <= r.x ||
+                      r.x + r.width <= b.x ||
+                      b.y + b.height <= r.y ||
+                      r.y + r.height <= b.y,
+                  ),
+            )
+          );
+        } finally {
+          node.remove();
+        }
+      }, svg),
+    );
+  };
+  const retired = () =>
+    page.evaluate(() =>
+      ["evidence", "measurements", "figure"].every(
+        (k) => document.querySelector("#system-pair-" + k).disabled,
+      ),
+    );
   await open("synthetic-relations");
   let s = await read();
   check(
@@ -134,6 +209,10 @@ export async function receivePairs(ctx) {
     }, large);
     check("columns_and_controls_fit_" + width + (large ? "_large" : ""), fits);
   }
+  await share(
+    "directed",
+    "3 occurrences · 1 evaluated absence · 3 measurements",
+  );
   await select("role", "donor");
   await select("atom", "7");
   s = await read();
@@ -147,15 +226,21 @@ export async function receivePairs(ctx) {
     "no_match_is_not_absence",
     !s.ids && s.count.includes("No groups match") && s.visible === "2",
   );
+  check("empty_filter_disables_exports", await retired());
   await select("atom", "1e1");
   s = await read();
   check(
     "malformed_index_never_means_all",
     !s.ids && s.count.includes("whole source atom"),
   );
+  check("invalid_filter_disables_exports", await retired());
   await select("atom", "12");
   s = await read();
   check("reversed_roles_remain_distinct", s.ids === "1,2");
+  await share(
+    "sparse",
+    "2 occurrences · 0 evaluated absences · 2 measurements",
+  );
   await enter(member(1, 0));
   s = await read();
   check(
@@ -197,6 +282,7 @@ export async function receivePairs(ctx) {
       !s.back &&
       (await page.evaluate(() => window.keptPairView())),
   );
+  await share("reversed", "1 occurrence · 1 evaluated absence · 1 measurement");
   await click("#system-pair-reset");
   check("restored_group_recovers_current_pick", (await read()).back);
   await page.evaluate(intercept, "delay");
@@ -220,12 +306,14 @@ export async function receivePairs(ctx) {
       );
     }),
   );
+  check("clearing_disables_exports", await retired());
   await open("temporal-presence");
   s = await read();
   check(
     "empty_side_shows_evaluated_zero",
     s.here.includes("Evaluated · 0 observations") && s.ids === "0,1",
   );
+  await share("owner", "2 occurrences · 1 evaluated absence · 2 measurements");
   await action(member(1, 1));
   const filter = "[data-observation-filter]";
   await click(filter + " summary");
@@ -239,6 +327,10 @@ export async function receivePairs(ctx) {
       s.selected.occurrenceIndex === 0 &&
       s.selected.role === "acceptor" &&
       s.selected.atoms[0].sourceIndex === 12,
+  );
+  await share(
+    "filtered",
+    "2 occurrences · 1 evaluated absence · 2 measurements",
   );
   await ctx.save("#save", "filtered-diagram.json");
   const saved = JSON.parse(
@@ -256,7 +348,12 @@ export async function receivePairs(ctx) {
     "unevaluated_retires_all_results",
     s.hidden && !s.ids && !s.back && !s.count,
   );
+  check("unevaluated_disables_exports", await retired());
   await open("synthetic-linked");
+  await share(
+    "linked",
+    "3 occurrences · 0 evaluated absences · 3 measurements",
+  );
   await action(member(1, 0));
   s = await read();
   check(
@@ -281,5 +378,20 @@ export async function receivePairs(ctx) {
           .querySelector("#system-status")
           .textContent.includes("unchanged"),
       )),
+  );
+  await share(
+    "refused",
+    "3 occurrences · 0 evaluated absences · 3 measurements",
+  );
+  await open("synthetic-empty-pair");
+  s = await read();
+  check(
+    "both_evaluated_and_empty",
+    !s.ids && s.count.includes("Both structures were evaluated"),
+  );
+  await share(
+    "empty",
+    "0 occurrences · 0 evaluated absences · 0 measurements",
+    true,
   );
 }

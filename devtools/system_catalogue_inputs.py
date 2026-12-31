@@ -19,11 +19,14 @@ REFERENCES = {
 }
 
 
-def _synthetic_pages(path, *, relations=False, invalid_last=False):
+def _synthetic_pages(path, *, relations=False, invalid_last=False, empty_pair=False):
     """Exercise paging or sparse native relation IDs on analytical controls."""
     # The second frame sees only the second directed relation. Selecting it
     # alone must preserve that catalogue index and original occurrence.
     cases = [(0, 0, 2), (0, 2, 0), (1, 2, 0)] if relations else [(0, 0, 2)] * 9
+    # Two evaluated empty frames still share the full analysis axis.
+    if empty_pair:
+        cases = [(2, 0, 2)]
     observations = [
         dict(
             structure_index=frame,
@@ -41,12 +44,16 @@ def _synthetic_pages(path, *, relations=False, invalid_last=False):
         observations,
         n_atoms=3,
         n_structures=3,
-        evaluated_structure_indices=[0, 1],
+        evaluated_structure_indices=[0, 1, 2] if empty_pair else [0, 1],
         method="three_structure_synthetic_reference",
         parameters={"pbc": False},
         measure_units={"hydrogen_acceptor_distance": "nm"},
         software={"molsysmt": msm.__version__},
-        source_id="synthetic_relations" if relations else "synthetic_pages",
+        source_id="synthetic_empty_pair"
+        if empty_pair
+        else "synthetic_relations"
+        if relations
+        else "synthetic_pages",
         atom_source_indices=[7, 8, 12],
         source_n_atoms=13,
         structure_source_indices=[4, 9, 18],
@@ -82,7 +89,7 @@ def _synthetic_pages(path, *, relations=False, invalid_last=False):
                 "structure_state",
                 "structures",
                 "chemical_states",
-                [0, 1, 0] if relations else [1, 0, 0],
+                [0, 1, 0] if relations or empty_pair else [1, 0, 0],
             ),
         ],
         format_version="1.0",
@@ -277,6 +284,7 @@ def stage(destination, *, linked=False, interface=False):
     if linked:
         _linked_frames(destination / "synthetic-linked.h5msm")
         _synthetic_pages(destination / "synthetic-relations.h5msm", relations=True)
+        _synthetic_pages(destination / "synthetic-empty-pair.h5msm", empty_pair=True)
     topology = Topology(n_atoms=3)
     for name, layer in (
         ("absent", None),

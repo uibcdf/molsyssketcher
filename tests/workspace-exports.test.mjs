@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { interactionCsv } from "../examples/workspace-exports.mjs";
+import {
+  interactionCsv,
+  comparisonCsv,
+} from "../examples/workspace-exports.mjs";
 
 function inspection() {
   const atom = { index: 0, sourceIndex: 7, parentIndex: 1, atomId: 'O,"one"' };
@@ -90,5 +93,51 @@ test("CSV repeats an atom in two roles, preserves zero indices and keeps absent 
   );
   assert.ok(
     csv.endsWith(`1,"acceptor",0,0,7,1,"O,""one""",0,11,"'@id","O","O",,\r\n`),
+  );
+});
+
+test("comparison exports distinguish an absent side from present zero or missing fields", () => {
+  const sample = inspection();
+  const observed = sample.observations[1];
+  const report = {
+    analysis: sample.analysis,
+    sourceId: "+spreadsheet",
+    method: sample.method,
+    molecularContext: "historical",
+    frames: [0, 1].map((index) => ({
+      analysisIndex: index,
+      sourceIndex: index + 10,
+      structureIndex: 1 - index,
+      chemicalStateIndex: 0,
+      total: 1 - index,
+    })),
+    totalGroups: 2,
+    filter: { presence: "left-only", role: "donor", sourceAtomIndex: 7 },
+    groups: [
+      {
+        number: 2,
+        type: "hbond",
+        roles: [{ role: "donor", sourceAtomIndices: [7] }],
+        observations: [[observed], []],
+      },
+    ],
+  };
+  const evidence = comparisonCsv(report, "evidence");
+  assert.ok(evidence.includes(`"' =untrusted"`));
+  assert.ok(evidence.includes(`"'+spreadsheet","contact","historical"`));
+  assert.ok(evidence.includes('""image"":[0,-1,0]'));
+  assert.ok(evidence.endsWith('"other",1,11,0,0,0,"absent",,,,\r\n'));
+  const values = comparisonCsv(report, "measurements");
+  assert.ok(!values.includes("absent"));
+  assert.ok(values.includes('"x",-0.19,"nm"\r\n'));
+  assert.ok(values.endsWith('"y",0,"rad"\r\n'));
+  observed.measurements = [];
+  assert.equal(comparisonCsv(report, "measurements"), "");
+  assert.equal(comparisonCsv(report, "evidence"), evidence);
+  report.groups = [];
+  assert.equal(comparisonCsv(report, "evidence"), "");
+  assert.throws(
+    () => comparisonCsv(report, "unknown"),
+    /Unknown comparison table/,
   );
 });
