@@ -41,6 +41,39 @@ function snapshot(graph = ethanol.initialGraph, sourceEdited = false) {
   };
 }
 
+test("the halogen profile is versioned separately for both draft file kinds", () => {
+  for (const element of ["F", "Cl", "Br", "I"]) {
+    const graph = applyMolecularDraftEdit(ethanol.initialGraph, {
+      kind: "replace-terminal-atom",
+      atomId: "atom:2",
+      atom: { id: "draft-atom:1", element, isotope: null, formalCharge: 0 },
+      bondId: "draft-bond:1",
+    });
+    const pair = snapshot(graph, true);
+    pair.draft.nextAtom = pair.draft.nextBond = 2;
+    pair.draft.selection = { kind: "atom", semanticId: "draft-atom:1" };
+    const single = {
+      kind: "molecular-view-draft",
+      molecular: pair.workspace.molecular,
+      draft: pair.draft,
+      schemaVersion: 1,
+    };
+    for (const [file, read] of [
+      [pair, prepareSketcherWorkspaceDraftSnapshot],
+      [single, prepareMolecularViewDraftSnapshot],
+    ]) {
+      assert.throws(() => read(file), /unsupported/u);
+      file.schemaVersion = 2;
+      assert.deepEqual(read(file), file);
+      const invalid = structuredClone(file);
+      invalid.draft.graph.bonds.at(-1).order = 2;
+      assert.throws(() => read(invalid), /single bond/u);
+      invalid.draft.graph.bonds.pop();
+      assert.throws(() => read(invalid), /single bond/u);
+    }
+  }
+});
+
 test("a single molecule draft keeps exact lineage without an interaction snapshot", () => {
   const { workspace, draft } = snapshot();
   const file = {

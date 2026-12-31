@@ -10,9 +10,12 @@ for the frozen R6 pair, S16 sessions and W14 gallery. The
 [preflight receipt](evidence/lab_review_20261230.json) records the
 technical checks. Collect R6 answers before the audit with the same readers.
 
-**Editing proposal.** [Forgejo #92](https://git.uibcdf.org/MolI/molsyssketcher/issues/92)
-tracks the [0.5.0 scope decision](EDITOR_SCOPE.md) on terminal replacement
-and neutral halogens. The provider evidence is ready for maintainer review.
+**Editing development.** [Forgejo #92](https://git.uibcdf.org/MolI/molsyssketcher/issues/92)
+covers [terminal replacement and neutral halogens](EDITOR_SCOPE.md).
+The [Linux receipt](evidence/draft_profile_20261231.json) records both
+hosts, schema compatibility and the native topology checks. The provisional
+0.5.0 and 0.6.0 horizons have development evidence. The next source tag
+under consideration is 0.3.0 after W14 and exact-source checks.
 
 **Session opening during editing.** [Forgejo #93](https://git.uibcdf.org/MolI/molsyssketcher/issues/93)
 coordinates the Qt draft and session requests. The [audit preflight](READING_PLAN.md#repeat-the-usability-audit)

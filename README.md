@@ -125,6 +125,8 @@ The reviewed editor supports neutral C, N and O drafts with implicit
 hydrogens, RDKit validation, saved drafts, undo and redo, chemical exports,
 and explicit topology handoff to MolSysMT. Sources with declared stereo stay
 available for inspection and original-file export.
+The development editor adds terminal replacement and neutral F, Cl, Br
+and I with explicit draft versioning. [Development profile](devguide/EDITOR_SCOPE.md)
 [Editor review](devguide/EDITOR.md#review-source-preservation-and-interaction-validity)
 
 Published policy-v1.6.0 registers MolSysSketcher as an incubating TypeScript-first

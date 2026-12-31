@@ -12,6 +12,7 @@ MAX_ATOMS = 256
 MAX_DRAFT_ATOMS = 32
 MAX_DRAFT_BONDS = 64
 DRAFT_ELEMENTS = ("C", "N", "O")
+DRAFT_HALOGENS = ("F", "Cl", "Br", "I")
 
 
 def _unicode_text(value):
@@ -92,7 +93,7 @@ def validate_draft_request(value, ctx):
         type(value) is not dict
         or set(value) != {"schemaVersion", "kind", "revision", "source", "graph"}
         or type(value["schemaVersion"]) is not int
-        or value["schemaVersion"] != 1
+        or value["schemaVersion"] not in (1, 2)
         or value["kind"] != "molecular-draft-request"
         or not _identifier(value["revision"])
         or len(value["revision"]) > 64
@@ -111,6 +112,7 @@ def validate_draft_request(value, ctx):
         or len(graph["bonds"]) > MAX_DRAFT_BONDS
     ):
         raise ArgumentError(reason="expected a bounded draft atom and bond graph")
+    elements = DRAFT_ELEMENTS if value["schemaVersion"] == 1 else DRAFT_ELEMENTS + DRAFT_HALOGENS
     atoms = set()
     for atom in graph["atoms"]:
         if (
@@ -118,7 +120,7 @@ def validate_draft_request(value, ctx):
             or set(atom) != {"id", "element", "isotope", "formalCharge"}
             or not _identifier(atom["id"])
             or atom["id"] in atoms
-            or atom["element"] not in DRAFT_ELEMENTS
+            or atom["element"] not in elements
             or atom["isotope"] is not None
             or type(atom["formalCharge"]) is not int
             or atom["formalCharge"] != 0

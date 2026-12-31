@@ -5,6 +5,14 @@ resumed local/Forgejo work on 2026-11-20; only GitHub access/mirroring remain pa
 The [checkpoint](CHECKPOINT.md) and migration receipt separate new environment/
 merged checks from the historical pre-pause results summarized below.
 
+The [2026-12-31 editor receipt](evidence/draft_profile_20261231.json)
+records terminal replacement, neutral halogens, the previous readers
+and eight independent H5MSM readbacks. The
+[profile selector](reporting_protocol.md#terminal-editing-and-file-compatibility)
+includes three timed runs per host and the installed Qt route.
+The [timing table](EDITOR_SCOPE.md#timings-and-installation) distinguishes
+UI waits from provider timings.
+
 The [2026-12-26 workspace receipt](evidence/workspace_integrity_20261226.json)
 records the evaluation-scope and atom-map refusals, temporal weights,
 Unicode names, draft recovery, layout comparison and strict verification.

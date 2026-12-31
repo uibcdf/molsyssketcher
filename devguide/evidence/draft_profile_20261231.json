@@ -1,0 +1,536 @@
+{
+  "date": "2026-12-31",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/92",
+  "scope": "D60 development profile. Terminal replacement, neutral halogens, draft compatibility and a private Linux installation. No human review or source tag in this run.",
+  "sourceBase": "be8fcf5bc1dc0b36c626abba80e5b3c4a62cfc56",
+  "changedSourceSha256": {
+    "devtools/check_draft_profile.py": "bba19b6b75c0ba47ba91172bbaa75275b024e712f083da104528a22aac9d10d0",
+    "devtools/molsysmt_adapter/_private/arguments.py": "e448d43985b2d3fea24499d18148bc05cc13e399a82012769259daf9f9af9c3d",
+    "devtools/molsysmt_adapter/receive_draft.py": "3bde3b1594367d5c5f7121ccfcd350da0b3734d590d9ed88162c4d29e1002529",
+    "devtools/rdkit_adapter/_private/arguments.py": "5fd51aeafaec5679e7ef3f31dc9413c966d6a531a6d716234eb579aca033e2af",
+    "devtools/rdkit_adapter/draft.py": "c3b7a4698cbbd1977d2bc31dbe6d1e18a098fecb1ea1367faa1e1e3827d7e2dc",
+    "devtools/receive-draft-profile.mjs": "071a9a0ed1f01359264baa8cbbe2ba8458259f895e0d00c893fff131ce00171a",
+    "devtools/receive-system-catalogue.mjs": "b61d7ea2b5f0db0eb3cceaad39161279009f34840431aa5768e4be98b64703d5",
+    "devtools/tests/test_draft_chemical_export.py": "f588975b1b86735b20e262639a4dd954f935b7c3878d4071ceff0d9f8f64ad3a",
+    "examples/workspace-draft.mjs": "e4b71dbde69d9986ed83cbba86654c19d16f3600e53854877c92a1a3a82745c1",
+    "examples/workspace.mjs": "d606945eb55c2a0a381198ef0141205963248bd2dd9b54810c3ba7dd4bfbd92f",
+    "src/index.ts": "80f65ccb4ddee913c102f6be7b764701d4e2301ce0bf7f462377f4c225e9e0ee",
+    "src/molecular-draft.ts": "727065ad16376f38e3c373ba0ba1db545036559e88410475c435d15352337005",
+    "src/workspace-draft.ts": "f836134e03dcf7fd68e098fe7726a122963dbe962bcb83db451be0b08b6d1207",
+    "tests/molecular-draft.test.mjs": "8032d18605fa69e0e66602554b55ec76f43137db822540561a98e5f6898376b1",
+    "tests/workspace-draft.test.mjs": "7b0ec3d8e6578d9b10b349b06574379c42cc960dde7d6fa23bc06be3b16672cf"
+  },
+  "lockSha256": "a6e52d4cf5817848a2a859e22621674af56d9d226a0ebe5c47f2eb3777268455",
+  "runtime": {
+    "host": "Ixtlilton",
+    "profile": "MolI_dev@3.14",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "python": "3.14.10",
+    "chromium": "159.0.8154.58",
+    "qtWebEngine": "6.11.2",
+    "qtDisplay": "offscreen",
+    "distributionMetadata": {
+      "molsysmt": "0.25.0+240.g02cc0e455",
+      "pyunitwizard": "0.29.8+1.g0185077",
+      "PySide6": "6.11.2",
+      "rdkit": "2026.9.2",
+      "Pint": "0.25.3",
+      "numpy": "2.5.5",
+      "h5py": "3.16.0",
+      "smonitor": "0.27.0+46.g6f402c2",
+      "argdigest": "0.17.1+35.g6401c8d",
+      "depdigest": "0.16.0+2.g00703b0"
+    },
+    "molsysmt": "2c39e89a5ab63f556704617a3dc2de297ff032c2",
+    "pyunitwizard": "0185077ff7654830a2f58be71b4d999e76f034a1",
+    "sabuesoStandaloneProbeTree": "3bfcb55ee577355f642acb4780088b9bb74d549f",
+    "rustExtensionSha256": "b28804316ade486876b974a310fe9b0466c3cddc826225888bd255934a24cfbe"
+  },
+  "sharedSha256": {
+    "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842",
+    "native/d49-20261203/barnase_barstar.h5msm": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "native/structures-20261212/4g0c-water-bridge.zip": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427"
+  },
+  "reviewArchiveSha256": "40345cea1e2cb5bfac859e0e49f55041418c91224854a8549537ffbc234f1c80",
+  "stage": {
+    "options": [
+      "--editor",
+      "--systems"
+    ],
+    "manifestSha256": "074ac28ae4bbc9b878125dcb65c40626ea22308c38d61e2f70b6777bc03c5e44",
+    "readmeSha256": "e32df2f7e99add10599fe2a6b386f223009a4a445a6fcc978075814b5aa0d37b",
+    "workerSha256": {
+      "draft-preparer.pyz": "2854604823eb8174d21f016d6ea7ddd3decc07a80d08a6b31fdb97159a04a361",
+      "system-inventory.pyz": "2ded1243c1a2d922818452249aee70c278d3072f19b5807afe996135f4de7bdb",
+      "verify-page.pyz": "3d4990c1611993af23f8b601dede82c0eecaf678ab3ed8ff06bd77e962402876"
+    }
+  },
+  "tests": {
+    "nodeDraft": 11,
+    "pytestReceptor": 20,
+    "existingDraftJourney": {
+      "chromium": 59,
+      "qt": 51
+    },
+    "draftProfile": {
+      "chromium": {
+        "checks": [
+          26,
+          26,
+          26
+        ],
+        "elapsedMs": [
+          {
+            "replaceAndRefresh": [
+              810,
+              690,
+              964,
+              682,
+              685,
+              764
+            ],
+            "reopen": [
+              75,
+              84,
+              76,
+              78,
+              55,
+              88
+            ],
+            "validate": [
+              513,
+              531,
+              539,
+              533,
+              591,
+              658
+            ],
+            "save": [
+              123,
+              119,
+              129,
+              223
+            ]
+          },
+          {
+            "replaceAndRefresh": [
+              843,
+              777,
+              1190,
+              762,
+              982,
+              963
+            ],
+            "reopen": [
+              75,
+              69,
+              96,
+              59,
+              72,
+              31
+            ],
+            "validate": [
+              561,
+              619,
+              588,
+              614,
+              610,
+              686
+            ],
+            "save": [
+              196,
+              223,
+              194,
+              177
+            ]
+          },
+          {
+            "replaceAndRefresh": [
+              866,
+              658,
+              1521,
+              701,
+              723,
+              706
+            ],
+            "reopen": [
+              76,
+              105,
+              66,
+              59,
+              84,
+              44
+            ],
+            "validate": [
+              502,
+              491,
+              572,
+              582,
+              539,
+              640
+            ],
+            "save": [
+              198,
+              132,
+              133,
+              120
+            ]
+          }
+        ],
+        "summaryMs": {
+          "replaceAndRefresh": {
+            "n": 18,
+            "median": 770.5,
+            "min": 658,
+            "max": 1521
+          },
+          "reopen": {
+            "n": 18,
+            "median": 75.0,
+            "min": 31,
+            "max": 105
+          },
+          "validate": {
+            "n": 18,
+            "median": 577.0,
+            "min": 491,
+            "max": 686
+          },
+          "save": {
+            "n": 12,
+            "median": 155.0,
+            "min": 119,
+            "max": 223
+          }
+        }
+      },
+      "qt": {
+        "checks": [
+          29,
+          29,
+          29
+        ],
+        "elapsedMs": [
+          {
+            "replaceAndRefresh": [
+              799,
+              640,
+              1085,
+              704,
+              686,
+              692
+            ],
+            "reopen": [
+              336,
+              303,
+              227,
+              284,
+              210,
+              284
+            ],
+            "validate": [
+              544,
+              694,
+              678,
+              634,
+              633,
+              536
+            ],
+            "save": [
+              188,
+              223,
+              208,
+              275
+            ]
+          },
+          {
+            "replaceAndRefresh": [
+              709,
+              691,
+              1185,
+              802,
+              680,
+              685
+            ],
+            "reopen": [
+              230,
+              200,
+              204,
+              222,
+              292,
+              192
+            ],
+            "validate": [
+              656,
+              650,
+              674,
+              687,
+              524,
+              639
+            ],
+            "save": [
+              201,
+              236,
+              246,
+              213
+            ]
+          },
+          {
+            "replaceAndRefresh": [
+              813,
+              642,
+              1157,
+              660,
+              663,
+              698
+            ],
+            "reopen": [
+              252,
+              238,
+              293,
+              244,
+              234,
+              188
+            ],
+            "validate": [
+              638,
+              597,
+              549,
+              665,
+              672,
+              541
+            ],
+            "save": [
+              238,
+              199,
+              246,
+              210
+            ]
+          }
+        ],
+        "summaryMs": {
+          "replaceAndRefresh": {
+            "n": 18,
+            "median": 695.0,
+            "min": 640,
+            "max": 1185
+          },
+          "reopen": {
+            "n": 18,
+            "median": 236.0,
+            "min": 188,
+            "max": 336
+          },
+          "validate": {
+            "n": 18,
+            "median": 638.5,
+            "min": 524,
+            "max": 694
+          },
+          "save": {
+            "n": 12,
+            "median": 218.0,
+            "min": 188,
+            "max": 275
+          }
+        }
+      }
+    },
+    "npmCheck": {
+      "core": 213,
+      "experiment": 14,
+      "version": true,
+      "typecheck": true,
+      "format": true,
+      "docs": true,
+      "reports": true
+    },
+    "ruffChangedPython": "passed"
+  },
+  "timingScope": "Three fresh processes per host; automation wall times in milliseconds. Replacement includes the quiet period. Reopen ends at Draft restored, validation ends when owner export becomes available. One CPU quota, 2 GiB, 128 tasks. No connected display or isolated provider timings.",
+  "compatibility": {
+    "earlierReader": "be8fcf5bc1dc0b36c626abba80e5b3c4a62cfc56",
+    "moduleSha256": "5ec4336c0ca43d68d88fb8575867e2a3ed3e9e9ab1836b379912cf147874f68d",
+    "version1Accepted": [
+      "nitrogen.json"
+    ],
+    "version2Refused": [
+      "F.json",
+      "Cl.json",
+      "Br.json",
+      "I.json",
+      "source-halogen.json"
+    ],
+    "earlierOwnerRefusals": 4
+  },
+  "readback": {
+    "hostOrder": [
+      "chromium",
+      "qt"
+    ],
+    "sha256": {
+      "F.json": [
+        "827f41e77cd8dee4a4520d9401b4f1732c53c95de12be6b0cd5b82b1980e79e5",
+        "827f41e77cd8dee4a4520d9401b4f1732c53c95de12be6b0cd5b82b1980e79e5"
+      ],
+      "F-owner.json": [
+        "ed795bda5a6ea1a5346405cb85ae4c4c376070161604d0b56767e654d7538a6d",
+        "39f07c4240e70caa4cddd77f0c29cfa2322cf6f4601de31f5675d3998627f2e5"
+      ],
+      "F.smi": [
+        "7b988f71f424208c81eaf4f64652e1656516ff788298e2b13672fc87eed083d8",
+        "7b988f71f424208c81eaf4f64652e1656516ff788298e2b13672fc87eed083d8"
+      ],
+      "F.mol": [
+        "fa7cf28a75781c4171033986aaedc6616a3d0fe29867a3b4cb7ab7fe0aebfab5",
+        "fa7cf28a75781c4171033986aaedc6616a3d0fe29867a3b4cb7ab7fe0aebfab5"
+      ],
+      "Cl.json": [
+        "a05fe881e670ec78808a2103be1904080ae208f06a18a71335896856467b3d1c",
+        "a05fe881e670ec78808a2103be1904080ae208f06a18a71335896856467b3d1c"
+      ],
+      "Cl-owner.json": [
+        "ba6f079a87bc3539f133f0c2048469cb3aefced8815119152588b865ab23eabd",
+        "4431e02c205ff5eff05974abf9f43e64df5d1e56f82b587c6a9c3d7c1c1348be"
+      ],
+      "Cl.smi": [
+        "fb3f717c80c13febe6d0a3653685d1b703905a3e834a89e1e3d90c17107852f4",
+        "fb3f717c80c13febe6d0a3653685d1b703905a3e834a89e1e3d90c17107852f4"
+      ],
+      "Cl.mol": [
+        "a5c99e50cfd5c45843e105ce1497c1d223b70c7ca54426ea702279ab010491a2",
+        "a5c99e50cfd5c45843e105ce1497c1d223b70c7ca54426ea702279ab010491a2"
+      ],
+      "Br.json": [
+        "51b66d747a0731d2f0c4c5bfc79830b801d68aebe2ae9d9f748600e4db520b8b",
+        "51b66d747a0731d2f0c4c5bfc79830b801d68aebe2ae9d9f748600e4db520b8b"
+      ],
+      "Br-owner.json": [
+        "0d66e4e754ed097908ac04ab1481cf766e10ca72cbe82bbbb4926521da2859eb",
+        "2b5af87fa9afa17b6dd13ed3c5d959449b7ddd73f323f03746267b6482238252"
+      ],
+      "Br.smi": [
+        "63125b1508e1ee0c782f5b461dda1d701a5f4de65e981c92296ef48922cdf022",
+        "63125b1508e1ee0c782f5b461dda1d701a5f4de65e981c92296ef48922cdf022"
+      ],
+      "Br.mol": [
+        "8fcabd2a1b08c9a90a40675a6603bf575328a030a71341dee1a390f1ec8f961e",
+        "8fcabd2a1b08c9a90a40675a6603bf575328a030a71341dee1a390f1ec8f961e"
+      ],
+      "I.json": [
+        "deaffd54404876ea3c51b4986b3813a86efcc750d2f59cf62be3aa3501f2b8f3",
+        "deaffd54404876ea3c51b4986b3813a86efcc750d2f59cf62be3aa3501f2b8f3"
+      ],
+      "I-owner.json": [
+        "ea49d542eeef1034e743a49eafe1eef9e0a3071da365bdfa4ef0980ece3838c3",
+        "61e2a614e30baff37e354941a0ea00479f471c7338093b23f796247448e2b446"
+      ],
+      "I.smi": [
+        "95a44079f5814be874f011f23f0d77c0ec2e62fca55794514f30de3c13d339bc",
+        "95a44079f5814be874f011f23f0d77c0ec2e62fca55794514f30de3c13d339bc"
+      ],
+      "I.mol": [
+        "8fad5e9423aa6f10f00ab80780270978bd6b45ac2ddc995a0c08f23ebfb5a4e7",
+        "8fad5e9423aa6f10f00ab80780270978bd6b45ac2ddc995a0c08f23ebfb5a4e7"
+      ],
+      "nitrogen.json": [
+        "ca4f735110f5875fa2dc5d7dcc4e6f356f3ab55f247f57aa0b95b48367f043fd",
+        "ca4f735110f5875fa2dc5d7dcc4e6f356f3ab55f247f57aa0b95b48367f043fd"
+      ],
+      "source-halogen.json": [
+        "0a11b2ad573da1446809b87a4dcc20dccb71e32151b77dc31ae3eaaa0aabbf7f",
+        "6cd8abbee363cff6493ee07dc3116f90a98075e051edd9925d5ff4f33444c895"
+      ]
+    },
+    "byteIdenticalPairs": 13,
+    "comparison": "Check the exact source and graph, validation revisions and import generations separately. Verify each owner input digest. RDKit reads each SMILES and MOL. MolSysMT revalidates and reopens eight H5MSM 1.0 topologies with exact IDs, elements, endpoints and orders and zero structures."
+  },
+  "installation": {
+    "offlineNpmCi": "passed",
+    "cleanConsumerFiles": 99,
+    "archiveIntegrity": "sha512-ps8jFAxALgdt1RcSbf43sA95cFMj+rnK5Sv3bQk2fpNh7zZjGHacHCICYlnbgHPWsN0V/5XpsI/KY7jpSTtB+A==",
+    "wheel": "molsyssketcher_desktop-0.0.0-py3-none-any.whl",
+    "wheelSha256": "49f72ed2c0a2cfc9fc801fc1ebd63271ee12c1d97b9a68e519deeb5882f95edd",
+    "installedManifestSha256": "6b9daf26cc4be169fcb34c153f86d768b1892539571d5ecb32523c7b5ba5d7c2",
+    "readmeSha256": "9a93e6097cd6c9fa497211994a30d68921a37b5806faa9b530e9db147902ffba",
+    "comparison": "The README changed after the timing stage. Rebuilding the stage with the wheel inputs matched every installed file. Runtime modules and workers agree in both stages.",
+    "outsideCheckoutQtChecks": 29,
+    "readbackSha256": {
+      "F.json": [
+        "827f41e77cd8dee4a4520d9401b4f1732c53c95de12be6b0cd5b82b1980e79e5",
+        "827f41e77cd8dee4a4520d9401b4f1732c53c95de12be6b0cd5b82b1980e79e5"
+      ],
+      "F-owner.json": [
+        "ed795bda5a6ea1a5346405cb85ae4c4c376070161604d0b56767e654d7538a6d",
+        "b9f04d466d5cb89acff3d5c599a5a366bb3f917c03da0a74424ae8e3702564c9"
+      ],
+      "F.smi": [
+        "7b988f71f424208c81eaf4f64652e1656516ff788298e2b13672fc87eed083d8",
+        "7b988f71f424208c81eaf4f64652e1656516ff788298e2b13672fc87eed083d8"
+      ],
+      "F.mol": [
+        "fa7cf28a75781c4171033986aaedc6616a3d0fe29867a3b4cb7ab7fe0aebfab5",
+        "fa7cf28a75781c4171033986aaedc6616a3d0fe29867a3b4cb7ab7fe0aebfab5"
+      ],
+      "Cl.json": [
+        "a05fe881e670ec78808a2103be1904080ae208f06a18a71335896856467b3d1c",
+        "a05fe881e670ec78808a2103be1904080ae208f06a18a71335896856467b3d1c"
+      ],
+      "Cl-owner.json": [
+        "ba6f079a87bc3539f133f0c2048469cb3aefced8815119152588b865ab23eabd",
+        "7d945386cdb623d1d3df081b77dccdeec980d2feab7a18e6b0869bbf683f165d"
+      ],
+      "Cl.smi": [
+        "fb3f717c80c13febe6d0a3653685d1b703905a3e834a89e1e3d90c17107852f4",
+        "fb3f717c80c13febe6d0a3653685d1b703905a3e834a89e1e3d90c17107852f4"
+      ],
+      "Cl.mol": [
+        "a5c99e50cfd5c45843e105ce1497c1d223b70c7ca54426ea702279ab010491a2",
+        "a5c99e50cfd5c45843e105ce1497c1d223b70c7ca54426ea702279ab010491a2"
+      ],
+      "Br.json": [
+        "51b66d747a0731d2f0c4c5bfc79830b801d68aebe2ae9d9f748600e4db520b8b",
+        "51b66d747a0731d2f0c4c5bfc79830b801d68aebe2ae9d9f748600e4db520b8b"
+      ],
+      "Br-owner.json": [
+        "0d66e4e754ed097908ac04ab1481cf766e10ca72cbe82bbbb4926521da2859eb",
+        "ab0ce4eb795f24e4096d31a1e84451ad8a71ee19437522f71b8d94fa8ba155d2"
+      ],
+      "Br.smi": [
+        "63125b1508e1ee0c782f5b461dda1d701a5f4de65e981c92296ef48922cdf022",
+        "63125b1508e1ee0c782f5b461dda1d701a5f4de65e981c92296ef48922cdf022"
+      ],
+      "Br.mol": [
+        "8fcabd2a1b08c9a90a40675a6603bf575328a030a71341dee1a390f1ec8f961e",
+        "8fcabd2a1b08c9a90a40675a6603bf575328a030a71341dee1a390f1ec8f961e"
+      ],
+      "I.json": [
+        "deaffd54404876ea3c51b4986b3813a86efcc750d2f59cf62be3aa3501f2b8f3",
+        "deaffd54404876ea3c51b4986b3813a86efcc750d2f59cf62be3aa3501f2b8f3"
+      ],
+      "I-owner.json": [
+        "ea49d542eeef1034e743a49eafe1eef9e0a3071da365bdfa4ef0980ece3838c3",
+        "d1c46b0d12ed02a119bd6fbcfa1dee925b5388f3ff070d0534169b3f87fa5b4a"
+      ],
+      "I.smi": [
+        "95a44079f5814be874f011f23f0d77c0ec2e62fca55794514f30de3c13d339bc",
+        "95a44079f5814be874f011f23f0d77c0ec2e62fca55794514f30de3c13d339bc"
+      ],
+      "I.mol": [
+        "8fad5e9423aa6f10f00ab80780270978bd6b45ac2ddc995a0c08f23ebfb5a4e7",
+        "8fad5e9423aa6f10f00ab80780270978bd6b45ac2ddc995a0c08f23ebfb5a4e7"
+      ],
+      "nitrogen.json": [
+        "ca4f735110f5875fa2dc5d7dcc4e6f356f3ab55f247f57aa0b95b48367f043fd",
+        "ca4f735110f5875fa2dc5d7dcc4e6f356f3ab55f247f57aa0b95b48367f043fd"
+      ],
+      "source-halogen.json": [
+        "0a11b2ad573da1446809b87a4dcc20dccb71e32151b77dc31ae3eaaa0aabbf7f",
+        "81e06dbfdb88ff342930e6a4cfcc43025f65dc9cc19d8cab7d1934f7009c7738"
+      ]
+    },
+    "pythonDependencies": "Provisioned shared prefix, private target without dependency installation."
+  }
+}

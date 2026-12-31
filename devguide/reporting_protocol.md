@@ -1492,6 +1492,51 @@ node devtools/receive-workspace-start.mjs "$work/start/molsyssketcher_desktop/si
 node devtools/receive-desktop-draft.mjs "$work/start" "$work/qt-start" "$SABUESO" start --staged
 ```
 
+## Terminal editing and file compatibility
+
+[Forgejo #92](https://git.uibcdf.org/MolI/molsyssketcher/issues/92) ·
+[Scope](EDITOR_SCOPE.md) · [Receipt](evidence/draft_profile_20261231.json)
+
+Use the pinned tools and a fresh task-owned directory outside the checkout.
+Set `SABUESO` to the local driver checkout and
+`MOLSYSSKETCHER_BROWSER_EXECUTABLE` to the local Chrome executable.
+Repeat with fresh output paths to collect the per-action `elapsed-ms.json`
+files. Run the old-reader controls with a separate extraction of
+`be8fcf5` and its own built module.
+
+```bash
+npm ci --offline
+npm run build:experiment
+node --test --test-isolation=none tests/molecular-draft.test.mjs tests/workspace-draft.test.mjs
+python -B -m pytest --receptor=llm -p no:cacheprovider \
+  devtools/tests/test_draft_chemical_export.py \
+  devtools/molsysmt_adapter/tests/test_workspace_draft_handoff.py
+python -B desktop/build.py "$work/app" --stage-only --editor --systems
+mkdir "$work/inputs"
+node devtools/receive-system-catalogue.mjs "$work/app/molsyssketcher_desktop/site" \
+  "$work/browser" "$work/inputs" draft-profile
+node devtools/receive-desktop-draft.mjs "$work/app" "$work/qt" "$SABUESO" \
+  draft-profile "$work/inputs" --staged
+python -B -m devtools.check_draft_profile "$work/browser" "$work/qt" "$work/readback"
+npm run pack:check
+python -B desktop/build.py "$work/wheel" --editor --systems
+python -B -m pip install --no-index --no-deps --no-cache-dir --no-compile \
+  --target "$work/installed" "$work"/wheel/*.whl
+diff -rq "$work/app/molsyssketcher_desktop" "$work/installed/molsyssketcher_desktop"
+receiver="$PWD/devtools/receive-desktop-draft.mjs"
+(cd "$work" && node "$receiver" "$work/installed" "$work/installed-qt" \
+  "$SABUESO" draft-profile "$work/inputs")
+python -B -m devtools.check_draft_profile "$work/browser" "$work/installed-qt" \
+  "$work/installed-readback"
+```
+
+For the earlier reader, pass `nitrogen.json` and each of the four paired
+halogen JSON files to `prepareSketcherWorkspaceDraftSnapshot`. Require
+exact equality for nitrogen and `unsupported-schema` for the others.
+Require the same refusal from `prepareMolecularViewDraftSnapshot` for
+`source-halogen.json`. The older Python `receive_validated_draft` must
+raise `DraftSnapshotError` for the four `*-owner.json` inputs.
+
 ## Reading study
 
 The [#80 proposal](pending_proposals/reading_workspace.md) is a frozen

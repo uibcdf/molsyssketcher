@@ -27,6 +27,7 @@ preserves the pre-migration controls and source identities.
 | [Rendering and interaction](RENDERING_AND_INTERACTION.md) | How should the viewer look and behave? |
 | [Integration](INTEGRATION.md) | How do web, desktop, notebook and suite consumers connect? |
 | [Interaction diagrams](INTERACTION_DIAGRAMS.md) | What does the second primary pillar do, and how is its scientific/visual scope received? |
+| [Editing extension](EDITOR_SCOPE.md) | Which terminal edits and file versions work across the two hosts? |
 | [Editor](EDITOR.md) | How do validated drafts preserve the source and its interaction records? |
 | [Proposed editor scope](EDITOR_SCOPE.md) | Which next operations have evidence from the chemical providers? |
 | [Workspace design](WORKSPACE_DESIGN.md) | How should a researcher move between a molecule and an observation? |

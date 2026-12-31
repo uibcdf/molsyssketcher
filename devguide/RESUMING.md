@@ -116,6 +116,16 @@ with task-owned output locations. The build replaces `dist/`, so run it
 sequentially with any Node, Python or host check that reads that directory.
 P2.5 uses its separate `.experiment/` build output.
 
+### Development editor and private Linux installation
+
+For the terminal replacement and halogen controls, use the
+[profile selector](reporting_protocol.md#terminal-editing-and-file-compatibility)
+and [receipt](evidence/draft_profile_20261231.json). The installed route
+uses the same provider environment as the staged route. Keep the README
+fixed between builds when comparing manifests. The
+[compatibility table and timings](EDITOR_SCOPE.md#file-compatibility)
+distinguish the new draft profile from the frozen laboratory cases.
+
 ### Exact candidate validation on Ixtlilton
 
 D49 qualified the frozen source `baf92f532f4bb44c1f9d29f3db37a4c7f1fb8e42`

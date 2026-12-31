@@ -310,6 +310,8 @@ The initial profile covers neutral C, N and O, implicit hydrogens, and
 single, double and triple bonds with unspecified stereo. It receives up to
 32 atoms and 64 bonds. RDKit checks the source graph before tools become
 available and evaluates the submitted graph after editing or on request.
+The [development extension](EDITOR_SCOPE.md) also admits neutral F, Cl,
+Br and I, each with one single bond to C, N or O.
 
 Choose **Edit ethanol** on the starting page to go straight to **Atom**
 with the ethanol–water pair open. To inspect the source first, open
@@ -325,10 +327,13 @@ on the draft, or focus the drawing and use the arrow keys and Enter.
 Escape clears the selection. The **Atom** and **Bond** fields offer the
 same targets. The counts refer to explicit atoms and bonds in the draft.
 
-- Select an atom and choose **C**, **N** or **O** under **Attach by
-  single bond**. One Undo removes the new atom and its bond together.
+- Select a carbon, nitrogen or oxygen and choose an element under
+  **Attach by single bond**. One Undo removes the new atom and its bond together.
   **Remove atom** removes the selected atom and all incident bonds.
-- Select a bond and choose **Single**, **Double**, **Triple** or
+- Select a terminal atom with a single bond. Choose a different element
+  in **Replace with** and press **Replace atom**. The new atom and its
+  bond get fresh IDs. One Undo restores the previous target and graph.
+- Select a bond between C, N or O atoms and choose **Single**, **Double**, **Triple** or
   **Remove bond**. The highlighted order is the current declaration.
 - Expand **Add a separate atom or connect existing atoms** for an
   isolated atom or a bond to an existing partner. Select the first
@@ -381,13 +386,19 @@ bond, and discard the draft. Every host uses RDKit 2026.09.2.
 
 ### Saved workspace drafts and interaction scope
 
-**Save draft with both views** writes a `sketcher-workspace-draft` schema 1 JSON file. It holds
+**Save draft with both views** writes a `sketcher-workspace-draft` JSON file. It holds
 the exact source workspace, declared graph, semantic selection and identity
 counters. Drafts that fail chemical validation can be saved. **Open JSON**
 checks the whole file before replacing the workspace and restores the draft at
 a fresh revision. The draft drawing becomes available after explicit RDKit
 validation. **Undo opening** restores the previous workspace and its draft
 declarations. **Save workspace** captures the two source views.
+
+Both draft file kinds and **Export for MolSysMT** use schema 1 for C/N/O
+and schema 2 if the retained source or edited graph contains a halogen.
+Removing the last halogen from a halogenated source still requires schema 2.
+The source workspace keeps its own schema. See the
+[compatibility checks](EDITOR_SCOPE.md#file-compatibility).
 
 An accepted chemical edit retires interaction contexts whose exact owner
 parent matches the edited source. The Interaction View and its exported SVG
@@ -495,7 +506,7 @@ Linux editor saves them through native file dialogs.
 ### Hand a validated draft to MolSysMT
 
 **Export for MolSysMT** saves `validated-molecular-draft.json` from the
-current RDKit validation. The version 1 file holds the revision, retained
+current RDKit validation. The file holds the revision, retained
 source declaration and context, the edited graph and its semantic IDs, the
 validation provider, and the native SMILES and MOL. The button becomes
 available again after a successful validation following an edit, Undo, Redo

@@ -5,7 +5,11 @@ from pathlib import Path
 
 import pytest
 
-from devtools.rdkit_adapter._private.smonitor import UnsupportedDraftStereoError
+from devtools.rdkit_adapter._private.smonitor import (
+    ArgumentError,
+    UnsupportedDraftStereoError,
+    UnsupportedFeatureError,
+)
 from devtools.rdkit_adapter.draft import prepare_draft
 
 CORPUS = Path(__file__).resolve().parents[2] / "tests/data/editor-experiment.json"
@@ -56,3 +60,35 @@ def test_stereo_sensitive_sources_are_refused_explicitly(smiles):
     with pytest.raises(UnsupportedDraftStereoError) as refused:
         prepare_draft(draft_request(smiles))
     assert refused.value.code == "MSS-RDKIT-DRAFT-STEREO"
+
+
+@pytest.mark.parametrize("symbol", ["F", "Cl", "Br", "I"])
+def test_terminal_halogen_source_requires_the_new_version(symbol):
+    request = draft_request("CC" + symbol)
+    with pytest.raises(UnsupportedFeatureError):
+        prepare_draft(request)
+    request["schemaVersion"] = 2
+    opened = prepare_draft(request)
+    assert opened["schemaVersion"] == 2
+    graph = opened["graph"]
+    assert graph["atoms"][-1]["element"] == symbol
+    request["graph"] = {"atoms": graph["atoms"][:2], "bonds": graph["bonds"][:1]}
+    assert prepare_draft(request)["exports"]["smiles"] == "CC"
+    request["schemaVersion"] = 1
+    with pytest.raises(UnsupportedFeatureError):
+        prepare_draft(request)
+
+
+@pytest.mark.parametrize("text", ["[Cl-]", "[37Cl]C", "[CH3:1]Cl", "ClCl", "F"])
+def test_halogen_profile_refuses_ambiguous_or_unbound_sources(text):
+    with pytest.raises(UnsupportedFeatureError):
+        prepare_draft({**draft_request(text), "schemaVersion": 2})
+
+
+def test_version_does_not_expand_unrelated_chemistry():
+    with pytest.raises(UnsupportedFeatureError):
+        prepare_draft({**draft_request("CCO"), "schemaVersion": 2})
+    with pytest.raises(UnsupportedDraftStereoError):
+        prepare_draft({**draft_request("CC(O)Cl"), "schemaVersion": 2})
+    with pytest.raises(ArgumentError):
+        prepare_draft({**draft_request("CCCl"), "schemaVersion": 3})

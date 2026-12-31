@@ -3,7 +3,7 @@
 from argdigest import arg_digest
 from smonitor import METADATA_ONLY, signal
 
-from ._private.arguments import DRAFT_ELEMENTS, MAX_DRAFT_ATOMS, MAX_DRAFT_BONDS
+from ._private.arguments import DRAFT_ELEMENTS, DRAFT_HALOGENS, MAX_DRAFT_ATOMS, MAX_DRAFT_BONDS
 from ._private.smonitor import (
     MalformedInputError,
     PreparationError,
@@ -17,7 +17,7 @@ def _orders(Chem):
     return {1: Chem.BondType.SINGLE, 2: Chem.BondType.DOUBLE, 3: Chem.BondType.TRIPLE}
 
 
-def _native_graph(molecule, Chem, atom_ids, bond_ids):
+def _native_graph(molecule, Chem, atom_ids, bond_ids, version):
     if (
         molecule.GetStereoGroups()
         or Chem.FindPotentialStereo(molecule, cleanIt=False, flagPossible=True)
@@ -37,9 +37,20 @@ def _native_graph(molecule, Chem, atom_ids, bond_ids):
         raise UnsupportedFeatureError(reason="the initial molecular draft scope")
     atoms = []
     for index, atom in enumerate(molecule.GetAtoms()):
+        symbol = atom.GetSymbol()
+        if symbol in DRAFT_HALOGENS and version == 2:
+            if (
+                atom.GetDegree() != 1
+                or atom.GetBonds()[0].GetBondType() != Chem.BondType.SINGLE
+                or atom.GetNeighbors()[0].GetSymbol() not in DRAFT_ELEMENTS
+            ):
+                raise UnsupportedFeatureError(
+                    reason="a halogen requires one single bond to C, N or O"
+                )
+        elif symbol not in DRAFT_ELEMENTS:
+            raise UnsupportedFeatureError(reason="element outside this draft version")
         if (
-            atom.GetSymbol() not in DRAFT_ELEMENTS
-            or atom.GetIsotope()
+            atom.GetIsotope()
             or atom.GetFormalCharge()
             or atom.GetAtomMapNum()
             or atom.GetNumRadicalElectrons()
@@ -48,7 +59,7 @@ def _native_graph(molecule, Chem, atom_ids, bond_ids):
             or atom.GetIsAromatic()
         ):
             raise UnsupportedFeatureError(
-                reason="atoms outside the neutral implicit-H C/N/O profile"
+                reason="atoms outside the neutral implicit-H draft profile"
             )
         atoms.append(
             {"id": atom_ids[index], "element": atom.GetSymbol(), "isotope": None, "formalCharge": 0}
@@ -71,7 +82,7 @@ def _native_graph(molecule, Chem, atom_ids, bond_ids):
     return {"atoms": atoms, "bonds": bonds}
 
 
-def _prepare_graph(graph, revision, Chem, rdBase):
+def _prepare_graph(graph, revision, Chem, rdBase, version):
     if not graph["atoms"]:
         raise MalformedInputError()
     native = Chem.RWMol()
@@ -88,7 +99,7 @@ def _prepare_graph(graph, revision, Chem, rdBase):
             raise MalformedInputError() from error
     atom_ids = list(indices)
     bond_ids = [bond["id"] for bond in graph["bonds"]]
-    if _native_graph(molecule, Chem, atom_ids, bond_ids) != graph:
+    if _native_graph(molecule, Chem, atom_ids, bond_ids, version) != graph:
         raise PreparationError(stage="draft graph correspondence")
 
     ref = {"owner": "molsyssketcher", "id": "molecular-draft", "generation": revision}
@@ -155,6 +166,7 @@ def prepare_draft(request):
     if original["format"] != "smiles":
         raise UnsupportedFeatureError(reason="drafts from sources other than SMILES")
     graph = request["graph"]
+    version = request["schemaVersion"]
     revision = request["revision"]
     with rdBase.BlockLogs():
         molecule, _ = _read_molecule("smiles", original["data"], Chem)
@@ -165,7 +177,16 @@ def prepare_draft(request):
         Chem,
         [f"atom:{i}" for i in range(molecule.GetNumAtoms())],
         [f"bond:{i}" for i in range(molecule.GetNumBonds())],
+        version,
     )
+    contains_halogen = any(
+        atom["element"] in DRAFT_HALOGENS
+        for item in (source_graph, graph)
+        if item is not None
+        for atom in item["atoms"]
+    )
+    if (version == 2) != contains_halogen:
+        raise UnsupportedFeatureError(reason="draft version and element profile disagree")
     document = None
     exports = None
     if graph is not None:
@@ -176,9 +197,9 @@ def prepare_draft(request):
             for bond in graph["bonds"]
         ):
             raise UnsupportedFeatureError(reason="reassigning a retained source identity")
-        document, exports = _prepare_graph(graph, revision, Chem, rdBase)
+        document, exports = _prepare_graph(graph, revision, Chem, rdBase, version)
     return {
-        "schemaVersion": 1,
+        "schemaVersion": version,
         "kind": "molecular-draft-result",
         "revision": revision,
         "provider": {"name": "RDKit", "version": rdBase.rdkitVersion},
@@ -207,7 +228,7 @@ def receive_draft_molecule(request, exports):
         or molecule.GetNumAtoms() != len(atom_ids)
         or molecule.GetNumBonds() != len(bond_ids)
         or Chem.MolToSmiles(molecule, isomericSmiles=True) != exports["smiles"]
-        or _native_graph(molecule, Chem, atom_ids, bond_ids) != graph
+        or _native_graph(molecule, Chem, atom_ids, bond_ids, request["schemaVersion"]) != graph
     ):
         raise PreparationError(stage="submitted draft MOL correspondence")
     molecule.RemoveAllConformers()

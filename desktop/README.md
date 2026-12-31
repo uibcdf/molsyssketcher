@@ -193,6 +193,9 @@ above the drawing. The editor focuses the matching field. Pick an atom
 or bond on the draft and use the actions below it. RDKit checks changes
 automatically. Choose **Validate with RDKit** to retry. Use
 **Show original** to compare, then **Go to draft** to resume.
+For a terminal atom on a single bond, choose **Replace with** and press
+**Replace atom**. The [development profile](../devguide/EDITOR_SCOPE.md)
+includes neutral terminal halogens and explains which files use schema 2.
 **Discard draft** removes the edits. The [editing profile](../devguide/EDITOR.md#basic-molecular-editing-in-the-workspace)
 describes the supported chemistry.
 

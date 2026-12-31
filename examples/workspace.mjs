@@ -12,6 +12,7 @@ import {
   interactionAtomSource,
   interactionTypeLabel,
   isDraftInteractionHistorical,
+  molecularDraftVersion,
   mapInteractionParticipantToViewer,
   mapViewerSelectionToInteractionRoles,
   parseSketcherJson,
@@ -1781,19 +1782,23 @@ function showSaveProblem(error, combined) {
 
 async function saveDraft(draft, molecularOnly) {
   const combined = !onlyPane && !molecularOnly;
+  const schemaVersion = molecularDraftVersion(
+    workspace.views.molecular.state.accepted.document,
+    draft.graph,
+  );
   let text;
   try {
     text =
       JSON.stringify(
         !combined
           ? prepareMolecularViewDraftSnapshot({
-              schemaVersion: 1,
+              schemaVersion,
               kind: "molecular-view-draft",
               molecular: workspace.views.molecular.exportSnapshot(),
               draft,
             })
           : prepareSketcherWorkspaceDraftSnapshot({
-              schemaVersion: 1,
+              schemaVersion,
               kind: "sketcher-workspace-draft",
               workspace: workspace.exportSnapshot(),
               draft,

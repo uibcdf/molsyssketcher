@@ -28,6 +28,8 @@ export type { DiagnosticCode } from "./diagnostics.js";
 export { INPUT_LIMITS, parseSketcherJson, sameJsonValue } from "./json.js";
 export {
   applyMolecularDraftEdit,
+  checkDraftHalogens,
+  molecularDraftVersion,
   hasDeclaredMolecularStereo,
   hasMolecularDraftSelection,
   MOLECULAR_DRAFT_PROFILE,

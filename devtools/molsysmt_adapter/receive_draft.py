@@ -84,7 +84,7 @@ def receive_validated_draft(draft_file):
     """Return the new native system and a receipt for the exact submitted file bytes."""
     snapshot, input_sha256 = draft_file
     request = {
-        "schemaVersion": 1,
+        "schemaVersion": snapshot["schemaVersion"],
         "kind": "molecular-draft-request",
         "revision": snapshot["revision"],
         "source": snapshot["source"],

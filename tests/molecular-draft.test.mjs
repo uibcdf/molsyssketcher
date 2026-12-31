@@ -13,6 +13,35 @@ const atom = (id, element = "C") => ({
 });
 const bond = (id, first, second) => ({ id, atoms: [first, second], order: 1 });
 
+test("terminal replacement is atomic and requires fresh identities", () => {
+  const source = {
+    atoms: [atom("a"), atom("b"), atom("c", "O")],
+    bonds: [bond("ab", "a", "b"), bond("bc", "b", "c")],
+  };
+  const edit = {
+    kind: "replace-terminal-atom",
+    atomId: "c",
+    atom: atom("d", "N"),
+    bondId: "bd",
+  };
+  assert.deepEqual(applyMolecularDraftEdit(source, edit), {
+    atoms: [atom("a"), atom("b"), atom("d", "N")],
+    bonds: [bond("ab", "a", "b"), bond("bd", "b", "d")],
+  });
+  for (const invalid of [
+    { atomId: "b" },
+    { atomId: "missing" },
+    { atom: atom("c", "N") },
+    { bondId: "bc" },
+  ])
+    assert.throws(() =>
+      applyMolecularDraftEdit(source, { ...edit, ...invalid }),
+    );
+  source.bonds[1].order = 2;
+  assert.throws(() => applyMolecularDraftEdit(source, edit), /single bond/u);
+  assert.equal(source.atoms[2].element, "O");
+});
+
 test("draft edits keep surviving identities and delete incident bonds atomically", () => {
   const source = {
     atoms: [atom("left"), atom("middle"), atom("right", "O")],

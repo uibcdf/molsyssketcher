@@ -12,6 +12,7 @@ import { receiveLocator } from "./receive-workspace-locator.mjs";
 import { receiveDetail } from "./receive-workspace-detail.mjs";
 import { receiveComparison } from "./receive-workspace-comparison.mjs";
 import { receiveFocus } from "./receive-workspace-focus.mjs";
+import { receiveDraftProfile } from "./receive-draft-profile.mjs";
 import { receiveContact } from "./receive-workspace-contact.mjs";
 import { receiveViewer } from "./receive-system-viewer.mjs";
 import {
@@ -402,6 +403,7 @@ export const systemJourneys = new Map([
   ["locate", receiveLocator],
   ["contact", receiveContact],
   ["focus", receiveFocus],
+  ["draft-profile", receiveDraftProfile],
   ["comparison", receiveComparison],
   ["review", receiveReview],
   ["detail", receiveDetail],

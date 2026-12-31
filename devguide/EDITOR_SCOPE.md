@@ -1,38 +1,40 @@
-# Proposed editing scope for 0.5.0
+# Editing scope for 0.5.0
 
-2026-12-30 · [Forgejo #92](https://git.uibcdf.org/MolI/molsyssketcher/issues/92)
+2026-12-31 · [Forgejo #92](https://git.uibcdf.org/MolI/molsyssketcher/issues/92)
 
-The first proposed operation replaces a terminal atom with a new atom
-and a new bond in one edit. The first proposed chemical extension admits
-neutral terminal F, Cl, Br and I on the existing implicit-H C/N/O graph.
-The [current editor](EDITOR.md#basic-molecular-editing-in-the-workspace)
-provides the baseline. The [provider checks](evidence/editor_scope_20261230.json)
-measure finite examples for deciding what to implement.
+D60 implements terminal atom replacement and neutral terminal F, Cl, Br
+and I on the implicit-H C/N/O graph. The
+[editor instructions](EDITOR.md#basic-molecular-editing-in-the-workspace)
+describe the actions. The [provider probe](evidence/editor_scope_20261230.json)
+records the baseline and the [development receipt](evidence/draft_profile_20261231.json)
+records the later host checks. The version horizon remains provisional.
 
 ## Replacement and identity
 
 With ethanol as the retained source, changing the element of `atom:2`
 from O to N under the same ID raised `UnsupportedFeatureError`.
 Replacing that atom and its incident bond with `draft-atom:1` and
-`draft-bond:1` produced `CCN`. The current draft receiver transferred
+`draft-bond:1` produced `CCN`. The baseline draft receiver transferred
 the graph to MolSysMT and reopened the H5MSM 1.0 topology with both
 new labels and zero structures. The two carbons and their bond retained
 their IDs. This is a provider control for a proposed user action.
 
-Implement the action as a single history entry. Restrict it initially
-to a terminal atom with one single bond. Retire the old atom and bond
-IDs, preserve the other endpoint and allocate fresh IDs even after
-Undo. Select the new atom. Reuse the graph edits and the existing
-RDKit refresh. Check that one Undo restores the original drawing and
-selection and that Redo restores the replacement. A dependent interaction
-becomes historical at the edit. A refusal keeps the draft correctable.
+The editor records a single history entry for a terminal atom with one
+single bond. The old atom and bond IDs retire, and the other endpoint
+survives. In both hosts, Undo restored the oxygen and its selection.
+Redo restored the nitrogen. Undo followed by a replacement with fluorine
+allocated `draft-atom:2` and `draft-bond:2`. The original ethanol and
+the historical interaction remained inspectable. RDKit controls validation
+and the editor retains a correctable draft after a refusal.
 
 ## Chemical limits
+
+The table describes the pre-extension provider probe.
 
 The provider probe passes the original SMILES through RDKit, reads back
 the MOL block, removes conformers, converts to MolSys, writes and reads
 H5MSM 1.0 and returns to RDKit. It compares canonical isomeric SMILES
-and ordered atom and bond attributes separately. The current editor
+and ordered atom and bond attributes separately. The baseline editor
 independently tries to open each original as a draft.
 
 | Cases | Observed result | Proposed scope |
@@ -50,19 +52,29 @@ from RDKit to MolSys and back already changed `[1, 0, 0]` to `[0, 0, 0]`
 before any H5MSM operation. The owner question is in
 [MolSysMT #828](https://git.uibcdf.org/MolI/molsysmt/issues/828).
 
-## Acceptance before extending the editor
+## File compatibility
 
-1. Confirm the first operation and chemical scope with the maintainer.
-   Keep each provider responsible for its own chemistry and conversion.
-2. Check admission, graph editing, refresh, file replay and owner transfer
-   for every proposed element. Include a refused second bond, a charged
-   halide, a mapped atom, an isotope and a new potential stereocenter.
-3. Verify old drafts and explicit refusal by earlier readers of any new
-   declarations. Record the file contract decision before writing them.
-4. Compare the retained source, selected target, identifiers, ordered
-   endpoints, hydrogen counts and the actual chemical exports in both
-   hosts. Reopen the transferred topology independently. Record any loss
-   and keep that case outside the admitted profile.
+The two draft kinds, RDKit requests and results, and the validated owner
+handoff use schema 2 if the source or the submitted graph contains F, Cl,
+Br or I. C/N/O files retain schema 1. The original SMILES and prepared
+context stay attached. Reopening restores the selection and requires
+validation before exporting. The single-view control removes Cl from
+`CCCl` and still uses schema 2.
+
+The reader at `be8fcf5` accepted the version 1 nitrogen replacement and
+refused the four version 2 pairs and the single-view file. Its MolSysMT
+adapter refused the four version 2 handoffs. The new hosts produced
+identical bytes for 13 of 18 file pairs. Each validation has its own
+revision and each standalone import has its own generation. The comparison
+checks these fields separately, verifies every received input digest and
+compares the remaining declarations exactly.
+
+For each halogen, RDKit read back the SMILES and MOL. MolSysMT revalidated
+the owner file, wrote H5MSM 1.0 and reopened the exact atom and bond IDs,
+types, endpoints and orders with zero structures. The chemistry remains
+bounded to the documented profile. Explicit hydrogen declarations, isotope
+labels, charges, maps, radicals, aromaticity and assigned or potential
+stereo stay outside this editing scope.
 
 Run the probe from the development checkout with the recorded providers
 in a fresh disposable directory. Keep only the report and clean up the
@@ -71,3 +83,35 @@ generated topologies after checking them.
 ```bash
 python -B -m devtools.editor_scope "$work/editor-scope"
 ```
+
+## Timings and installation
+
+The [profile selector](reporting_protocol.md#terminal-editing-and-file-compatibility)
+ran three fresh processes per host in Ixtlilton with one CPU of quota.
+Times in milliseconds include the automation, dialog handling and wait
+for the resulting UI state. The replacement includes the automatic
+120 ms quiet period. The explicit validation starts after reopening.
+These are development measurements for small graphs.
+
+| Action | Samples per host | Chromium median (range) | Qt offscreen median (range) |
+| --- | ---: | ---: | ---: |
+| Replace and refresh | 18 | 770.5 (658–1521) | 695 (640–1185) |
+| Save paired draft | 12 | 155 (119–223) | 218 (188–275) |
+| Reopen draft | 18 | 75 (31–105) | 236 (188–336) |
+| Validate and enable owner export | 18 | 577 (491–686) | 638.5 (524–694) |
+
+The refresh and validation paths account for the longest waits.
+Measure process startup, native preparation and drawing separately before
+choosing an optimization. The observed ranges include a first fluorine
+replacement above one second in each host.
+
+The development installation uses Node 24.22.1, npm 11.19.1 and
+`MolI_dev@3.14` with the pinned provider revisions in the receipt.
+A fresh offline install of the locked JavaScript dependencies passed
+the clean package consumer. A private wheel built with `--editor --systems`
+ran the same journey from outside the checkout using the shared Python
+dependencies. Compare the installed tree with an independently staged
+app from the same inputs, including the README. The manifest changes
+when that file changes. This checks application reproducibility in the
+provisioned Linux environment. The wider installation and performance
+questions remain open.

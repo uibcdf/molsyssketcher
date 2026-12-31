@@ -47,8 +47,8 @@ covers [editing from the draft drawing](READING_PLAN.md#editing-from-the-draft-d
 [Forgejo #91](https://git.uibcdf.org/MolI/molsyssketcher/issues/91)
 covers [automatic validation between edits](READING_PLAN.md#consecutive-edits-on-the-drawing).
 [Forgejo #92](https://git.uibcdf.org/MolI/molsyssketcher/issues/92)
-records the [proposed editing scope](EDITOR_SCOPE.md) and the finite
-provider checks for 0.5.0.
+records the [editing extension](EDITOR_SCOPE.md), file compatibility
+and both host journeys for the provisional 0.5.0 scope.
 [Forgejo #93](https://git.uibcdf.org/MolI/molsyssketcher/issues/93)
 tracks [Qt session opening during validation](TESTS_AND_VALIDATION.md#recovering-a-session-with-different-software).
 

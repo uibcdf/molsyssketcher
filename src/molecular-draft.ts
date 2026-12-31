@@ -25,11 +25,45 @@ export type MolecularDraftSelection = {
   readonly semanticId: string;
 } | null;
 
+const halogens = Object.freeze(["F", "Cl", "Br", "I"]);
 export const MOLECULAR_DRAFT_PROFILE = Object.freeze({
-  elements: Object.freeze(["C", "N", "O"]),
+  elements: Object.freeze(["C", "N", "O", ...halogens]),
+  halogens,
   maxAtoms: 32,
   maxBonds: 64,
 });
+
+/** The retained source also determines compatibility after a halogen is removed. */
+export function molecularDraftVersion(
+  source: PreparedMolecule,
+  graph: MolecularDraftGraph | null,
+): 1 | 2 {
+  return source.atoms.some(({ element }) => halogens.includes(element)) ||
+    graph?.atoms.some(({ element }) => halogens.includes(element))
+    ? 2
+    : 1;
+}
+
+/** Check the finite editing profile separately from the generic graph shape. */
+export function checkDraftHalogens(graph: MolecularDraftGraph): void {
+  const terminals = graph.atoms.filter(({ element }) =>
+    halogens.includes(element),
+  );
+  for (const { id } of terminals) {
+    const incident = graph.bonds.filter(({ atoms }) => atoms.includes(id));
+    if (
+      incident.length !== 1 ||
+      incident[0]!.order !== 1 ||
+      terminals.some(
+        (atom) => atom.id !== id && incident[0]!.atoms.includes(atom.id),
+      )
+    )
+      throw new SketcherError(
+        "unsupported-feature",
+        "A halogen requires one single bond to C, N or O.",
+      );
+  }
+}
 
 const draftBondStyle = ["", "single", "double", "triple"] as const;
 
@@ -115,6 +149,12 @@ export function sameMolecularDraftGraph(
 
 export type MolecularDraftEdit =
   | { readonly kind: "add-atom"; readonly atom: MolecularDraftAtom }
+  | {
+      readonly kind: "replace-terminal-atom";
+      readonly atomId: string;
+      readonly atom: MolecularDraftAtom;
+      readonly bondId: string;
+    }
   | { readonly kind: "remove-atom"; readonly atomId: string }
   | { readonly kind: "add-bond"; readonly bond: MolecularDraftBond }
   | { readonly kind: "remove-bond"; readonly bondId: string }
@@ -231,6 +271,31 @@ export function applyMolecularDraftEdit(
   const edit = record(snapshotJson(operation), "$.edit");
   const { atoms, bonds } = graph;
   switch (edit.kind) {
+    case "replace-terminal-atom": {
+      fields(edit, ["kind", "atomId", "atom", "bondId"], "$.edit");
+      const target = id(edit.atomId, "$.edit.atomId");
+      const replacement = record(edit.atom, "$.edit.atom");
+      const newAtom = id(replacement.id, "$.edit.atom.id");
+      const newBond = id(edit.bondId, "$.edit.bondId");
+      const incident = bonds.filter((bond) => bond.atoms.includes(target));
+      if (incident.length !== 1 || incident[0]!.order !== 1)
+        invalid("$.edit.atomId", "Choose a terminal atom with a single bond.");
+      if (
+        atoms.some(({ id }) => id === newAtom) ||
+        bonds.some(({ id }) => id === newBond)
+      )
+        invalid("$.edit", "A replacement requires fresh atom and bond IDs.");
+      const other = incident[0]!.atoms.find((atom) => atom !== target)!;
+      const next = prepareMolecularDraftGraph({
+        atoms: [...atoms.filter(({ id }) => id !== target), replacement],
+        bonds: [
+          ...bonds.filter((bond) => bond !== incident[0]),
+          { id: newBond, atoms: [other, newAtom], order: 1 },
+        ],
+      });
+      checkDraftHalogens(next);
+      return next;
+    }
     case "add-atom":
       fields(edit, ["kind", "atom"], "$.edit");
       return prepareMolecularDraftGraph({

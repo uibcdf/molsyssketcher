@@ -1,5 +1,7 @@
 import {
   applyMolecularDraftEdit,
+  checkDraftHalogens,
+  molecularDraftVersion,
   createMolecularSvgView,
   hasDeclaredMolecularStereo,
   hasMolecularDraftSelection,
@@ -31,7 +33,7 @@ function refusal(code) {
     case "MSS-RDKIT-MALFORMED":
       return "RDKit could not validate this draft.";
     case "MSS-RDKIT-UNSUPPORTED":
-      return "This molecule is outside the neutral C/N/O profile with implicit hydrogens.";
+      return "This molecule is outside the neutral C/N/O profile with implicit hydrogens and terminal F, Cl, Br or I.";
     case "MSS-RDKIT-DRAFT-STEREO":
       return "Stereo-sensitive editing is unavailable for this graph.";
     case "MSS-RDKIT-MISSING":
@@ -91,7 +93,7 @@ function mountStereoNotice(panel, source, download) {
   status.dataset.draftStereoScope = "";
   status.textContent = stereo
     ? "Stereo-sensitive editing is unavailable for this source."
-    : "Read only. Editing requires a supported neutral C/N/O molecule with implicit hydrogens.";
+    : "Read only. Editing requires a supported neutral SMILES with implicit hydrogens and supported elements.";
   notice.append(status);
   const { format, data } = source.original;
   if (["smiles", "mol", "sdf"].includes(format)) {
@@ -156,9 +158,11 @@ export function mountMolecularDraftEditor(
         </div>
         <div id="draft-attach" role="group" aria-label="Attach by single bond" hidden>
           Attach by single bond
-          <button type="button" value="C">C</button>
-          <button type="button" value="N">N</button>
-          <button type="button" value="O">O</button>
+          ${MOLECULAR_DRAFT_PROFILE.elements.map((element) => `<button type="button" value="${element}">${element}</button>`).join("")}
+        </div>
+        <div id="draft-replace" role="group" aria-label="Replace terminal atom" hidden>
+          <label>Replace with <select id="draft-replacement"></select></label>
+          <button type="button" id="draft-apply-replacement">Replace atom</button>
         </div>
         <div class="draft-target" role="group" aria-label="Bond">
           <label>Bond <select id="draft-bond"></select></label>
@@ -204,6 +208,7 @@ export function mountMolecularDraftEditor(
   const byId = (id) => section.querySelector(`#draft-${id}`);
   const atom = byId("atom");
   const bond = byId("bond");
+  const replacement = byId("replacement");
   const order = byId("order");
   const partner = byId("partner");
   const status = byId("status");
@@ -315,15 +320,31 @@ export function mountMolecularDraftEditor(
     byId("remove-atom").disabled = !atom.value;
     const attach = byId("attach");
     const orders = byId("bond-order");
-    attach.hidden = !atom.value;
+    const selectedAtom = graph?.atoms.find(({ id }) => id === atom.value);
+    const terminal =
+      selectedAtom &&
+      graph.bonds.filter(({ atoms }) => atoms.includes(atom.value));
+    const isHalogen = (target) =>
+      MOLECULAR_DRAFT_PROFILE.halogens.includes(target?.element);
+    attach.hidden = !selectedAtom || isHalogen(selectedAtom);
+    byId("replace").hidden = terminal?.length !== 1 || terminal[0].order !== 1;
+    byId("apply-replacement").disabled =
+      byId("replace").hidden ||
+      !replacement.value ||
+      nextAtom === Number.MAX_SAFE_INTEGER ||
+      nextBond === Number.MAX_SAFE_INTEGER;
     orders.hidden = !bond.value;
     const selectedBond = graph?.bonds.find((item) => item.id === bond.value);
+    const halogenBond = selectedBond?.atoms.some((id) =>
+      isHalogen(graph.atoms.find((atom) => atom.id === id)),
+    );
     for (const button of orders.querySelectorAll("button")) {
+      button.disabled = !!halogenBond;
       const current = selectedBond?.order === Number(button.value);
       button.setAttribute("aria-pressed", String(current));
     }
     byId("remove-bond").hidden = !bond.value;
-    byId("remove-bond").disabled = !bond.value;
+    byId("remove-bond").disabled = !bond.value || !!halogenBond;
     byId("add-atom").disabled =
       (graph?.atoms.length ?? 0) >= MOLECULAR_DRAFT_PROFILE.maxAtoms ||
       nextAtom === Number.MAX_SAFE_INTEGER;
@@ -334,6 +355,7 @@ export function mountMolecularDraftEditor(
         nextBond === Number.MAX_SAFE_INTEGER;
     byId("add-bond").disabled =
       !atom.value ||
+      isHalogen(selectedAtom) ||
       !partner.value ||
       atom.value === partner.value ||
       graph?.bonds.length >= MOLECULAR_DRAFT_PROFILE.maxBonds ||
@@ -363,7 +385,16 @@ export function mountMolecularDraftEditor(
       `${element} · ${id}`,
     ]);
     options(atom, atoms, "Choose atom");
-    options(partner, atoms, "Choose partner");
+    options(
+      partner,
+      atoms.filter(
+        ([id]) =>
+          !MOLECULAR_DRAFT_PROFILE.halogens.includes(
+            graph.atoms.find((item) => item.id === id).element,
+          ),
+      ),
+      "Choose partner",
+    );
     const labels = new Map(atoms);
     options(
       bond,
@@ -384,12 +415,33 @@ export function mountMolecularDraftEditor(
     bond.value = "";
     partner.value = "";
     order.value = "1";
+    replacement.value = "";
   }
 
   function reflectTargetSelection() {
     atom.value = selection?.kind === "atom" ? selection.semanticId : "";
     bond.value = selection?.kind === "bond" ? selection.semanticId : "";
     if (!atom.value || atom.value === partner.value) partner.value = "";
+    const target = graph?.atoms.find(({ id }) => id === atom.value);
+    if (target) {
+      const other = graph.bonds
+        .find(({ atoms }) => atoms.includes(target.id))
+        ?.atoms.find((id) => id !== target.id);
+      const neighbor = graph.atoms.find(({ id }) => id === other);
+      const choices = MOLECULAR_DRAFT_PROFILE.elements.filter(
+        (element) =>
+          element !== target.element &&
+          !(
+            MOLECULAR_DRAFT_PROFILE.halogens.includes(neighbor?.element) &&
+            MOLECULAR_DRAFT_PROFILE.halogens.includes(element)
+          ),
+      );
+      options(
+        replacement,
+        choices.map((element) => [element, element]),
+        "Choose element",
+      );
+    }
   }
 
   function showTools() {
@@ -416,6 +468,7 @@ export function mountMolecularDraftEditor(
     else reflectPreviewSelection();
   };
   partner.onchange = controls;
+  replacement.onchange = controls;
 
   function clearPreview() {
     preview.hidden = true;
@@ -489,8 +542,13 @@ export function mountMolecularDraftEditor(
     try {
       for (const operation of operations)
         next = applyMolecularDraftEdit(next, operation);
-    } catch {
-      showStatus("The edit was refused. The draft is unchanged.");
+      checkDraftHalogens(next);
+    } catch (error) {
+      showStatus(
+        error instanceof SketcherError
+          ? error.message
+          : "The edit was refused. The draft is unchanged.",
+      );
       return;
     }
     cancelPreparation();
@@ -560,6 +618,21 @@ export function mountMolecularDraftEditor(
     if (anchor) atom.focus();
   }
 
+  byId("apply-replacement").onclick = () => {
+    if (!atom.value || !replacement.value) return;
+    const id = `draft-atom:${nextAtom}`;
+    const operation = {
+      kind: "replace-terminal-atom",
+      atomId: atom.value,
+      atom: { id, element: replacement.value, isotope: null, formalCharge: 0 },
+      bondId: `draft-bond:${nextBond}`,
+    };
+    if (!edit([operation], id)) return;
+    nextAtom++;
+    nextBond++;
+    controls();
+    atom.focus();
+  };
   byId("add-atom").onclick = () => addAtom(byId("element").value);
   for (const button of byId("attach").querySelectorAll("button"))
     button.onclick = () => {
@@ -611,6 +684,7 @@ export function mountMolecularDraftEditor(
     clearTimeout(refreshTimer);
     refreshTimer = undefined;
     const generation = revision;
+    const schemaVersion = molecularDraftVersion(source, submitted);
     const token = crypto.randomUUID();
     const request = new AbortController();
     active = request;
@@ -626,7 +700,7 @@ export function mountMolecularDraftEditor(
     try {
       const result = await requestDraft(
         {
-          schemaVersion: 1,
+          schemaVersion,
           kind: "molecular-draft-request",
           revision: token,
           source: draftSource,
@@ -641,7 +715,7 @@ export function mountMolecularDraftEditor(
       }
       if (
         result.kind !== "molecular-draft-result" ||
-        result.schemaVersion !== 1 ||
+        result.schemaVersion !== schemaVersion ||
         result.revision !== token ||
         result.provider?.name !== "RDKit" ||
         typeof result.provider.version !== "string" ||
@@ -649,6 +723,7 @@ export function mountMolecularDraftEditor(
       )
         throw Error("Unbound draft receipt");
       const received = prepareMolecularDraftGraph(result.graph);
+      checkDraftHalogens(received);
       if (!submitted) {
         if (
           result.document !== null ||
@@ -691,7 +766,7 @@ export function mountMolecularDraftEditor(
       if (!(await drawDraft(prepared, current)) || !current()) return;
       if (exports?.smiles && exports.mol) {
         validatedSnapshot = {
-          schemaVersion: 1,
+          schemaVersion,
           kind: "validated-molecular-draft",
           revision: token,
           source: draftSource,

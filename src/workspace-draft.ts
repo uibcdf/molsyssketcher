@@ -12,6 +12,8 @@ import type {
   PreparedMolecule,
 } from "./types.js";
 import {
+  checkDraftHalogens,
+  molecularDraftVersion,
   hasMolecularDraftSelection,
   MOLECULAR_DRAFT_PROFILE,
   molecularDraftMatchesPreparation,
@@ -36,14 +38,14 @@ export interface WorkspaceMolecularDraft {
 }
 
 export interface SketcherWorkspaceDraftSnapshot {
-  readonly schemaVersion: 1;
+  readonly schemaVersion: 1 | 2;
   readonly kind: "sketcher-workspace-draft";
   readonly workspace: SketcherWorkspaceSnapshot;
   readonly draft: WorkspaceMolecularDraft;
 }
 
 export interface MolecularViewDraftSnapshot {
-  readonly schemaVersion: 1;
+  readonly schemaVersion: 1 | 2;
   readonly kind: "molecular-view-draft";
   readonly molecular: MolecularViewSnapshot;
   readonly draft: WorkspaceMolecularDraft;
@@ -144,17 +146,24 @@ export function prepareSketcherWorkspaceDraftSnapshot(
     "workspace",
     "draft",
   ]);
-  if (root.schemaVersion !== 1 || root.kind !== "sketcher-workspace-draft")
+  if (
+    (root.schemaVersion !== 1 && root.schemaVersion !== 2) ||
+    root.kind !== "sketcher-workspace-draft"
+  )
     throw new SketcherError(
       "unsupported-schema",
       "The workspace draft file kind or version is unsupported.",
     );
   const workspace = prepareSketcherWorkspaceSnapshot(root.workspace);
   return Object.freeze({
-    schemaVersion: 1,
+    schemaVersion: root.schemaVersion,
     kind: "sketcher-workspace-draft",
     workspace,
-    draft: prepareDraft(root.draft, workspace.molecular.document),
+    draft: prepareDraft(
+      root.draft,
+      workspace.molecular.document,
+      root.schemaVersion,
+    ),
   });
 }
 
@@ -168,23 +177,27 @@ export function prepareMolecularViewDraftSnapshot(
     "molecular",
     "draft",
   ]);
-  if (root.schemaVersion !== 1 || root.kind !== "molecular-view-draft")
+  if (
+    (root.schemaVersion !== 1 && root.schemaVersion !== 2) ||
+    root.kind !== "molecular-view-draft"
+  )
     throw new SketcherError(
       "unsupported-schema",
       "The molecular draft file kind or version is unsupported.",
     );
   const molecular = prepareMolecularViewSnapshot(root.molecular);
   return Object.freeze({
-    schemaVersion: 1,
+    schemaVersion: root.schemaVersion,
     kind: "molecular-view-draft",
     molecular,
-    draft: prepareDraft(root.draft, molecular.document),
+    draft: prepareDraft(root.draft, molecular.document, root.schemaVersion),
   });
 }
 
 function prepareDraft(
   value: JsonValue | undefined,
   source: PreparedMolecule,
+  version: 1 | 2,
 ): WorkspaceMolecularDraft {
   const record = fields(value, [
     "graph",
@@ -194,6 +207,12 @@ function prepareDraft(
     "nextBond",
   ]);
   const graph = prepareMolecularDraftGraph(record.graph);
+  if (version !== molecularDraftVersion(source, graph))
+    throw new SketcherError(
+      "unsupported-schema",
+      "The draft version is unsupported for its chemical profile.",
+    );
+  checkDraftHalogens(graph);
   const nextAtom = nextId(record.nextAtom);
   const nextBond = nextId(record.nextBond);
   const sourceEdited = record.sourceEdited;

@@ -152,11 +152,11 @@ def validate_draft_file(value, ctx):
         or set(snapshot)
         != {"schemaVersion", "kind", "revision", "source", "graph", "provider", "exports"}
         or type(snapshot["schemaVersion"]) is not int
-        or snapshot["schemaVersion"] != 1
+        or snapshot["schemaVersion"] not in (1, 2)
         or snapshot["kind"] != "validated-molecular-draft"
         or type(snapshot["graph"]) is not dict
     ):
-        raise DraftSnapshotError(reason="expected a version 1 validated molecular draft")
+        raise DraftSnapshotError(reason="expected a version 1 or 2 validated molecular draft")
     provider = snapshot["provider"]
     if (
         type(provider) is not dict
