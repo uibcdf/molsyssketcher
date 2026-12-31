@@ -644,6 +644,39 @@ failed on the original renderer and passed after the change.
 [Repeat the checks](reporting_protocol.md#executable-selectors) ·
 [Filter controls at 360 CSS pixels](evidence/export_scope_20261229/filter-narrow.png)
 
+## Reopening, editing and sharing on Linux
+
+[Executed receipt](evidence/workspace_recovery_20261231.json) ·
+[Commands](reporting_protocol.md#protect-edits-reopen-a-source-and-share-a-sample)
+
+On 2026-12-31, Chromium and a private installed Qt application used
+the same site from `cc97755`. The checks below are automated assertions.
+The [reader audit](READING_PLAN.md#repeat-the-usability-audit) remains open.
+
+| Journey | Chromium | Qt |
+| --- | ---: | ---: |
+| Import, save and reopen in a fresh process | 45 | 47 |
+| Draft lifecycle and terminal replacements | 85 | 80 |
+| Keyboard, layout and focus | 128 | 135 |
+| Save and reopen sessions across hosts | 46 | 50 |
+| Different software versions | 18 | 21 |
+| Temporal presence and exports | 81 | 80 |
+
+- The draft profile checked 18 file pairs. Thirteen were byte-identical.
+  Four handoffs have independent RDKit validation revisions. The standalone
+  import also has a fresh generation. Both hosts delivered each of F, Cl,
+  Br and I to MolSysMT for eight native topology checks.
+- Five sessions passed in both directions with Pint in nm/ps and pm/fs.
+  A different file under the expected name displayed both SHA-256 digests.
+  Canceling a retry preserved the selections. Reuse still caught an altered
+  seal. A changed reader required a separate confirmation. Four files saved
+  during version recovery matched across hosts.
+- The two sets of 23 temporal CSV files matched byte for byte.
+  The owner readback verified ten summaries and twelve visits.
+  The duplicate structure 0 contributed once. The evaluated empty
+  structure contributed to the denominator and the unevaluated one
+  stayed outside it.
+
 ## Temporal figures and visible tables
 
 The [temporal table checks](reporting_protocol.md#protect-edits-reopen-a-source-and-share-a-sample)

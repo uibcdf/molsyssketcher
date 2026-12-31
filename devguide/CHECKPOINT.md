@@ -17,8 +17,11 @@ protection on discard and keyboard history. [#97](https://git.uibcdf.org/MolI/mo
 covers exact open-file reuse and received digests on mismatch.
 [#98](https://git.uibcdf.org/MolI/molsyssketcher/issues/98) covers the
 local weight preview and [sample tables](SYSTEMS_PROFILE.md#export-a-temporal-summary).
-The [audit preflight](READING_PLAN.md#repeat-the-usability-audit) tests
-recovery paths and keyboard navigation. Human acceptance remains separate.
+The [Linux receipt](evidence/workspace_recovery_20261231.json) records
+403 Chromium and 413 installed Qt checks, five sessions in both directions,
+23 identical CSV pairs and eight H5MSM topologies. The
+[audit preflight](READING_PLAN.md#repeat-the-usability-audit) covers recovery
+and keyboard navigation. Human acceptance remains separate.
 
 **Linux receiving.** [#94](https://git.uibcdf.org/MolI/molsyssketcher/issues/94)
 covers [first pages and private installation](reporting_protocol.md#time-and-reopen-a-prepared-page).

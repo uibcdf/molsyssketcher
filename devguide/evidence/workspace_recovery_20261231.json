@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-31",
+  "source": "cc97755d1e3899546f805e862db19807a1012725",
+  "base": "60cbb8f1b26ccee84a2e2ea35e0768bcbb51ec87",
+  "issues": [
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/96",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/97",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/98",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/85"
+  ],
+  "scope": "Linux x86-64 development, local Chromium and private installed Qt WebEngine offscreen on Ixtlilton. No physical review or public package.",
+  "selectors": "devguide/reporting_protocol.md#protect-edits-reopen-a-source-and-share-a-sample",
+  "sourceSha256": {
+    "desktop/molsyssketcher_desktop/_window.py": "865fdcd22f3006f30d60ed5e2ba1c488076a8f64269539dd53fbf4799d4fc959",
+    "devtools/check_system_presence.py": "32516a9a4145f5a100ea51ba9a1bfde40cb05225f9846e37ee5aeae2e601baf4",
+    "devtools/molsysmt_adapter/receive_draft.py": "3f4c603995bd617f1ea2f733c69c1a65914f21cb2b36c09edf682122a2f96458",
+    "devtools/molsysmt_adapter/tests/test_workspace_draft_handoff.py": "a0ad1d983502de38eabefa5933e346ec97b510c21ba420cbb7cff9e0b3c73658",
+    "devtools/receive-session-rebuild.mjs": "2ab849a6074c7d0000ae2a5688383e303f4f8da6bf1b7774e27526efa2fb659a",
+    "devtools/receive-system-presence.mjs": "9e1625100d0b24bdafd411feef56d59f1cf4120deb7a3dc0fd69948a21a62dae",
+    "devtools/receive-system-session.mjs": "322aace250dfc46fb86000f118170df0a4b6718708a8af36335e47027869a6a2",
+    "devtools/receive-workspace-focus.mjs": "98781210ba6b2e88fa0ae2940d33c57553b0bd2b562e052942800e75f51bc9db",
+    "devtools/receive-workspace-providers.mjs": "f37f5bfed9970bbca36165433428d4cd7dd897a88e1991a3320042c5e464f4b5",
+    "devtools/workspace-journeys.mjs": "01308b1cd090134ff7e0cfe3dd5ed5a1f2482d84f835a555977aa9e52e1d2943",
+    "examples/system-catalogue.mjs": "951519c2c62dc3913853392c064011bdcaa7c56a59eb54839c5a05797097a25c",
+    "examples/system-presence.mjs": "368d2386c6ab472dcb5937abd97a9f7eb3ada9e03f26cf960008cb06353f6056",
+    "examples/system-session.mjs": "a66357611a0de72dc5b78b6921842ad0883f559cbe6b6fffe8077b94d0a3cddb",
+    "examples/workspace-draft.mjs": "bc449d54fb963fcaa287d79c374c0ecf4cba9a435edae73fe2daeb0d66937c18",
+    "examples/workspace-exports.mjs": "a6a8e110c6e8b8535719c25dad0728b1da2221555325baf0208d382cf46fd850",
+    "examples/workspace.html": "8d4dfe97556590862d72ceeabc0aa964343ac9244713d8456bd422c7b34ddff9",
+    "examples/workspace.mjs": "9d759966bce7893e8c1a047d28a268f647be468ac31cd312f11f8bfe14ba758f",
+    "src/index.ts": "668927cb9ba1bdc648d6ccf1b423f2e290bcb690c29e6444b083ba2c0c22baf3",
+    "src/molecular-draft.ts": "82203222bad630c7a76a49ea09956dd1265629ed1458fa2fdedcbef165c5bff0",
+    "src/workspace-draft.ts": "ae15ff03ef16dc1372b133852f4a09f7aa33fa86f1d6c6accad34c84b904c1e8",
+    "tests/system-presence.test.mjs": "a5b8b1827eab3d2abbd7332390498bb5cd0c9afdf9e2338e2f6bb9ae47e33bf6",
+    "tests/workspace-draft.test.mjs": "c41a83cc05193837cfa768f69867590aae7c272aae5270132bf95311218bea12"
+  },
+  "inputsSha256": {
+    "1brs-historical.h5msm": "7783ded087c840f3de059ba80a61511571dd16a5853eef1b8c6c7e30435d7f85",
+    "1brs-ionic.h5msm": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+    "1iep-cation-pi.h5msm": "71787b4917e2c84cf547cf87766daa8ec2bb5eb8b25c9deff6feb0993602e78c",
+    "4g0c-moved.h5msm": "9585781f02badca5a1448f3325d16500ee70056ae821f19e8e9d2891601a4324",
+    "4g0c-threshold.h5msm": "15f9f9d7dd47159cc02ac48fbdc5649d170793c4bbe249927d8ab2fc37350659",
+    "4g0c-water-bridge.h5msm": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+    "absent.h5msm": "8912afaa7adabfd9f881522ee800479c4c2a3c5256de51249ac5334832e4641b",
+    "broken.h5msm": "61225d9dcea81817e18f108ff297c41ed52dd59ca4c87820e09d2080c7c648da",
+    "empty.h5msm": "81cc51e3affa8e1ed0e1cb5f5aeb6e52be1780cdc0ec439dd7fa3f906a3b330f",
+    "independent.h5msm": "90749ed270e40369d1e93cbea321048384e427c1f07a0dbbbade23f947a8780f",
+    "names.h5msm": "65175cd0c4b936ce81c5f9ca282eedd7f7747ad5599d67c0ef6b5c5adb5203e5",
+    "negative-distance.h5msm": "55316dfb746ccb362aae797b877054b604a6c157fa07b27ef16eef061b68d033",
+    "oversize.h5msm": "4459f957d031a8b782dfee09d2c7070a4b5e6c33130a8f20ac35393fd97fc57a",
+    "synthetic-linked.h5msm": "503e0803f6fefd3600b5b63f2c0c30ecfc9cad70c5065904293a35e4bf5c8813",
+    "synthetic-pages.h5msm": "3438d498ede44573d6c39cbb2f7d46bdde28b62b71d4f00cfa633197bf2fdc0a",
+    "synthetic-relations.h5msm": "b913810bf3c96e8bf3129964b64e3e8e140209d801de593de390e1ad7a9ba54a",
+    "temporal-presence.h5msm": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c"
+  },
+  "reviewPairsSha256": "3f7ccb7a162f401099a90e3baa6b65ba3fa1a7ffef4914822f6f7f675e4f2320",
+  "providers": {
+    "rdkit": "2026.9.2",
+    "pint": "0.25.3",
+    "PySide6": "6.11.2",
+    "pyunitwizard": "0.29.8+1.g0185077",
+    "recorda": "0.3.3",
+    "argdigest": "0.17.1+35.g6401c8d",
+    "smonitor": "0.27.0+46.g6f402c2",
+    "depdigest": "0.16.0+2.g00703b0",
+    "pytest-receptor": "1.2.3+7.g894c3b6",
+    "python": "3.14.10",
+    "Qt": "6.11.2",
+    "pyunitwizardRuntime": "0.29.8+1.g0185077",
+    "node": "v24.22.1",
+    "npm": "11.19.1",
+    "chromium": "Google Chrome 159.0.8154.58",
+    "molsysmt": {
+      "version": "0.25.0+240.g02cc0e455",
+      "revision": "18b124b4e620c9a570ac2621a1d8a0d9d65989fa",
+      "source": "Archive of the provider package in an isolated Python prefix. The local editable stamp and compiled extension were copied separately. The stamp does not identify the source revision.",
+      "nativeExtensionSha256": "2f910d7d5a0fd1db066c0485a58c9fb8e27285fbc730daed209597ebf2d1e86a"
+    }
+  },
+  "privateBuild": {
+    "wheel": "molsyssketcher_desktop-0.0.0-py3-none-any.whl",
+    "sha256": "ffa826ce690f4bf9ddd005410bef19c5eb08b8136f1c6ed23b1cac5f227b55da",
+    "siteManifestSha256": "3b1a6214ecb0f833088a815b79ef31ac53572864d5cf6d2bcfb160de0cb8d7bf",
+    "workers": {
+      "draft-preparer.pyz": "2854604823eb8174d21f016d6ea7ddd3decc07a80d08a6b31fdb97159a04a361",
+      "system-inventory.pyz": "549b14af53336c7a10fe714122a3e8667acc5c762e6c58d139f970deb8cd8ebb",
+      "verify-page.pyz": "349768e1ec9b53c2a19336db9d1cc13c15d9465910d529cfadafd7ecbdcb7ae8"
+    },
+    "stagedInstalledTreeIdentical": true,
+    "qtDriverSabuesoSource": "72f9620451e4ef60f5530eb0eec6210ac1a88459"
+  },
+  "checksPassed": {
+    "focus": {
+      "chromium": 128,
+      "qt": 135
+    },
+    "presence": {
+      "chromium": 81,
+      "qt": 80
+    },
+    "draft-profile": {
+      "chromium": 26,
+      "qt": 29
+    },
+    "session": {
+      "chromium": 14,
+      "qt": 16
+    },
+    "session-open": {
+      "chromium": 32,
+      "qt": 34
+    },
+    "session-rebuild": {
+      "chromium": 18,
+      "qt": 21
+    },
+    "draft": {
+      "chromium": 59,
+      "qt": 51
+    },
+    "cycle/write": {
+      "chromium": 40,
+      "qt": 40
+    },
+    "cycle/reopen": {
+      "chromium": 5,
+      "qt": 7
+    }
+  },
+  "sessions": {
+    "pairs": 5,
+    "directions": [
+      "Chromium to Qt",
+      "Qt to Chromium"
+    ],
+    "figuresPerReader": {
+      "molecular": 2,
+      "interaction": 7
+    },
+    "unitPolicies": [
+      "pint nm/ps",
+      "pint pm/fs"
+    ],
+    "oldReader": "0.25.0+71.g39b27d1fe",
+    "retainedDraftOnCancel": true
+  },
+  "temporal": {
+    "summaries": 10,
+    "visits": 12,
+    "identicalCsvPairs": 23,
+    "csvSha256ListDigest": "bd72968317a2b7769414f57438749ae329f0862c9b95506af9cee3bb84558c34",
+    "digestRecipe": "SHA-256 over sorted UTF-8 lines of lowercase SHA-256, two spaces, filename and LF",
+    "reference": {
+      "generation": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c",
+      "requested_structure_indices": "[2,0,1,0]",
+      "weights_by_local_index": "[2,1,50]",
+      "uniform_numerator": "1",
+      "uniform_denominator": "2",
+      "weighted_numerator": "2",
+      "weighted_denominator": "3"
+    },
+    "coverageInOrder": [
+      {
+        "local": 2,
+        "status": "unevaluated",
+        "weight": 50,
+        "occurrences": [],
+        "relations": []
+      },
+      {
+        "local": 0,
+        "status": "with_occurrences",
+        "weight": 2,
+        "occurrences": [
+          0,
+          1
+        ],
+        "relations": [
+          0,
+          0
+        ]
+      },
+      {
+        "local": 1,
+        "status": "evaluated_empty",
+        "weight": 1,
+        "occurrences": [],
+        "relations": []
+      }
+    ],
+    "zeroWeightFraction": "empty field"
+  },
+  "strictHandoff": {
+    "retained": "CCO",
+    "refused": "[CH3:1]CO",
+    "reason": "atom_map unsupported source_metadata",
+    "callerOwnedRecorda": "Both conversion decisions reopened. Only the provider operation and its strict refusal are attributed to MolSysMT."
+  },
+  "gates": {
+    "profile": "Linux x86-64, pinned npm ci offline in an isolated copy, Python overlay on MolI_dev@3.14. All selectors below exited 0.",
+    "npm run check": {
+      "library": 215,
+      "editor": 14,
+      "reports": "current",
+      "documentation": 64
+    },
+    "npm run pack:check": {
+      "files": 99,
+      "integrity": "sha512-QPH/iPekYWToC6TEWB66ibGp7j+nQ5HEKJFiHR2BWXQswCn9ohU1x/9oAh8Y1wTJgOnNhQXBscdR/vlvM88r2g=="
+    },
+    "npm run pack:conda:check": "staged prefix and relocation only",
+    "npm run test:provider": 158,
+    "npm run test:interactions": 342,
+    "warnings": "Four LegacyH5MSMWarning notices for the H5MSM 0.4 controls",
+    "npm run test:browser": 68,
+    "devtools/system-inventory-route.test.mjs": 1,
+    "nativeControls": {
+      "editorNativeFixture": true,
+      "molecularDrawings": 12,
+      "mirrorControls": 4,
+      "interactionFragments": 130
+    },
+    "ruff": "check and format --check on devtools and desktop"
+  },
+  "reviewNotes": [
+    "The first temporal run reused the reference weight assertion on a different sample. The receiver now checks the separate local vector of the permuted sample.",
+    "The initial browser cycle and Qt writer probes supplied an extra positional argument, selecting file opening. The final browser cycle and separate Qt writer and reader use the documented arguments.",
+    "A narrow Chromium screenshot showed an isolated trailing digest digit. The final case checks aligned digest boxes and reachable controls at 360 by 640 in both hosts.",
+    "The installed application was compared with the fresh stage. Sources and outputs in the temporary environment are disposable. No release artifact or interactive acceptance is claimed.",
+    "R6 requires first answers on the original pair. W14, S16 and the subsequent reader audit remain open."
+  ],
+  "execution": {
+    "tracker": "https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1",
+    "turn": "molsyssketcher-workspace-20261231",
+    "platform": "Ixtlilton, Linux x86-64, MolI_dev@3.14",
+    "budget": {
+      "cpuQuotaPercent": 400,
+      "memoryHighGiB": 10,
+      "memoryMaxGiB": 12,
+      "maxTasks": 128,
+      "swap": 0,
+      "gpu": 0
+    },
+    "units": [
+      {
+        "work": "source suite",
+        "memoryPeakBytes": 579289088,
+        "peakTasks": 113,
+        "oomKills": 0,
+        "taskLimitHits": 0
+      },
+      {
+        "work": "installation, presence and focus",
+        "memoryPeakBytes": 767401984,
+        "peakTasks": 106,
+        "oomKills": 0,
+        "taskLimitHits": 0
+      },
+      {
+        "work": "sessions and reader changes",
+        "memoryPeakBytes": 773148672,
+        "peakTasks": 107,
+        "oomKills": 0,
+        "taskLimitHits": 0
+      },
+      {
+        "work": "imports, draft guard and topology",
+        "memoryPeakBytes": 506269696,
+        "peakTasks": 107,
+        "oomKills": 0,
+        "taskLimitHits": 0
+      }
+    ],
+    "minimumSampledAvailableKiB": 47777804
+  },
+  "draftReadback": {
+    "filePairs": 18,
+    "identicalPairs": 13,
+    "comparedSeparately": [
+      "validation revision",
+      "standalone import generation"
+    ],
+    "nativeH5MSM": 8,
+    "elements": [
+      "F",
+      "Cl",
+      "Br",
+      "I"
+    ]
+  },
+  "mismatchCapture": {
+    "path": "session_mismatch_20261231.png",
+    "sha256": "f4535f454d1b2377f0b8d70fb000c1fbb58907e2d46e47e6f09c6a2b89d451b4",
+    "viewport": [
+      360,
+      640
+    ]
+  }
+}

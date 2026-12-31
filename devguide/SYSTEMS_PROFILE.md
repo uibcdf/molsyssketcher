@@ -354,7 +354,8 @@ Qt app built with `--systems`. Start with a trusted H5MSM file.
    checks on the bytes already in memory. Neither choice trusts an old
    verification badge. The prompt shows the expected name and SHA-256.
    You can move or rename the H5MSM file. A different file shows the
-   received name and digest. Retry with another copy or cancel. A missing source
+   [received name and digest](evidence/session_mismatch_20261231.png).
+   Retry with another copy or cancel. A missing source
    leaves the current views available. If you see **Software versions
    differ**, [check the saved and current versions](#when-software-versions-differ)
    before continuing.
