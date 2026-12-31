@@ -646,6 +646,16 @@ failed on the original renderer and passed after the change.
 
 ## Temporal figures and visible tables
 
+The [temporal table checks](reporting_protocol.md#protect-edits-reopen-a-source-and-share-a-sample)
+extend the figure controls below. The same owner query supplies the
+[coverage and relations tables](SYSTEMS_PROFILE.md#export-a-temporal-summary).
+The receiver reads each CSV with Python, compares the original requested
+order, local weights, statuses, source axes, occurrences, roles and
+reported ratios, and checks exact bytes across hosts. Filtering the
+diagram leaves both tables intact. Refusing a changed vector retains
+the accepted sample. Reopening the evaluated empty subset restores
+only the coverage table and figure.
+
 [Forgejo #79](https://git.uibcdf.org/MolI/molsyssketcher/issues/79)
 connects three different scopes. A comparison refers to the complete
 evaluated pages. The [CSV tables](SYSTEMS_PROFILE.md#print-the-measurements-of-selected-observations)

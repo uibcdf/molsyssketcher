@@ -49,8 +49,16 @@ independently tries to open each original as a draft.
 
 The mapped atom survived the RDKit MOL readback. The direct conversion
 from RDKit to MolSys and back already changed `[1, 0, 0]` to `[0, 0, 0]`
-before any H5MSM operation. The owner question is in
-[MolSysMT #828](https://git.uibcdf.org/MolI/molsysmt/issues/828).
+before any H5MSM operation. [MolSysMT #828](https://git.uibcdf.org/MolI/molsysmt/issues/828)
+classifies `atom_map` as unsupported source metadata. Map numbers do
+not identify atoms on the native topology axis. The workspace keeps
+mapped SMILES read-only and offers the original text. The
+[handoff](../devtools/molsysmt_adapter/receive_draft.py) now requests
+`msm.convert(..., strict=True)` before checking atom and bond correspondence.
+If the provider refuses, the receiver reports `DraftTopologyError` with
+the original cause. A matching topology alone cannot authorize the transfer.
+[Mapped and unmodified controls](../devtools/molsysmt_adapter/tests/test_workspace_draft_handoff.py) ·
+[Forgejo #96](https://git.uibcdf.org/MolI/molsyssketcher/issues/96)
 
 ## File compatibility
 

@@ -549,6 +549,14 @@ The [corrected receiver](TESTS_AND_VALIDATION.md#recovering-a-session-with-diffe
 checked the version prompt, cancellation and four matching saved files.
 Use fresh inputs and the revision selected after R6 for the reader audit.
 
+The [second technical pass](reporting_protocol.md#protect-edits-reopen-a-source-and-share-a-sample)
+covers file versus text input, draft shortcuts and cancellation, matching
+an open H5MSM, and the distinction between proposed weights and exported
+results. For the audit, ask readers to predict the active source, which
+changes will survive, and the rows they expect to share. Record whether
+the extra confirmation prevents unintended loss or interrupts a deliberate
+discard. Keep the original R6 pair unchanged.
+
 Capture the R6 first answers before showing these tasks to the same
 readers. Then pin the current workspace revision and use new files.
 Start with the empty workspace and give a research goal without naming

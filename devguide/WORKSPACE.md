@@ -215,8 +215,9 @@ with the caller. [Suite inventory](https://git.uibcdf.org/MolI/MolSysSuite/issue
 | Family reviewed on 2026-12-31 | Coverage and next check |
 | --- | --- |
 | Persisted molecular edits | Deferred at the TypeScript editor. A future host contract must distinguish the source, graph revision, accepted edit, validation and export. A saved draft alone gives no evidence of execution. Revisit with the host before the next change to persisted graph exports. |
-| Interpretation and saving of interaction pages | Deferred at the workspace boundary. The host chooses the source and window. The controller can reject, cancel or retire a reply after a successful scientific check. Revisit on the next interaction export or change of host transport. |
+| Interpretation and saving of interaction pages | Deferred at the workspace boundary. The host chooses the source and window. The controller can reject, cancel or retire a reply after a successful scientific check. The [coverage and relation tables](SYSTEMS_PROFILE.md#export-a-temporal-summary) copy an accepted report independently of unsent edits and page filters. Those export and replay choices remain in the host. Revisit when host transport or persistent scope changes. |
 | Synchronous provider checks in the development adapter | MolSysMT owns its declared-limit and stored-geometry operation records. The [consumer test](../devtools/molsysmt_adapter/tests/test_measurements.py) reopens the limit decision under a caller-owned Recorda session. Repeat for a provider or capture change. The [geometry probe](../devtools/molsysmt_adapter/tests/test_system_inventory.py) checks the stored and source indices of both 4G0C deuteriums separately. |
+| Strict draft conversion | MolSysMT owns the native conversion decision in the Python receiver. The [caller probe](../devtools/molsysmt_adapter/tests/test_workspace_draft_handoff.py) reopens equivalent ethanol and strict rejection of atom map loss. It covers the conversion within the handoff. Selection of the draft and final agreement of the axes remain separate. |
 | Display, focus, zoom and getters | These calls do not choose a scientific interpretation. Recheck if they start changing the persisted scope or result. |
 
 The Python probe wraps one accepted and one refused page in a test operation,
@@ -231,7 +232,7 @@ operation. A future supported host must define that handoff, omission rules,
 failure behavior and stable identity before claiming application capture.
 
 ```bash
-python -B -m pytest --receptor=llm -p no:cacheprovider devtools/molsysmt_adapter/tests/test_measurements.py devtools/molsysmt_adapter/tests/test_system_inventory.py -k recorda
+python -B -m pytest --receptor=llm -p no:cacheprovider devtools/molsysmt_adapter/tests/test_measurements.py devtools/molsysmt_adapter/tests/test_system_inventory.py devtools/molsysmt_adapter/tests/test_workspace_draft_handoff.py -k recorda
 ```
 
 ## Environment and local dependency continuity

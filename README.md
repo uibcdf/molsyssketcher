@@ -75,7 +75,8 @@ To share only the visible rows, choose **Measurements CSV** or
 **Participants CSV** in the same menu or beside the filter.
 Under **Temporal presence**,
 [export the accepted summary](devguide/SYSTEMS_PROFILE.md#export-a-temporal-summary)
-to share frequencies and sample coverage in a separate SVG.
+as an SVG, a coverage CSV or a relations CSV. These files describe the
+sample even when the current page shows a single observation.
 The inspector and complete SVG show the [declared limits](devguide/SYSTEMS_PROFILE.md#compare-an-observation-with-its-declared-limits)
 for ionic contacts, Baker–Hubbard hydrogen bonds and each leg of a water
 bridge. The [Python host](devguide/WORKSPACE.md#measurement-readers) checks
@@ -92,12 +93,14 @@ matching roles when more than one fits. The workspace checks atom
 identities before replacing a model. If a name or element is missing
 in the source, follow the prepared indices in the interaction inspector.
 For a multi-structure file, expand [Temporal presence](devguide/SYSTEMS_PROFILE.md#summarize-temporal-presence)
-to request uniform and weighted results from MolSysMT. Check which structures
+to request uniform and weighted results from MolSysMT. Preview each local
+index and its weight before submitting. Check which structures
 contributed to the denominator and open any original occurrence from the table.
 To resume navigation later, choose [Save session](devguide/SYSTEMS_PROFILE.md#resume-a-system-session).
 Keep the H5MSM file and any molecular draft separately. Choose **Open JSON**
-and locate the original file or a renamed
-copy. The host verifies the source and measurements and recomputes the
+and locate the original file or a renamed copy. When the matching file
+is already open, choose **Use open H5MSM**. The host verifies the source
+and measurements again and recomputes the
 accepted sample before showing the session. If only the MolSysMT or
 RDKit versions differ, you can [open a new session](devguide/SYSTEMS_PROFILE.md#when-software-versions-differ)
 and save it separately.
@@ -151,13 +154,21 @@ choose **Examples** and set **Open in** to the views you want.
 Use **Layout** to resize or stack a pair.
 
 With the editor enabled, try **Edit ethanol** from the starting page.
+To use your own molecule, open **Import molecule**. Choosing a file
+selects its format. Typing or pasting into **Source text** switches
+back to text. Check the source and format shown before preparing it.
+If the editor cannot preserve a declared feature such as an atom map,
+the original remains available for export.
+
 For a [supported molecule](devguide/EDITOR.md#basic-molecular-editing-in-the-workspace),
 select an atom or bond in the original and choose **Edit molecule** above
 the drawing. The draft opens at that target. Pick an atom on the draft
 to remove it or attach a new atom. Pick a bond to change its order or
 remove it. RDKit checks each edit and refreshes the drawing automatically.
 Use **Validate with RDKit** to retry or validate a reopened draft. Use **Show original**
-and **Go to draft** to compare the two.
+and **Go to draft** to compare the two. Inside the draft use Ctrl+Z to
+undo and Ctrl+Shift+Z to redo (Cmd on macOS). **Discard draft** asks
+before removing unsaved changes.
 
 To resume editing later, choose
 **Save draft with both views** or **Save draft with molecule**. Reopen

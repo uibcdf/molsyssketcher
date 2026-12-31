@@ -313,6 +313,15 @@ available and evaluates the submitted graph after editing or on request.
 The [development extension](EDITOR_SCOPE.md) also admits neutral F, Cl,
 Br and I, each with one single bond to C, N or O.
 
+For an imported source, check the active filename or text and format
+above **Prepare with RDKit**. [Import controls](WORKSPACE_DESIGN.md)
+keep text available when you try a file. The workspace shows a reason
+and the original export for read-only sources. The public
+`molecularDraftSourceRestriction(source)` reports a declared exclusion or
+`null`. A null result lets you request an RDKit check. Only the provider
+can admit the full graph, including implicit hydrogen and stereo rules.
+See the [strict handoff](EDITOR_SCOPE.md#chemical-limits).
+
 Choose **Edit ethanol** on the starting page to go straight to **Atom**
 with the ethanol–water pair open. To inspect the source first, open
 **Ethanol · chemical editing** in **Examples**. On an eligible source,
@@ -352,8 +361,15 @@ draft and restoring history still require an explicit check for exports.
 See the [two-edit walkthrough](READING_PLAN.md#consecutive-edits-on-the-drawing).
 
 Use **Show original** to inspect the source. **Go to draft** returns to
-the existing edits and selection. **Discard draft** removes the edits and
-returns to the source. See the [editor checks](READING_PLAN.md#starting-a-molecular-draft)
+the existing edits and selection. Inside **Molecular draft**, Ctrl+Z
+undoes an edit, Ctrl+Shift+Z or Ctrl+Y redoes it. Cmd+Z and Cmd+Shift+Z
+are also bound. The shortcuts leave text fields and other panels alone.
+
+**Discard draft** returns to the original. With unsaved changes it first
+offers to save, discard or cancel. Cancel keeps the graph, history and
+current validation. In the browser, confirm that the download completed
+before leaving the draft. Qt can report completion of the file write.
+A draft matching its saved state closes immediately. See the [editor checks](READING_PLAN.md#starting-a-molecular-draft)
 for both hosts. Draft persistence and invalidation of dependent interaction
 contexts follow the
 [saved draft profile](#saved-workspace-drafts-and-interaction-scope).

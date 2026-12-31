@@ -1492,6 +1492,53 @@ node devtools/receive-workspace-start.mjs "$work/start/molsyssketcher_desktop/si
 node devtools/receive-desktop-draft.mjs "$work/start" "$work/qt-start" "$SABUESO" start --staged
 ```
 
+## Protect edits, reopen a source and share a sample
+
+The [workspace follow-up](READING_PLAN.md#repeat-the-usability-audit)
+uses the same stage, private wheel, input directory and host variables
+as [the first-page comparison](#time-and-reopen-a-prepared-page).
+Choose fresh output directories. Outside the checkout, point Qt to
+the installed entry and use the path to the Sabueso probe checkout.
+
+```bash
+python -B -m pytest --receptor=llm -p no:cacheprovider \
+  devtools/molsysmt_adapter/tests/test_workspace_draft_handoff.py
+node --test --test-isolation=none tests/workspace-draft.test.mjs \
+  tests/molecular-draft.test.mjs tests/system-presence.test.mjs tests/workspace-exports.test.mjs
+node devtools/receive-workspace-cycle.mjs "$work/site" "$work/browser-cycle"
+(cd "$work" && node "$qt" "$work/installed" "$work/qt-write" "$SABUESO" write)
+(cd "$work" && node "$qt" "$work/installed" "$work/qt-reopen" "$SABUESO" reopen "$work/qt-write")
+for journey in focus presence session
+do
+  node "$browser" "$work/site" "$work/browser-$journey" "$work/inputs" "$journey"
+  (cd "$work" && node "$qt" "$work/installed" "$work/qt-$journey" "$SABUESO" "$journey" "$work/inputs")
+done
+python -B -m devtools.check_system_presence "$work/inputs" "$work/browser-presence" "$work/qt-presence"
+node "$browser" "$work/site" "$work/browser-open" "$work/qt-session" session-open
+(cd "$work" && node "$qt" "$work/installed" "$work/qt-open" "$SABUESO" session-open "$work/browser-session")
+python -B -m devtools.check_system_session "$work/inputs" "$work/browser-session" "$work/qt-session" "$work/browser-open" "$work/qt-open"
+```
+
+- [#96](https://git.uibcdf.org/MolI/molsyssketcher/issues/96) covers
+  strict topology transfer, canceled file reads, returning to text after
+  choosing a MOL file and the retained mapped source. Run the editing
+  and [history controls](#terminal-editing-and-file-compatibility). Confirm
+  keyboard undo and redo in the draft and their scope outside the editor.
+  Check cancellation at 1024 and 390 CSS pixels before discarding.
+- [#97](https://git.uibcdf.org/MolI/molsyssketcher/issues/97) covers the
+  received digest for an altered file, canceling a delayed retry with
+  the open source, and rejection after changing a fresh measurement seal.
+  Repeat the [different-reader control](#executable-selectors) with
+  `session-rebuild`. Reusing the open source must still require consent
+  for a version change and reject a mismatch in the fresh drawing.
+- [#98](https://git.uibcdf.org/MolI/molsyssketcher/issues/98) covers
+  preview order, repeated indices and the restored vector. Compare CSV
+  output with the native report, occurrence joins and attachment frames
+  under both unit policies. Include a zero denominator, an empty result,
+  a sparse relation ID, filtering, refused edits and replay. Compare the
+  hosts byte for byte. These controls provide technical evidence for the
+  audit. Keep human observations in their own review.
+
 ## Time and reopen a prepared page
 
 [Forgejo #94](https://git.uibcdf.org/MolI/molsyssketcher/issues/94)

@@ -15,6 +15,10 @@ The [keyboard follow-up](READING_PLAN.md#keyboard-navigation-before-the-audit)
 to W03 and W06 covers the starting page, search results and contact
 measurements. The W04 follow-ups combine [file opening](READING_PLAN.md#one-picker-for-saved-json)
 and [identify which views are saved with edits](READING_PLAN.md#choosing-a-file-to-save-or-share).
+The [import and draft checks](reporting_protocol.md#protect-edits-reopen-a-source-and-share-a-sample)
+extend W03 and W04 with the active input, the draft history shortcuts,
+and recovery from a canceled discard. The original W14 candidate stays fixed.
+
 The [editor follow-up](READING_PLAN.md#starting-a-molecular-draft)
 to W03 and W04 covers the selected source target, the validation result
 and the return to the original with edits intact.

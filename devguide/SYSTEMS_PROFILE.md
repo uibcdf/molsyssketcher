@@ -349,9 +349,12 @@ Qt app built with `--systems`. Start with a trusted H5MSM file.
    `system-session.json` and the original H5MSM file. Use **Save draft**
    separately for edits. The session contains the original molecule.
 3. In either host choose **Open JSON**, select
-   the JSON file and use **Choose H5MSM**. The prompt shows the expected
-   name and SHA-256. You can move or rename the H5MSM file. If its
-   contents differ, choose another copy or cancel. A missing source
+   the JSON file and use **Choose H5MSM**. When the open catalogue has
+   the exact expected SHA-256, **Use open H5MSM** runs the same fresh
+   checks on the bytes already in memory. Neither choice trusts an old
+   verification badge. The prompt shows the expected name and SHA-256.
+   You can move or rename the H5MSM file. A different file shows the
+   received name and digest. Retry with another copy or cancel. A missing source
    leaves the current views available. If you see **Software versions
    differ**, [check the saved and current versions](#when-software-versions-differ)
    before continuing.
@@ -734,7 +737,10 @@ controls. You can start here with both views empty.
    equal weights. Two were evaluated. The hydrogen bond was present in
    one of them, giving **1 / 2**.
 2. Enter `2,0,1,0` in **Structure indices** and `2,1,50` in **Weights
-   in local order**. Submit again. The sample follows first appearances,
+   in local order**. Before submitting, check **Preview**. It should
+   show `2 → 50 · 0 → 2 · 1 → 1`. This only describes your inputs.
+   MolSysMT supplies coverage and frequencies after submission.
+   Submit again. The sample follows first appearances,
    so the repeated 0 contributes once. The vector always addresses the
    local axis starting at 0. It must include every local structure,
    including those outside a chosen subset.
@@ -768,7 +774,29 @@ Choose **Export accepted summary SVG** beside the sampling controls.
 This works before opening any diagram. The figure describes the last
 accepted sample, including its requested order and weights. Unsaved input
 changes, refused requests and the current diagram filter leave it intact.
-Changing the analysis retires the export.
+Changing the analysis retires all three exports.
+
+Use **Export accepted coverage CSV** to trace each distinct sampled
+structure in first-seen order. The table records its local, source and
+stored indices, chemical state, weight and status. Pair each occurrence
+with the relation at the same position in the two JSON arrays. For the
+reference, occurrences `[0,1]` point to relations `[0,0]`. The status
+distinguishes `evaluated_empty` from `unevaluated` even though both
+rows have empty arrays.
+
+Use **Export accepted relations CSV** for one row per observed relation.
+It carries the original relation index, interaction type, ordered
+participants with their role and atom indices, structures with presence,
+numerators, denominators and fractions. A blank fraction is undefined.
+With no observed relations only the coverage CSV and figure are offered.
+
+Both tables carry the analysis identity, generation (file SHA-256),
+source ID, method, evaluation mode, requested indices with repetitions
+and the full local weight vector. Read list fields as JSON. In
+`weights_by_local_index`, JSON `null` means uniform weighting. The
+two denominators describe the accepted sample. For example, the
+weighted denominator is 3 for the reference above. These exports are
+independent of the [visible page tables](#print-the-measurements-of-selected-observations).
 
 ![Reference sample with two occurrences in one structure, an evaluated empty structure and one excluded structure](evidence/temporal_summary_20261228.svg)
 

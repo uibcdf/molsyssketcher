@@ -313,9 +313,12 @@ coordinates is needed.
   If a page contains unverified measurements, the complete SVG carries
   a visible warning in its legend and a copy in the figure description.
 - **Import molecule** in the `--editor` stage accepts pasted SMILES, MOL
-  or one SDF record through the RDKit preparation service. Choose the
-  format first. A selected UTF-8 file takes precedence over text. The
-  diagram stays open and its source relationship updates. Importing a
+  or one SDF record through the RDKit preparation service. A file with a
+  known extension selects the corresponding format. Check the active
+  source and adjust its format if needed. Typing or choosing **Use text
+  instead** clears the file selection and restores the text format.
+  **Cancel import** retires a late file read or preparation. The diagram
+  stays open and its source relationship updates. Importing a
   structure creates no observations.
 - **Edit molecule** follows the [accepted editor profile](EDITOR.md).
   Select an atom or bond on the original before opening the draft to

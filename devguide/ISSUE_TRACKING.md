@@ -6,6 +6,15 @@ GitHub access and mirroring are paused. Cite internal work as
 `uibcdf/molsyssketcher#number` in existing source records. Numbers cited in the
 imported source text retain their GitHub meaning.
 
+## Workspace recovery and sharing
+
+[Editing and imports #96](https://git.uibcdf.org/MolI/molsyssketcher/issues/96),
+[session replay #97](https://git.uibcdf.org/MolI/molsyssketcher/issues/97)
+and [temporal tables #98](https://git.uibcdf.org/MolI/molsyssketcher/issues/98)
+share the [regression checks](reporting_protocol.md#protect-edits-reopen-a-source-and-share-a-sample).
+The [human audit #85](https://git.uibcdf.org/MolI/molsyssketcher/issues/85)
+remains separate.
+
 ## Measurement readers and Linux installation
 
 [Forgejo #94](https://git.uibcdf.org/MolI/molsyssketcher/issues/94) covers

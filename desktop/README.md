@@ -140,7 +140,10 @@ Choose **Export** in the header or expand
 below the diagram to save visible measurements or participants as CSV.
 The SVG metadata and the saved diagram retain the whole page.
 In **Temporal presence**, use [Export accepted summary SVG](../devguide/SYSTEMS_PROFILE.md#export-a-temporal-summary)
-for the most recent accepted sample. Each export opens a native save dialog.
+for the most recent accepted sample. **Export accepted coverage CSV**
+lists each distinct sampled structure. With observed relations,
+**Export accepted relations CSV** preserves the owner fractions and
+participant roles. Each export opens a native save dialog.
 
 For an optional 3D panel add `--viewer` alongside `--systems` when
 staging. Use the same Python environment with MolSysViewer at build
@@ -170,6 +173,8 @@ Before closing the catalogue, use **Save session** to resume navigation
 later. In a new `--systems` window, choose **Open JSON**,
 select `system-session.json`, then use **Choose H5MSM** to locate the same
 bytes. Both steps use the native file dialog. A different filename is fine.
+If the open file matches, **Use open H5MSM** repeats verification without
+another file picker. A different file shows its name and received SHA-256.
 If only the software versions differ, **Open as new session** uses the
 current versions. **Save session** then suggests `new-system-session.json`.
 Choose an unused name to keep the original.
@@ -205,7 +210,9 @@ automatically. Choose **Validate with RDKit** to retry. Use
 For a terminal atom on a single bond, choose **Replace with** and press
 **Replace atom**. The [development profile](../devguide/EDITOR_SCOPE.md)
 includes neutral terminal halogens and explains which files use schema 2.
-**Discard draft** removes the edits. The [editing profile](../devguide/EDITOR.md#basic-molecular-editing-in-the-workspace)
+Use Ctrl+Z and Ctrl+Shift+Z in the draft for undo and redo. **Discard draft**
+offers to save, discard or cancel when you have unsaved changes.
+The [editing profile](../devguide/EDITOR.md#basic-molecular-editing-in-the-workspace)
 describes the supported chemistry.
 
 Use **Save draft with both views** to keep the draft, the selected atom or

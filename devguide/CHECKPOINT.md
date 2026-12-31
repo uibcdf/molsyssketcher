@@ -10,6 +10,16 @@ for the frozen R6 pair, S16 sessions and W14 gallery. The
 [preflight receipt](evidence/lab_review_20261230.json) records the
 technical checks. Collect R6 answers before the audit with the same readers.
 
+**Workspace recovery and sharing.** The [technical checks](reporting_protocol.md#protect-edits-reopen-a-source-and-share-a-sample)
+cover ten changes across both hosts. [#96](https://git.uibcdf.org/MolI/molsyssketcher/issues/96)
+covers strict conversion, read-only explanations, import choice,
+protection on discard and keyboard history. [#97](https://git.uibcdf.org/MolI/molsyssketcher/issues/97)
+covers exact open-file reuse and received digests on mismatch.
+[#98](https://git.uibcdf.org/MolI/molsyssketcher/issues/98) covers the
+local weight preview and [sample tables](SYSTEMS_PROFILE.md#export-a-temporal-summary).
+The [audit preflight](READING_PLAN.md#repeat-the-usability-audit) tests
+recovery paths and keyboard navigation. Human acceptance remains separate.
+
 **Linux receiving.** [#94](https://git.uibcdf.org/MolI/molsyssketcher/issues/94)
 covers [first pages and private installation](reporting_protocol.md#time-and-reopen-a-prepared-page).
 The [receipt](evidence/receiving_20261231.json) separates the browser, the

@@ -88,7 +88,10 @@ sampled structures, water bridge legs and the printed criteria.
 The [integer length checks](TESTS_AND_VALIDATION.md#integer-lengths-and-the-exact-range-of-measurements)
 cover both sides of a page and record comparison. The
 [provider follow-up](INTERACTION_INVESTIGATION_PROFILE.md#reusable-checks-proposed-to-the-providers)
-tracks two remaining MolSysMT proposals independently of S16.
+records the delivered MolSysMT checks for declared limits and stored
+geometry. [Session reuse](SYSTEMS_PROFILE.md#resume-a-system-session)
+extends S14. The [weight preview and CSV tables](SYSTEMS_PROFILE.md#export-a-temporal-summary)
+extend S11. These technical checks are independent of S16.
 [S12](evidence/system_interface_20261226.json) verifies indexed source
 details and both pages of the historical interface in Chromium and Qt.
 The [figure checks](TESTS_AND_VALIDATION.md#printed-measurements-and-observation-filters)
