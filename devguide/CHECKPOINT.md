@@ -10,6 +10,18 @@ for the frozen R6 pair, S16 sessions and W14 gallery. The
 [preflight receipt](evidence/lab_review_20261230.json) records the
 technical checks. Collect R6 answers before the audit with the same readers.
 
+**Two-structure comparisons.** [#99](https://git.uibcdf.org/MolI/molsyssketcher/issues/99),
+[#100](https://git.uibcdf.org/MolI/molsyssketcher/issues/100) and
+[#101](https://git.uibcdf.org/MolI/molsyssketcher/issues/101) extend S10.
+Use the [participant controls](SYSTEMS_PROFILE.md#follow-a-participant-across-the-pair)
+to reverse the reference, narrow a group and visit its original role.
+[Export comparison](SYSTEMS_PROFILE.md#share-a-structure-comparison)
+includes the listed groups on both pages, independently of the diagram
+filter. The [technical checks](reporting_protocol.md#verify-a-structure-comparison)
+and [Linux receipt](evidence/structure_pairs_20261231.json) cover staged
+Chromium and Qt, the MolSysMT temporal reference and three synthetic
+controls. The review kit and release gates are unchanged.
+
 **Workspace recovery and sharing.** The [technical checks](reporting_protocol.md#protect-edits-reopen-a-source-and-share-a-sample)
 cover ten changes across both hosts. [#96](https://git.uibcdf.org/MolI/molsyssketcher/issues/96)
 covers strict conversion, read-only explanations, import choice,

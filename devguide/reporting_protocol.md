@@ -1492,6 +1492,59 @@ node devtools/receive-workspace-start.mjs "$work/start/molsyssketcher_desktop/si
 node devtools/receive-desktop-draft.mjs "$work/start" "$work/qt-start" "$SABUESO" start --staged
 ```
 
+## Verify a structure comparison
+
+Use the [measurement readers](WORKSPACE.md#measurement-readers), pinned
+Node and npm, and a fresh absolute scratch directory in `$work`.
+Set `$SABUESO` to the Sabueso checkout that supplies the Qt probe.
+The comparison uses an editor and systems stage in both hosts.
+
+```bash
+export MOLI_DEV_DATA_ROOT="${MOLI_DEV_DATA_ROOT:-/fast_data_2/MolI}"
+export MOLSYSSKETCHER_PROVIDER_ROOT="$PWD"
+export MOLSYSSKETCHER_BROWSER_EXECUTABLE=/usr/bin/google-chrome
+npm run build
+node --test --test-isolation=none tests/interaction-investigation.test.mjs \
+  tests/system-catalogue.test.mjs tests/workspace-exports.test.mjs tests/system-presence.test.mjs
+python -B -m pytest --receptor=llm -p no:cacheprovider \
+  devtools/molsysmt_adapter/tests/test_system_inventory.py \
+  -k 'temporal_presence_and_pages or presence_subset or live_presence_preserves or structure_pages_require'
+python -B -m devtools.system_catalogue_inputs "$work/inputs" --linked --interface
+python -B desktop/build.py "$work/app" --editor --systems --stage-only
+cp -R "$work/app/molsyssketcher_desktop/site" "$work/site"
+for journey in pairs links
+do
+  node devtools/receive-system-catalogue.mjs "$work/site" \
+    "$work/browser-$journey" "$work/inputs" "$journey"
+  node devtools/receive-desktop-draft.mjs "$work/app" "$work/qt-$journey" \
+    "$SABUESO" "$journey" "$work/inputs" --staged
+done
+python -B -m devtools.check_system_pairs "$work/inputs" \
+  "$work/browser-pairs" "$work/qt-pairs"
+python -B -m devtools.check_system_structures --links "$work/inputs" \
+  "$work/browser-links" "$work/qt-links"
+```
+
+- [#99](https://git.uibcdf.org/MolI/molsyssketcher/issues/99) covers
+  frame identity, reversing the reference, single-participant filters and
+  readable columns at 1366, 1024 and 390 CSS pixels. Repeat 390 with the
+  root font at 150%. Check both reordered atom axes and reversed donor roles.
+- [#100](https://git.uibcdf.org/MolI/molsyssketcher/issues/100) covers
+  the exact participant, Enter and return focus, revealing a hidden
+  occurrence and retiring a delayed response on clear. The `links`
+  journey also checks refusals for partial pages and changed preparations.
+- [#101](https://git.uibcdf.org/MolI/molsyssketcher/issues/101) covers
+  two CSV tables and the standalone comparison SVG. The `pairs` journey
+  measures text bounds. The [independent reader](../devtools/check_system_pairs.py)
+  compares the exported rows, metadata and printed observations with
+  native MolSysMT pages, relation records and resolved frames in two
+  unit policies. It alters scratch copies of an occurrence number, a
+  printed unit, a source atom, an absence and a measured value. Each
+  change must fail readback. Compare the files byte for byte across hosts.
+
+The [Linux receipt](evidence/structure_pairs_20261231.json) separates
+these targeted checks from package qualification and human review.
+
 ## Protect edits, reopen a source and share a sample
 
 The [workspace follow-up](READING_PLAN.md#repeat-the-usability-audit)

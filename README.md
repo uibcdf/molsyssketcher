@@ -39,7 +39,11 @@ The [navigation guide](devguide/SYSTEMS_PROFILE.md#navigate-a-structure)
 explains source indices, chemical states, empty results and file limits.
 You can [follow a role to its atoms](devguide/SYSTEMS_PROFILE.md#follow-roles-across-structures)
 in a matching drawing or [compare two evaluated structures](devguide/SYSTEMS_PROFILE.md#compare-two-structures)
-and inspect each occurrence with its original measurements.
+and inspect each occurrence with its original measurements. Choose a
+role such as **donor [7]** to visit that source atom in its observation.
+**Back to comparison** returns to the same role. Use
+[Export comparison](devguide/SYSTEMS_PROFILE.md#share-a-structure-comparison)
+to share the listed groups from both structures as CSV or SVG.
 In the historical 1BRS H5MSM, [compare hydrogen bonds by row](devguide/WORKSPACE_DESIGN.md#compare-hydrogen-bonds).
 The protein columns stay fixed. Arrows point to the acceptor. Choose
 an atom to follow its exact role, or the number to select the whole

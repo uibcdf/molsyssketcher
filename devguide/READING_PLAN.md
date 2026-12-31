@@ -557,6 +557,13 @@ changes will survive, and the rows they expect to share. Record whether
 the extra confirmation prevents unintended loss or interrupts a deliberate
 discard. Keep the original R6 pair unchanged.
 
+The [pair preflight](reporting_protocol.md#verify-a-structure-comparison)
+adds a sharing task. Give a reader two evaluated structures with repeated
+observations and a changed donor. Ask which occurrence they are looking
+at and which observations a colleague would receive. Record whether
+they distinguish a role filter from a diagram filter, absence from an
+empty search and a comparison report from a saved session.
+
 Capture the R6 first answers before showing these tasks to the same
 readers. Then pin the current workspace revision and use new files.
 Start with the empty workspace and give a research goal without naming

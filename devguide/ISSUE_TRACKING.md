@@ -6,6 +6,15 @@ GitHub access and mirroring are paused. Cite internal work as
 `uibcdf/molsyssketcher#number` in existing source records. Numbers cited in the
 imported source text retain their GitHub meaning.
 
+## Comparing two prepared structures
+
+[Frame filters #99](https://git.uibcdf.org/MolI/molsyssketcher/issues/99),
+[role visits #100](https://git.uibcdf.org/MolI/molsyssketcher/issues/100)
+and [paired exports #101](https://git.uibcdf.org/MolI/molsyssketcher/issues/101)
+extend [S10](SYSTEMS_PLAN.md) with the [two-host comparison checks](reporting_protocol.md#verify-a-structure-comparison).
+The [human audit](READING_PLAN.md#repeat-the-usability-audit) stays with
+[#85](https://git.uibcdf.org/MolI/molsyssketcher/issues/85) after R6.
+
 ## Workspace recovery and sharing
 
 [Editing and imports #96](https://git.uibcdf.org/MolI/molsyssketcher/issues/96),

@@ -727,6 +727,75 @@ query, cannot establish absence. You can still inspect its observations.
 This comparison describes the two selected structures only. It computes
 no temporal weights or aggregate. [Checks in Chromium and Qt](evidence/system_frame_comparison_20261226.json)
 
+### Follow a participant across the pair
+
+![Two occurrences in the reference, opposite the empty structure in the diagram](evidence/structure_pair_20261231.png)
+
+The two headings identify the reference and the other page. **In diagram**
+marks the page you are inspecting. The local, source and stored structure
+indices can differ. Both columns include the chemical state index and the
+complete evaluated count. **Swap reference** changes the comparison order
+without changing the active drawing or selection.
+
+- To see a donor with source index 7, choose **donor** in **Role** and
+  enter `7` in **Source atom index**. An occurrence where 7 is the acceptor
+  drops out. The index is exact. It refers to the source axis of this
+  analysis, which can differ from a topology index or a deposited ID.
+- **Show** limits the list to groups shared by both pages or present on just
+  one specified structure. Swapping the reference keeps that structure
+  selected in the filter. A search with no matches is distinct from an
+  evaluated page with zero observations. **Reset filters** restores the
+  groups without altering diagram visibility.
+- Under **Occurrence 1**, select **donor [7]** with the pointer or Enter.
+  The button visits that occurrence and its ordered participant. A
+  participant with several atoms retains the full group. If that
+  occurrence was hidden on the current page, only that occurrence is
+  added to the drawing. **Back to comparison** returns focus to that
+  participant. Selecting a different role in the diagram highlights its
+  matching button when the group is listed.
+- A visit to the other structure goes through fresh host verification.
+  A failed read leaves the selection and pair intact. Clearing the
+  comparison, swapping the reference or changing its filters cancels a
+  pending comparison visit. Moving to a third structure compares it
+  with the reference and starts with fresh filters.
+
+### Share a structure comparison
+
+Expand **Export comparison** and check the counts. The three files cover
+the groups listed in the comparison, including their repeated occurrences.
+Changing the diagram filter alone does not change that list. A group
+removed by the comparison filters is omitted even from SVG metadata.
+The two complete page totals remain available as context.
+
+| File | What it contains |
+| --- | --- |
+| `comparison-evidence.csv` | One row per occurrence. A missing side of a listed group gets one **absent** row with empty occurrence, relation, evidence and participant fields. |
+| `comparison-measurements.csv` | One row per original measured field, with its unit and occurrence. An absent side contributes no row. A measured zero remains zero. |
+| `comparison.svg` | A standalone report with both frames, filters, roles, occurrences, measurements, absences and H5MSM digest. Its metadata includes the method, criteria, producer and evaluation scope. |
+
+The tables include the named analysis, its H5MSM SHA-256 in `generation`,
+both frames, the filter and the number of groups before and after filtering.
+The `frames`, `filter`, `roles` and populated `participants` columns contain
+JSON. Group numbers follow this comparison order. Identify original records
+with the analysis, structure, occurrence and relation indices. Role order
+and source atom indices distinguish changes of direction.
+
+For the MolSysMT temporal reference above, the evidence table has three
+rows. Two describe occurrences 0 and 1 in structure 0. The third records
+absence in structure 1. The measurements table has two 0.19 nm readings.
+Both structures were evaluated. Advancing to unevaluated structure 2
+retires all three actions. Two evaluated empty structures can yield a
+figure with no groups. The empty tables are disabled. An invalid index
+or a filter with no matches on a populated pair disables all three files.
+
+![Exported reference with two occurrences in structure 0 and an evaluated absence in structure 1](evidence/structure_pair_20261231.svg)
+
+These reports describe the original H5MSM pages. A molecular draft cannot
+recompute their interactions. [Save session](#resume-a-system-session)
+restores the active page and any accepted temporal sample. To revisit the
+comparison, use its reference and other structure indices on the same
+source. [Checks and limits](reporting_protocol.md#verify-a-structure-comparison)
+
 ## Summarize temporal presence
 
 Open a multi-structure H5MSM analysis with `--systems` in the browser

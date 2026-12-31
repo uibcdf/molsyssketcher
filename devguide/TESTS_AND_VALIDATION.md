@@ -50,6 +50,17 @@ A different chemical state, incomplete page or missing evaluation
 prevents a presence comparison. A changed response during a return
 to a pinned occurrence leaves the accepted pair intact.
 
+The [S10 comparison follow-up](evidence/structure_pairs_20261231.json)
+uses the [two-host selectors](reporting_protocol.md#verify-a-structure-comparison).
+For the MolSysMT reference, the three evidence rows describe two
+occurrences and one evaluated absence. Both 0.19 nm measurements survive
+a drawing filter that hides the second occurrence. A comparison filter
+on the synthetic directed pair keeps only the donor with source index 12.
+Its original relation index is 1. Reversing the reference preserves a
+filter for one structure. A separate synthetic pair has two evaluated
+empty pages and exports just a figure. The reader compares printed
+values and machine-readable rows separately under both unit policies.
+
 The [S11 receipt](evidence/system_temporal_presence_20261226.json)
 records ten live samples and eight visits to their source pages. The
 temporal reference agrees with the original owner report. Generated

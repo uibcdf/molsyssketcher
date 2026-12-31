@@ -66,6 +66,11 @@ verified pages using the selected file and indexed source summaries.
 selected source independently of the active diagram.
 [S10](evidence/system_frame_comparison_20261226.json) links complete
 roles and compares two verified pages within the same analysis.
+The [S10 follow-up](reporting_protocol.md#verify-a-structure-comparison)
+covers ten changes across [frame controls](SYSTEMS_PROFILE.md#follow-a-participant-across-the-pair),
+participant visits and [comparison exports](SYSTEMS_PROFILE.md#share-a-structure-comparison).
+[Linux receipt](evidence/structure_pairs_20261231.json). S14 still saves
+one active page and optional sample. S16 still needs a reader.
 [S11](evidence/system_temporal_presence_20261226.json) requests the live
 MolSysMT aggregate and preserves the original occurrence links.
 The [sample scope check](TESTS_AND_VALIDATION.md#visiting-structures-outside-the-sample)

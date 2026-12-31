@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-31",
+  "source": "0887d12b85dd0def6c2c9633e4bed63ea18f72af",
+  "base": "6a67c6153887575730513d67b0b9a6e9a9ce1481",
+  "issues": [
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/99",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/100",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/101",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/67",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/85"
+  ],
+  "selectors": "devguide/reporting_protocol.md#verify-a-structure-comparison",
+  "scope": "Targeted Linux x86-64 development on Ixtlilton. Chromium headless and Qt WebEngine offscreen from the same editor and systems stage. No human interpretation, wheel, full suite, package qualification or source tag.",
+  "execution": {
+    "profile": "Isolated checkout with offline npm ci and a Python overlay on MolI_dev@3.14. Sequential systemd jobs.",
+    "cpuQuotaPercent": 100,
+    "memoryHighMiB": 1536,
+    "memoryMaxMiB": 2048,
+    "swap": 0,
+    "gpu": 0,
+    "maxTasks": 128,
+    "pairedHostRuns": {
+      "pairs": {
+        "memoryPeakBytes": 487596032,
+        "peakTasks": 90,
+        "oomKills": 0,
+        "taskLimitHits": 0
+      },
+      "linksAndReadback": {
+        "memoryPeakBytes": 712753152,
+        "peakTasks": 71,
+        "oomKills": 0,
+        "taskLimitHits": 0
+      }
+    }
+  },
+  "sourceSha256": {
+    "desktop/molsyssketcher_desktop/_window.py": "164fb650d3e83245130ad93a640b8bf5436c1238bb2e3b8ef12c161ebcdf81be",
+    "devtools/check_system_pairs.py": "53528e7bae9c286c4d1ec5d36dad24f5e97abaf8fc7d9b329415d4e81f2d22cb",
+    "devtools/receive-desktop-draft.mjs": "c868cf09907f1be4ff5a37b5b22f34cce8e5d9934c7775420407767f9b08bdbb",
+    "devtools/receive-system-catalogue.mjs": "abf1d24b2b670988fdb196b109f306b42f4419b0966324bcd9ab2cbc7a1106b1",
+    "devtools/receive-system-links.mjs": "3dbae0ab5b41af395f65993cf2a365844eb928fcbbf9cd7f2b688e7cd1952cfd",
+    "devtools/receive-system-pairs.mjs": "d61e627e20485218232ef34928dfb2d5f95c4bd48ddbc44b60dbe4721cdb6370",
+    "devtools/system_catalogue_inputs.py": "890fd7366b4a028fc866496d8b370e12028f8259724419aad47791c39d9f4c84",
+    "examples/system-catalogue.mjs": "0d25f9af76128cf08259454b8641d9e52b8749655d72504c681ec655c1bfaafe",
+    "examples/system-links.mjs": "9a2f324bc693e6a86c56a9df4a9379faa6195ff7cfa273e7b178e5f7f3f2952e",
+    "examples/workspace-exports.mjs": "0f8b1f010fa98dea889e9244b4be3454ffc1ec3f60056b498a843bb7a13412c0",
+    "examples/workspace.html": "6829942da0b9a2ed68dcd55b3977acecad44d77f3848778addd7c81bd056fbc2",
+    "examples/workspace.mjs": "4499d5ff33aad8b8e5f90b0e3919292901d061ac48b296187e9c2b531f417d8b",
+    "tests/interaction-investigation.test.mjs": "bae360f4292efe83922d480841d02291e438edeaba6132f15c2680210ef987fd",
+    "tests/workspace-exports.test.mjs": "20b28668e72584fa5dc894e9cb703da505d7ed82b09938c565929bdc79235f97"
+  },
+  "runtime": {
+    "python": "3.14.10",
+    "Qt": "6.11.2",
+    "molsysmt": "0.25.0+240.g02cc0e455",
+    "pyunitwizardRuntime": "0.29.8+1.g0185077",
+    "PySide6": "6.11.2",
+    "pint": "0.25.3",
+    "rdkit": "2026.9.2",
+    "pytest-receptor": "1.2.3+7.g894c3b6",
+    "smonitor": "0.27.0+46.g6f402c2",
+    "argdigest": "0.17.1+35.g6401c8d",
+    "depdigest": "0.16.0+2.g00703b0",
+    "node": "v24.22.1",
+    "npm": "11.19.1",
+    "molsysmtPackageArchive": "18b124b4e620c9a570ac2621a1d8a0d9d65989fa",
+    "molsysmtNativeExtensionSha256": "2f910d7d5a0fd1db066c0485a58c9fb8e27285fbc730daed209597ebf2d1e86a",
+    "molsysmtVersionStampSha256": "4e308dfafd42fbf668613f718394e6f09e591cf47619f89cbf28bd2f81c2e40a",
+    "pyunitwizardHead": "0185077ff7654830a2f58be71b4d999e76f034a1",
+    "sabuesoHead": "59066db9c53b0b2729c308715fc1df317a6a33d1",
+    "chromium": "159.0.8154.58",
+    "qtWebEngine": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36"
+  },
+  "providerNote": "MolSysMT came from the recorded Git package archive. The separately copied local extension and version stamp identify the runtime files. The stamp alone does not identify the source revision.",
+  "siteManifestSha256": "cd145c20513ae580416c410ecc1ae40da466255d38416f3827b3a47abd1d8116",
+  "inventoryWorkerSha256": "549b14af53336c7a10fe714122a3e8667acc5c762e6c58d139f970deb8cd8ebb",
+  "sharedInputsSha256": {
+    "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842",
+    "native/structures-20261212/4g0c-water-bridge.zip": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427"
+  },
+  "inputSha256": {
+    "temporal-presence.h5msm": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c",
+    "1brs-ionic.h5msm": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+    "synthetic-linked.h5msm": "d63230f969139fd828656f791a84bd67ca881b0ad164a406d0c04320d1e4f86c",
+    "synthetic-pages.h5msm": "420f5749f38f9f9e3429cd604e33bb908ade9d426abd4991427739e3a219e4c3",
+    "synthetic-relations.h5msm": "0c11d06c2237f29a7fd418a259d07d5f8e07126d66c2aab1393d7387499e306a",
+    "synthetic-empty-pair.h5msm": "d7dc65139e0b27bc9874e77df5b15b03b133deb76af762baead8ddae3fff790f"
+  },
+  "origins": "MolSysMT supplied the temporal reference and ionic 1BRS. The other H5MSM files are synthetic controls generated by devtools.system_catalogue_inputs. The additional empty pair was generated with the same helper in the run directory.",
+  "checksPassed": {
+    "pairs": {
+      "chromium": 63,
+      "stagedQt": 65
+    },
+    "links": {
+      "chromium": 33,
+      "stagedQt": 35
+    },
+    "node": 28,
+    "pytestReceptor": 6
+  },
+  "controls": [
+    "Compared frame identities and counts at 1366, 1024 and 390 CSS pixels, including 150% root text at 390.",
+    "Reversed the reference while keeping the same filtered structure, diagram and selection.",
+    "Used exact source indices within one ordered role. No matches, invalid text, evaluated empty and unevaluated states differed.",
+    "Selected an exact role across pages and revealed one occurrence with the other occurrence still hidden.",
+    "Used Enter to visit and return to the original participant. The diagram pick matched its button.",
+    "Clearing a pending visit retired its delayed reply. Failed verification kept the accepted selection and reports.",
+    "Read both sides of the evidence table against native original occurrence, relation and participant records.",
+    "Read native measurement fields, units and values separately. Absence produced no measured row.",
+    "Compared visible lines and metadata. Both hosts checked every figure for overlapping and clipped text.",
+    "Reopened the four pair sources under Pint nm/ps and pm/fs. Five modified scratch copies failed each policy. Five pages in the separate links journey also passed both policies."
+  ],
+  "readback": {
+    "csvRowsPerHost": {
+      "evidence": {
+        "directed": 4,
+        "filtered": 3,
+        "linked": 3,
+        "owner": 3,
+        "refused": 3,
+        "reversed": 2,
+        "sparse": 2
+      },
+      "measurements": {
+        "directed": 3,
+        "filtered": 2,
+        "linked": 3,
+        "owner": 2,
+        "refused": 3,
+        "reversed": 1,
+        "sparse": 2
+      }
+    },
+    "matchedFiles": {
+      "svg": 8,
+      "csv": 14,
+      "comparison": "Byte-identical host pairs"
+    },
+    "sameWithinEachHost": [
+      [
+        "owner",
+        "filtered"
+      ],
+      [
+        "linked",
+        "refused"
+      ]
+    ],
+    "alteredCopiesRejected": [
+      "printed occurrence",
+      "printed unit",
+      "source atom in SVG metadata",
+      "absence in evidence CSV",
+      "value in measurements CSV"
+    ],
+    "example": "devguide/evidence/structure_pair_20261231.svg",
+    "sha256": {
+      "directed-evidence.csv": "8cf5232e3ed670b8a84171c33cb9d1f2b0ae6e29733ee73a814367d1b2357772",
+      "directed-measurements.csv": "56fea589beb5eb59e8c4e76e4a4b383673df87f2349db385f7f5f6c04d60d245",
+      "directed.svg": "3b89f49321e16e1a757b4e65b77684b79e90a56a788df532eb92e6be6b7b479b",
+      "empty.svg": "5a1f274b56472c21a7d6749ec81238a551f5969f56522846e996aa4865ee84a3",
+      "filtered-evidence.csv": "eab407351ddf9bdcbb0a82c8cdd86d32226165faf256e6403b48c0c444aa38a6",
+      "filtered-measurements.csv": "69a2fceacde2b885f1dbfd28b3808862795160f497457a67ad5036972091b5c3",
+      "filtered.svg": "a71726e59e3eb20787d7a1551b84103014d1f66e9c0229d6638deb7dec4df82b",
+      "linked-evidence.csv": "819463c7cad028f7b0b7a20d200cb04c39c16d9cccf940d0239131a6038f3f4b",
+      "linked-measurements.csv": "1a35d644c3b0916290642111afb032e7c984d7bf0b2fb5226775d83bc0f7f7e4",
+      "linked.svg": "6b06a4f9392ee18ebe2fc9caae1c93c66872c576ab9ce0d7260ddb825948a79c",
+      "owner-evidence.csv": "eab407351ddf9bdcbb0a82c8cdd86d32226165faf256e6403b48c0c444aa38a6",
+      "owner-measurements.csv": "69a2fceacde2b885f1dbfd28b3808862795160f497457a67ad5036972091b5c3",
+      "owner.svg": "a71726e59e3eb20787d7a1551b84103014d1f66e9c0229d6638deb7dec4df82b",
+      "refused-evidence.csv": "819463c7cad028f7b0b7a20d200cb04c39c16d9cccf940d0239131a6038f3f4b",
+      "refused-measurements.csv": "1a35d644c3b0916290642111afb032e7c984d7bf0b2fb5226775d83bc0f7f7e4",
+      "refused.svg": "6b06a4f9392ee18ebe2fc9caae1c93c66872c576ab9ce0d7260ddb825948a79c",
+      "reversed-evidence.csv": "c49d8fdab37caf71a382974fa88c70cc8080d797b169191b7ef7d61c4540f14f",
+      "reversed-measurements.csv": "660855b935bdf8e573e6b4fcf9fdce114f1aab196e0b818f4219b80a71f97f0d",
+      "reversed.svg": "29d207fbd5309dd17f1aa25c675ff45ef5a7db5907efdcdf29155a7b0f21cf55",
+      "sparse-evidence.csv": "a0d0d6c743af72f593e83881552084571d1700aa2ae2ff632fb26512f7df7487",
+      "sparse-measurements.csv": "10693d5b140b67715b2b83c0825a0fb67102613bad8edea0a1b6eb9bfa9d2bb1",
+      "sparse.svg": "24b8918b12c5a6c6bc847dd5e662820873b52cfd26a00b42fb6a755c56477c7f"
+    }
+  },
+  "temporalRegression": {
+    "scope": "Additional Chromium spot check against the renderer at the base commit using the same live MolSysMT replies. Six distinct requests. Byte-for-byte SVG equality and native readback under both unit policies.",
+    "indicesAndWeights": [
+      [
+        [
+          2,
+          0,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          50
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          50
+        ]
+      ],
+      [
+        [
+          2
+        ],
+        null
+      ],
+      [
+        [
+          1
+        ],
+        null
+      ],
+      [
+        [
+          2
+        ],
+        [
+          2,
+          1,
+          50
+        ]
+      ],
+      [
+        [
+          1
+        ],
+        [
+          2,
+          1,
+          50
+        ]
+      ]
+    ],
+    "note": "The first extra empty and excluded cases used equal weights. The reader correctly refused the expected weighted declarations. Both equal and explicit weight requests were then checked with their actual inputs."
+  },
+  "presentation": "Chromium screenshot at 1366 CSS pixels and the matching standalone SVG are linked from SYSTEMS_PROFILE.md.",
+  "technicalNotes": [
+    "The first browser controls for observation buttons also matched the newly added roles. The receiver now tests the two kinds of buttons separately.",
+    "The first keyboard probe selected the correct participant before the return button became visible. Focus now follows the inspection update and checks that the original pick is still current.",
+    "The ledger scores and frozen human review inputs remain unchanged."
+  ]
+}
