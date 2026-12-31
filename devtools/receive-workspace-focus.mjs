@@ -310,23 +310,34 @@ export async function receiveFocus({
         )),
     );
     await editDrawing(width);
-    await click("#draft-validate");
     await page.waitForFunction(
       () => !document.querySelector("#draft-export-owner").disabled,
     );
     await settled();
     check(
       "draft_drawing_" + width,
-      (await focused("#draft-validate")) &&
+      (await focused("#draft-bond")) &&
         (await inView("#draft-validate", "[data-draft-preview] svg")),
     );
-    await click("#draft-discard");
+    await tabTo("#draft-discard");
+    await key("Enter", 13);
+    await page.waitForFunction(
+      () => document.querySelector("#draft-tools").hidden,
+    );
+    await settled();
   }
 
   async function editDrawing(width) {
     const svg = "[data-draft-preview] svg";
     const pick = async (endpoint) => {
       const { x, y } = await page.evaluate((endpoint) => {
+        if (endpoint === "oxygen") {
+          const glyph = document.querySelector(
+            '[data-draft-preview] [data-atom-id="atom:2"]',
+          );
+          const box = glyph.getBoundingClientRect();
+          return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+        }
         const line = document.querySelector(
           '[data-draft-preview] [data-bond-id="bond:0"] line',
         );
@@ -384,6 +395,9 @@ export async function receiveFocus({
           document.querySelector("#draft-export-owner").disabled,
       ),
     );
+    await page.waitForFunction(
+      () => !document.querySelector("#draft-export-owner").disabled,
+    );
     await undo();
     await pick(true);
     check(
@@ -412,7 +426,6 @@ export async function receiveFocus({
           !workspaceExample.workspace.views.molecular.state.selection,
       ),
     );
-    await click("#draft-validate");
     await page.waitForFunction(
       () => !document.querySelector("#draft-export-owner").disabled,
     );
@@ -428,6 +441,44 @@ export async function receiveFocus({
           ).dataset.bondStyle === "single",
       ),
     );
+    await pick(false);
+    await click("#draft-bond-order button[value='2']");
+    await page.waitForFunction(() =>
+      document
+        .querySelector("#draft-status")
+        .textContent.startsWith("Stereo-sensitive editing is unavailable"),
+    );
+    check(
+      "refused_second_edit_" + width,
+      await page.evaluate(
+        () =>
+          document.querySelector("#draft-export-owner").disabled &&
+          document.querySelector("[data-draft-preview]").hidden &&
+          document.querySelector("#draft-bond").value === "bond:0" &&
+          document.querySelector("#draft-counts").textContent ===
+            "4 explicit atoms · 3 bonds",
+      ),
+    );
+    await click("#draft-bond-order button[value='1']");
+    await page.waitForFunction(
+      () => !document.querySelector("#draft-export-owner").disabled,
+    );
+    check(
+      "recovered_second_edit_" + width,
+      await page.evaluate(
+        () =>
+          document.querySelector('[data-draft-preview] [data-bond-id="bond:0"]')
+            .dataset.bondStyle === "single" &&
+          document.querySelector("#draft-bond").value === "bond:0",
+      ),
+    );
+    await click("#draft-undo");
+    await page.waitForFunction(
+      () =>
+        document.querySelector("#draft-status").textContent ===
+        "Edit undone. Validate to prepare a current drawing.",
+    );
+    await undo();
     await undo();
     check(
       "undo_attachment_" + width,
@@ -440,6 +491,51 @@ export async function receiveFocus({
           document.querySelector("#draft-export-owner").disabled,
       ),
     );
+    await pick("oxygen");
+    check(
+      "oxygen_pick_" + width,
+      await page.evaluate(
+        () => document.querySelector("#draft-atom").value === "atom:2",
+      ),
+    );
+    await click("#draft-attach button[value='N']");
+    await page.waitForFunction(
+      () => !document.querySelector("#draft-export-owner").disabled,
+    );
+    await settled();
+    await pick(false);
+    check(
+      "second_edit_from_drawing_" + width,
+      await page.evaluate(
+        () =>
+          document.querySelector("#draft-bond").value === "bond:0" &&
+          document.querySelector("#draft-atom").value === "" &&
+          document.querySelector("#draft-counts").textContent ===
+            "4 explicit atoms · 3 bonds",
+      ),
+    );
+    await click("#draft-bond-order button[value='2']");
+    await page.waitForFunction(
+      () => !document.querySelector("#draft-export-owner").disabled,
+    );
+    await settled();
+    check(
+      "successive_edits_validated_" + width,
+      await page.evaluate(
+        () =>
+          document.querySelector('[data-draft-preview] [data-bond-id="bond:0"]')
+            .dataset.bondStyle === "double" &&
+          document.querySelector(
+            '[data-draft-preview] [data-bond-id="draft-bond:2"]',
+          ).dataset.bondStyle === "single" &&
+          document.querySelector("#draft-bond").value === "bond:0" &&
+          !workspaceExample.workspace.views.molecular.state.selection &&
+          !!document.querySelector('[data-draft-context="historical"]'),
+      ),
+    );
+    await page.screenshot({
+      path: join(output, "successive-" + width + ".png"),
+    });
   }
 
   async function editWithKeyboard() {
@@ -484,6 +580,14 @@ export async function receiveFocus({
               "2 explicit atoms · 1 bond" &&
             document.querySelector("#draft-exports").hidden,
         )),
+    );
+    await page.waitForFunction(
+      () => !document.querySelector("#draft-export-owner").disabled,
+    );
+    await previous();
+    check(
+      "keyboard_returns_to_drawing",
+      await focused("[data-draft-preview] svg"),
     );
     await previous();
     check("keyboard_returns_to_validation", await focused("#draft-validate"));

@@ -151,8 +151,8 @@ For a [supported molecule](devguide/EDITOR.md#basic-molecular-editing-in-the-wor
 select an atom or bond in the original and choose **Edit molecule** above
 the drawing. The draft opens at that target. Pick an atom on the draft
 to remove it or attach a new atom. Pick a bond to change its order or
-remove it. After a change, choose
-**Validate with RDKit** to see the new drawing. Use **Show original**
+remove it. RDKit checks each edit and refreshes the drawing automatically.
+Use **Validate with RDKit** to retry or validate a reopened draft. Use **Show original**
 and **Go to draft** to compare the two.
 
 To resume editing later, choose

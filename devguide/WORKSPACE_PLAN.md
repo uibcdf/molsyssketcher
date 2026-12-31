@@ -21,6 +21,8 @@ and the return to the original with edits intact.
 The [drawing controls](READING_PLAN.md#editing-from-the-draft-drawing)
 extend W03 and W04 with pointer and keyboard editing and a single Undo
 for an atom attached by a new bond.
+The [consecutive editing checks](READING_PLAN.md#consecutive-edits-on-the-drawing)
+cover automatic redraw, correction after refusal and delayed replies.
 These changes preserve the earlier review scope.
 The [completed 0.2.0 ledger](IMPLEMENTATION_PLAN.md) retains its
 own 69 steps. Neither ledger measures readiness for public distribution.

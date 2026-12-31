@@ -951,6 +951,17 @@ Repeat the [inspector browser checks](#locating-a-selection-in-either-view)
 for library changes. The [manual example](WORKSPACE_DESIGN.md#read-a-contact)
 is available independently of these automated checks.
 
+For [#91](https://git.uibcdf.org/MolI/molsyssketcher/issues/91) repeat
+the #90 journeys. Compare the two-edit path with the same gallery on
+[d96376b8](https://git.uibcdf.org/MolI/molsyssketcher/src/commit/d96376b863aaa08f40bb3001cfc7d599490f66a1).
+Use the oxygen glyph and first bond midpoint in the draft. Count manual
+validations after attaching N and after setting the bond to double.
+Inspect `successive-1024.png` and `successive-390.png` from both hosts.
+Check the refusal and correction after attaching N to carbon instead.
+The HTTP draft journey delays a real double-bond reply until a subsequent
+single-bond revision is ready. Compare the saved draft and the reopened
+files and run the cycle readback below.
+
 For [#90](https://git.uibcdf.org/MolI/molsyssketcher/issues/90) run
 `focus`, `start`, the draft and cycle journeys below in both hosts.
 The focus journey uses Shift+Tab from the atom field, the arrow keys

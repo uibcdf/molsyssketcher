@@ -514,6 +514,30 @@ validated the result. Reopening a saved draft still requires validation
 to display its graph. The next audit asks readers to find the action
 and identify the molecule described by the observation.
 
+## Consecutive edits on the drawing
+
+[Forgejo #91](https://git.uibcdf.org/MolI/molsyssketcher/issues/91) ·
+[Laptop](evidence/draft_refresh_20261230/laptop.png) ·
+[Narrow window](evidence/draft_refresh_20261230/narrow.png) ·
+[Linux receipt](evidence/draft_refresh_20261230/receipt.json) ·
+[Repeat the checks](reporting_protocol.md#reading-a-contact-in-the-live-workspace)
+
+Open **Edit ethanol**. Pick the oxygen on the draft and attach N.
+Once RDKit has updated the drawing, click the midpoint of the first
+carbon–carbon bond and choose **Double**. The result has four explicit
+atoms, three bonds and a single O–N bond. The original ethanol–water
+observation remains historical. On d96376b8 the drawing disappeared
+after each edit. Both hosts needed two presses of **Validate with RDKit**
+to complete this task with a current drawing. The automatic route
+completed it with four clicks after opening and no manual validations.
+
+Attaching N to the terminal carbon instead and then setting the C–C
+bond to double introduces potential stereochemistry. RDKit refused this
+graph. Selecting **Single** in the bond controls recovered the drawing
+and exports. The browser also held a real response for a double bond
+until the next single bond was accepted. The late reply left that
+selection and drawing intact.
+
 ## Repeat the usability audit
 
 [Forgejo #85](https://git.uibcdf.org/MolI/molsyssketcher/issues/85) · Planned after R6
@@ -527,7 +551,7 @@ the controls. Cover the browser on a laptop and the local Qt application.
 | --- | --- |
 | Open one source and locate a specified atom | First file action tried, wrong picks, ability to distinguish the atom and its property at fit |
 | Find a contact and report the evidence | Participant, preparation, original value and unit, interpretation of missing data |
-| Attach an atom to a specified carbon and compare the draft with the source | First target, whether the reader uses the drawing or a list, which bond was added, what the original contact describes, whether one Undo reverses the operation |
+| Attach nitrogen to oxygen, change the carbon–carbon bond and compare the draft with the source | First target, whether the reader uses the drawing or a list, whether they wait for validation, what the original contact describes, whether one Undo reverses the last edit |
 | Resume work with a changed file, then with different software | What the reader expects to change, whether the previous selection and draft survive, which version the saved copy represents |
 | Share a filtered result and reopen it | Predicted and actual contents of the chosen file, including observations hidden from the drawing |
 

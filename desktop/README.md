@@ -178,7 +178,7 @@ for coverage, source indices and limits.
 Pass `--editor` to `python desktop/build.py` to include the editor and its
 RDKit worker in the private wheel. Launch it with the Python environment that
 provides RDKit, ArgDigest, DepDigest and SMonitor. The launcher uses Qt
-WebChannel to send an explicit validation request to a supervised local
+WebChannel to send validation requests to a supervised local
 Python process. This build also includes the reviewed 1IEP and 1BRS
 comparisons. Use **Import molecule** to prepare SMILES, MOL or a
 single-record SDF with the same worker. A selected file takes priority
@@ -190,8 +190,8 @@ Choose **Edit ethanol** on the starting page to open a draft directly.
 To start from the original instead, open **Ethanol · chemical editing**
 in **Examples**, select an atom or bond and choose **Edit molecule**
 above the drawing. The editor focuses the matching field. Pick an atom
-or bond on the draft and use the actions below it. Choose **Validate
-with RDKit** to draw the edited graph. Use
+or bond on the draft and use the actions below it. RDKit checks changes
+automatically. Choose **Validate with RDKit** to retry. Use
 **Show original** to compare, then **Go to draft** to resume.
 **Discard draft** removes the edits. The [editing profile](../devguide/EDITOR.md#basic-molecular-editing-in-the-workspace)
 describes the supported chemistry.
@@ -213,8 +213,8 @@ Use **Validate with RDKit** to prepare a drawing for the reopened revision.
 [Draft format and interaction scope](../devguide/EDITOR.md#saved-workspace-drafts-and-interaction-scope)
 
 After RDKit validates the current draft, use **Export draft SMILES** or
-**Export draft MOL** to save its chemical files. An edit or a history
-restoration calls for another validation.
+**Export draft MOL** to save its chemical files. After Undo or Redo,
+choose **Validate with RDKit** to refresh the exports.
 [Stereo scope and chemical exports](../devguide/EDITOR.md#stereo-scope-and-chemical-exports)
 
 **Export for MolSysMT** saves the validated draft for the separate owner

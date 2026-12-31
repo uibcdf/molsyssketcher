@@ -309,7 +309,7 @@ P6.1 opens an explicit draft of a supported RDKit-prepared SMILES source.
 The initial profile covers neutral C, N and O, implicit hydrogens, and
 single, double and triple bonds with unspecified stereo. It receives up to
 32 atoms and 64 bonds. RDKit checks the source graph before tools become
-available and evaluates the submitted graph when the user asks to validate.
+available and evaluates the submitted graph after editing or on request.
 
 Choose **Edit ethanol** on the starting page to go straight to **Atom**
 with the ethanol–water pair open. To inspect the source first, open
@@ -335,9 +335,16 @@ same targets. The counts refer to explicit atoms and bonds in the draft.
   atom before setting the partner and new bond order.
 
 Surviving objects keep their identifiers. Each edit retires the drawing
-and its export actions. Choose **Validate with RDKit** to draw the current
-revision and see which chemical files are available. A rejected validation
-leaves the draft available for correction.
+and the chemical exports. The editor waits 120 ms after the last change
+before sending the graph to RDKit. The status above the drawing shows
+progress. When the current revision passes, the drawing and available
+exports return automatically. A newer edit cancels the previous request.
+
+If RDKit refuses the graph, use the fields to correct it or undo the
+edit. The original and the draft remain available. **Validate with RDKit**
+starts an immediate check or retries a failed preparation. Reopening a
+draft and restoring history still require an explicit check for exports.
+See the [two-edit walkthrough](READING_PLAN.md#consecutive-edits-on-the-drawing).
 
 Use **Show original** to inspect the source. **Go to draft** returns to
 the existing edits and selection. **Discard draft** removes the edits and

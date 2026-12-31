@@ -220,6 +220,7 @@ export function mountMolecularDraftEditor(
   let sourceEdited = restored?.sourceEdited ?? false;
   let view = null;
   let active = null;
+  let refreshTimer;
   let revision = 0;
   let layout = null;
   let validatedSnapshot = null;
@@ -421,6 +422,14 @@ export function mountMolecularDraftEditor(
     view = null;
   }
 
+  function cancelPreparation() {
+    clearTimeout(refreshTimer);
+    refreshTimer = undefined;
+    active?.abort();
+    active = null;
+    delete preview.dataset.pending;
+  }
+
   const historyEntry = () => Object.freeze({ graph, selection, layout });
 
   async function drawDraft(prepared, current) {
@@ -482,8 +491,7 @@ export function mountMolecularDraftEditor(
       showStatus("The edit was refused. The draft is unchanged.");
       return;
     }
-    active?.abort();
-    active = null;
+    cancelPreparation();
     history.record(historyEntry());
     graph = next;
     layout = null;
@@ -496,15 +504,18 @@ export function mountMolecularDraftEditor(
     clearPreview();
     updateTargets();
     reflectTargetSelection();
+    // Reserve the drawing space without leaving obsolete geometry selectable.
+    preview.dataset.pending = "";
+    showStatus("Updating with RDKit…");
+    // Coalesce rapid changes from the fields. A manual request can run sooner.
+    refreshTimer = setTimeout(() => prepare(graph), 120);
     controls();
-    showStatus("Draft changed. Validate to update its drawing.");
     return true;
   }
 
   async function restoreEdit(entry, message) {
     if (!entry) return;
-    active?.abort();
-    active = null;
+    cancelPreparation();
     const generation = ++revision;
     const current = () => revision === generation;
     ({ graph, selection, layout } = entry);
@@ -589,6 +600,10 @@ export function mountMolecularDraftEditor(
 
   async function prepare(submitted, sourcePick) {
     if (active) return;
+    const automatic = refreshTimer !== undefined;
+    const initialFocus = document.activeElement;
+    clearTimeout(refreshTimer);
+    refreshTimer = undefined;
     const generation = revision;
     const token = crypto.randomUUID();
     const request = new AbortController();
@@ -596,7 +611,7 @@ export function mountMolecularDraftEditor(
     validatedSnapshot = null;
     const current = () => active === request && revision === generation;
     showStatus(
-      submitted ? "Validating draft…" : "Reading the original source…",
+      submitted ? "Validating with RDKit…" : "Reading the original source…",
     );
     // Disabling the focused button would drop keyboard focus on the page.
     if (submitted && document.activeElement === byId("validate"))
@@ -693,12 +708,20 @@ export function mountMolecularDraftEditor(
     } finally {
       if (active === request) {
         active = null;
+        delete preview.dataset.pending;
         controls();
         if (!submitted && graph && document.activeElement === launch)
           showTools();
         if (submitted && document.activeElement === status) {
           byId("validate").focus({ preventScroll: true });
           byId("result").scrollIntoView({ block: "nearest" });
+        } else if (
+          automatic &&
+          document.activeElement === initialFocus &&
+          (initialFocus === atom || initialFocus === bond)
+        ) {
+          // Keep the drawing and its status clear of the sticky header.
+          byId("validate").scrollIntoView({ block: "nearest" });
         }
       }
     }
@@ -706,8 +729,7 @@ export function mountMolecularDraftEditor(
 
   function discard() {
     ++revision;
-    active?.abort();
-    active = null;
+    cancelPreparation();
     graph = null;
     selection = null;
     layout = null;

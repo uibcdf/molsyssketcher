@@ -59,10 +59,7 @@ export async function receiveWorkspaceDraft(
           ?.textContent.startsWith(expected),
       prefix,
     );
-  const validate = async () => {
-    await click("#draft-validate");
-    await status("Draft validated by RDKit");
-  };
+  const validate = () => status("Draft validated by RDKit");
   const style = (id) =>
     page.evaluate(
       (id) =>
@@ -236,6 +233,42 @@ export async function receiveWorkspaceDraft(
     ),
   );
 
+  if (httpProvider) {
+    await holdNextDraftReply();
+    await choose("#draft-bond", "bond:0");
+    await click('#draft-bond-order button[value="2"]');
+    await page.waitForFunction(() => !!window.releaseDraftReply);
+    check(
+      "automatic_preparation_retires_old_drawing_and_exports",
+      await page.evaluate(
+        () =>
+          document.querySelector("#draft-status").textContent ===
+            "Validating with RDKit…" &&
+          !document.querySelector("[data-draft-preview] svg") &&
+          document.querySelector("#draft-export-owner").disabled &&
+          document.querySelector("#draft-validate").disabled,
+      ),
+    );
+    await click('#draft-bond-order button[value="1"]');
+    await validate();
+    await releaseDraftReply();
+    check(
+      "late_automatic_result_cannot_replace_newer_edit",
+      (await style("bond:0")) === "single" &&
+        (await page.evaluate(
+          () =>
+            document
+              .querySelector("#draft-bond")
+              .selectedOptions[0].textContent.endsWith("single") &&
+            !document.querySelector("#draft-export-owner").disabled &&
+            window.heldDraftReply.graph.bonds[0].order === 2,
+        )),
+    );
+    await click("#draft-discard");
+    await click("#draft-start");
+    await status("Select an atom or bond on the drawing.");
+  }
+
   await choose("#draft-bond", "bond:0");
   await click('#draft-bond-order button[value="2"]');
   await validate();
@@ -249,7 +282,6 @@ export async function receiveWorkspaceDraft(
 
   await choose("#draft-bond", "bond:1");
   await click('#draft-bond-order button[value="3"]');
-  await click("#draft-validate");
   await status("RDKit could not validate");
   check(
     "a_native_valence_refusal_keeps_the_draft_and_original_selection",
@@ -265,6 +297,11 @@ export async function receiveWorkspaceDraft(
   );
 
   await click('#draft-bond-order button[value="1"]');
+  await validate();
+  check(
+    "correcting_valence_refreshes_the_draft",
+    (await style("bond:1")) === "single" && (await selectedOxygen()),
+  );
   await choose("#draft-atom", "atom:0");
   await click("#draft-remove-atom");
   await validate();
@@ -497,7 +534,6 @@ export async function receiveWorkspaceDraft(
   await click("#draft-remove-atom");
   await choose("#draft-bond", "bond:1");
   await click('#draft-bond-order button[value="3"]');
-  await click("#draft-validate");
   await status("RDKit could not validate");
   check(
     "editing_retires_the_exact_native_context_without_altering_its_records",
@@ -749,7 +785,6 @@ export async function receiveWorkspaceDraft(
     ),
   );
   await click("#draft-remove-atom");
-  await click("#draft-validate");
   await status("RDKit could not validate");
   check(
     "restored_draft_requires_a_fresh_native_validation",
@@ -760,7 +795,6 @@ export async function receiveWorkspaceDraft(
     await holdNextDraftReply();
     await choose("#draft-bond", "bond:1");
     await click('#draft-bond-order button[value="1"]');
-    await click("#draft-validate");
     await page.waitForFunction(() => !!window.releaseDraftReply);
     check(
       "late_response_contains_a_real_native_preparation",
@@ -793,6 +827,7 @@ export async function receiveWorkspaceDraft(
   await click("#draft-start");
   await status("Select an atom or bond on the drawing.");
   await choose("#draft-atom", "atom:0");
+  await click("#draft-validate");
   await validate();
   const beforeRemoval = await draftDrawing();
   assert(beforeRemoval?.selection && beforeRemoval.targetedAtom === "atom:0");
@@ -839,6 +874,7 @@ export async function receiveWorkspaceDraft(
     await page.evaluate(() => !document.querySelector("#draft-redo").disabled),
   );
   const beforeBranch = await draftDrawing(false);
+  if (httpProvider) await holdNextDraftReply();
   await click('#draft-bond-order button[value="2"]');
   check(
     "a_new_chemical_edit_discards_the_redo_branch",
@@ -846,8 +882,6 @@ export async function receiveWorkspaceDraft(
   );
 
   if (httpProvider) {
-    await holdNextDraftReply();
-    await click("#draft-validate");
     await page.waitForFunction(() => !!window.releaseDraftReply);
     check(
       "the_held_history_response_validates_the_edited_graph",
@@ -890,10 +924,15 @@ export async function receiveWorkspaceDraft(
     "chemical_export_requires_a_current_native_validation",
     await exportsDisabled(),
   );
+  await click("#draft-validate");
   await validate();
   await choose("#draft-atom", "atom:0");
+  if (httpProvider) await holdNextDraftReply();
   await click("#draft-remove-atom");
+  if (httpProvider)
+    await page.waitForFunction(() => !!window.releaseDraftReply);
   check("editing_withdraws_the_validated_snapshot", await exportsDisabled());
+  if (httpProvider) await releaseDraftReply();
   await validate();
   const draftSmiles = readFileSync(
     await download("#draft-export-smiles", "molecular-draft.smi"),
@@ -992,7 +1031,6 @@ export async function receiveWorkspaceDraft(
   await choose("#draft-partner", "draft-atom:1");
   await choose("#draft-order", "1");
   await click("#draft-add-bond");
-  await click("#draft-validate");
   await status("Stereo-sensitive editing is unavailable");
   check(
     "a_new_potential_stereo_center_keeps_the_draft_available_without_exports",

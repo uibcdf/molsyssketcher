@@ -322,7 +322,7 @@ coordinates is needed.
   start on that target. Use **Show original** and **Go to draft** to
   compare the source with the validated drawing without losing edits.
   Pick an atom or bond in the draft to reveal its actions. A change
-  retires the drawing until validation or a matching history restoration.
+  retires the drawing while RDKit checks the new graph automatically.
   Neutral implicit-H C/N/O drafts retain the existing size and chemistry
   guards. Preserve unsupported stereo declarations for inspection and
   original export. Require renewed validation after reopening a draft.

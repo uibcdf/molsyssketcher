@@ -1468,6 +1468,11 @@
     #draft-validate:enabled:hover {
       background: #0b5448;
     }
+    [data-draft-preview][data-pending][hidden] {
+      display: block !important;
+      height: clamp(128px, 24vh, 210px);
+      background: #fff;
+    }
     [data-draft-preview] svg {
       display: block;
       background: white;

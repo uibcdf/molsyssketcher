@@ -44,6 +44,8 @@ covers [choosing a file to save or share](READING_PLAN.md#choosing-a-file-to-sav
 covers [entering the editor and comparing the draft with the source](READING_PLAN.md#starting-a-molecular-draft).
 [Forgejo #90](https://git.uibcdf.org/MolI/molsyssketcher/issues/90)
 covers [editing from the draft drawing](READING_PLAN.md#editing-from-the-draft-drawing).
+[Forgejo #91](https://git.uibcdf.org/MolI/molsyssketcher/issues/91)
+covers [automatic validation between edits](READING_PLAN.md#consecutive-edits-on-the-drawing).
 
 ## Prepared systems — 2026-12-12
 
