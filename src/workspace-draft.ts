@@ -95,8 +95,6 @@ function requireSourceLineage(
   const { elements, maxAtoms, maxBonds } = MOLECULAR_DRAFT_PROFILE;
   if (
     !supportsMolecularDraftSource(source) ||
-    source.atoms.length > maxAtoms ||
-    source.bonds.length > maxBonds ||
     graph.atoms.length > maxAtoms ||
     graph.bonds.length > maxBonds
   )

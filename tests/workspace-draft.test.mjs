@@ -4,6 +4,8 @@ import {
   applyMolecularDraftEdit,
   isDraftInteractionHistorical,
   MolecularDraftHistory,
+  molecularDraftSourceRestriction,
+  supportsMolecularDraftSource,
   prepareMolecularViewDraftSnapshot,
   prepareSketcherWorkspaceDraftSnapshot,
 } from "../dist/index.js";
@@ -224,4 +226,30 @@ test("draft history is bounded and a new edit discards the redo branch", () => {
   assert.equal(history.redoCount, 0);
   history.clear();
   assert.equal(history.undoCount, 0);
+});
+
+test("draft admission reports declarations even on a removed source atom", () => {
+  assert.equal(molecularDraftSourceRestriction(ethanol.source), null);
+  for (const [field, value, reason] of [
+    ["formalCharge", 1, /charge/u],
+    ["atomMapNumber", 1234, /atom maps/u],
+    ["isotope", 13, /isotope/u],
+    ["radicalElectrons", 1, /radical/u],
+    ["element", "S", /terminal/u],
+  ]) {
+    const file = snapshot(
+      {
+        atoms: ethanol.initialGraph.atoms.slice(1),
+        bonds: ethanol.initialGraph.bonds.slice(1),
+      },
+      true,
+    );
+    const source = structuredClone(file.workspace.molecular.document);
+    file.workspace.molecular.document = source;
+    assert.deepEqual(prepareSketcherWorkspaceDraftSnapshot(file), file);
+    source.atoms[0][field] = value;
+    assert.equal(supportsMolecularDraftSource(source), false);
+    assert.match(molecularDraftSourceRestriction(source), reason);
+    assert.throws(() => prepareSketcherWorkspaceDraftSnapshot(file));
+  }
 });

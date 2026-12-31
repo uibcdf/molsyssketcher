@@ -15,6 +15,13 @@ export function workspaceClick(page, activate) {
       if (trigger) await activate(trigger);
     }
     await activate(selector);
+    // A deliberate discard in an existing journey may now need confirmation.
+    // The guard journey uses a keyboard activation to inspect it first.
+    if (
+      selector === "#draft-discard" &&
+      (await page.evaluate(() => document.querySelector("#draft-guard").open))
+    )
+      await activate("#draft-guard-discard");
   };
 }
 

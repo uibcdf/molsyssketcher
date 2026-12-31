@@ -627,6 +627,9 @@
       cursor: pointer;
       font-weight: 600;
     }
+    #import-active {
+      overflow-wrap: anywhere;
+    }
     #import-form label {
       max-width: 100%;
     }
@@ -1723,6 +1726,10 @@
           >Or use file
           <input type="file" id="source-file" accept=".smi,.smiles,.mol,.sdf"
         /></label>
+        <span role="status" id="import-active"></span>
+        <button type="button" id="import-use-text" hidden>
+          Use text instead
+        </button>
         <button id="import-submit">Prepare with RDKit</button>
         <button type="button" id="import-cancel" disabled>Cancel import</button>
       </form>
@@ -1963,8 +1970,11 @@
   >
     <h2 id="draft-guard-title">Keep your draft changes?</h2>
     <p id="draft-guard-description">
-      Opening another document will replace this draft. Save draft includes your
-      edits and selection. Saving the source views alone leaves out your edits.
+      <span id="draft-guard-action"
+        >Opening another document will replace this draft.</span
+      >
+      Save draft includes your edits and selection. Saving the source views
+      alone leaves out your edits.
     </p>
     <p id="draft-guard-status" role="status"></p>
     <button type="button" id="draft-guard-save">Save draft</button>

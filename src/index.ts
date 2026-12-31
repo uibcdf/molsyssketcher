@@ -36,6 +36,7 @@ export {
   molecularDraftMatchesPreparation,
   prepareMolecularDraftGraph,
   sameMolecularDraftGraph,
+  molecularDraftSourceRestriction,
   supportsMolecularDraftSource,
 } from "./molecular-draft.js";
 export { MolecularDraftHistory } from "./molecular-draft-history.js";

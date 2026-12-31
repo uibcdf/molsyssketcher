@@ -141,6 +141,92 @@ export async function receiveImports({ page, check }) {
       ),
     );
   }
+  check(
+    "canceled_file_read_cannot_replace_either_view",
+    await page.evaluate(async () => {
+      const get = (key) => document.getElementById(key);
+      get("source-format").value = "smiles";
+      const transfer = new DataTransfer();
+      transfer.items.add(new File(["CO"], "late.smi"));
+      const file = get("source-file");
+      file.files = transfer.files;
+      file.dispatchEvent(new Event("change"));
+      const original = file.files[0].arrayBuffer.bind(file.files[0]);
+      let release;
+      file.files[0].arrayBuffer = () =>
+        new Promise((resolve) => {
+          release = () => resolve(original());
+        });
+      get("import-form").requestSubmit();
+      const locked =
+        file.disabled &&
+        get("source-text").disabled &&
+        !get("import-cancel").disabled;
+      get("import-cancel").click();
+      if (file.disabled || get("import-submit").disabled) return false;
+      const first = release;
+      get("import-form").requestSubmit();
+      first();
+      await new Promise((done) => setTimeout(done, 80));
+      const stillReading =
+        file.disabled && get("status").textContent === "Reading molecule file…";
+      get("import-cancel").click();
+      release();
+      await new Promise((done) => setTimeout(done, 80));
+      return (
+        locked &&
+        stillReading &&
+        !file.disabled &&
+        samePair() &&
+        get("status").textContent === "Import canceled."
+      );
+    }),
+  );
+  check(
+    "file_activates_format_and_typing_restores_text_format",
+    await page.evaluate(() => {
+      const get = (key) => document.getElementById(key);
+      get("import-use-text").click();
+      const transfer = new DataTransfer();
+      transfer.items.add(new File(["not a molfile"], "old.MOL"));
+      const file = get("source-file");
+      file.files = transfer.files;
+      file.dispatchEvent(new Event("change"));
+      const activated =
+        get("source-format").value === "mol" &&
+        get("import-active").textContent.includes("old.MOL");
+      const text = get("source-text");
+      text.value = "[CH3:1]CO";
+      text.dispatchEvent(new Event("input", { bubbles: true }));
+      return (
+        activated &&
+        !file.files.length &&
+        get("source-format").value === "smiles" &&
+        get("import-active").textContent.includes("Using text") &&
+        get("import-use-text").hidden
+      );
+    }),
+  );
+  await page.evaluate(() =>
+    document.getElementById("import-form").requestSubmit(),
+  );
+  await page.waitForFunction(
+    () => !document.getElementById("import-submit").disabled,
+  );
+  check(
+    "pasted_atom_maps_remain_read_only_and_exportable",
+    await page.evaluate(
+      () =>
+        sameDiagram() &&
+        workspaceExample.workspace.views.molecular.state.accepted.document
+          .original.data === "[CH3:1]CO" &&
+        !document.querySelector("#draft-start") &&
+        !!document.querySelector("#draft-source-declaration") &&
+        document
+          .querySelector("[data-draft-stereo-scope]")
+          .textContent.includes("atom maps"),
+    ),
+  );
   await prepare("smiles", "C[C@H](O)F");
   check(
     "stereo_import_stays_read_only",

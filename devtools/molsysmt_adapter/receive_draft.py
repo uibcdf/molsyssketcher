@@ -47,7 +47,10 @@ def _topology(system, msm):
 
 
 def _convert_draft_topology(molecule, graph, msm):
-    system = msm.convert(molecule, to_form="molsysmt.MolSys")
+    try:
+        system = msm.convert(molecule, to_form="molsysmt.MolSys", strict=True)
+    except msm.NotCompatibleConversionError as exc:
+        raise DraftTopologyError() from exc
     atom_ids = [atom["id"] for atom in graph["atoms"]]
     indices = {atom_id: index for index, atom_id in enumerate(atom_ids)}
     expected_bonds = {

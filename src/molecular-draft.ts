@@ -87,16 +87,40 @@ export function hasDeclaredMolecularStereo(source: PreparedMolecule): boolean {
   );
 }
 
-/** Bound to the source-preparation lane that supplies the exact native axis. */
+/** Explain a declared exclusion. Only RDKit can admit the complete source. */
+export function molecularDraftSourceRestriction(
+  source: PreparedMolecule,
+): string | null {
+  if (hasDeclaredMolecularStereo(source))
+    return "Stereo-sensitive editing is unavailable for this source.";
+  if (
+    source.original.format !== "smiles" ||
+    source.provider.route !== "python-rdkit-source" ||
+    source.depiction.covalentContinuations
+  )
+    return "Editing requires a complete SMILES prepared by RDKit.";
+  const { elements, maxAtoms, maxBonds } = MOLECULAR_DRAFT_PROFILE;
+  if (source.atoms.length > maxAtoms || source.bonds.length > maxBonds)
+    return `Drafts support up to ${maxAtoms} atoms and ${maxBonds} bonds.`;
+  if (source.atoms.some((atom) => atom.atomMapNumber !== undefined))
+    return "Editing cannot preserve atom maps.";
+  if (source.atoms.some((atom) => atom.isotope !== null))
+    return "Editing cannot preserve isotope labels.";
+  if (source.atoms.some((atom) => atom.radicalElectrons !== undefined))
+    return "Editing cannot preserve radical electrons.";
+  if (source.atoms.some((atom) => atom.formalCharge !== 0))
+    return "Editing requires atoms without formal charges.";
+  if (source.bonds.some((bond) => bond.dativeFrom !== undefined))
+    return "Editing cannot preserve dative bonds.";
+  if (source.atoms.some((atom) => !elements.includes(atom.element)))
+    return "Editing supports C, N, O and terminal F, Cl, Br or I with implicit hydrogens.";
+  return null;
+}
+
 export function supportsMolecularDraftSource(
   source: PreparedMolecule,
 ): boolean {
-  return (
-    source.original.format === "smiles" &&
-    source.provider.route === "python-rdkit-source" &&
-    !source.depiction.covalentContinuations &&
-    !hasDeclaredMolecularStereo(source)
-  );
+  return molecularDraftSourceRestriction(source) === null;
 }
 
 /** Compare an owner-declared graph with the prepared identity and display axes. */

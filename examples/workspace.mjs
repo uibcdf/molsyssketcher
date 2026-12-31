@@ -276,9 +276,43 @@ if (extraKinds.length)
   element("open-saved-kinds").textContent =
     "It also opens " + extraKinds.join(" and ") + ".";
 if (draftEditor) {
+  const file = element("source-file");
+  const format = element("source-format");
+  const text = element("source-text");
+  const useText = element("import-use-text");
+  let textFormat;
+  function describeImport() {
+    const name = file.files[0]?.name;
+    useText.hidden = !name;
+    element("import-active").textContent =
+      (name ? "Using file · " + name : "Using text") +
+      " · " +
+      format.selectedOptions[0].textContent;
+  }
+  function selectText() {
+    file.value = "";
+    if (textFormat) format.value = textFormat;
+    textFormat = undefined;
+    describeImport();
+  }
+  file.onchange = () => {
+    if (!file.files.length) return selectText();
+    textFormat ??= format.value;
+    const extension = file.files[0].name.split(".").pop().toLowerCase();
+    if (["smiles", "smi", "mol", "sdf"].includes(extension))
+      format.value = extension === "smi" ? "smiles" : extension;
+    describeImport();
+  };
+  useText.onclick = () => {
+    selectText();
+    text.focus();
+  };
+  text.oninput = selectText;
+  format.onchange = describeImport;
+  describeImport();
   element("import-form").hidden = false;
   element("import-provider").textContent =
-    "RDKit · Choose the format. A selected file takes precedence over pasted text.";
+    "RDKit · Type or paste text, or choose a file. Check the format before preparing.";
   element("sample").append(
     new Option("Ethanol · chemical editing", "ethanol"),
     new Option("Ethanol · water hydrogen bond", "ethanol-water"),
@@ -392,7 +426,14 @@ function updateDraftActions(active, state) {
 
 // A browser download cannot confirm a write. Only a completed native save
 // or an explicit choice may release the pending opening.
-function confirmReplacement(editor) {
+function confirmReplacement(editor, discarding = false) {
+  if (guard.open) return false;
+  element("draft-guard-action").textContent = discarding
+    ? "Discarding will remove this draft and its edit history."
+    : "Opening another document will replace this draft.";
+  element("draft-guard-discard").textContent = discarding
+    ? "Discard draft"
+    : "Discard and continue";
   guard.showModal();
   updateDraftActions(true, editor.fileState());
   return new Promise((resolve) => {
@@ -921,6 +962,7 @@ function mountMolecularSession(
         baseline: restoredDraft?.baseline,
         save: saveDraft,
         download,
+        confirmDiscard: () => confirmReplacement(mountedDraft, true),
         onDraftState: updateDraftActions,
         onSourceEdited(edited) {
           sourceEdited = edited;
@@ -1148,6 +1190,19 @@ function mountMolecularSession(
   const form = element("import-form");
   const submit = element("import-submit");
   const cancelImport = element("import-cancel");
+  let importRevision = 0;
+  let readingFile = false;
+  function busyImport(busy) {
+    for (const id of [
+      "import-submit",
+      "source-file",
+      "source-text",
+      "source-format",
+      "import-use-text",
+    ])
+      element(id).disabled = busy;
+    cancelImport.disabled = !(busy && readingFile);
+  }
   form.onsubmit = async (event) => {
     event.preventDefault();
     if (!provider || !ready() || submit.disabled) return;
@@ -1156,7 +1211,10 @@ function mountMolecularSession(
     const file = element("source-file").files[0];
     const format = element("source-format").value;
     const requestIntent = intent;
-    submit.disabled = true;
+    const revision = ++importRevision;
+    readingFile = !!file;
+    busyImport(true);
+    if (file) status.textContent = "Reading molecule file…";
     try {
       if (file && file.size > 1_000_000) throw Error("File too large");
       const data = file
@@ -1164,9 +1222,21 @@ function mountMolecularSession(
             await file.arrayBuffer(),
           )
         : element("source-text").value;
-      if (!ready() || source !== previous || intent !== requestIntent) return;
-      if (!data.trim() || data.length > 1_000_000)
+      if (
+        revision !== importRevision ||
+        !ready() ||
+        source !== previous ||
+        intent !== requestIntent
+      )
+        return;
+      if (
+        data.length > 1_000_000 ||
+        !data.trim() ||
+        new TextEncoder().encode(data).length > 1_000_000
+      )
         throw Error("Empty or oversized source");
+      readingFile = false;
+      cancelImport.disabled = true;
       const generation = Array.from(
         crypto.getRandomValues(new Uint32Array(4)),
       ).join("-");
@@ -1189,13 +1259,23 @@ function mountMolecularSession(
       };
       await switchMolecule(null, null, request);
     } catch {
-      if (!disposed && intent === requestIntent)
+      if (!disposed && intent === requestIntent && revision === importRevision)
         status.textContent = "Choose a nonempty UTF-8 source up to 1 MB.";
     } finally {
-      submit.disabled = false;
+      if (!disposed && revision === importRevision) {
+        readingFile = false;
+        busyImport(false);
+      }
     }
   };
-  cancelImport.onclick = () => molecular.cancelPending();
+  cancelImport.onclick = () => {
+    if (!readingFile) return molecular.cancelPending();
+    // A File read may finish after the next request starts.
+    ++importRevision;
+    readingFile = false;
+    busyImport(false);
+    status.textContent = "Import canceled.";
+  };
   async function switchMolecule(parent, atom, request) {
     catalogue?.cancelStructure();
     switchingMolecule = true;
@@ -1320,6 +1400,8 @@ function mountMolecularSession(
       pin.onclick = picker.onchange = show.onclick = back.onclick = null;
       reading.dispose();
       matches.remove();
+      readingFile = false;
+      busyImport(false);
       form.onsubmit = cancelImport.onclick = null;
     },
   };

@@ -322,6 +322,26 @@ export async function receiveFocus({
     await tabTo("#draft-discard");
     await key("Enter", 13);
     await page.waitForFunction(
+      () => document.querySelector("#draft-guard").open,
+    );
+    check(
+      "discard_defaults_to_cancel_" + width,
+      await focused("#draft-guard-cancel"),
+    );
+    await key("Enter", 13);
+    check(
+      "discard_cancel_restores_dirty_draft_" + width,
+      (await focused("#draft-discard")) &&
+        (await page.evaluate(
+          () =>
+            !document.querySelector("#draft-export-owner").disabled &&
+            !document.querySelector("#draft-undo").disabled &&
+            !document.querySelector("#draft-guard").open,
+        )),
+    );
+    await key("Enter", 13);
+    await click("#draft-guard-discard");
+    await page.waitForFunction(
       () => document.querySelector("#draft-tools").hidden,
     );
     await settled();
@@ -627,6 +647,46 @@ export async function receiveFocus({
             !!document.querySelector('[data-draft-context="historical"]'),
         )),
     );
+    const historyKey = async (letter, modifiers) => {
+      const upper = letter.toUpperCase();
+      for (const type of ["keyDown", "keyUp"])
+        await channel.send("Input.dispatchKeyEvent", {
+          type,
+          key: letter,
+          code: "Key" + upper,
+          modifiers,
+          windowsVirtualKeyCode: upper.charCodeAt(0),
+          nativeVirtualKeyCode: upper.charCodeAt(0),
+        });
+      await settled();
+      return page.evaluate(
+        () => document.querySelector("#draft-counts").textContent,
+      );
+    };
+    check(
+      "ctrl_z_restores_three_atoms",
+      (await historyKey("z", 2)).startsWith("3 explicit") &&
+        (await focused("#draft-atom")),
+    );
+    check(
+      "ctrl_shift_z_repeats_removal",
+      (await historyKey("Z", 10)).startsWith("2 explicit") &&
+        (await page.evaluate(
+          () => document.querySelector("#draft-export-owner").disabled,
+        )),
+    );
+    check(
+      "ctrl_y_repeats_after_undo",
+      (await historyKey("z", 2)).startsWith("3 explicit") &&
+        (await historyKey("y", 2)).startsWith("2 explicit"),
+    );
+    await click("#draft-original");
+    check(
+      "history_shortcuts_stay_in_the_editor",
+      (await focused("#draft-start")) &&
+        (await historyKey("z", 2)).startsWith("2 explicit"),
+    );
+    await click("#draft-start");
     await click("#draft-discard");
     const inspector = "[data-workspace-panel=molecular] > fieldset";
     await page.evaluate((selector) => {

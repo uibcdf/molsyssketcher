@@ -12,7 +12,7 @@ import {
   prepareMolecularOwnerExports,
   prepareSuppliedMolecule,
   sameMolecularDraftGraph,
-  supportsMolecularDraftSource,
+  molecularDraftSourceRestriction,
   SketcherError,
 } from "./assets/share/molsyssketcher/dist/index.js";
 import { requestQt } from "./workspace-provider.mjs";
@@ -83,18 +83,7 @@ async function requestDraft(payload, signal, importing = false) {
   );
 }
 
-function mountStereoNotice(panel, source, download) {
-  const stereo = hasDeclaredMolecularStereo(source);
-  if (!stereo && source.context.molecule.owner !== "molsyssketcher-workspace")
-    return null;
-  const notice = document.createElement("section");
-  notice.dataset.molecularDraft = "";
-  const status = document.createElement("p");
-  status.dataset.draftStereoScope = "";
-  status.textContent = stereo
-    ? "Stereo-sensitive editing is unavailable for this source."
-    : "Read only. Editing requires a supported neutral SMILES with implicit hydrogens and supported elements.";
-  notice.append(status);
+function offerOriginal(notice, source, download) {
   const { format, data } = source.original;
   if (["smiles", "mol", "sdf"].includes(format)) {
     const extension = format === "smiles" ? "smi" : format;
@@ -110,6 +99,22 @@ function mountStereoNotice(panel, source, download) {
       );
     notice.append(button);
   }
+}
+
+function mountReadOnlyNotice(panel, source, download, restriction) {
+  if (
+    !hasDeclaredMolecularStereo(source) &&
+    source.context.molecule.owner !== "molsyssketcher-workspace" &&
+    source.provider.route !== "python-rdkit-source"
+  )
+    return null;
+  const notice = document.createElement("section");
+  notice.dataset.molecularDraft = "";
+  const status = document.createElement("p");
+  status.dataset.draftStereoScope = "";
+  status.textContent = "Read only. " + restriction;
+  notice.append(status);
+  offerOriginal(notice, source, download);
   panel.querySelector(":scope > svg").after(notice);
   return { snapshot: () => null, dispose: () => notice.remove() };
 }
@@ -117,11 +122,20 @@ function mountStereoNotice(panel, source, download) {
 export function mountMolecularDraftEditor(
   panel,
   originalView,
-  { restored, baseline, save, download, onSourceEdited, onDraftState },
+  {
+    restored,
+    baseline,
+    save,
+    download,
+    confirmDiscard,
+    onSourceEdited,
+    onDraftState,
+  },
 ) {
   const source = originalView.state.accepted.document;
-  if (!supportsMolecularDraftSource(source))
-    return mountStereoNotice(panel, source, download);
+  const restriction = molecularDraftSourceRestriction(source);
+  if (restriction)
+    return mountReadOnlyNotice(panel, source, download, restriction);
 
   const entry = document.createElement("div");
   entry.id = "draft-entry";
@@ -142,8 +156,8 @@ export function mountMolecularDraftEditor(
         <span role="status" id="draft-save-state" hidden></span>
       </div>
       <div role="group" aria-label="Draft history and file">
-        <button type="button" id="draft-undo">Undo edit</button>
-        <button type="button" id="draft-redo">Redo edit</button>
+        <button type="button" id="draft-undo" title="Undo edit (Ctrl or Cmd + Z)" aria-keyshortcuts="Control+z Meta+z">Undo edit</button>
+        <button type="button" id="draft-redo" title="Redo edit (Ctrl or Cmd + Shift + Z, or Ctrl + Y)" aria-keyshortcuts="Control+Shift+z Meta+Shift+z Control+y">Redo edit</button>
         <button type="button" id="draft-save">Save draft</button>
       </div>
       <div id="draft-result">
@@ -710,6 +724,14 @@ export function mountMolecularDraftEditor(
       );
       if (!current()) return;
       if (result.status === "failed") {
+        if (
+          !submitted &&
+          ["MSS-RDKIT-UNSUPPORTED", "MSS-RDKIT-DRAFT-STEREO"].includes(
+            result.code,
+          ) &&
+          !entry.querySelector("#draft-source-declaration")
+        )
+          offerOriginal(entry, source, download);
         showStatus(refusal(result.code));
         return;
       }
@@ -865,7 +887,10 @@ export function mountMolecularDraftEditor(
       );
   };
   byId("original").onclick = showOriginal;
-  byId("discard").onclick = () => {
+  byId("discard").onclick = async () => {
+    if (disposed || section.inert || !graph) return;
+    if (fileState().dirty && !(await confirmDiscard())) return;
+    if (disposed || section.inert) return;
     discard();
     showOriginal();
   };
@@ -873,6 +898,29 @@ export function mountMolecularDraftEditor(
     void restoreEdit(history.undo(historyEntry()), "Edit undone.");
   byId("redo").onclick = () =>
     void restoreEdit(history.redo(historyEntry()), "Edit redone.");
+  byId("tools").onkeydown = (event) => {
+    if (
+      event.defaultPrevented ||
+      event.isComposing ||
+      event.altKey ||
+      event.ctrlKey === event.metaKey ||
+      disposed ||
+      !graph ||
+      section.inert ||
+      event.target.isContentEditable ||
+      event.target.closest("input, textarea")
+    )
+      return;
+    const key = event.key.toLowerCase();
+    if (key !== "z" && !(key === "y" && event.ctrlKey && !event.shiftKey))
+      return;
+    const command = byId(key === "y" || event.shiftKey ? "redo" : "undo");
+    if (command.disabled) return;
+    event.preventDefault();
+    event.stopPropagation();
+    command.click();
+    if (document.activeElement === document.body) showTools();
+  };
   byId("save").onclick = () => void saveCurrent();
   if (restored) {
     updateTargets();
