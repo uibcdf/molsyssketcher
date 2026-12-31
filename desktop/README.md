@@ -88,8 +88,11 @@ The launcher checks the resulting resource manifest before it displays the windo
 ### Verify interaction measurements
 
 Pass `--verify-quantities` to `python desktop/build.py`. The launcher's
-Python needs PyUnitWizard with qrec/0.3, Pint, NumPy, ArgDigest, DepDigest
-and SMonitor. Qt runs the bundled verifier in a separate process on each
+Python needs PyUnitWizard 0.29.8 or later with qrec/0.3, packaging,
+Pint, NumPy, ArgDigest, DepDigest and SMonitor. For ionic contacts,
+Baker–Hubbard bonds and indexed water bridges it also needs MolSysMT
+with `interactions.check_declared_limits`. A missing reader refuses
+the page. [Check the host](../devguide/WORKSPACE.md#measurement-readers). Qt runs the bundled verifier in a separate process on each
 interaction page open, including the prepared 1BRS example. The app
 checks the original quantity records and the native columns before
 committing the page. Missing records, altered seals, incompatible units,
@@ -108,8 +111,8 @@ not transfer verification to another session.
 
 Add `--systems` to the `python desktop/build.py` command above. This
 option works independently of `--editor`. The launcher's Python environment
-needs MolSysMT with the public H5MSM axis reader, ArgDigest, DepDigest,
-SMonitor and PyUnitWizard. The build includes inventory and verification workers.
+needs the measurement readers above and MolSysMT with the H5MSM axis
+reader and `interactions.check_stored_geometry` for the three methods. The build includes inventory and verification workers.
 The host supplies the scientific libraries.
 
 Expand **Open H5MSM**, choose a local file of at most 8 MiB, then use
@@ -118,6 +121,12 @@ structure number and press **Open structure**. The app checks the original
 page and measurements before showing indexed source summaries in the
 Interaction View. Use **Previous structure** and **Next structure** to
 browse the same analysis. A failed read keeps the current diagram.
+
+You can open a catalogue while RDKit refreshes an edited drawing. The
+Qt launcher runs one worker at a time. An independent draft refresh
+and a page read can wait for one another within the original timeout.
+Canceling the read leaves the draft available. Closing the application
+retires both requests.
 
 Select a role and expand **Measurements**. For supported nonperiodic
 contacts, **Coordinates checked** identifies the stored structure used

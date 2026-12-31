@@ -7,10 +7,10 @@ from pathlib import Path
 import molsysmt as msm
 from rdkit import Chem, rdBase
 
+from devtools.molsysmt_adapter.receive_draft import _write_h5msm, receive_validated_draft
+from devtools.rdkit_adapter._private.smonitor import AdapterError
 from devtools.rdkit_adapter.corpus import request_for
 from devtools.rdkit_adapter.draft import prepare_draft
-from devtools.rdkit_adapter._private.smonitor import AdapterError
-from devtools.molsysmt_adapter.receive_draft import receive_validated_draft, _write_h5msm
 
 
 def source_request(name, data, fmt="smiles"):

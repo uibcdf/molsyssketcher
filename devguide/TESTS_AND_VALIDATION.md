@@ -5,6 +5,10 @@ resumed local/Forgejo work on 2026-11-20; only GitHub access/mirroring remain pa
 The [checkpoint](CHECKPOINT.md) and migration receipt separate new environment/
 merged checks from the historical pre-pause results summarized below.
 
+The [2026-12-31 installation and timing results](#first-pages-and-the-installed-workspace)
+cover the public interaction checks, two private Linux builds, both
+directions of session exchange and the Sabueso controls.
+
 The [2026-12-31 editor receipt](evidence/draft_profile_20261231.json)
 records terminal replacement, neutral halogens, the previous readers
 and eight independent H5MSM readbacks. The
@@ -146,6 +150,97 @@ and [interaction profile](INTERACTION_SVG_PROFILE.md). Counts inside the earlier
 receipts describe their original increments. Original input controls are tracked
 under `tests/data/`; compressed pause evidence is excluded from distribution.
 
+## First pages and the installed workspace
+
+On 2026-12-31, [#94](https://git.uibcdf.org/MolI/molsyssketcher/issues/94)
+used headless Chrome 159 and offscreen Qt WebEngine 6.11.2 on Ixtlilton.
+The [receipt](evidence/receiving_20261231.json) identifies the source,
+imported versions, native extension, workers, wheels and input files.
+The MolSysMT Python source came from `2c39e89a`. Its existing local
+extension and version file came from the development installation.
+Use the [selector](reporting_protocol.md#time-and-reopen-a-prepared-page)
+to repeat this profile in disposable prefixes.
+
+The [declared-limit controls](#checking-the-limits-of-saved-observations)
+gave four acceptances and eight expected refusals per unit policy through
+the public MolSysMT operation. Both sealed pages and H5MSM reads were
+checked. The [geometry checks](#matching-participants-to-stored-coordinates)
+retain a stricter rule for the live badge. Moving OD1 in 1BRS changed
+the distance by more than 10⁻¹² nm and less than 10⁻⁶ nm. MolSysMT
+reported consistency under its general tolerance. The receiver refused
+the live page under its tighter 10⁻¹² nm limit. The optional
+[Recorda probes](WORKSPACE.md#review-recorda-coverage) reopened the owner
+operations in Python, including the two deuterium mappings in 4G0C.
+
+The first installed run exposed [#95](https://git.uibcdf.org/MolI/molsyssketcher/issues/95).
+An automatic RDKit refresh could make the catalogue request fail with
+`provider-busy`. Qt now admits one waiting draft or page request behind
+its counterpart. Waiting consumes the original deadline. A third request
+still receives a busy response. Tests exercise both orders, cancellation,
+expiry and closing the window. The corrected application retained the
+modified draft through a successful catalogue opening and a failed retry.
+
+The systems installation covers live pages and session replay. A separate
+`--verify-quantities` installation tests strict JSON opening. Both contain
+the same verification worker. The strict clients retained both selections
+after changes to a seal, unit or declared limit. The Sabueso control used
+its pinned BTS and 1BRS artifacts separately. The two reading modes passed
+29 and 30 checks, including 1TCD in prepared mode.
+
+| Automated checks in the final runs | Chromium | Installed Qt |
+| --- | ---: | ---: |
+| Catalogue, failure recovery and draft retention | 19 | 21 |
+| Interface, navigation and refusal | 92 | 91 |
+| Session writer | 14 | 16 |
+| Reopening the other host's sessions | 30 | 32 |
+| Terminal edits and interoperability | 26 | 29 |
+| Strict JSON profile | 35 | 38 |
+
+Readback verified six native interface pages and their JSON and SVG
+figures under Pint nm/ps and pm/fs. The five sessions reopened in both
+directions, with seven interaction figures, two molecular figures and
+independent draft recovery. The editor checks covered 18 file pairs
+and eight H5MSM topologies. The two catalogue exports matched byte for
+byte. The two strict workspaces also matched.
+
+The local suite passed 213 Node library tests, 14 editor tests, 68 browser
+tests, 158 provider tests and 340 interaction tests. All four Python
+warnings came from reading the historical H5MSM 0.4 fixture. The clean
+package consumer and the relocated prefix received 99 files each. The
+latter exercises file layout only. A separate replay of the laboratory kit
+verified 464 files. The human reviews remain open.
+
+### Time to a verified first page
+
+The catalogue opens separately. The page interval includes the structure
+request, independent verification and two frame callbacks after acceptance.
+Each number is a median in milliseconds over two passes of the five systems.
+Both passes used the same files in the same order. The comparison reversed
+the order of the two Python installations on the second pass. Component
+medians need not sum to the median of the whole action.
+
+| Host | MolSysMT bytecode | Catalogue | Structure request | Verification | Page |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Chromium | Absent | 1,636.3 | 2,946.4 | 907.0 | 3,926.7 |
+| Chromium | Precompiled | 1,257.2 | 2,216.2 | 856.0 | 3,167.6 |
+| Qt | Absent | 1,661.2 | 2,969.6 | 897.6 | 4,004.2 |
+| Qt | Precompiled | 1,268.0 | 2,215.6 | 885.3 | 3,119.8 |
+
+The largest change came from the structure request. Preparing Python
+bytecode once in the disposable MolSysMT installation shortened subsequent
+reads. The separate Python probe also includes lazy imports in the phase
+that called them. It cannot isolate disk time from Python execution.
+These results apply to a bytecode-free baseline and a local software
+renderer. A normal installation may already have bytecode.
+
+Both setups checked every page in fresh Python workers. The application
+reused no page data or verification result. Within each host the last SVG
+was byte-identical across all four passes. Its metadata matched the historical first-page export in
+the interface check after excluding the two scene generation counters.
+The [raw observations](evidence/receiving_20261231.json) support a local
+comparison only. Setting a performance target requires a representative
+sample and workstation.
+
 ## Checking the limits of saved observations
 
 At `f7cea61`, an altered maximum of 0.20 nm still allowed the ionic
@@ -244,9 +339,9 @@ on Ixtlilton. With the earlier editable revision, a list of integers
 containing 250 pm gave 0.24999999999999994 nm. Scalars and binary64
 arrays gave 0.25 nm. Removing the compatibility conversion on that
 revision also rejected valid pairs at 249 and 400 pm when the page and
-record used different units. The host now passes integer lengths through
-directly on the corrected revisions and retains the earlier conversion
-where needed.
+record used different units. The 2026-12-28 host retained a compatibility
+conversion. Since 2026-12-31 the [measurement readers](WORKSPACE.md#measurement-readers)
+require PyUnitWizard 0.29.8 or later and pass integer lengths through directly.
 
 | PyUnitWizard source | 250 pm as an integer list or int64 array | Measurement tests | Provider integer array tests |
 | --- | --- | ---: | ---: |

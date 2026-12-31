@@ -69,18 +69,17 @@ These are possible priorities for discussion. The versions are provisional.
 | Horizon | Question to answer before expanding scope |
 | --- | --- |
 | 0.5.0 | [Development scope](EDITOR_SCOPE.md) for terminal atom replacement and neutral halogens. Review the new controls and compatibility boundaries before accepting the extension. |
-| 0.6.0 | [First timing and installation checks](EDITOR_SCOPE.md#timings-and-installation) cover the editor in Linux. Extend measurement to the other accepted journeys before setting performance targets or claiming a wider installation profile. |
+| 0.6.0 | [Linux measurements](TESTS_AND_VALIDATION.md#first-pages-and-the-installed-workspace) cover prepared pages and the [editor](EDITOR_SCOPE.md#timings-and-installation). Repeat with representative input distributions before setting performance targets or expanding installation support. |
 
-For 0.6.0, start with the first verified page of a prepared system.
-The [S12 measurements](evidence/system_interface_20261226.json) show
-2.05–2.65 s in Chromium and 2.40–2.89 s in Qt for five first-page actions.
-The matching catalogue actions took 1.18–1.42 s and 1.41–1.55 s.
-These single observations include the worker and the host. Repeat each
-action on the same inputs and record the reader, verification and drawing
-intervals before choosing a change. The
-[S14 receipt](evidence/system_session_20261226.json) covers entire file
-journeys, so it cannot isolate a single open. Keep the exact replay and
-refusal checks in the comparison.
+[First-page receiving](reporting_protocol.md#time-and-reopen-a-prepared-page)
+now separates the five S12 catalogue and page actions, the host verification
+round trip and the interval through two animation frames. The
+[Linux comparison](evidence/receiving_20261231.json) also covers the installed
+editor, sessions and separate Sabueso controls. Compare only runs within the
+same profile. The earlier [S12](evidence/system_interface_20261226.json)
+and [S14](evidence/system_session_20261226.json) observations have different
+boundaries. Before adopting a performance target, agree on a representative
+distribution of inputs and repeat on the intended physical workstation.
 
 Additional scientific profiles such as ADMET or allostery need an owner,
 defined semantics and reference data. Notebooks, reactions, Markush and

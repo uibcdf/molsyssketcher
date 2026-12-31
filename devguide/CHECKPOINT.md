@@ -10,6 +10,15 @@ for the frozen R6 pair, S16 sessions and W14 gallery. The
 [preflight receipt](evidence/lab_review_20261230.json) records the
 technical checks. Collect R6 answers before the audit with the same readers.
 
+**Linux receiving.** [#94](https://git.uibcdf.org/MolI/molsyssketcher/issues/94)
+covers [first pages and private installation](reporting_protocol.md#time-and-reopen-a-prepared-page).
+The [receipt](evidence/receiving_20261231.json) separates the browser, the
+installed Qt application and the pinned Sabueso handoffs. The
+[timing table](TESTS_AND_VALIDATION.md#time-to-a-verified-first-page)
+compares the same five systems with and without MolSysMT bytecode. Check the
+[measurement readers](WORKSPACE.md#measurement-readers) before repeating
+the current workspace. Preserve the earlier review kit and its providers.
+
 **Editing development.** [Forgejo #92](https://git.uibcdf.org/MolI/molsyssketcher/issues/92)
 covers [terminal replacement and neutral halogens](EDITOR_SCOPE.md).
 The [Linux receipt](evidence/draft_profile_20261231.json) records both
@@ -20,6 +29,10 @@ under consideration is 0.3.0 after W14 and exact-source checks.
 **Session opening during editing.** [Forgejo #93](https://git.uibcdf.org/MolI/molsyssketcher/issues/93)
 coordinates the Qt draft and session requests. The [audit preflight](READING_PLAN.md#repeat-the-usability-audit)
 exercises an immediate opening after removing an atom.
+[Qt #95](https://git.uibcdf.org/MolI/molsyssketcher/issues/95) covers
+opening the catalogue during the same edit. Run the installed `systems`
+journey and the [worker tests](../devtools/molsysmt_adapter/tests/test_system_worker.py)
+for both request orders, cancellation, timeout and close.
 
 **Next task.** R6 in the [reading plan](READING_PLAN.md) under
 [Forgejo #80](https://git.uibcdf.org/MolI/molsyssketcher/issues/80).
@@ -79,9 +92,10 @@ and [Forgejo #83](https://git.uibcdf.org/MolI/molsyssketcher/issues/83)
 cover the change after the two R6 builds were fixed.
 
 **Scientific checks after R5.** [Integer lengths](TESTS_AND_VALIDATION.md#integer-lengths-and-the-exact-range-of-measurements)
-now use the corrected PyUnitWizard path when available. The shared
-editable revision still needs the compatibility conversion. Both
-readers refuse unsafe measurements in mixed numeric columns.
+now use PyUnitWizard 0.29.8 or newer directly. The browser and Python
+refuse unsafe measurements in mixed numeric columns. The current host
+delegates declared limits and stored geometry to MolSysMT. Review
+[recording coverage](WORKSPACE.md#review-recorda-coverage) when a provider changes.
 [Linux receipt](evidence/integer_lengths_20261228.json) ·
 [Forgejo #81](https://git.uibcdf.org/MolI/molsyssketcher/issues/81).
 
@@ -182,7 +196,7 @@ compare ionic and Baker–Hubbard readings, including each water bridge leg,
 with the original method parameters. The inspector and SVG show the limits.
 The Python host checks sampled observations before requesting temporal presence.
 The [provider follow-up](INTERACTION_INVESTIGATION_PROFILE.md#reusable-checks-proposed-to-the-providers)
-records the two outstanding MolSysMT proposals and PyUnitWizard acceptance.
+records the two public MolSysMT checks and the PyUnitWizard minimum.
 S12 adds [indexed participant details](SYSTEMS_PROFILE.md#find-a-participant-in-a-prepared-system)
 and tests the four references plus a separate 3,159-atom historical
 1BRS control. The [receipt](evidence/system_interface_20261226.json)

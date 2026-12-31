@@ -1,0 +1,1046 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-31",
+  "sourceBase": "79ffc1409d2a7fca9f1d0e78a05c33c98d3ad809",
+  "scope": "Linux x86-64 development receiving on Ixtlilton with Chromium and standalone Qt offscreen, two private desktop profiles and a separate Sabueso source replay.",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/94",
+  "selectors": "devguide/reporting_protocol.md#time-and-reopen-a-prepared-page",
+  "guides": {
+    "MOLSYSSUITE_GUIDE.md": {
+      "provider": "MolSysSuite",
+      "revision": "a358ab04ea8a9d37a8ba3da87a463a090b5315fa",
+      "sha256": "af0e1766239bb8bc41174e04e232df51064492ef72bf5b4e482d28af0bce39f4"
+    },
+    "DEPDIGEST_GUIDE.md": {
+      "provider": "depdigest",
+      "revision": "00703b03abf276d75d3a963073eba11af6e45b6d",
+      "sha256": "b8c02484cc2ff445b2479eec251b124a31aff9cbaf384d915f967901c138104f"
+    },
+    "ARGDIGEST_GUIDE.md": {
+      "provider": "argdigest",
+      "revision": "6401c8dbf25f93af38cbf04cf4c528d3d7b97e8a",
+      "sha256": "65ba142deba433cb551f36746a70e5c87dfdac5d9d77e6ec7adfad2abe356453"
+    },
+    "PYUNITWIZARD_GUIDE.md": {
+      "provider": "pyunitwizard",
+      "revision": "0185077ff7654830a2f58be71b4d999e76f034a1",
+      "sha256": "4754c9dae99eaa2f1070a0a552af98138972f7223b532fe2db8ff24b09d6f1a3"
+    }
+  },
+  "merges": {
+    "73": "aa3bb0f6aad2f1dddf1a85c139c1d42c45e20457",
+    "82": "067171c06d4338164d6cfad338d288d97372ae34"
+  },
+  "sourceSha256": {
+    "README.md": "e7e8f4c6ee939dae5879d5da8c23514c85932d406eb5160dce286f37a8dc8731",
+    "desktop/README.md": "0eeec24e048218c19f974668ac9dcd882a71605f53e48edd8ccd0f5923e919f4",
+    "desktop/build.py": "87a4e3a958deae7578287469492b10d5bf9dab24f77fe5a7d06fbafd67f8254f",
+    "desktop/molsyssketcher_desktop/_draft_provider.py": "cc1a86baa4a9f026d1f91882a3bec5bee130fb32a8a9923a7a25b3424b048720",
+    "devtools/_quantity_provider.py": "5b3ddc1e44ab5fe0d9c56c9c8aeb5985e6aed4f565c30ed3fc790457840a30e1",
+    "devtools/conda-envs/molsysmt-provider-py314.yaml": "710412aebb689085c718c7c00d22d4a03de76505536c726fd2c23d7b8ff3d127",
+    "devtools/conda-envs/rdkit-provider-py314.yaml": "8ab92ff61ed5e1607ff0c357d5ac0fabd9bf7b125fbaba4e2adf4c799fb7b22b",
+    "devtools/editor_scope.py": "2bef150109b32410ea3a39f534dfbbaf3ec068b2c8c7d44e3c60c0a9b554cc31",
+    "devtools/lab_review.py": "8c0bfcd92f318ed868d5bd0d4c21804c09c39bd7ab3f139e9dfea2e59aabef58",
+    "devtools/molsysmt_adapter/_private/profiles.py": "2dce8f924860574cf3eb7b868dd21b622cb7cf4a4eae5e632059887ea8fb7319",
+    "devtools/molsysmt_adapter/_private/smonitor/__init__.py": "91481f12ebf28e309e514336c378f9e6ccb3c3614cd7ac9a538ef31a144e8686",
+    "devtools/molsysmt_adapter/_private/smonitor/catalog.py": "fd67fa997e89caf80738fb48cb84b06a61f64af6264272fee6f738101382be7b",
+    "devtools/molsysmt_adapter/_private/system_diagram.py": "d36eec59687c496d7e2ba59b4e76580cc37562b9d00d14fc0ddd565121028eba",
+    "devtools/molsysmt_adapter/_private/system_geometry.py": "0562065e560791b3eed514140e256f3bf41d25fa3521ca4d0c6156aa9e1e9590",
+    "devtools/molsysmt_adapter/projection.py": "469558bcd907f0e909c9686570ef52c7d04ac0bc21e8a7708fb4cb521a556d35",
+    "devtools/molsysmt_adapter/system_inventory.py": "f925be539bb6f34be4c7da6fc29e9a8ece8b43867b86447a5f3415f85a21f2f9",
+    "devtools/molsysmt_adapter/tests/test_measurements.py": "c6bdf7423f4af18b3aa9c5a1ecf42b8448efb1c9fb939530aa59b6db29d166a9",
+    "devtools/molsysmt_adapter/tests/test_system_inventory.py": "095aa252cf02fa134a277d4241637eb75c9f4b71230faebbb9f615c3632a5295",
+    "devtools/molsysmt_adapter/tests/test_system_worker.py": "52a712f13cf498c11961da6be54b323b610ca7094ff7ee31b863a734f83ea6eb",
+    "devtools/profile_system_page.py": "0f25b41c5ffa1e96f5e3a8983b7fc992b4195fdaf5bff5b1454edfaf0340a84e",
+    "devtools/rdkit_adapter/atom_mass.py": "51232e446f237539e889b3f09f4e484819581c5e1f195582b045750c46255aa4",
+    "devtools/receive-page-timings.mjs": "d4e028dc047efd6c6fed45e0cd2a878d90ebecf36cf15d04be088ba91d158475",
+    "devtools/receive-system-catalogue.mjs": "b43577d895fa854b5b159208016ec185061d8e66f6e088ab06275ebc445ed58f",
+    "devtools/source-preparation-route.mjs": "597d8a4f0e26966d91843fb7f6d8a8e2f4278911a60f1839d9a1f3ae75b565f3",
+    "examples/workspace-provider.mjs": "aa2408fe0654472a84304fd94bc2207bc89e0f0310b5cdb4cdf308cc93cc845b",
+    "tests/data/editor-native-interactions.json": "9697cde2454a65f4df73d30d9dfee9886d3a55b3ef2add6d687c1d916c45f8c6"
+  },
+  "installed": {
+    "flags": [
+      "--editor",
+      "--systems"
+    ],
+    "wheel": {
+      "name": "molsyssketcher_desktop-0.0.0-py3-none-any.whl",
+      "sha256": "3cb8abb7d1e117b1a80cef2b0f265a6d26a0d3363b9730cc6b69d0e3670e8be1"
+    },
+    "siteManifestSha256": "b1a471dac01bba19a52851a6148377aacd09e6dbf937f3b2b265c12b056b1d00",
+    "workersSha256": {
+      "draft-preparer.pyz": "2854604823eb8174d21f016d6ea7ddd3decc07a80d08a6b31fdb97159a04a361",
+      "system-inventory.pyz": "549b14af53336c7a10fe714122a3e8667acc5c762e6c58d139f970deb8cd8ebb",
+      "verify-page.pyz": "349768e1ec9b53c2a19336db9d1cc13c15d9465910d529cfadafd7ecbdcb7ae8"
+    },
+    "stagedPackageMatchesInstalled": true,
+    "chromium": "159.0.8154.58",
+    "qtWebEngine": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+    "checks": {
+      "br-systems-final": 19,
+      "qt-systems-final": 21,
+      "br-interface-final": 92,
+      "qt-interface-final": 91,
+      "br-draft-profile-final": 26,
+      "qt-draft-profile-final": 29,
+      "br-session-final": 14,
+      "qt-session-final": 16,
+      "br-session-open-final": 30,
+      "qt-session-open-final": 32
+    },
+    "readbacks": {
+      "read-interface-final": [
+        "Verified 6 native pages and JSON/SVG pairs from 2 hosts under nm/ps.",
+        "Verified 6 native pages and JSON/SVG pairs from 2 hosts under pm/fs."
+      ],
+      "read-draft-final": [
+        "Verified 18 file pairs and eight H5MSM topologies."
+      ],
+      "read-sessions-final": [
+        "Verified 5 sessions in both directions, temporal presence, seven interaction figures, two molecular figures and independent draft under nm/ps.",
+        "Verified 5 sessions in both directions, temporal presence, seven interaction figures, two molecular figures and independent draft under pm/fs."
+      ]
+    },
+    "cataloguePairSha256": "7363494c0043c10e7202877bfddc690a1b67796ec13390fd97c357a1dfab96b5"
+  },
+  "strict": {
+    "flags": [
+      "--verify-quantities"
+    ],
+    "wheel": {
+      "name": "molsyssketcher_desktop-0.0.0-py3-none-any.whl",
+      "sha256": "7aaa874e66212f8a0aeefc8b5ae4e460a2343e92f44091e2e9f6201ea6c90355"
+    },
+    "siteManifestSha256": "6fea5ddae81f2bc214452f3be0c23ab420976aa414d03d3c1b49ec0535682702",
+    "checks": {
+      "br-strict": 35,
+      "qt-verify-strict": 38
+    },
+    "verifierMatchesSystemsWorker": true,
+    "workspaceSha256": "f4c3cefe7d385193d31de0e714b1063162aa532f1db0a4897e45b0a85e6d2632",
+    "readbacks": "Compared reopened workspaces and the Qt SVG to the original 1BRS page under Pint nm/ps and pm/fs. Both clients preserved the pair after refused replacements of a diagram or a workspace."
+  },
+  "sabueso": {
+    "source": "c9b40abf86628f7960737bc3fce085057751261d",
+    "control": "devguide/evidence/embedding_20261228/receipt.json#sabueso",
+    "scope": "Clean source export using --application-root. Confirmed the two Explorer Git object IDs and six shared input hashes. Original pinned BTS and 1BRS handoffs. The prepared run includes 1TCD.",
+    "checks": {
+      "card-complete": 29,
+      "card-prepared": 30
+    },
+    "gitObjects": {
+      "sabueso/explorer": "41cc7aee5722e58a451e1d4cdcfbb9ec96592a8f",
+      "devtools/deck_explorer_journey.mjs": "8e188fa0f734f4b99154919035e71f23dda5bc3f"
+    },
+    "sharedInputs": "sabueso/local_data/explorer/visual-receiving-2026-12-01/inputs",
+    "inputSha256": {
+      "linked-1brs-deck.jsonl": "252b2bf7e564ac2cd07d95e60f036b624134684cf19485e230fabae68303c3d3",
+      "bts_handoff_20261124.zip": "e46a4e106eecb0088b5d7d2ab3ddaf687e63ef495da2bee4b8b16257c790e0a5",
+      "1tcd.pdb": "6a67597ad4d07d36fad72c7059a80b2297dc1218291b06261cae1f072e3c204d",
+      "linked-1brs-native-controls-v1/site/handoff-manifest.json": "52273eff7f7a1f9cdc962453c99a164fd081e876b4e4cdaaf7f10b6322476a6c",
+      "linked-1brs-native-controls-v1/site/sabueso-link.json": "d6a8316f3a808359d4bf5c2bd5c67dcfd3a244603c5f6ca8d738e97d6dd2f7d0",
+      "linked-1brs-native-controls-v1/site/viewer.js": "bef63394af2750106a24d93aecec380feaa6ca22471eabdbe4982b88da6e0838"
+    }
+  },
+  "runtime": {
+    "python": "3.14.10",
+    "molsysmt": {
+      "version": "0.25.0+240.g02cc0e455",
+      "metadata": "0.25.0+240.g02cc0e455",
+      "origin": "disposable-env/lib/python3.14/site-packages/molsysmt/__init__.py",
+      "source": "2c39e89a5ab63f556704617a3dc2de297ff032c2",
+      "stampOrigin": "Existing editable _version.py",
+      "nativeExtensionSha256": "b28804316ade486876b974a310fe9b0466c3cddc826225888bd255934a24cfbe",
+      "scope": "Exported molsysmt package directory from the named Git tree. Reused the identified local version file and extension. Their identity does not establish a fresh native build.",
+      "stampSha256": "4e308dfafd42fbf668613f718394e6f09e591cf47619f89cbf28bd2f81c2e40a"
+    },
+    "pyunitwizard": {
+      "version": "0.29.8+1.g0185077",
+      "metadata": "0.29.8+1.g0185077",
+      "origin": "siblings/pyunitwizard/pyunitwizard/__init__.py",
+      "source": "0185077ff7654830a2f58be71b4d999e76f034a1"
+    },
+    "recorda": {
+      "version": "0.3.3",
+      "metadata": "0.3.3",
+      "origin": "siblings/recorda/recorda/__init__.py",
+      "source": "90017534c0d4019111f143f5b25c0301a901bb5a",
+      "sourceComparison": "All 17 Python files in the loaded sibling package matched src/recorda at this revision. The editable origin is in the relocated directory."
+    },
+    "argdigest": {
+      "version": "0.17.1+35.g6401c8d",
+      "metadata": "0.17.1+35.g6401c8d",
+      "origin": "siblings/argdigest/argdigest/__init__.py",
+      "source": "6401c8dbf25f93af38cbf04cf4c528d3d7b97e8a"
+    },
+    "depdigest": {
+      "version": "0.16.0+2.g00703b0",
+      "metadata": "0.16.0+2.g00703b0",
+      "origin": "siblings/depdigest/depdigest/__init__.py",
+      "source": "00703b03abf276d75d3a963073eba11af6e45b6d"
+    },
+    "smonitor": {
+      "version": "0.27.0+46.g6f402c2",
+      "metadata": "0.27.0+46.g6f402c2",
+      "origin": "siblings/smonitor/smonitor/__init__.py"
+    },
+    "rdkit": {
+      "version": "2026.09.2",
+      "metadata": "2026.9.2",
+      "origin": "environment/rdkit/__init__.py"
+    },
+    "PySide6": {
+      "version": "6.11.2",
+      "metadata": "6.11.2",
+      "origin": "environment/PySide6/__init__.py"
+    },
+    "packaging": {
+      "version": "26.3",
+      "metadata": "26.3",
+      "origin": "environment/packaging/__init__.py"
+    },
+    "pint": {
+      "version": "0.25.3",
+      "metadata": "0.25.3",
+      "origin": "environment/pint/__init__.py"
+    },
+    "numpy": {
+      "version": "2.5.5",
+      "metadata": "2.5.5",
+      "origin": "environment/numpy/__init__.py"
+    },
+    "pytest": {
+      "version": "9.2.0",
+      "metadata": "9.2.0",
+      "origin": "environment/pytest/__init__.py"
+    },
+    "pytest_receptor": {
+      "version": "1.2.3+7.g894c3b6",
+      "metadata": "1.2.3+7.g894c3b6",
+      "origin": "siblings/pytest-receptor/pytest_receptor/__init__.py"
+    },
+    "molsysviewer": {
+      "version": "0.26.0+363.g8407a860.dirty",
+      "metadata": "0.26.0+363.g8407a860.dirty",
+      "origin": "siblings/molsysviewer/molsysviewer/__init__.py",
+      "scope": "Development import version recorded for the Python tests. Sabueso uses its pinned handoff independently."
+    },
+    "node": "24.22.1",
+    "npm": "11.19.1"
+  },
+  "inputs": {
+    "temporal-presence": {
+      "sha256": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c",
+      "occurrences": [
+        0,
+        1
+      ],
+      "coordinatesChecked": false
+    },
+    "1iep-cation-pi": {
+      "sha256": "71787b4917e2c84cf547cf87766daa8ec2bb5eb8b25c9deff6feb0993602e78c",
+      "occurrences": [],
+      "coordinatesChecked": false
+    },
+    "1brs-ionic": {
+      "sha256": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+      "occurrences": [
+        0
+      ],
+      "coordinatesChecked": true
+    },
+    "4g0c-water-bridge": {
+      "sha256": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+      "occurrences": [
+        0
+      ],
+      "coordinatesChecked": true
+    },
+    "1brs-historical": {
+      "sha256": "56d7fe681334b7e65cbdecd9fe0b092d1f8e8c0f7224779b27b79b1180d7976f",
+      "occurrences": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "coordinatesChecked": true
+    }
+  },
+  "checks": {
+    "declaredLimits": "Four accepted, eight refused with the expected codes for both original sealed JSON and rewritten H5MSM under each of nm/ps and pm/fs. See the twelve edits in declared_limits_20261227.json.",
+    "geometry": "Mapped ionic 1BRS and historical bonds, 4G0C and independent geometric pairs. An ionic residual above 1e-12 nm and below 1e-6 nm was consistent under the MolSysMT tolerance and exceeded the tighter receiving rule. Exact charge required.",
+    "recorda": "Four optional Python tests executed. Reopened the owner operations with caller-owned journals. Checked filtering, nesting, a contradiction, disabled outputs and the two deuterium mappings 4394 to 34 and 4076 to 31. TypeScript and cross-process capture remain deferred.",
+    "qtSupervisor": "Issue #95. Reproduced provider-busy before the change. Three runs of 15 Qt controls for catalogue, structure and page verification covered both orders, cancellation, stop, expiry, extra work and cleanup. The final installed catalogue journey retained the edited draft across a valid and a broken input.",
+    "measurementReports": "An unknown schema, missing row, repeated occurrence, shifted source frame or incorrect empty result cannot authorize the page."
+  },
+  "firstPage": {
+    "order": [
+      "raw-a",
+      "compiled-a",
+      "compiled-b",
+      "raw-b"
+    ],
+    "hosts": [
+      "br",
+      "qt"
+    ],
+    "actionFieldsMs": [
+      "catalogue",
+      "structure",
+      "verification",
+      "beforeVerification",
+      "afterVerification",
+      "settle",
+      "total"
+    ],
+    "probeFieldsMs": [
+      "startup",
+      "imports",
+      "read",
+      "measurements",
+      "coordinates",
+      "otherInspection"
+    ],
+    "actions": {
+      "br-page-timings-raw-a": {
+        "temporal-presence": [
+          1576.4,
+          2904.3,
+          825.2,
+          9.5,
+          64.5,
+          27.1,
+          3830.6
+        ],
+        "1iep-cation-pi": [
+          1628.8,
+          2417.6,
+          800.9,
+          19.6,
+          38,
+          1.5,
+          3277.6
+        ],
+        "1brs-ionic": [
+          1661.6,
+          2994.4,
+          927.2,
+          3,
+          23.8,
+          140.2,
+          4088.6
+        ],
+        "4g0c-water-bridge": [
+          1601.2,
+          3198.4,
+          910.8,
+          4.8,
+          42.5,
+          17.3,
+          4173.8
+        ],
+        "1brs-historical": [
+          1636.5,
+          2764.8,
+          903.3,
+          17.6,
+          89.6,
+          14.7,
+          3790
+        ]
+      },
+      "qt-page-timings-raw-a": {
+        "temporal-presence": [
+          1643.8,
+          2947.1,
+          814.4,
+          11.7,
+          74.9,
+          9.3,
+          3857.4
+        ],
+        "1iep-cation-pi": [
+          1682.4,
+          2381.3,
+          828.8,
+          14.8,
+          43,
+          50,
+          3317.9
+        ],
+        "1brs-ionic": [
+          1627.6,
+          3189.9,
+          904.5,
+          3.4,
+          107.7,
+          22.3,
+          4227.8
+        ],
+        "4g0c-water-bridge": [
+          1631.3,
+          3294.5,
+          890.8,
+          5.4,
+          72.1,
+          9.2,
+          4272
+        ],
+        "1brs-historical": [
+          1616.2,
+          2905.9,
+          927.6,
+          15,
+          134.8,
+          54.5,
+          4037.8
+        ]
+      },
+      "br-page-timings-compiled-a": {
+        "temporal-presence": [
+          1283.5,
+          2351.3,
+          858,
+          9.2,
+          57.8,
+          20.2,
+          3296.5
+        ],
+        "1iep-cation-pi": [
+          1280,
+          1835.2,
+          800.3,
+          16.1,
+          32.9,
+          19.8,
+          2704.3
+        ],
+        "1brs-ionic": [
+          1255.3,
+          2321.6,
+          868.6,
+          2.1,
+          24.6,
+          23.8,
+          3240.7
+        ],
+        "4g0c-water-bridge": [
+          1202.3,
+          2350.6,
+          852.7,
+          4.3,
+          40.9,
+          21.9,
+          3270.4
+        ],
+        "1brs-historical": [
+          1272.5,
+          2135.4,
+          857.8,
+          14.8,
+          76,
+          10.6,
+          3094.6
+        ]
+      },
+      "qt-page-timings-compiled-a": {
+        "temporal-presence": [
+          1236,
+          2154.8,
+          829.4,
+          18.9,
+          68.7,
+          9.9,
+          3081.7
+        ],
+        "1iep-cation-pi": [
+          1290.4,
+          1765.8,
+          815.9,
+          17.7,
+          71.7,
+          32.2,
+          2703.3
+        ],
+        "1brs-ionic": [
+          1225.1,
+          2276.4,
+          844,
+          3.4,
+          28.4,
+          1,
+          3153.2
+        ],
+        "4g0c-water-bridge": [
+          1224.3,
+          2381.2,
+          888.8,
+          13,
+          49.1,
+          66.6,
+          3398.7
+        ],
+        "1brs-historical": [
+          1245.5,
+          1996.7,
+          912,
+          23,
+          141.9,
+          3.2,
+          3076.8
+        ]
+      },
+      "br-page-timings-compiled-b": {
+        "temporal-presence": [
+          1225.3,
+          2176.2,
+          817.4,
+          9.4,
+          56.2,
+          16.9,
+          3076.1
+        ],
+        "1iep-cation-pi": [
+          1304.1,
+          1758.5,
+          795.8,
+          15.1,
+          33.6,
+          126.7,
+          2729.7
+        ],
+        "1brs-ionic": [
+          1193.1,
+          2256.2,
+          893.9,
+          3.3,
+          24.8,
+          91,
+          3269.2
+        ],
+        "4g0c-water-bridge": [
+          1169.9,
+          2367,
+          857.2,
+          3.8,
+          38.3,
+          10.5,
+          3276.8
+        ],
+        "1brs-historical": [
+          1259.2,
+          2019.5,
+          854.7,
+          19.7,
+          74.4,
+          24.3,
+          2992.6
+        ]
+      },
+      "qt-page-timings-compiled-b": {
+        "temporal-presence": [
+          1235.4,
+          2284.8,
+          822.1,
+          11.2,
+          95.3,
+          8.2,
+          3221.6
+        ],
+        "1iep-cation-pi": [
+          1428,
+          1856.2,
+          881.9,
+          30.9,
+          87.1,
+          49.6,
+          2905.7
+        ],
+        "1brs-ionic": [
+          1293.9,
+          2347,
+          930,
+          3.6,
+          50.3,
+          44.3,
+          3375.2
+        ],
+        "4g0c-water-bridge": [
+          1301.9,
+          2406.7,
+          919.6,
+          8.9,
+          72,
+          1.6,
+          3408.8
+        ],
+        "1brs-historical": [
+          1347.3,
+          2006.8,
+          915.4,
+          24.5,
+          131.2,
+          8.6,
+          3086.5
+        ]
+      },
+      "br-page-timings-raw-b": {
+        "temporal-presence": [
+          1636.1,
+          2988.4,
+          787.7,
+          17.4,
+          74.5,
+          20,
+          3888
+        ],
+        "1iep-cation-pi": [
+          1726.4,
+          2432.4,
+          872,
+          25.1,
+          39.2,
+          15.8,
+          3384.5
+        ],
+        "1brs-ionic": [
+          1601.4,
+          3155.1,
+          988.4,
+          4.3,
+          30.6,
+          135.2,
+          4313.6
+        ],
+        "4g0c-water-bridge": [
+          1703.5,
+          3348.7,
+          922.3,
+          4.1,
+          39.5,
+          28,
+          4342.6
+        ],
+        "1brs-historical": [
+          1701.9,
+          2872.4,
+          953.7,
+          10.7,
+          108.8,
+          19.7,
+          3965.3
+        ]
+      },
+      "qt-page-timings-raw-b": {
+        "temporal-presence": [
+          1649.7,
+          2992,
+          817.4,
+          10.4,
+          76,
+          2.5,
+          3898.3
+        ],
+        "1iep-cation-pi": [
+          1803.4,
+          2425.3,
+          889,
+          18.3,
+          49,
+          57.3,
+          3438.9
+        ],
+        "1brs-ionic": [
+          1672.8,
+          3324.5,
+          972.6,
+          6.8,
+          61.4,
+          5.5,
+          4370.8
+        ],
+        "4g0c-water-bridge": [
+          1677.6,
+          3374.1,
+          961.3,
+          8.7,
+          70.4,
+          3.6,
+          4418.1
+        ],
+        "1brs-historical": [
+          1692.5,
+          2822.5,
+          909.2,
+          14.8,
+          153.2,
+          70.9,
+          3970.6
+        ]
+      }
+    },
+    "probes": {
+      "raw-a": {
+        "temporal-presence": [
+          55.2,
+          536.3,
+          576.8,
+          0.9,
+          0.0,
+          1034.9
+        ],
+        "1iep-cation-pi": [
+          55.3,
+          525.2,
+          691.7,
+          4.1,
+          0.0,
+          404.9
+        ],
+        "1brs-ionic": [
+          55.2,
+          542.9,
+          699.5,
+          2.6,
+          691.9,
+          365.6
+        ],
+        "4g0c-water-bridge": [
+          55.5,
+          522.7,
+          705.5,
+          7.3,
+          165.8,
+          1090.4
+        ],
+        "1brs-historical": [
+          57.5,
+          546.6,
+          677.4,
+          4.1,
+          446.7,
+          399.6
+        ]
+      },
+      "compiled-a": {
+        "temporal-presence": [
+          64.9,
+          551.3,
+          381.7,
+          0.9,
+          0.0,
+          692.4
+        ],
+        "1iep-cation-pi": [
+          55.6,
+          511.3,
+          498.1,
+          4.1,
+          0.0,
+          209.7
+        ],
+        "1brs-ionic": [
+          57.0,
+          510.9,
+          521.6,
+          2.6,
+          474.0,
+          173.7
+        ],
+        "4g0c-water-bridge": [
+          56.9,
+          522.5,
+          462.4,
+          7.2,
+          48.6,
+          711.0
+        ],
+        "1brs-historical": [
+          61.8,
+          552.8,
+          512.3,
+          4.2,
+          271.8,
+          205.1
+        ]
+      },
+      "compiled-b": {
+        "temporal-presence": [
+          64.6,
+          561.7,
+          389.6,
+          1.0,
+          0.0,
+          716.2
+        ],
+        "1iep-cation-pi": [
+          58.6,
+          536.6,
+          519.9,
+          4.1,
+          0.0,
+          216.0
+        ],
+        "1brs-ionic": [
+          59.7,
+          537.1,
+          542.3,
+          2.7,
+          481.1,
+          178.1
+        ],
+        "4g0c-water-bridge": [
+          62.8,
+          572.6,
+          485.6,
+          7.2,
+          51.7,
+          727.9
+        ],
+        "1brs-historical": [
+          57.2,
+          535.2,
+          492.3,
+          4.2,
+          276.7,
+          201.0
+        ]
+      },
+      "raw-b": {
+        "temporal-presence": [
+          62.4,
+          594.2,
+          588.9,
+          0.8,
+          0.0,
+          1045.3
+        ],
+        "1iep-cation-pi": [
+          63.0,
+          579.1,
+          747.2,
+          4.2,
+          0.0,
+          415.0
+        ],
+        "1brs-ionic": [
+          57.0,
+          539.9,
+          739.4,
+          2.9,
+          711.2,
+          376.1
+        ],
+        "4g0c-water-bridge": [
+          64.1,
+          575.6,
+          694.7,
+          7.7,
+          169.2,
+          1051.8
+        ],
+        "1brs-historical": [
+          56.2,
+          515.3,
+          708.8,
+          4.3,
+          470.6,
+          412.8
+        ]
+      }
+    },
+    "medianMs": {
+      "raw": {
+        "probe": [
+          56.6,
+          541.4,
+          697.1,
+          4.1,
+          167.5,
+          413.9
+        ],
+        "br": [
+          1636.3,
+          2946.4,
+          907.0,
+          10.1,
+          41.0,
+          19.9,
+          3926.7
+        ],
+        "qt": [
+          1661.2,
+          2969.6,
+          897.6,
+          11.1,
+          73.5,
+          15.8,
+          4004.2
+        ]
+      },
+      "compiled": {
+        "probe": [
+          59.2,
+          536.9,
+          495.2,
+          4.1,
+          50.2,
+          212.8
+        ],
+        "br": [
+          1257.2,
+          2216.2,
+          856.0,
+          9.3,
+          39.6,
+          21.0,
+          3167.6
+        ],
+        "qt": [
+          1268.0,
+          2215.6,
+          885.3,
+          15.3,
+          71.8,
+          9.2,
+          3119.8
+        ]
+      }
+    },
+    "scope": "Two repetitions per setup in reverse order. One observation per case in each run. Medians pool ten observations per host and setup. Milliseconds on Linux software rendering. No budget or physical screen claim.",
+    "comparison": "Identical isolated MolSysMT files and native extension with zero cached modules versus python -m compileall -q -j 1 on that package. No stored page or verification cache.",
+    "probeScope": "Separate cold process per selected case. Nested reads charged once to read. Eager imports include the probe. Other inspection includes lazy imports and projection. Do not sum with host measurements.",
+    "traceScope": "Catalogue separate. Total starts at the structure request and ends after acceptance plus two frame callbacks, including scheduling overhead. Verification is a separate host transaction. Every row checked for exact occurrences and verified acceptance.",
+    "lastFigureSha256": {
+      "br": "544be94381a770bbe790faab043a3635d6161278afbbe1b81765c312a277a283",
+      "qt": "ad3bde65fca869e3422ed12b5174314f97c85b5c9e1ab188d556e6af49a287f6"
+    },
+    "lastFigureCheck": "The four timed exports of the first historical 1BRS page matched byte for byte within each host. SVG metadata matched the separately checked interface export after excluding the two sceneGeneration fields.",
+    "compiledFiles": {
+      "raw": 0,
+      "compiled": 3402
+    }
+  },
+  "investigation": [
+    "The first Chromium launch exceeded its profile socket path length. A short temporary link to task storage resolved it. The initial Qt timing probe lacked its final save control. Added SVG readback output after the measurement.",
+    "The previous ethanol fixture differed only in 13 occurrences of the MolSysMT version. Regenerated and checked exact equality after the version substitution.",
+    "The owner recording probe detected a redundant call for equivalent unit spellings. Use the sealed representation again only when its unit differs physically.",
+    "The first installed workspace timed out after the draft edit. A focused check reproduced the busy reply on the previous controller. A test-only Qt deferred deletion caused an isolated process fault when repeating the new supervisor tests. Draining those events before fixture teardown fixed the repeat.",
+    "Standalone JSON verification first ran against the systems build and found an unverified example. Repeated with the separate explicit strict build. The shared verifier matched byte for byte.",
+    "The reports check from the bare checkout lacked the TypeScript dependency. It passed with the pinned npm ci installation. Ruff found two import ordering issues in the lab and editor probes. Both checks passed after the import cleanup."
+  ],
+  "limits": "No physical review, published package, Conda build, remote CI or other platform lanes. No Sabueso adoption of this workspace or new stable MolSysMT release inferred.",
+  "nativeInputsSha256": {
+    "native/d49-20261203/662-fragments.zip": "d5546073aa6ec44037eacebc893582dd8cc481129be3f73ae22b2697355dd2d7",
+    "native/d49-20261203/barnase_barstar.h5msm": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "native/d49-20261203/proline_dipeptide.h5msm": "c2c8ae1b6b5324185a94c16dfebb588d7abf6c7df08e4b111af7fa53cc69c03f",
+    "native/structures-20261212/4g0c-water-bridge.zip": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427"
+  },
+  "inputScope": "Four reference systems from the two archives in native/structures-20261212. The historical 1BRS control is rebuilt from barnase_barstar.h5msm. The other two D49 inputs support the Python regression suite.",
+  "installationScope": "Compared the staged site to the installed desktop tree. Chromium ran the copied site and the development Python routes. Qt ran outside the checkout with the installed launcher and workers. Both used the same host environment with system site packages.",
+  "execution": {
+    "cpuQuota": "400%",
+    "memoryHighGiB": 10,
+    "memoryMaxGiB": 12,
+    "swapMax": 0,
+    "tasksMax": 128,
+    "nice": 10,
+    "limitsApplyTo": "Each bounded receiving unit including its child processes. No throughput target.",
+    "sampledPeaks": [
+      {
+        "scope": "npm and Python checks including the initial Ruff pass",
+        "memoryBytes": 579104768,
+        "tasks": 52
+      },
+      {
+        "scope": "Chromium suite and Qt supervisor tests",
+        "memoryBytes": 429465600,
+        "tasks": 118
+      },
+      {
+        "scope": "Ruff repeat, laboratory kit and editor checks",
+        "memoryBytes": 200466432,
+        "tasks": 6
+      },
+      {
+        "scope": "paired timing and probe",
+        "memoryBytes": 676032512,
+        "tasks": 103
+      },
+      {
+        "scope": "installed editor and system session journeys",
+        "memoryBytes": 902311936,
+        "tasks": 108
+      }
+    ]
+  },
+  "verificationScope": "The current host applies the two public MolSysMT operations to supported saved observations. Strict JSON needs the limit operation. Live attached models need the geometry operation as well. A browser without a host can display original records without verification.",
+  "gates": {
+    "profile": "Ixtlilton Linux x86-64, MolI_dev@3.14 with a task-owned Python overlay. Pinned Node and npm with npm ci in a disposable copy.",
+    "npm run check": {
+      "library": 213,
+      "editor": 14,
+      "documentationFiles": 64,
+      "reports": "current",
+      "exit": 0
+    },
+    "npm run pack:check": {
+      "files": 99,
+      "exit": 0,
+      "integrity": "sha512-MRTPhUsSn4Ul3v6xJRhUidAULLKreIFNaYLSDTG0IsWNT1Po8HoOqA728JmApu9eHFoFAvh+51xqxao3h7MUqQ=="
+    },
+    "npm run pack:conda:check": {
+      "files": 99,
+      "exit": 0,
+      "scope": "Prefix layout, relocation and TypeScript consumer only."
+    },
+    "npm run test:provider": {
+      "passed": 158,
+      "exit": 0
+    },
+    "npm run test:interactions": {
+      "passed": 340,
+      "exit": 0,
+      "warnings": "Four LegacyH5MSMWarning messages reading the 0.4 fixture."
+    },
+    "npm run test:browser": {
+      "passed": 68,
+      "exit": 0,
+      "rdkitMolecules": 12,
+      "mirrorControls": 4,
+      "fragments": 130
+    },
+    "python -B -m devtools.editor_experiment.native_interactions --check": {
+      "exit": 0
+    },
+    "node --test --test-isolation=none devtools/system-inventory-route.test.mjs": {
+      "passed": 1,
+      "exit": 0
+    },
+    "ruff check devtools desktop": {
+      "exit": 0
+    },
+    "ruff format --check devtools desktop": {
+      "exit": 0
+    },
+    "python -B -m devtools.lab_review": {
+      "exit": 0,
+      "files": 464,
+      "input": "benchmark/lab-review-20261230.zip",
+      "inputSha256": "f22fb778ad48ae5aed46c8b3bc8d9a4351ce3cfe1746f2a933bbdb34d5d62616",
+      "sameBytesAfterImportCleanup": true
+    },
+    "python -B -m devtools.editor_scope": {
+      "exit": 0,
+      "reportSha256": "72dee7d9c0e97950e56a51146d8d8e18850f6269a6565a4efdb0521496c4af3e",
+      "sameReportAfterImportCleanup": true
+    }
+  }
+}

@@ -256,8 +256,8 @@ and the [measurement controls](TESTS_AND_VALIDATION.md#checking-the-physical-mea
 
 ### Checking declared limits
 
-After the quantity checks, the Python host compares existing measurements
-with the limits in the same native page. The strict JSON verifier and
+After the quantity checks, the Python host asks MolSysMT to compare existing
+measurements with the limits in the same native page. The strict JSON verifier and
 the H5MSM reader use this check. For these methods a temporal request also
 checks the complete occurrence set of each sampled structure before
 asking MolSysMT for presence, including structures of zero weight.
@@ -274,7 +274,8 @@ The measurement columns and their seals can use other compatible units.
 After checking the original values in like units, the reader uses
 PyUnitWizard for both conversions. With the corrected Pint length
 path it passes the original integer columns through directly. The
-host checks the bound in the original units too when they differ.
+host submits the sealed column as well when it uses another unit. MolSysMT
+checks the bound in both the comparison unit and the original unit.
 A conversion that rounds a boundary into the accepted
 range cannot turn equality into a strict inequality. No coordinate
 tolerance is applied to these tests. Empty pages still require valid
@@ -293,8 +294,12 @@ missing observation.
 Once the native page, record text and preparation agree, the inventory
 worker takes the stored frame from the structure link and resolves each
 native occurrence through its relation. It maps that relation's analysis
-atoms onto the structure axis. Source IDs and deposited row numbers remain
-available to the inspector. Only stored indices enter coordinate queries.
+atoms onto the structure axis. For hydrogen bonds, bridges and ionic contacts,
+the reader supplies the original typed page to
+`msm.interactions.check_stored_geometry` with source-to-model maps for
+atoms and structures and the selected chemical state. It checks the returned
+method, units, indices, roles and residual fields against the linked page.
+Deposited row numbers remain available to the inspector.
 The geometry comes from the prepared H5MSM layer, which may differ from
 the deposited structure. The reader never uses diagram positions.
 
@@ -306,20 +311,21 @@ MolSysMT operations on the stored frame.
 | Paired geometric contact or BindingMT Cartesian contact | Two single-atom roles and their paired distance via `structure.get_distances`. |
 | Baker–Hubbard nitrogen/oxygen hydrogen bond | Three distinct atoms with the declared elements. Three paired distances and two ordered triplets via `structure.get_angles`, with H and D respectively at the vertex of D–H–A and H–D–A. |
 | Water bridge with one or two mediators | Each directed leg as above. Consecutive legs must share one oxygen. A second mediator uses a distinct oxygen. The nested hydrogen-bond parameters must agree on state and periodicity. |
-| Ionic contact from formal charges | `physchem.get_charge_centers` on the exact state supplies complete memberships, charges and geometry-reference atoms. `structure.get_minimum_distances` returns list positions that the reader maps back to stored atom indices. |
+| Ionic contact from formal charges | `physchem.get_charge_centers` on the exact state supplies complete memberships, charges and geometry-reference atoms. `structure.get_minimum_distances` returns list positions that MolSysMT maps back to stored atom indices. |
 
 The owner operations standardize their output. A local Pint context
 supplies nm, radians and elementary charges even when the caller only
 configured length and time. The reader requests explicit target units,
 leaves the original columns intact and restores the caller's policy.
-The absolute tolerance for a fresh calculation is 10⁻¹² nm or 10⁻¹² rad
+A consistent report alone cannot authorize the badge. MolSysSketcher
+checks every returned residual. Its absolute tolerance is 10⁻¹² nm or 10⁻¹² rad
 with zero relative tolerance. It covers floating-point roundoff. Charge
 values and the original quantity record checks require exact agreement.
 The reader refuses a mismatch before publishing the candidate.
 
 The worker limits the materialized structure layer to 262,144 atom and
-frame combinations. The ionic route also requires MolSysMT to load the
-common topology, chemical state and coordinates as one aligned model.
+frame combinations. The three saved interaction methods also require
+MolSysMT to load the common topology, chemical state and coordinates as one aligned model.
 Exceeding these limits prevents the check and the replacement. The
 client matches the live result to its frame, method, native occurrence
 and relation indices, roles, values and units before showing it.
@@ -334,27 +340,22 @@ on replay. [Executed controls](TESTS_AND_VALIDATION.md#matching-participants-to-
 ### Reusable checks proposed to the providers
 
 The [workspace host](https://git.uibcdf.org/MolI/molsyssketcher/issues/67)
-uses MolSysMT for detection, distances, angles, charge centers and temporal
-presence. PyUnitWizard handles quantities and conversion. As of
-2026-12-28 both MolSysMT proposals remain open. The PyUnitWizard
-correction passed the [consumer checks](TESTS_AND_VALIDATION.md#integer-lengths-and-the-exact-range-of-measurements).
+uses the following provider operations as of 2026-12-31.
+[Linux receipt](evidence/receiving_20261231.json) ·
+[Reader requirements](WORKSPACE.md#measurement-readers)
 
-| Provider proposal | Current consumer work and condition for removal |
+| Provider | Responsibility and receiving check |
 | --- | --- |
-| [MolSysMT #787](https://git.uibcdf.org/MolI/molsysmt/issues/787) | [Compare saved measurements with the declared method](../devtools/molsysmt_adapter/_private/profiles.py). Replace the local comparisons when the provider can check bounded pages without coordinates and distinguish the four valid controls from the eight contradictions in the [limit checks](evidence/declared_limits_20261227.json). |
-| [MolSysMT #788](https://git.uibcdf.org/MolI/molsysmt/issues/788) | [Assemble geometry queries by role](../devtools/molsysmt_adapter/_private/system_geometry.py). Delegate this step when an occurrence can be measured on the linked model with its original indices, chemical state and reference atoms. Repeat the [coordinate checks](evidence/stored_geometry_20261227.json), including changed coordinates and permuted axes. |
-| [PyUnitWizard #95](https://git.uibcdf.org/MolI/pyunitwizard/issues/95) | Accepted on [3c23d7c](https://git.uibcdf.org/MolI/pyunitwizard/commit/3c23d7c8963802320223e3512dd8fc1af9dd588a) and [9438a91](https://git.uibcdf.org/MolI/pyunitwizard/commit/9438a918b25ea453e5ccfd63a9b161aa2bf9f1c7). The [adapter](../devtools/molsysmt_adapter/projection.py) checks once per process that an integer array containing 250 pm gives exactly 0.25 nm. Remove this check and the old length promotion when all supported host environments provide the fix. |
+| [MolSysMT #787](https://git.uibcdf.org/MolI/molsysmt/issues/787) | [Check declared limits](../devtools/molsysmt_adapter/_private/profiles.py) with `msm.interactions.check_declared_limits`. Keep native index vectors when present. Restore JSON indices only from integers. Reject unknown report versions, incomplete rows and contradictions. Repeat the [limit controls](evidence/declared_limits_20261227.json) on provider changes. |
+| [MolSysMT #788](https://git.uibcdf.org/MolI/molsysmt/issues/788) | [Check the mapped geometry](../devtools/molsysmt_adapter/_private/system_geometry.py) with `msm.interactions.check_stored_geometry`. Use its minimum pair and its signed residuals on the original axes. Repeat the [coordinate controls](evidence/stored_geometry_20261227.json) on changes to the reader or attachment maps. |
+| [PyUnitWizard #95](https://git.uibcdf.org/MolI/pyunitwizard/issues/95) | Pass integer lengths directly to PyUnitWizard 0.29.8 or newer. A strict 0.25 nm boundary rejects 250 pm. Keep original magnitudes, units and record text. [Measurement controls](../devtools/molsysmt_adapter/tests/test_measurements.py) |
 
 The first two questions are independent. For a 0.30 nm ionic observation
 with a maximum of 0.40 nm, lowering the maximum to 0.20 nm creates a
 contradiction even without coordinates. Linking the original observation
 to atoms 0.32 nm apart passes the cutoff but fails the coordinate check.
-For the unit case, the strict comparison must reject 250 pm at 0.25 nm.
-Run the [measurement controls](../devtools/molsysmt_adapter/tests/test_measurements.py)
-under both Pint policies before switching paths.
 
-The MolSysSketcher maintainers own the remaining temporary paths.
-Review them on 2027-01-27 or when a provider or host update arrives.
-The host keeps source selection, verification of the original
-records, display and recovery after refusal. Independent numerical
-checks in test fixtures remain separate from application calculations.
+Both interaction checks are experimental public provider operations. A
+missing operation refuses a request that requires it. The host keeps source
+selection, verification of the original records, display and recovery after
+refusal. Independent numerical checks in fixtures remain separate.

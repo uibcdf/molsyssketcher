@@ -6,6 +6,20 @@ GitHub access and mirroring are paused. Cite internal work as
 `uibcdf/molsyssketcher#number` in existing source records. Numbers cited in the
 imported source text retain their GitHub meaning.
 
+## Measurement readers and Linux installation
+
+[Forgejo #94](https://git.uibcdf.org/MolI/molsyssketcher/issues/94) covers
+the [timing and installation comparison](evidence/receiving_20261231.json).
+[Qt #95](https://git.uibcdf.org/MolI/molsyssketcher/issues/95) covers opening
+a catalogue while RDKit refreshes an edited draft.
+[Systems #67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67)
+tracks the [public MolSysMT checks](INTERACTION_INVESTIGATION_PROFILE.md#reusable-checks-proposed-to-the-providers).
+[Owner #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1) tracks
+[guide updates](https://git.uibcdf.org/MolI/molsyssketcher/pulls/73) and
+[the Recorda review](https://git.uibcdf.org/MolI/molsyssketcher/pulls/82).
+The [local review](WORKSPACE.md#review-recorda-coverage) distinguishes
+provider records from workspace decisions.
+
 ## Reading study — 2026-12-28
 
 [Forgejo #80](https://git.uibcdf.org/MolI/molsyssketcher/issues/80)
@@ -98,14 +112,13 @@ for geometry on the linked model and [PyUnitWizard #95](https://git.uibcdf.org/M
 for length conversions on integer arrays.
 On 2026-12-28 the [consumer checks](evidence/integer_lengths_20261228.json)
 accepted the [PyUnitWizard correction](https://git.uibcdf.org/MolI/pyunitwizard/commit/3c23d7c8963802320223e3512dd8fc1af9dd588a)
-and its later main revision. The earlier editable source still takes
-the compatibility path. [Forgejo #81](https://git.uibcdf.org/MolI/molsyssketcher/issues/81)
+and its later main revision. The [current reader](WORKSPACE.md#measurement-readers) requires 0.29.8 or later. [Forgejo #81](https://git.uibcdf.org/MolI/molsyssketcher/issues/81)
 covers the separate [mixed-column defect](archive/mixed_measurement_range.md)
 in the TypeScript reader and Python host.
 On 2026-12-27 MolSysMT reproduced the [limit contradiction](https://git.uibcdf.org/MolI/molsysmt/issues/787#issuecomment-18607)
 and the [change in stored geometry](https://git.uibcdf.org/MolI/molsysmt/issues/788#issuecomment-18609).
-Both operations remain proposals. Keep checking declarations on empty
-pages and preserve indexed occurrence identity during replay. A new search
+Both experimental operations now run in the current host. Check declarations
+on empty pages and preserve indexed occurrence identity during replay. A new search
 can return other occurrences.
 [S12](evidence/system_interface_20261226.json) covers all four references,
 the separate historical 1BRS preparation, recovery after refused page

@@ -21,6 +21,10 @@ The [S10–S13 follow-up](https://git.uibcdf.org/MolI/molsyssketcher/issues/79)
 adds [accepted sample figures](SYSTEMS_PROFILE.md#export-a-temporal-summary),
 visible CSV tables and direct visits to filtered occurrences. The optional
 viewer now accepts original missing labels from MolSysViewer #423.
+The [S12–S15 Linux follow-up](TESTS_AND_VALIDATION.md#first-pages-and-the-installed-workspace)
+uses the public MolSysMT checks for declared limits and stored geometry.
+It measures first pages, reopens files in the other host and exercises
+catalogue opening during a draft refresh. S16 remains a human review.
 
 ## What counts as done
 

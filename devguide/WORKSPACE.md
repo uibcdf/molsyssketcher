@@ -180,6 +180,60 @@ Preserve sibling checkouts, shared environments and human work. Consult owning
 instructions and supported APIs before proposing a provider change. Record exact
 versions and source/artifact scope for each executed integration experiment.
 
+### Measurement readers
+
+Use PyUnitWizard 0.29.8 or later for every enabled quantity reader. Check the
+runtime that executes the worker, including isolated Python imports. See the
+[canonical guide](../PYUNITWIZARD_GUIDE.md#client-version-and-data-checks)
+for the source installation while the public channel lags. The two environment
+files declare the minimum. They have no current Conda solve receipt. Use
+the [Linux development receipt](evidence/receiving_20261231.json) to match
+the source, loaded version and existing native extension separately.
+The archived CI checkout predates the new MolSysMT operations. Refresh it
+and qualify its dependencies before resuming that workflow.
+
+```bash
+python -I -B -c 'import pyunitwizard as p, molsysmt as m; print(p.__version__, p.__file__, m.__version__, m.__file__); print(m.interactions.check_declared_limits, m.interactions.check_stored_geometry)'
+```
+
+For host verification of ionic, Baker–Hubbard and indexed water bridge
+observations, use a provider with the public
+[interaction checks](INTERACTION_INVESTIGATION_PROFILE.md#reusable-checks-proposed-to-the-providers).
+The local workspace declares these capabilities when a host is selected.
+Unverified web use keeps the original record text. The standalone TypeScript
+library does not load a Python provider.
+
+### Review Recorda coverage
+
+Follow the [suite procedure](https://git.uibcdf.org/MolI/MolSysSuite/src/branch/main/devguide/recorda_review.md)
+at admission and when a family, provider or recording capability changes.
+Identify the call that chooses a method, scope or persistent interpretation.
+Update the table, [owner issue](https://git.uibcdf.org/MolI/molsyssketcher/issues/1)
+and verification selector together. Keep the journal, paths and source objects
+with the caller. [Suite inventory](https://git.uibcdf.org/MolI/MolSysSuite/issues/139)
+
+| Family reviewed on 2026-12-31 | Coverage and next check |
+| --- | --- |
+| Persisted molecular edits | Deferred at the TypeScript editor. A future host contract must distinguish the source, graph revision, accepted edit, validation and export. A saved draft alone gives no evidence of execution. Revisit with the host before the next change to persisted graph exports. |
+| Interpretation and saving of interaction pages | Deferred at the workspace boundary. The host chooses the source and window. The controller can reject, cancel or retire a reply after a successful scientific check. Revisit on the next interaction export or change of host transport. |
+| Synchronous provider checks in the development adapter | MolSysMT owns its declared-limit and stored-geometry operation records. The [consumer test](../devtools/molsysmt_adapter/tests/test_measurements.py) reopens the limit decision under a caller-owned Recorda session. Repeat for a provider or capture change. The [geometry probe](../devtools/molsysmt_adapter/tests/test_system_inventory.py) checks the stored and source indices of both 4G0C deuteriums separately. |
+| Display, focus, zoom and getters | These calls do not choose a scientific interpretation. Recheck if they start changing the persisted scope or result. |
+
+The Python probe wraps one accepted and one refused page in a test operation,
+with unrelated operations on either side. It checks the method, provider,
+row count, reason and parent IDs after reopening. It repeats refusal with
+outputs disabled and with the operation excluded. The same check runs once
+for equivalent unit spellings. A second physical representation requires
+a second provider check. Recorda remains optional. A skip leaves the probe
+unverified. Neither the Qt worker nor HTTP carries a caller session across
+processes. Do not infer browser, worker or editor acceptance from a child
+operation. A future supported host must define that handoff, omission rules,
+failure behavior and stable identity before claiming application capture.
+
+```bash
+python -B -m pytest --receptor=llm -p no:cacheprovider devtools/molsysmt_adapter/tests/test_measurements.py devtools/molsysmt_adapter/tests/test_system_inventory.py -k recorda
+```
+
 ## Environment and local dependency continuity
 
 Tool sessions may inherit the old Conda prefix despite the caller's shell.

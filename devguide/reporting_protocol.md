@@ -1492,6 +1492,88 @@ node devtools/receive-workspace-start.mjs "$work/start/molsyssketcher_desktop/si
 node devtools/receive-desktop-draft.mjs "$work/start" "$work/qt-start" "$SABUESO" start --staged
 ```
 
+## Time and reopen a prepared page
+
+[Forgejo #94](https://git.uibcdf.org/MolI/molsyssketcher/issues/94)
+uses the five S12 systems and the same private installation for every
+pass. Start with the [measurement readers](WORKSPACE.md#measurement-readers),
+a built module and the shared S12 inputs from [the executable selectors](#executable-selectors).
+Use an absolute scratch directory and the Sabueso driver. These commands
+assume a local software-rendering run on Linux.
+
+```bash
+export MOLSYSSKETCHER_PROVIDER_ROOT="$PWD"
+export MOLSYSSKETCHER_BROWSER_EXECUTABLE=/usr/bin/google-chrome
+python -B -m devtools.system_catalogue_inputs "$work/inputs" --interface --linked
+python -B desktop/build.py "$work/app" --editor --systems --stage-only
+python -B desktop/build.py "$work/wheel" --editor --systems
+python -B -m pip install --no-index --no-deps --no-cache-dir --no-compile \
+  --target "$work/installed" "$work"/wheel/*.whl
+diff -rq "$work/app/molsyssketcher_desktop" "$work/installed/molsyssketcher_desktop"
+cp -R "$work/app/molsyssketcher_desktop/site" "$work/site"
+qt="$PWD/devtools/receive-desktop-draft.mjs"
+browser="$PWD/devtools/receive-system-catalogue.mjs"
+```
+
+Use separate task-owned Python prefixes for the two copies of the same
+MolSysMT tree. Check the origin with `python -I` and compare every source
+file and the native extension. Start both with no bytecode in that package.
+Enable bytecode **only in the disposable comparison prefix**, before timing,
+with `python -m compileall -q -j 1 "$private_molsysmt"`. Keep
+`PYTHONDONTWRITEBYTECODE=1` for both receivers. Qt workers use `-I -B`.
+Leave shared and editable trees untouched. Delete both copies at task close.
+
+For each pass, put the intended interpreter first on PATH. Use a fresh
+`label` for every run. Reverse the order for the second pair. Compare
+input hashes, occurrence indices, verification, manifest and worker identities.
+Use the median of the ten observations per host and setup as a description
+of this workload. Collect a full sample before proposing any budget.
+
+```bash
+python -B -m devtools.profile_system_page "$work/inputs" > "$work/$label-phases.json"
+node "$browser" "$work/site" "$work/$label-browser" "$work/inputs" page-timings
+(cd "$work" && node "$qt" "$work/installed" "$work/$label-qt" "$SABUESO" \
+  page-timings "$work/inputs")
+```
+
+The Python probe runs an independent inspection in a fresh process per
+file. A new process still benefits from OS file caches. Startup ends at
+entry to the probe. Imports cover eager dependencies. Public H5MSM reads,
+record checks and coordinate checks exclude time in nested measured calls.
+Lazy imports count where they occur. The remaining interval covers other
+inspection work. Do not add these figures to the host trace.
+
+The host trace records the catalogue separately. The first page runs from
+the structure request to two animation frames after acceptance. It includes
+structure transport, the independent verification round trip and intervals
+before and after verification. Driver scheduling, DOM updates and frame
+callbacks contribute to these last intervals. They do not measure physical
+display latency. The receivers retain the last SVG for readback.
+Compare the four `timed.svg` digests within each host. Compare the XML
+metadata with the same host's `first.svg` from the interface run. Check
+that the generation counters in the scene and inspection agree in each
+file, then omit just those two counters for the cross-journey comparison.
+Keep the method, original quantities, page indices and display settings.
+
+Repeat the [interface and session checks](#executable-selectors) and
+[terminal edits](#terminal-editing-and-file-compatibility) against that
+installation. Supply the installation directory and omit `--staged`.
+Use the other host's writer folder for each `session-open`. Run the interface,
+session and draft readback commands.
+
+For [strict JSON refusals](#measurement-verification-on-both-hosts), build
+a separate wheel with `--verify-quantities`, install it in a fresh directory
+and copy its site for Chromium. Compare the two `verify-page.pyz` files.
+The systems profile verifies a live page and its session replay. Verifying
+a standalone JSON file on Open requires the explicit strict option.
+
+The [Sabueso control](#independent-views-and-scientific-output) uses its
+own pinned renderer. For a clean revision alongside active development,
+extract its `sabueso`, `devtools/standalone_probe` and
+`devtools/deck_explorer_journey.mjs` paths with `git archive` and pass the
+extracted directory as `--application-root`. Compare both Deck reading modes
+and all six input hashes to the previous receipt.
+
 ## Terminal editing and file compatibility
 
 [Forgejo #92](https://git.uibcdf.org/MolI/molsyssketcher/issues/92) ·

@@ -82,6 +82,8 @@ missing/unsupported states. Preserve accepted data on failed replacement.
 
 Consult the local sources in `devguide/WORKSPACE.md`. Use PyUnitWizard,
 ArgDigest, SMonitor and DepDigest at the corresponding Python boundaries.
+When a public operation, provider or recording capability changes, follow
+the [Recorda review](devguide/WORKSPACE.md#review-recorda-coverage).
 Use pytest-receptor for pytest and gh-run-receptor for applicable Actions
 inspection. Keep native TypeScript/browser tests and their exit statuses.
 

@@ -78,7 +78,9 @@ Under **Temporal presence**,
 to share frequencies and sample coverage in a separate SVG.
 The inspector and complete SVG show the [declared limits](devguide/SYSTEMS_PROFILE.md#compare-an-observation-with-its-declared-limits)
 for ionic contacts, Baker–Hubbard hydrogen bonds and each leg of a water
-bridge. The Python host checks those limits against the original readings.
+bridge. The [Python host](devguide/WORKSPACE.md#measurement-readers) checks
+the original records with PyUnitWizard 0.29.8 or newer and asks MolSysMT
+to compare the readings with their declared limits.
 For supported H5MSM pages, **Coordinates checked** means that MolSysMT
 reproduced the measurements from the linked structure. In ionic 1BRS,
 the [closest pair](devguide/SYSTEMS_PROFILE.md#check-a-measurement-against-stored-coordinates)
