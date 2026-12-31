@@ -6,10 +6,10 @@ from hashlib import sha256
 from pathlib import Path
 
 from argdigest import arg_digest
-from depdigest import check_dependency
 from smonitor import METADATA_ONLY, signal
 
 from devtools._owner_json import owner_json_text
+from devtools._quantity_provider import quantity_provider
 
 from .preparation import prepare_smiles
 
@@ -32,9 +32,8 @@ LINEAR_LEGEND = (("low", "0", "#168078"), ("high", "40 or more", "#a74980"))
 )
 def prepare_atom_mass_layer(request, *, linear: bool = False):
     """Bind RDKit standard atomic weights or explicit isotope masses to one preparation."""
+    puw = quantity_provider("molsyssketcher.rdkit.prepare_atom_mass_layer")
     document = prepare_smiles(request)["document"]
-    check_dependency("pyunitwizard", caller="molsyssketcher.rdkit.prepare_atom_mass_layer")
-    import pyunitwizard as puw
     from rdkit import Chem, rdBase
 
     periodic = Chem.GetPeriodicTable()

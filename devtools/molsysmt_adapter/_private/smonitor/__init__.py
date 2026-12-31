@@ -42,6 +42,10 @@ class MeasurementError(QuantityError):
     """A named physical field violates its receiving profile."""
 
 
+class ReaderError(MeasurementError):
+    catalog_key = "reader"
+
+
 class NegativeLengthError(MeasurementError):
     catalog_key = "negative-length"
 

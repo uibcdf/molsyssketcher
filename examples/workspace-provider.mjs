@@ -1,6 +1,8 @@
 // Only known host codes become guidance. Never display raw worker output.
 export function measurementProblem(code) {
   switch (code) {
+    case "MSS-MSM-READER":
+      return "Check the Python host. Use PyUnitWizard 0.29.8 or later and a MolSysMT build with the saved interaction checks for this method.";
     case "MSS-MSM-CRITERIA":
       return "Check the declared limits, units and comparison rules in the original analysis. They do not match the method.";
     case "MSS-MSM-IONIC-DISTANCE":

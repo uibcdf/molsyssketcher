@@ -9,7 +9,9 @@ dependencies:
   - argdigest=0.17.1
   - depdigest=0.15.2
   - smonitor=0.23.0
-  - pyunitwizard=0.29.5
+  # Minimum for an enabled reader. See devguide/WORKSPACE.md for the source profile.
+  - pyunitwizard>=0.29.8
+  - packaging
   # Public analytical input/conversion tooling; not a web runtime dependency.
   - rdkit=2026.09.2
   - pytest=9.2.0

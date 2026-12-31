@@ -216,4 +216,4 @@ def project_structure(msm, path, native, window, offset):
         or page["structure_source_indices"][index] != row["sourceIndex"]
     ):
         raise CorrespondenceError()
-    return diagram
+    return diagram, original

@@ -1,13 +1,13 @@
 """Receive an existing native result; never classify or calculate an interaction."""
 
 import json
-from functools import cache
 
 from argdigest import arg_digest
 from depdigest import check_dependency
 from smonitor import METADATA_ONLY, signal
 
 from devtools._owner_json import owner_json_text
+from devtools._quantity_provider import quantity_provider
 
 from ._private.arguments import NATIVE_ATOM_LIMIT
 from ._private.profiles import check_declared_limits, check_measurement_domain, physical_fields
@@ -16,6 +16,7 @@ from ._private.smonitor import (
     MissingProviderError,
     ProviderError,
     QuantityError,
+    ReaderError,
     UnsupportedProfileError,
 )
 
@@ -38,15 +39,6 @@ def _json(value, np):
     raise UnsupportedProfileError(reason="non-JSON native metadata")
 
 
-@cache
-def _integer_lengths_round_once():
-    """Check PyUnitWizard #95 once, including editable installs with older version metadata."""
-    import pyunitwizard as puw
-
-    probe = puw.quantity([250], "pm", form="pint", parser="pint")
-    return puw.get_value(probe, to_unit="nm")[0] == 0.25
-
-
 def _numeric_column(quantity, values, unit):
     """Keep the original magnitude when the provider supports its numeric type."""
     import numpy as np
@@ -57,11 +49,9 @@ def _numeric_column(quantity, values, unit):
         raise ValueError("physical column type")
     if ((array <= -INTEGER_LIMIT) | (array >= INTEGER_LIMIT)).any():
         raise ValueError("physical column outside exact integer range")
-    if array.dtype == np.float64 or (
-        unit == "nm" and array.dtype.kind in "iu" and _integer_lengths_round_once()
-    ):
+    if array.dtype == np.float64 or (unit == "nm" and array.dtype.kind in "iu"):
         return quantity
-    # Older Pint readers need a binary64 column for the same cutoff decision.
+    # Keep low precision floats, angles and charges on the binary64 path.
     return puw.change_value(quantity, array.astype(np.float64, copy=False))
 
 
@@ -70,7 +60,8 @@ def _numeric_column(quantity, values, unit):
 def verify_quantity_records(page, records):
     """Check each sealed scalar, its physical domain and supported declared limits."""
     import numpy as np
-    import pyunitwizard as puw
+
+    puw = quantity_provider("molsyssketcher.molsysmt.verify_quantity_records", ReaderError)
 
     try:
         units = physical_fields(page["method"], page["parameters"])
@@ -80,7 +71,7 @@ def verify_quantity_records(page, records):
             or set(records) != set(units)
         ):
             raise ValueError("physical column contract")
-        columns = {}
+        alternate_units = {}
         for name, unit in units.items():
             values = page["measurements"][name]
             # A mixed JSON list can lose an integer during the first NumPy conversion.
@@ -95,7 +86,9 @@ def verify_quantity_records(page, records):
             # the record via Pint can round 1 pm differently from the page.
             verified = record.to_quantity(field=name, dimensionality=dimensionality, form="pint")
             native = puw.quantity(values, page["measure_units"][name], form="pint", parser="pint")
-            if puw.has_unit(native, record.unit) and not np.array_equal(values, record.values):
+            if not puw.has_unit(native, record.unit):
+                alternate_units[name] = record
+            elif not np.array_equal(values, record.values):
                 raise ValueError("original physical column correspondence")
             native = _numeric_column(native, values, unit)
             verified = _numeric_column(verified, record.values, unit)
@@ -111,8 +104,7 @@ def verify_quantity_records(page, records):
             ):
                 raise ValueError("physical column correspondence")
             check_measurement_domain(name, unit, observed, native, verified)
-            columns[name] = (observed, native, verified)
-        check_declared_limits(page["method"], page["parameters"], columns)
+        check_declared_limits(page, alternate_units)
     except QuantityError:
         raise
     except Exception as error:
@@ -121,7 +113,7 @@ def verify_quantity_records(page, records):
 
 def _page_records(page, units):
     """Apply the same record and limit checks to native pages and sampled occurrences."""
-    import pyunitwizard as puw
+    puw = quantity_provider("molsyssketcher.molsysmt.project_interactions", ReaderError)
 
     records = {}
     try:

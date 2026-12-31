@@ -19,6 +19,7 @@ CATALOG = {
         "draft": "argument",
         "draft-topology": "identity",
         "quantity": "unit",
+        "reader": "dependency",
         "negative-length": "measurement",
         "charge-sign": "measurement",
         "angle-unit": "unit",
@@ -56,6 +57,10 @@ CODES = {
     "MSS-MSM-DRAFT-TOPOLOGY": {
         "message": "The MolSysMT topology differs from the validated draft.",
         "hint": "Check the native atom and bond labels, topology and zero-structure scope.",
+    },
+    "MSS-MSM-READER": {
+        "message": "A compatible measurement reader is required.",
+        "hint": "Check PyUnitWizard 0.29.8 or later and the requested MolSysMT interaction checks.",
     },
     "MSS-MSM-QUANTITY": {
         "message": "Native physical columns failed the declared unit/record handshake.",

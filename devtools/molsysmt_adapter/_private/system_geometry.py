@@ -10,7 +10,7 @@ from .profiles import (
     WATER_METHOD,
     physical_fields,
 )
-from .smonitor import GeometryMismatchError, GeometryUnavailableError
+from .smonitor import GeometryMismatchError, GeometryUnavailableError, ReaderError
 from .system_attachment import STRUCTURES
 
 # read_layers materializes the structure layer. Bound it before reading it.
@@ -50,139 +50,111 @@ def _singletons(roles, names):
     return atoms
 
 
-def _legs(roles, prefixes, elements):
-    """Read the declared nitrogen/oxygen legs and the shared water indices."""
-    if len(roles) != 3 * len(prefixes):
-        raise GeometryMismatchError()
-    previous, shared, heavy = set(), set(), set()
-    for prefix in prefixes:
-        d, h, a = _singletons(roles, [prefix + k for k in ("donor", "hydrogen", "acceptor")])
-        if not all(elements.get(i) for i in (d, h, a)):
-            raise GeometryUnavailableError()
-        if elements[h] != "H" or any(elements[i] not in ("N", "O") for i in (d, a)):
-            raise GeometryMismatchError()
-        if previous:
-            overlap = previous & {d, a}
-            if len(overlap) != 1:
-                raise GeometryMismatchError()
-            (oxygen,) = overlap
-            if elements[oxygen] != "O" or oxygen in shared:
-                raise GeometryMismatchError()
-            shared.add(oxygen)
-        previous = {d, a}
-        heavy.update(previous)
-        yield prefix, d, h, a
-    if len(heavy) != len(prefixes) + 1:
-        raise GeometryMismatchError()
-
-
-def _geometry(msm, puw, structures, frame, rows, method, parameters, elements):
-    # Each entry binds one output of the owner's batched operation to a
-    # particular occurrence and field. A water oxygen can occur in both legs.
-    distances, angles = [], []
-    for i, row in enumerate(rows):
+def _contacts(msm, puw, path, frame, rows, page):
+    """Geometric contacts use the public pair API outside the three saved methods."""
+    structures = msm.h5msm.read_layers(path, layers="structures")["structures"]
+    if structures.get_coordinates() is None:
+        raise GeometryUnavailableError()
+    pairs = []
+    for row in rows:
         roles = row["roles"]
-        if method in (CONTACT_METHOD, INTERFACE_METHOD):
-            if len(roles) != 2:
-                raise GeometryMismatchError()
-            left, right = _singletons(roles, list(roles))
-            distances.append((i, "distance", (left, right)))
-            continue
-        prefixes = (
-            [f"leg_{j}_" for j in range(1, parameters["mediator_order"] + 2)]
-            if method == WATER_METHOD
-            else [""]
-        )
-        for prefix, d, h, a in _legs(roles, prefixes, elements):
-            distances.extend(
-                [
-                    (i, prefix + "donor_hydrogen_distance", (d, h)),
-                    (i, prefix + "donor_acceptor_distance", (d, a)),
-                    (i, prefix + "hydrogen_acceptor_distance", (h, a)),
-                ]
-            )
-            # MolSysMT takes the middle atom as vertex.
-            angles.extend(
-                [
-                    (i, prefix + "dha_angle", (d, h, a)),
-                    (i, prefix + "hda_angle", (h, d, a)),
-                ]
-            )
-
-    options = dict(structure_indices=[frame], pbc=False, use_gpu=False)
+        if len(roles) != 2:
+            raise GeometryMismatchError()
+        pairs.append(_singletons(roles, list(roles)))
     lengths = msm.structure.get_distances(
         structures,
-        selection=[pair[0] for _, _, pair in distances],
-        selection_2=[pair[1] for _, _, pair in distances],
+        selection=[left for left, _ in pairs],
+        selection_2=[right for _, right in pairs],
         pairs=True,
-        **options,
+        structure_indices=[frame["structureIndex"]],
+        pbc=False,
+        use_gpu=False,
     )
-    for (i, key, _), value in zip(distances, puw.get_value(lengths, to_unit="nm")[0], strict=True):
-        yield i, key, value
-    if angles:
-        bends = msm.structure.get_angles(structures, triplets=[t for _, _, t in angles], **options)
-        values = puw.get_value(bends, to_unit="radians")[0]
-        for (i, key, _), value in zip(angles, values, strict=True):
-            yield i, key, value
-
-
-def _centers(msm, puw, model, state, parameters):
-    # Only MolSysMT decides which atoms form a center and which of those
-    # atoms enter the minimum. A centroid or all constituent atoms would
-    # change the definition for guanidinium and carboxylate.
-    assumption = parameters.get("charge_evidence", {}).get("assume_complete_connectivity")
-    if type(assumption) is not bool:
-        raise GeometryUnavailableError()
-    centers = msm.physchem.get_charge_centers(
-        model, chemical_state=state, assume_complete_connectivity=assumption
+    observed = puw.get_value(lengths, to_unit="nm")[0]
+    saved = puw.quantity(
+        page["measurements"]["distance"],
+        page["measure_units"]["distance"],
+        form="pint",
+        parser="pint",
     )
-    if (
-        centers["chemical_state_index"] != state
-        or centers["charge_source"] != parameters.get("charge_source")
-        or centers["definition"] != parameters.get("participant_definition")
-        or centers["rule_version"] != parameters.get("recognition_rule_version")
+    expected = puw.get_value(saved, to_unit="nm")
+    if len(observed) != len(expected) or any(
+        not isclose(a, b, rel_tol=0, abs_tol=1e-12) for a, b in zip(observed, expected, strict=True)
     ):
         raise GeometryMismatchError()
 
-    def members(i, prefix):
-        start, end = centers[prefix + "atom_offsets"][i : i + 2]
-        return centers[prefix + "atom_indices"][start:end].tolist()
 
-    return {
-        tuple(sorted(members(i, ""))): (charge, members(i, "geometry_"))
-        for i, charge in enumerate(puw.get_value(centers["charges"], to_unit="e"))
-    }
-
-
-def _ionic(msm, puw, model, frame, rows, parameters):
-    centers = _centers(msm, puw, model, frame["chemicalStateIndex"], parameters)
-    for i, row in enumerate(rows):
-        roles = row["roles"]
-        if set(roles) != {"positive", "negative"}:
+def _stored(msm, path, frame, axes, rows, original):
+    """Map source indices explicitly. The public report uses one stored atom space."""
+    check = getattr(msm.interactions, "check_stored_geometry", None)
+    stored = axes["structureAtomIndices"]
+    if not callable(check):
+        raise ReaderError()
+    if stored != axes["chemicalAtomIndices"] or stored != axes["topologyIndices"]:
+        raise GeometryUnavailableError()
+    atom_map = {}
+    for source, atom in zip(axes["sourceIndices"], stored, strict=True):
+        if source < 0:
+            continue
+        if source in atom_map:
             raise GeometryMismatchError()
-        endpoints = []
-        for name in ("positive", "negative"):
-            match = centers.get(tuple(sorted(roles[name])))
-            if not match:
+        atom_map[int(source)] = int(atom)
+    try:
+        model = msm.h5msm.read(path)
+    except ValueError as error:
+        raise GeometryUnavailableError() from error
+    report = check(
+        model,
+        original,
+        atom_map=atom_map,
+        structure_map={int(frame["sourceIndex"]): int(frame["structureIndex"])},
+        chemical_state_index=int(frame["chemicalStateIndex"]),
+    )
+    if report.get("schema") != "molsysmt.interactions.stored_geometry@1":
+        raise GeometryUnavailableError()
+    if report["status"] in ("unavailable", "unsupported") and report.get("reason") not in (
+        "participant_elements",
+        "charge_center_membership",
+        "water_oxygen",
+        "chemical_state_index",
+    ):
+        raise GeometryUnavailableError()
+    method = original["method"]
+    fields = physical_fields(method, original["parameters"])
+    if (
+        report["status"] != "consistent"
+        or report.get("method") != method
+        or report.get("method_definition") != original["parameters"]["method_definition"]
+        or report.get("n_mismatches") != 0
+        or report.get("units") != fields
+        or report.get("chemical_state_index") != frame["chemicalStateIndex"]
+        or report.get("pbc") is not False
+        or len(report["rows"]) != len(rows)
+    ):
+        raise GeometryMismatchError()
+    for row, result in zip(rows, report["rows"], strict=True):
+        roles = report["participants"][row["relationIndex"]]
+        if (
+            result["occurrence_index"] != row["occurrenceIndex"]
+            or result["relation_index"] != row["relationIndex"]
+            or result["structure_index"] != frame["analysisIndex"]
+            or result["source_structure_index"] != frame["sourceIndex"]
+            or result["model_structure_index"] != frame["structureIndex"]
+            or {k: part["model_atom_indices"] for k, part in roles.items()} != row["roles"]
+            or result["differences"]
+            or result["residuals"].keys() != fields.keys()
+        ):
+            raise GeometryMismatchError()
+        # The saved-file badge is stricter than the owner's general comparison.
+        for name, residual in result["residuals"].items():
+            tolerance = 0 if fields[name] == "e" else 1e-12
+            if not isclose(residual, 0, rel_tol=0, abs_tol=tolerance):
                 raise GeometryMismatchError()
-            charge, references = match
-            yield i, name + "_charge", charge
-            endpoints.append(references)
-        first, second = endpoints
-        indices, lengths = msm.structure.get_minimum_distances(
-            model,
-            selection=first,
-            selection_2=second,
-            structure_indices=[frame["structureIndex"]],
-            pbc=False,
-        )
-        # The operation returns positions in its two input lists.
-        left, right = indices[0]
-        row["minimumPair"] = [first[left], second[right]]
-        yield i, "distance", puw.get_value(lengths, to_unit="nm")[0]
+        if method == IONIC_METHOD:
+            row["minimumPair"] = result["minimum_pair"]["model_atom_indices"]
 
 
-def check_coordinates(msm, path, sizes, native, window):
+def check_coordinates(msm, path, sizes, native, window, original):
     """Check one already verified diagram page. Never calculate from the 2D drawing."""
     import pyunitwizard as puw
 
@@ -200,66 +172,13 @@ def check_coordinates(msm, path, sizes, native, window):
     if len(set(stored)) != len(stored):
         raise GeometryMismatchError()
     rows = _rows(native, page, stored)
-    if method == WATER_METHOD:
-        leg = parameters["hbond_parameters"]
-        if (
-            leg.get("pbc") is not False
-            or leg.get("chemical_state_index") != frame["chemicalStateIndex"]
-        ):
-            raise GeometryMismatchError()
-
-    # The owner operations return standardized quantities. Applications
-    # specifying only length/time need an angular and charge standard here.
     with puw.context(
         default_form="pint", default_parser="pint", standard_units=["nm", "radians", "e"]
     ):
-        if method == IONIC_METHOD:
-            if stored != axes["chemicalAtomIndices"] or stored != axes["topologyIndices"]:
-                raise GeometryUnavailableError()
-            try:
-                model = msm.h5msm.read(path)
-            except ValueError as error:
-                raise GeometryUnavailableError() from error
-            if model.structures.get_coordinates() is None:
-                raise GeometryUnavailableError()
-            values = _ionic(msm, puw, model, frame, rows, parameters)
+        if method in (CONTACT_METHOD, INTERFACE_METHOD):
+            _contacts(msm, puw, path, frame, rows, page)
         else:
-            structures = msm.h5msm.read_layers(path, layers="structures")["structures"]
-            if structures.get_coordinates() is None:
-                raise GeometryUnavailableError()
-            elements = {
-                stored[atom["index"]]: atom["element"]
-                for parent in window["diagram"]["parents"]
-                for atom in parent["summary"]["provenance"]["h5msmAtoms"]
-            }
-            values = _geometry(
-                msm, puw, structures, frame["structureIndex"], rows, method, parameters, elements
-            )
-        fields = physical_fields(method, parameters)
-        columns = {
-            key: puw.get_value(
-                puw.quantity(
-                    page["measurements"][key],
-                    page["measure_units"][key],
-                    form="pint",
-                    parser="pint",
-                ),
-                to_unit=unit,
-            )
-            for key, unit in fields.items()
-        }
-        pending = {(i, key) for i in range(len(rows)) for key in fields}
-        for i, key, value in values:
-            # A fresh geometric calculation can round differently. Original
-            # quantity record verification remains exact and precedes this check.
-            tolerance = 0 if fields[key] == "e" else 1e-12
-            if (i, key) not in pending or not isclose(
-                columns[key][i], value, rel_tol=0, abs_tol=tolerance
-            ):
-                raise GeometryMismatchError()
-            pending.remove((i, key))
-        if pending:
-            raise GeometryMismatchError()
+            _stored(msm, path, frame, axes, rows, original)
 
     # Live receipt, outside the portable diagram and its saved measurements.
     return dict(

@@ -1,7 +1,6 @@
 """Received method/definition and physical field contracts, not detection rules."""
 
-from math import inf, isfinite, nextafter, pi
-from operator import ge, gt, le
+from math import pi
 
 from .smonitor import (
     AngleRangeError,
@@ -12,6 +11,7 @@ from .smonitor import (
     HydrogenDistanceError,
     IonicDistanceError,
     NegativeLengthError,
+    ReaderError,
     UnsupportedProfileError,
 )
 
@@ -158,75 +158,85 @@ def check_measurement_domain(field, unit, values, native, verified):
             raise AngleRangeError()
 
 
-def _threshold(parameters, field, unit):
-    """Method parameters have fixed native units, independent of the display columns."""
-    record = parameters.get(field)
-    if not isinstance(record, dict) or record.get("unit") != unit:
-        raise CriteriaError()
-    value = record.get("value")
-    if type(value) not in (int, float) or not isfinite(value):
-        raise CriteriaError()
-    if (unit == "nm" and value <= 0) or (unit == "radians" and not 0 <= value <= pi):
-        raise CriteriaError()
-    return value
-
-
-def _outside(column, unit, limit, violates):
-    """Do not admit a boundary solely because a unit conversion rounded inward."""
-    import pyunitwizard as puw
-
-    values, native, verified = column
-    if violates(values, limit).any():
-        return True
-    for original in (native, verified):
-        if not puw.has_unit(original, unit):
-            target = puw.get_unit(original)
-            bound = puw.quantity(limit, unit, form="pint", parser="pint")
-            if violates(
-                puw.get_value(original, to_unit=target), puw.get_value(bound, to_unit=target)
-            ).any():
-                return True
-    return False
-
-
-def check_declared_limits(method, parameters, columns):
-    """Compare existing observations in nm and radians to their own recorded limits.
-
-    The producer owns detection. No default cutoff, coordinate tolerance or
-    inference about missing observations enters these comparisons.
-    """
-    if method not in LIMIT_METHODS:
-        return
-    if method == IONIC_METHOD:
-        if (
-            parameters.get("distance_comparison") != "less_than_or_equal"
-            or parameters.get("cutoff_roundoff") != "one_float64_ulp"
-        ):
-            raise CriteriaError()
-        maximum = _threshold(parameters, "distance_threshold", "nm")
-        if _outside(columns["distance"], "nm", nextafter(maximum, inf), gt):
-            raise IonicDistanceError()
+def check_declared_limits(page, alternate_units):
+    """Ask MolSysMT about both original unit representations, without re-detecting."""
+    if page["method"] not in LIMIT_METHODS:
         return
 
-    prefixes = [""]
-    if method == WATER_METHOD:
-        if (parameters.get("hbond_method"), parameters.get("hbond_profile")) != PROFILES[
-            HBOND_METHOD
-        ][:2]:
-            raise CriteriaError()
-        prefixes = [f"leg_{i}_" for i in range(1, parameters["mediator_order"] + 2)]
-        parameters = parameters["hbond_parameters"]
+    import numpy as np
+    from depdigest import check_dependency
+
+    check_dependency(
+        "molsysmt",
+        caller="molsyssketcher.molsysmt.verify_quantity_records",
+        conda_name="molsysmt",
+        conda_channel="uibcdf",
+        exception_class=ReaderError,
+    )
+    import molsysmt as msm
+
+    check = getattr(msm.interactions, "check_declared_limits", None)
+    if not callable(check):
+        raise ReaderError()
+    # JSON loses the native array types. Restore the four index vectors used
+    # by the owner without truncating fractional indices or accepting bools.
+    native = dict(page)
+    for key in (
+        "occurrence_indices",
+        "relation_indices",
+        "structure_indices",
+        "structure_source_indices",
+    ):
+        values = page[key]
+        if isinstance(values, list):
+            if any(type(v) is not int for v in values):
+                raise CriteriaError()
+            native[key] = np.asarray(values, dtype=np.int64)
+    native["measurements"] = {k: np.asanyarray(v) for k, v in page["measurements"].items()}
+    _require_limits(check(native), native)
+    # Converted values can round onto a strict boundary. Check the sealed
+    # representation too if its units differ. Never reconstruct the record.
+    if alternate_units:
+        sealed = native | {
+            "measurements": native["measurements"]
+            | {k: np.asarray(v.values) for k, v in alternate_units.items()},
+            "measure_units": native["measure_units"]
+            | {k: v.unit for k, v in alternate_units.items()},
+        }
+        _require_limits(check(sealed), sealed)
+
+
+def _require_limits(report, page):
+    if report.get("schema") != "molsysmt.interactions.declared_limits@1":
+        raise CriteriaError()
+    status = report.get("status")
+    if status == "contradiction":
+        for row in report["rows"]:
+            for diff in row["differences"]:
+                field = diff["field"]
+                if field == "distance":
+                    raise IonicDistanceError()
+                if field.endswith("hydrogen_acceptor_distance"):
+                    raise HydrogenDistanceError()
+                if field.endswith("dha_angle"):
+                    raise HydrogenAngleError()
+        raise CriteriaError()
+    size = len(page["occurrence_indices"])
     if (
-        parameters.get("geometry_rule_version") != "baker_hubbard_hbond@1"
-        or parameters.get("comparisons") != "strict"
-        or parameters.get("distance_reference") != "hydrogen_acceptor"
-        or parameters.get("angle_reference") != "donor_hydrogen_acceptor"
+        status != ("consistent" if size else "empty")
+        or report.get("method") != page["method"]
+        or report.get("method_definition") != page["parameters"]["method_definition"]
+        or report.get("n_contradictions") != 0
+        or len(report["rows"]) != size
     ):
         raise CriteriaError()
-    length = _threshold(parameters, "distance_threshold", "nm")
-    angle = _threshold(parameters, "angle_threshold", "radians")
-    for prefix in prefixes:
-        if _outside(columns[prefix + "hydrogen_acceptor_distance"], "nm", length, ge):
-            raise HydrogenDistanceError()
-        if _outside(columns[prefix + "dha_angle"], "radians", angle, le):
-            raise HydrogenAngleError()
+    for i, row in enumerate(report["rows"]):
+        structure = page["structure_indices"][i]
+        if (
+            row["occurrence_index"] != page["occurrence_indices"][i]
+            or row["relation_index"] != page["relation_indices"][i]
+            or row["structure_index"] != structure
+            or row["source_structure_index"] != page["structure_source_indices"][structure]
+            or row["differences"]
+        ):
+            raise CriteriaError()

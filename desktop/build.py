@@ -24,6 +24,7 @@ def build_inventory_worker(destination, *, verify=False):
         "LICENSE",
         "devtools/__init__.py",
         "devtools/_owner_json.py",
+        "devtools/_quantity_provider.py",
         *(
             adapter + file
             for file in (

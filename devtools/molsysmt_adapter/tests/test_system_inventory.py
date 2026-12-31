@@ -4,8 +4,10 @@ import json
 import os
 import subprocess
 import sys
+from contextlib import nullcontext
 from hashlib import sha256
 from io import BytesIO
+from math import nextafter
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -21,7 +23,9 @@ from devtools.molsysmt_adapter._private.arguments import H5MSM_FILE_LIMIT
 from devtools.molsysmt_adapter._private.smonitor import (
     ArgumentError,
     CorrespondenceError,
+    CriteriaError,
     GeometryMismatchError,
+    HydrogenAngleError,
     HydrogenDistanceError,
     IonicDistanceError,
     MissingProviderError,
@@ -341,30 +345,74 @@ def _geometry_page(path):
 
 
 @pytest.mark.parametrize("units", [["nm", "ps"], ["pm", "fs"]])
-@pytest.mark.parametrize("case", ["4g0c-water-bridge", "1brs-ionic"])
-def test_smaller_cutoff_refuses_unchanged_coordinates_and_observations(
-    references, tmp_path, case, units
+@pytest.mark.parametrize(
+    "case,edit,error",
+    [
+        ("1brs-ionic", "unchanged", None),
+        ("1brs-ionic", "small", IonicDistanceError),
+        ("1brs-ionic", "equal", None),
+        ("1brs-ionic", "one-step", None),
+        ("1brs-ionic", "two-steps", IonicDistanceError),
+        ("1brs-ionic", "unit", CriteriaError),
+        ("4g0c-water-bridge", "unchanged", None),
+        ("4g0c-water-bridge", "distance", HydrogenDistanceError),
+        ("4g0c-water-bridge", "angle", HydrogenAngleError),
+        ("4g0c-water-bridge", "equal", HydrogenAngleError),
+        ("4g0c-water-bridge", "reference", CriteriaError),
+        ("4g0c-water-bridge", "inclusive", CriteriaError),
+    ],
+)
+def test_saved_limits_match_for_native_and_sealed_pages(
+    references, tmp_path, case, edit, error, units
 ):
-    from devtools.system_catalogue_inputs import _tighter_bridge
-
-    source, changed = tmp_path / "original.h5msm", tmp_path / "tighter.h5msm"
+    """Replay the twelve original controls without changing coordinates or resealing values."""
+    source, changed = tmp_path / "original.h5msm", tmp_path / "copy.h5msm"
     source.write_bytes(references[case + ".h5msm"])
-    if case == "4g0c-water-bridge":
-        _tighter_bridge(source, changed)
-        expected = HydrogenDistanceError
-    else:
-        layers = msm.h5msm.read_layers(
-            source,
-            layers=["structures", "topology", "chemical_states", "associations", "interactions"],
-        )
-        (analysis,) = layers["interactions"].values()
-        analysis.parameters["distance_threshold"]["value"] = 0.2
-        msm.h5msm.write_layers(changed, **layers, format_version="1.0")
-        expected = IonicDistanceError
+    layers = msm.h5msm.read_layers(
+        source, layers=["structures", "topology", "chemical_states", "associations", "interactions"]
+    )
+    (analysis,) = layers["interactions"].values()
     with puw.context(default_form="pint", default_parser="pint", standard_units=units):
-        with pytest.raises(expected):
-            _geometry_page(changed)
-        assert _geometry_page(source)["coordinateCheck"]
+        original = _geometry_page(source)["diagram"]["page"]["native"]
+        values = original["page"]["measurements"]
+        parameters = analysis.parameters
+        if case == "1brs-ionic":
+            threshold = parameters["distance_threshold"]
+            if edit == "small":
+                threshold["value"] = 0.20
+            elif edit == "unit":
+                threshold["unit"] = "ps"
+            elif edit != "unchanged":
+                steps = {"equal": 0, "one-step": 1, "two-steps": 2}[edit]
+                value = values["distance"][0]
+                for _ in range(steps):
+                    value = nextafter(value, 0.0)
+                threshold["value"] = value
+        else:
+            leg = parameters["hbond_parameters"]
+            if edit == "distance":
+                leg["distance_threshold"]["value"] = 0.2499
+            elif edit in ("equal", "angle"):
+                leg["angle_threshold"]["value"] = (
+                    values["leg_2_dha_angle"][0] if edit == "equal" else 2.61
+                )
+            elif edit == "reference":
+                leg["angle_reference"] = "hydrogen_donor_acceptor"
+            elif edit == "inclusive":
+                leg["comparisons"] = "inclusive"
+        msm.h5msm.write_layers(changed, **layers, format_version="1.0")
+        (copy,) = msm.h5msm.read_layers(changed, layers="interactions")["interactions"].values()
+        saved = _json(copy.to_page(), np)
+        assert saved["measurements"] == values
+        assert saved["parameters"] == parameters
+        request = {
+            "page": original["page"] | {"parameters": saved["parameters"]},
+            "quantityRecordsText": original["quantityRecordsText"],
+        }
+        with pytest.raises(error) if error else nullcontext():
+            verify_request(request)
+        with pytest.raises(error) if error else nullcontext():
+            assert _geometry_page(changed)["coordinateCheck"]
 
 
 @pytest.mark.parametrize("case,atom", [("4g0c-water-bridge", 34), ("1brs-ionic", 17)])
@@ -975,3 +1023,90 @@ def test_selection_requires_exact_axis_and_preparation(references):
     ]:
         with pytest.raises(CorrespondenceError):
             inspect_h5msm(raw, request | patch)
+
+
+def test_owner_geometry_preserves_strict_residual_limit(references, tmp_path, monkeypatch):
+    """A sub-micro-nm change is consistent for the provider but too large for the badge."""
+    source = tmp_path / "source.h5msm"
+    changed = tmp_path / "moved.h5msm"
+    source.write_bytes(references["1brs-ionic.h5msm"])
+    layers = msm.h5msm.read_layers(
+        source, layers=["structures", "topology", "chemical_states", "associations", "interactions"]
+    )
+    structures = layers["structures"]
+    xyz = puw.get_value(structures.get_coordinates(), to_unit="nm").copy()
+    xyz[0, 17] += 1e-7 * (xyz[0, 17] - xyz[0, 10])
+    structures.set_coordinates(value=puw.quantity(xyz, "nm", form="pint"))
+    msm.h5msm.write_layers(changed, **layers, format_version="1.0")
+    check = msm.interactions.check_stored_geometry
+    calls = []
+
+    def inspect(model, page, **options):
+        report = check(model, page, **options)
+        calls.append((options, report))
+        return report
+
+    monkeypatch.setattr(msm.interactions, "check_stored_geometry", inspect)
+    with pytest.raises(GeometryMismatchError):
+        _geometry_page(changed)
+    ((options, report),) = calls
+    assert options["atom_map"][17] == 17 and options["structure_map"] == {0: 0}
+    assert options["chemical_state_index"] == 0
+    assert report["status"] == "consistent"
+    assert 1e-12 < abs(report["rows"][0]["residuals"]["distance"]) < 1e-6
+
+
+@pytest.mark.parametrize("change", ["residual", "charge", "frame", "participant", "version"])
+def test_truncated_or_wrong_geometry_report_cannot_authorize_badge(
+    references, tmp_path, monkeypatch, change
+):
+    from devtools.molsysmt_adapter._private.smonitor import GeometryUnavailableError
+
+    path = tmp_path / "source.h5msm"
+    path.write_bytes(references["1brs-ionic.h5msm"])
+    check = msm.interactions.check_stored_geometry
+
+    def altered(*args, **kwargs):
+        report = check(*args, **kwargs)
+        row = report["rows"][0]
+        if change == "residual":
+            del row["residuals"]["negative_charge"]
+        elif change == "charge":
+            row["residuals"]["positive_charge"] = 1e-14
+        elif change == "frame":
+            row["source_structure_index"] += 1
+        elif change == "participant":
+            report["participants"][0]["negative"]["model_atom_indices"].reverse()
+        else:
+            report["schema"] = "future"
+        return report
+
+    monkeypatch.setattr(msm.interactions, "check_stored_geometry", altered)
+    with pytest.raises(GeometryUnavailableError if change == "version" else GeometryMismatchError):
+        _geometry_page(path)
+
+
+def test_recorda_geometry_keeps_the_two_deuterium_axes_separate(references, tmp_path):
+    recorda = pytest.importorskip("recorda")
+    path = tmp_path / "bridge.h5msm"
+    path.write_bytes(references["4g0c-water-bridge.h5msm"])
+    expected = _geometry_page(path)
+    policy = recorda.CapturePolicy(profiles=["stored_geometry"])
+    with recorda.session("bridge", path=tmp_path / "record", capture_policy=policy) as session:
+        assert _geometry_page(path) == expected
+    (op,) = session.record.operations
+    reopened = recorda.inspect_operation(session.path, op["id"])
+    (check,) = reopened.operations
+    assert check["name"] == "molsysmt.interactions.check_stored_geometry"
+    outputs = check["outputs"]
+    facts = outputs["stored_geometry"]
+    assert facts["method"] == expected["method"]
+    assert facts["status"] == "consistent" and facts["n_rows"] == 1
+    assert facts["chemical_state_index"] == 0 and "participants" not in facts
+    source = outputs["participants_source_atom_indices"]["source_atom_indices"]
+    model = outputs["participants_model_atom_indices"]["model_atom_indices"]
+    assert len(model) == len(source) == 6
+    assert (source[1], model[1]) == (4394, 34)
+    assert (source[4], model[4]) == (4076, 31)
+    assert outputs["page_indices"]["occurrence_indices"] == [0]
+    assert "coordinates" not in outputs

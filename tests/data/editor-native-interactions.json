@@ -352,7 +352,7 @@
         "source_n_structures": 1,
         "source_id": null,
         "software": {
-          "molsysmt": "0.23.0+1045.gbe9aadc06"
+          "molsysmt": "0.25.0+240.g02cc0e455"
         },
         "execution_records": [
           {
@@ -532,7 +532,7 @@
                 ]
               },
               {
-                "id": "software:molsysmt:0.23.0+1045.gbe9aadc06",
+                "id": "software:molsysmt:0.25.0+240.g02cc0e455",
                 "type": "software",
                 "title": "MolSysMT",
                 "authors": [
@@ -541,7 +541,7 @@
                 ],
                 "doi": "10.5281/zenodo.1298752",
                 "url": "https://github.com/uibcdf/molsysmt",
-                "version": "0.23.0+1045.gbe9aadc06",
+                "version": "0.25.0+240.g02cc0e455",
                 "roles": [
                   "executed_software"
                 ]
@@ -553,7 +553,7 @@
               "context": {
                 "attribution_scope": "result_bibliography",
                 "software": {
-                  "molsysmt": "0.23.0+1045.gbe9aadc06"
+                  "molsysmt": "0.25.0+240.g02cc0e455"
                 },
                 "method": "baker_hubbard",
                 "profile": "nitrogen_oxygen",
@@ -599,7 +599,7 @@
                   "pages": "1528-1532"
                 },
                 {
-                  "id": "software:molsysmt:0.23.0+1045.gbe9aadc06",
+                  "id": "software:molsysmt:0.25.0+240.g02cc0e455",
                   "type": "software",
                   "title": "MolSysMT",
                   "authors": [
@@ -608,7 +608,7 @@
                   ],
                   "doi": "10.5281/zenodo.1298752",
                   "url": "https://github.com/uibcdf/molsysmt",
-                  "version": "0.23.0+1045.gbe9aadc06"
+                  "version": "0.25.0+240.g02cc0e455"
                 }
               ],
               "uses": [
@@ -625,7 +625,7 @@
                     "version": null,
                     "attribution_scope": "result_bibliography",
                     "software": {
-                      "molsysmt": "0.23.0+1045.gbe9aadc06"
+                      "molsysmt": "0.25.0+240.g02cc0e455"
                     },
                     "method": "baker_hubbard",
                     "profile": "nitrogen_oxygen",
@@ -645,7 +645,7 @@
                     "version": null,
                     "attribution_scope": "result_bibliography",
                     "software": {
-                      "molsysmt": "0.23.0+1045.gbe9aadc06"
+                      "molsysmt": "0.25.0+240.g02cc0e455"
                     },
                     "method": "baker_hubbard",
                     "profile": "nitrogen_oxygen",
@@ -653,7 +653,7 @@
                   }
                 },
                 {
-                  "item_id": "software:molsysmt:0.23.0+1045.gbe9aadc06",
+                  "item_id": "software:molsysmt:0.25.0+240.g02cc0e455",
                   "used_by": "molsysmt.interactions.hbonds.get_hbonds",
                   "roles": [
                     "executed_software"
@@ -662,10 +662,10 @@
                     "relationship": [
                       "executed_software"
                     ],
-                    "version": "0.23.0+1045.gbe9aadc06",
+                    "version": "0.25.0+240.g02cc0e455",
                     "attribution_scope": "result_bibliography",
                     "software": {
-                      "molsysmt": "0.23.0+1045.gbe9aadc06"
+                      "molsysmt": "0.25.0+240.g02cc0e455"
                     },
                     "method": "baker_hubbard",
                     "profile": "nitrogen_oxygen",
@@ -678,7 +678,7 @@
                   "items": [
                     "doi:10.1016/0079-6107(84)90007-5",
                     "doi:10.1016/j.bpj.2015.08.015",
-                    "software:molsysmt:0.23.0+1045.gbe9aadc06"
+                    "software:molsysmt:0.25.0+240.g02cc0e455"
                   ],
                   "children": []
                 }
@@ -865,7 +865,7 @@
     },
     "reader": {
       "name": "MolSysMT",
-      "version": "0.23.0+1045.gbe9aadc06",
+      "version": "0.25.0+240.g02cc0e455",
       "quantityVerification": "python-only"
     }
   }

@@ -253,3 +253,136 @@ def test_criteria_require_the_original_comparisons_and_explicit_units(case, fiel
     with pytest.raises(QuantityError) as caught:
         verify_request(request)
     assert caught.value.code == "MSS-MSM-CRITERIA"
+
+
+@pytest.mark.parametrize("version", ["0.29.5", "0.29.8rc1", "unknown"])
+def test_incompatible_quantity_reader_refuses_original_records(monkeypatch, version):
+    from devtools.molsysmt_adapter._private.smonitor import ReaderError
+
+    request = _request("observed", "distance", [0.25, 0.25], "nm")
+    monkeypatch.setattr(puw, "__version__", version)
+    with pytest.raises(ReaderError):
+        verify_request(request)
+
+
+def test_limit_check_receives_both_original_columns_and_cannot_be_skipped(monkeypatch):
+    import molsysmt as msm
+    import numpy as np
+
+    from devtools.molsysmt_adapter._private.smonitor import ReaderError
+
+    check = msm.interactions.check_declared_limits
+    calls = []
+
+    def inspect(page):
+        assert page["occurrence_indices"].dtype.kind in "iu"
+        calls.append((page["measure_units"]["distance"], page["measurements"]["distance"].copy()))
+        return check(page)
+
+    monkeypatch.setattr(msm.interactions, "check_declared_limits", inspect)
+    request = _request("observed", "distance", [250, 250], "pm", "nm", [0.25, 0.25])
+    original = deepcopy(request)
+    verify_request(request)
+    assert len(calls) == 2
+    assert np.array_equal(calls[0][1], [250, 250])
+    assert np.array_equal(calls[1][1], [0.25, 0.25])
+    assert calls[0][0] != calls[1][0]
+    assert request == original
+    monkeypatch.setattr(msm.interactions, "check_declared_limits", None)
+    with pytest.raises(ReaderError):
+        verify_request(request)
+    verify_request(_request("energy", "potential_energy", [-1.0], "kJ/mol"))
+
+
+@pytest.mark.parametrize("change", ["version", "truncated", "index", "source", "status"])
+def test_limit_report_requires_the_exact_original_page(monkeypatch, change):
+    import molsysmt as msm
+
+    check = msm.interactions.check_declared_limits
+
+    def altered(page):
+        report = check(page)
+        assert report["status"] == "consistent"
+        if change == "version":
+            report["schema"] = "molsysmt.interactions.declared_limits@2"
+        elif change == "truncated":
+            report["rows"].pop()
+        elif change == "index":
+            report["rows"][1]["occurrence_index"] = report["rows"][0]["occurrence_index"]
+        elif change == "source":
+            report["rows"][0]["source_structure_index"] += 1
+        else:
+            report["status"] = "empty"
+        return report
+
+    monkeypatch.setattr(msm.interactions, "check_declared_limits", altered)
+    with pytest.raises(QuantityError) as caught:
+        verify_request(_request("observed", "distance", [0.25, 0.25], "nm"))
+    assert caught.value.code == "MSS-MSM-CRITERIA"
+
+
+@pytest.mark.parametrize("replacement", [False, 0.5])
+def test_json_axis_is_not_coerced_to_an_integer(replacement):
+    request = _request("observed", "distance", [0.25, 0.25], "nm")
+    request["page"]["structure_indices"][0] = replacement
+    with pytest.raises(QuantityError):
+        verify_request(request)
+
+
+def test_recorda_captures_the_owner_decision_without_claiming_the_workspace(tmp_path):
+    """A host-side Recorda session can see MolSysMT, including scientific refusals."""
+    import molsysmt as msm
+
+    recorda = pytest.importorskip("recorda")
+    data = _request("observed", "distance", [0.25, 0.25], "nm")
+    invalid = _request("observed", "distance", [0.25, 3.0], "nm")
+    assert verify_request(data) is None
+    with pytest.raises(QuantityError) as ordinary:
+        verify_request(invalid)
+    with recorda.session("owner", path=tmp_path / "session") as session:
+        with recorda.call("test.before"):
+            pass
+        with recorda.call("test.receiver", return_recorda=True) as parent:
+            assert verify_request(data) is None
+            with pytest.raises(QuantityError) as recorded:
+                verify_request(invalid)
+            assert type(recorded.value) is type(ordinary.value)
+        with recorda.call("test.after"):
+            pass
+    reopened = recorda.inspect_operation(session.path, parent.operation_id)
+    assert reopened == parent.record
+    outer, accepted, refused = reopened.operations
+    for op, status in [(accepted, "consistent"), (refused, "contradiction")]:
+        assert op["parent_id"] == outer["id"]
+        assert op["name"] == "molsysmt.interactions.check_declared_limits"
+        assert op["implementation"]["package"] == "molsysmt"
+        assert op["implementation"]["version"] == msm.__version__
+        facts = op["outputs"]["declared_limits"]
+        assert facts["method"] == data["page"]["method"]
+        assert facts["n_rows"] == 2 and facts["status"] == status
+        assert "participants" not in facts
+    assert (
+        refused["outputs"]["declared_limits"]["discrepancies"][0]["differences"][0]["field"]
+        == "distance"
+    )
+
+
+@pytest.mark.parametrize("excluded", [True, False])
+def test_owner_recorda_policy_keeps_the_same_refusal(tmp_path, excluded):
+    recorda = pytest.importorskip("recorda")
+    invalid = _request("observed", "distance", [0.25, 3.0], "nm")
+    policy = (
+        recorda.CapturePolicy(profiles=["other"])
+        if excluded
+        else recorda.CapturePolicy(outputs=False)
+    )
+    with recorda.session("policy", path=tmp_path / "restricted", capture_policy=policy) as session:
+        with pytest.raises(QuantityError) as failure:
+            verify_request(invalid)
+    assert failure.value.code == "MSS-MSM-IONIC-DISTANCE"
+    if excluded:
+        assert not session.record.operations
+    else:
+        (op,) = session.record.operations
+        assert not op["outputs"] and op["capture"]["outputs"] == "omitted_by_policy"
+    assert "discrepancies" not in session.path.read_text()

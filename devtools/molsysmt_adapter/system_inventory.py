@@ -10,6 +10,8 @@ from argdigest import arg_digest
 from depdigest import check_dependency
 from smonitor import METADATA_ONLY, signal
 
+from devtools._quantity_provider import quantity_provider
+
 from ._private.arguments import (
     H5MSM_FILE_LIMIT,
     NATIVE_ATOM_LIMIT,
@@ -24,6 +26,7 @@ from ._private.smonitor import (
     CorrespondenceError,
     MissingProviderError,
     ProviderError,
+    ReaderError,
     UnsupportedProfileError,
 )
 from ._private.system_attachment import resolve_attachment
@@ -136,8 +139,10 @@ def _window(msm, path, entries, request, sizes):
     if "presence" in request and window["attachment"]["status"] == "attached":
         window["presence"] = read_presence(native, window, request["presence"])
     if "pageOffset" in request and window["attachment"]["status"] == "attached":
-        window["diagram"] = project_structure(msm, path, native, window, request["pageOffset"])
-        window["coordinateCheck"] = check_coordinates(msm, path, sizes, native, window)
+        window["diagram"], original = project_structure(
+            msm, path, native, window, request["pageOffset"]
+        )
+        window["coordinateCheck"] = check_coordinates(msm, path, sizes, native, window, original)
     if "viewer" in request and window["attachment"]["status"] == "attached":
         from ._private.system_viewer import prepare_viewer
 
@@ -188,6 +193,7 @@ def inspect_h5msm(payload, request):
         conda_channel="uibcdf",
         exception_class=MissingProviderError,
     )
+    quantity_provider("molsyssketcher.molsysmt.inspect_h5msm", ReaderError)
     import molsysmt as msm
     import numpy as np
 
