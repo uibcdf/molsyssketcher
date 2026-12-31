@@ -10,17 +10,54 @@ Source of truth for integrating and using **DepDigest** in this library.
 Metadata
 - Source repository: `depdigest`
 - Source document: `standards/DEPDIGEST_GUIDE.md`
-- Source version: `depdigest@0.15.2`
+- Source version: `depdigest@0.16.0` (internal Forgejo source only)
+- Public package baseline: `depdigest@0.15.2`
+- Runtime implementation: `b27966a1eca6476d8b84d750f5dc0dac1eccf625`
 - Publication tracking: `uibcdf/depdigest#49` (0.15.2 public Conda qualification); base registry: `uibcdf/depdigest#34`
 - Adapter-inspection publication tracking: `uibcdf/depdigest#37`; implementation
   `uibcdf/depdigest#36`. Public 0.14.0 does not provide this option.
-- Last source update: 2026-11-05
+- Last source update: 2026-12-27
 - Consumer synchronization: audit delivery in `uibcdf/molsyssuite#95`;
   declaration-based registry admission/handoff in `uibcdf/molsyssuite#115`.
 
 ## What is DepDigest
 
-DepDigest is a lightweight infrastructure library designed to manage **optional dependencies** and **lazy loading**. It ensures that heavy external packages are only checked and imported when strictly necessary, maintaining a "Zero-Cost Startup" for the host library.
+DepDigest manages **optional dependencies** and **lazy loading**. Hosts can
+defer backend imports by guarding the operation that requests each capability.
+
+## Migration from 0.15.2 to the 0.16.0 source
+
+The following changes apply to the internal 0.16.0 source. Keep public
+dependencies on a qualified package version. For a source evaluation,
+check the tag and the imported version, review any upper bound such as
+`<0.16`, and validate the host operation in an isolated environment.
+
+- Check the audit exit code before parsing JSON. An incomplete scan returns
+  2 and writes to stderr, even with `--allow-violations`. Completed audits
+  retain statuses 0 and 1. Dotted selectors include submodules and matching
+  from-imports. Directory exemptions apply to that tree only.
+- Set `pypi` explicitly to keep a pip command in `get_info`. The inventory
+  no longer infers a PyPI name from a Python import. A declared library
+  without a type defaults to `soft` for filtering and strict loading.
+- Positional-only conditions use the positional argument or its default,
+  independently of same-named entries in `**kwargs`. A nonmatching condition
+  skips package configuration and dependency lookup. Guards on ordinary
+  Python functions leave deferred annotations unevaluated on Python 3.14.
+- Iteration, length and truth tests on `LazyRegistry` start its full scan.
+  Concurrent initial reads wait for the scan on that registry. A plugin
+  initializer must avoid waiting on another reader of the same registry.
+  Use `DeclaredRegistry` to enumerate names without loading plugins.
+- For dotted Python names, `get_info` and restricted visibility checks
+  use package search paths without importing optional parents. Custom
+  finders or paths created by an initializer can give different results
+  on execution. Use an explicit guard on each operation. Clear both
+  cached probe results with `is_installed.cache_clear()` after installation.
+- Cached declared failures retain a shared cause and an origin note with
+  live traceback frames detached. Load events through `get()`, `items()`
+  and `values()` identify the application call site.
+- Applications own logging and warning capture. Enable the desired bridges
+  explicitly in SMonitor. Plugin failures use the catalog, with no duplicate
+  debug log. See the capture permissions below.
 
 ## Why this matters in this library
 
@@ -191,7 +228,9 @@ Initialization is synchronous. Initializers must not wait for another thread
 needing the same registry. Mutation, discovery, retry/refresh and configuration
 changes require external exclusive coordination. Metadata/views do not promise
 atomic multi-operation snapshots; arbitrary cyclic cross-registry/import/thread
-interactions are outside this scope. Legacy `LazyRegistry` is unchanged.
+interactions are outside this scope. The 0.15.1 synchronization change
+applied only to declared registries. The 0.16.0 lazy scan is described
+in the migration notes above.
 
 Public adoption requires DepDigest >=0.15.1, publicly admitted under #39. Published 0.15.0
 explicitly lacks synchronization. This admission remains separate from MolSysMT
@@ -282,8 +321,10 @@ Native implementations, persisted results, and web-service reachability are dist
 capabilities. A provider's absence must not silently switch the requested method.
 
 Declare installation routes explicitly. `pypi: None` and `conda: None` disable their
-respective routes; omission retains legacy defaults. Use `channel` for the declared
-Conda channel. Diagnostics and `get_info` honor disabled routes and the channel.
+respective routes. The default Conda name is the import root. Use `channel`
+for the declared Conda channel. The 0.15.2 Python inventory infers a PyPI
+name when omitted. Set `pypi` to the distribution name for consistent
+runtime and inventory suggestions across versions.
 
 Executable dependencies use a logical key with `kind: 'executable'`, optionally
 `executable: 'command-or-path'`. Their checks use the current PATH and permissions,
@@ -316,7 +357,50 @@ the adapter against a direct upstream run. Full adoption examples are in
 
 ## SMonitor Integration
 
-DepDigest is instrumented with `@smonitor.signal(tags=["dependency"])`. Every dependency check and automated loading process is traceable in the breadcrumb trail.
+The 0.16.0 source keeps first-use setup and leaves global logging and
+warning capture off by default. SMonitor 0.19.0 and later preserve existing
+application policy and support scoped capture. In a restrictive
+`smonitor.diagnostic_scope()`, DepDigest checks permission before rendering
+plugin exception text. Older providers retain their own initialization and
+capture behavior. The application still receives the real exception cause
+on declared lookup failure. Treat that cause as application data.
+
+Neither `@dep_digest` nor `check_dependency` adds a frame to SMonitor's call
+chain. Successful checks emit no dependency event. When a requested dependency
+is missing, DepDigest attempts to emit `DEP-ERR-MISS-001` with `library`,
+`caller` and `install_hint`, then raises the configured exception even if
+emission fails. The decorator supplies the guarded function's name as
+`caller`. Direct users of `check_dependency` can supply it explicitly.
+
+To include the calling operation in the trace, decorate the application's
+entry point with `@signal` and enable tracing in SMonitor.
+
+```python
+from depdigest import dep_digest
+from smonitor import signal
+
+
+@dep_digest("mdtraj")
+def load_trajectory(path):
+    import mdtraj
+
+    return mdtraj.load(path)
+
+
+@signal(tags=["trajectory"])
+def count_frames(path):
+    return load_trajectory(path).n_frames
+```
+
+With MDTraj missing, both calls report `load_trajectory` in `extra.caller`.
+Calling `load_trajectory("sample.pdb")` directly from an uninstrumented
+script leaves the chain empty. Calling `count_frames("sample.pdb")` with
+tracing enabled includes `count_frames` in `context.chain`.
+
+`LazyRegistry` instruments its scan with `@signal(tags=["loader"])`. Both
+`LazyRegistry` and `DeclaredRegistry` can emit `DEBUG` events for plugin load
+failures (`DEP-DBG-LOAD-001`) and successes (`DEP-DBG-LOAD-002`). A successful
+load only confirms that the plugin loaded. The engine may still fail when run.
 
 ---
-*Document created on February 6, 2026, as the authority for DepDigest integration. Updated on September 30, 2026.*
+*Document created on February 6, 2026, as the authority for DepDigest integration.*
