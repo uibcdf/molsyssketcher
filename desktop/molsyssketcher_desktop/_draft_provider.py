@@ -3,7 +3,10 @@
 import base64
 import json
 import sys
+from dataclasses import dataclass
+from pathlib import Path
 from tempfile import TemporaryDirectory
+from time import monotonic
 
 from PySide6.QtCore import (
     QFile,
@@ -58,6 +61,17 @@ def install_workspace_provider(page, worker, inventory, verifier):
     return provider
 
 
+@dataclass(frozen=True)
+class _Request:
+    key: str
+    worker: Path
+    kind: str
+    body: bytes
+    route: str | None
+    binary: bool
+    deadline: float
+
+
 class WorkspaceProvider(QObject):
     prepared = Signal(str, str)
     draftSaveFinished = Signal(str, str)
@@ -69,6 +83,8 @@ class WorkspaceProvider(QObject):
         self.verifier = verifier
         self.process = None
         self.request_id = None
+        self._kind = None
+        self._waiting = None
 
     def _reply(self, request_id, payload):
         self.prepared.emit(request_id, json.dumps(payload, ensure_ascii=True))
@@ -101,9 +117,20 @@ class WorkspaceProvider(QObject):
         self._submit(request_id, text, self.verifier, "interaction-page-verification")
 
     def _submit(self, request_id, text, worker, result_kind, *, route=None, binary=False):
+        # An automatic RDKit refresh can overlap an independent page read.
+        # Admit one such pair, in either order. All other contention stays visible.
         if self.process is not None:
-            self._reply(request_id, _failure("provider-busy"))
-            return
+            pair = {self._kind, result_kind}
+            if (
+                self._waiting is not None
+                or request_id == self.request_id
+                or "molecular-draft-result" not in pair
+                or not pair.intersection(
+                    {"h5msm-analysis-inventory", "interaction-page-verification"}
+                )
+            ):
+                self._reply(request_id, _failure("provider-busy"))
+                return
         if worker is None:
             self._reply(request_id, _failure("provider-unavailable"))
             return
@@ -123,10 +150,23 @@ class WorkspaceProvider(QObject):
             self._reply(request_id, _failure("invalid-request"))
             return
 
+        job = _Request(
+            request_id, worker, result_kind, body, route, binary, monotonic() + DEADLINE_MS / 1000
+        )
+        if self.process is not None:
+            self._waiting = job
+        else:
+            self._start(job)
+
+    def _start(self, job):
+        remaining_ms = round((job.deadline - monotonic()) * 1000)
+        if remaining_ms <= 0:
+            self._reply(job.key, _failure("provider-timeout"))
+            return
         try:
-            scratch = TemporaryDirectory(prefix="sketcher-h5msm-") if binary else None
+            scratch = TemporaryDirectory(prefix="sketcher-h5msm-") if job.binary else None
         except OSError:
-            self._reply(request_id, _failure("provider-failed"))
+            self._reply(job.key, _failure("provider-failed"))
             return
         process = QProcess(self)
         if scratch:
@@ -134,10 +174,11 @@ class WorkspaceProvider(QObject):
             environment.insert("TMPDIR", scratch.name)
             process.setProcessEnvironment(environment)
         process.setProgram(sys.executable)
-        process.setArguments(["-I", "-B", str(worker), *([route] if route else [])])
+        process.setArguments(["-I", "-B", str(job.worker), *([job.route] if job.route else [])])
         process.setStandardErrorFile(QProcess.nullDevice())
         self.process = process
-        self.request_id = request_id
+        self.request_id = job.key
+        self._kind = job.kind
         data = bytearray()
         timed_out = False
         overflow = False
@@ -171,7 +212,7 @@ class WorkspaceProvider(QObject):
                 try:
                     payload = json.loads(data)
                     if isinstance(payload, dict) and (
-                        (code == 0 and payload.get("kind") == result_kind)
+                        (code == 0 and payload.get("kind") == job.kind)
                         or (code == 2 and payload.get("status") == "failed")
                     ):
                         result = payload
@@ -180,13 +221,17 @@ class WorkspaceProvider(QObject):
             try:
                 if scratch:
                     scratch.cleanup()
+                self._kind = None
+                waiting, self._waiting = self._waiting, None
+                if waiting is not None:
+                    self._start(waiting)
                 if accepted_id is not None:
                     self._reply(accepted_id, result)
             finally:
                 process.deleteLater()
 
         def start_input():
-            process.write(body)
+            process.write(job.body)
             process.closeWriteChannel()
 
         def process_error(error):
@@ -198,16 +243,20 @@ class WorkspaceProvider(QObject):
         process.finished.connect(finish)
         process.errorOccurred.connect(process_error)
         process.started.connect(start_input)
-        timer.start(DEADLINE_MS)
+        timer.start(remaining_ms)
         process.start()
 
     @Slot(str)
     def cancel(self, request_id):
+        if self._waiting is not None and self._waiting.key == request_id:
+            self._waiting = None
+            return
         if self.process is not None and self.request_id == request_id:
             self.request_id = None
             self.process.kill()
 
     def stop(self):
+        self._waiting = None
         process = self.process
         if process is not None:
             self.request_id = None

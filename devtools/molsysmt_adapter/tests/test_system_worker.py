@@ -187,6 +187,14 @@ def test_staged_verifier_checks_each_json_layer_before_accepting_a_page(tmp_path
             }
 
 
+def _retire(qt, bridge):
+    # Drain process deletions while their parent and the event loop are alive.
+    bridge.stop()
+    qt.QCoreApplication.sendPostedEvents(None, qt.QEvent.Type.DeferredDelete)
+    bridge.deleteLater()
+    qt.QCoreApplication.sendPostedEvents(None, qt.QEvent.Type.DeferredDelete)
+
+
 def test_qt_parent_reclaims_private_staging_after_killing_worker(tmp_path, monkeypatch):
     qt = pytest.importorskip("PySide6.QtCore")
     from desktop.molsyssketcher_desktop import _draft_provider as provider
@@ -232,4 +240,98 @@ def test_qt_parent_reclaims_private_staging_after_killing_worker(tmp_path, monke
             bridge.stop()
         wait(lambda: bridge.process is None)
         assert list(tmp_path.iterdir()) == [worker]
+    _retire(qt, bridge)
     assert results == [("second", "provider-busy"), ("timeout", "provider-timeout")]
+
+
+@pytest.mark.parametrize("draft_first", [True, False])
+@pytest.mark.parametrize(
+    "reader,action",
+    [
+        ("catalogue", "finish"),
+        ("catalogue", "cancel-waiter"),
+        ("catalogue", "stop"),
+        ("catalogue", "cancel-active"),
+        ("catalogue", "expire"),
+        ("structure", "finish"),
+        ("verify", "finish"),
+    ],
+)
+def test_qt_reader_and_refresh_share_one_worker(tmp_path, monkeypatch, draft_first, reader, action):
+    """A busy reader must not silently discard an independent draft or page."""
+    qt = pytest.importorskip("PySide6.QtCore")
+    from desktop.molsyssketcher_desktop import _draft_provider as provider
+
+    app = qt.QCoreApplication.instance() or qt.QCoreApplication([])
+    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path))
+    worker = tmp_path / "worker.py"
+    worker.write_text(
+        "import json,sys,time\n"
+        "from pathlib import Path\n"
+        "name=sys.stdin.buffer.read().decode()\n"
+        "root=Path(__file__).parent\n"
+        "(root/name).touch()\n"
+        "while not (root/'ready').exists(): time.sleep(0.01)\n"
+        "if name=='draft': kind='molecular-draft-result'\n"
+        "elif name=='verify': kind='interaction-page-verification'\n"
+        "else:\n"
+        "    assert (name=='structure') == ('--structure' in sys.argv)\n"
+        "    kind='h5msm-analysis-inventory'\n"
+        "print(json.dumps(dict(kind=kind,name=name)))\n"
+    )
+
+    def wait(condition):
+        until = time.monotonic() + 4
+        while not condition() and time.monotonic() < until:
+            app.processEvents()
+            time.sleep(0.01)
+        assert condition()
+
+    bridge = provider.WorkspaceProvider(None, worker, worker, worker)
+    replies = []
+    bridge.prepared.connect(lambda key, text: replies.append((key, json.loads(text))))
+
+    def submit(name):
+        if name == "draft":
+            bridge.submit(name, name)
+        elif name == "verify":
+            bridge.verifyPage(name, name)
+        else:
+            inspect = bridge.inspectSystem if name == "catalogue" else bridge.inspectStructure
+            inspect(name, base64.b64encode(name.encode()).decode())
+
+    first, second = ("draft", reader) if draft_first else (reader, "draft")
+    try:
+        submit(first)
+        wait(lambda: (tmp_path / first).exists())
+        if action == "expire":
+            monkeypatch.setattr(provider, "DEADLINE_MS", 20)
+        submit(second)
+        assert not replies and not (tmp_path / second).exists()
+        bridge.inspectSystem("third", "QQ==")
+        assert replies.pop() == ("third", {"status": "failed", "code": "provider-busy"})
+        if action == "stop":
+            bridge.stop()
+        elif action == "cancel-waiter":
+            bridge.cancel(second)
+        elif action == "cancel-active":
+            bridge.cancel(first)
+        elif action == "expire":
+            time.sleep(0.05)
+        (tmp_path / "ready").touch()
+        wait(lambda: bridge.process is None)
+        successes = [(key, item.get("name")) for key, item in replies if item.get("kind")]
+        expected = []
+        if action not in ("cancel-active", "stop"):
+            expected.append((first, first))
+        if action in ("finish", "cancel-active"):
+            expected.append((second, second))
+        assert successes == expected
+        assert (tmp_path / second).exists() == (action in ("finish", "cancel-active"))
+        errors = [
+            (key, item.get("code")) for key, item in replies if item.get("status") == "failed"
+        ]
+        assert errors == ([(second, "provider-timeout")] if action == "expire" else [])
+        assert not list(tmp_path.glob("sketcher-h5msm-*"))
+    finally:
+        _retire(qt, bridge)
