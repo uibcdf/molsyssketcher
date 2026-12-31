@@ -951,6 +951,18 @@ Repeat the [inspector browser checks](#locating-a-selection-in-either-view)
 for library changes. The [manual example](WORKSPACE_DESIGN.md#read-a-contact)
 is available independently of these automated checks.
 
+For [#90](https://git.uibcdf.org/MolI/molsyssketcher/issues/90) run
+`focus`, `start`, the draft and cycle journeys below in both hosts.
+The focus journey uses Shift+Tab from the atom field, the arrow keys
+and Enter on the draft drawing. At 1024 × 640 and 390 × 700 it clicks
+the midpoint of the first bond and its terminal carbon using the SVG
+screen transform. Check the selected IDs, the visible actions, the
+retired drawing and the single Undo after attaching nitrogen. Review
+`bond-1024.png` and `atom-390.png` in each focus directory. The 390 px
+case uses 150% root font size. Compare the draft files written by the
+two hosts before and after reopening. Use the same gallery as in #89
+to compare the number of actions needed before the first edit.
+
 For [#89](https://git.uibcdf.org/MolI/molsyssketcher/issues/89) run
 `focus`, `contact` and `start` in both hosts, then the draft and cycle
 checks below. The focus journey edits ethanol by keyboard, compares

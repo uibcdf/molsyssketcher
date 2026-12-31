@@ -144,43 +144,57 @@ export function mountMolecularDraftEditor(
         <button type="button" id="draft-redo">Redo edit</button>
         <button type="button" id="draft-save">Save draft</button>
       </div>
-      <div role="group" aria-label="Atoms">
-        <label>Atom <select id="draft-atom"></select></label>
-        <button type="button" id="draft-remove-atom">Remove atom</button>
-        <div class="draft-add">
-          <label>New atom <select id="draft-element">
-            <option>C</option><option>N</option><option>O</option>
-          </select></label>
-          <button type="button" id="draft-add-atom">Add atom</button>
-        </div>
-      </div>
-      <div role="group" aria-label="Bonds">
-        <label>Bond <select id="draft-bond"></select></label>
-        <label>Bond order <select id="draft-order">
-          <option value="1">Single</option><option value="2">Double</option><option value="3">Triple</option>
-        </select></label>
-        <button type="button" id="draft-change-bond">Set order</button>
-        <button type="button" id="draft-remove-bond">Remove bond</button>
-        <div class="draft-add">
-          <label>Bond partner <select id="draft-partner"></select></label>
-          <button type="button" id="draft-add-bond">Add bond</button>
-        </div>
-      </div>
       <div id="draft-result">
         <div role="group" aria-label="Draft validation">
           <button type="button" id="draft-validate">Validate with RDKit</button>
           <span role="status" id="draft-status" tabindex="-1" hidden></span>
         </div>
         <div data-draft-preview aria-label="Draft drawing" hidden></div>
+        <div class="draft-target" role="group" aria-label="Atom">
+          <label>Atom <select id="draft-atom"></select></label>
+          <button type="button" id="draft-remove-atom">Remove atom</button>
+        </div>
+        <div id="draft-attach" role="group" aria-label="Attach by single bond" hidden>
+          Attach by single bond
+          <button type="button" value="C">C</button>
+          <button type="button" value="N">N</button>
+          <button type="button" value="O">O</button>
+        </div>
+        <div class="draft-target" role="group" aria-label="Bond">
+          <label>Bond <select id="draft-bond"></select></label>
+          <button type="button" id="draft-remove-bond">Remove bond</button>
+        </div>
+        <div id="draft-bond-order" role="group" aria-label="Bond order" hidden>
+          Set order
+          <button type="button" value="1">Single</button>
+          <button type="button" value="2">Double</button>
+          <button type="button" value="3">Triple</button>
+        </div>
         <div id="draft-exports" role="group" aria-label="Chemical exports" hidden>
           <button type="button" id="draft-export-smiles">Export draft SMILES</button>
           <button type="button" id="draft-export-mol">Export draft MOL</button>
           <button type="button" id="draft-export-owner">Export for MolSysMT</button>
         </div>
-        <div role="group" aria-label="Return to original molecule">
-          <button type="button" id="draft-original">Show original</button>
-          <button type="button" id="draft-discard">Discard draft</button>
+      </div>
+      <details id="draft-add">
+        <summary>Add a separate atom or connect existing atoms</summary>
+        <div role="group" aria-label="Separate atom">
+          <label>New atom <select id="draft-element">
+            <option>C</option><option>N</option><option>O</option>
+          </select></label>
+          <button type="button" id="draft-add-atom">Add atom</button>
         </div>
+        <div role="group" aria-label="Connect the selected atom to a partner">
+          <label>Bond partner <select id="draft-partner"></select></label>
+          <label>New bond order <select id="draft-order">
+            <option value="1">Single</option><option value="2">Double</option><option value="3">Triple</option>
+          </select></label>
+          <button type="button" id="draft-add-bond">Add bond</button>
+        </div>
+      </details>
+      <div role="group" aria-label="Return to original molecule">
+        <button type="button" id="draft-original">Show original</button>
+        <button type="button" id="draft-discard">Discard draft</button>
       </div>
     </fieldset>`;
   const drawing = panel.querySelector(":scope > svg");
@@ -295,12 +309,27 @@ export function mountMolecularDraftEditor(
         : "Edit molecule";
     section.hidden = !graph;
     byId("tools").hidden = !graph;
+    byId("remove-atom").hidden = !atom.value;
     byId("remove-atom").disabled = !atom.value;
-    byId("change-bond").disabled = !bond.value;
+    const attach = byId("attach");
+    const orders = byId("bond-order");
+    attach.hidden = !atom.value;
+    orders.hidden = !bond.value;
+    const selectedBond = graph?.bonds.find((item) => item.id === bond.value);
+    for (const button of orders.querySelectorAll("button")) {
+      const current = selectedBond?.order === Number(button.value);
+      button.setAttribute("aria-pressed", String(current));
+    }
+    byId("remove-bond").hidden = !bond.value;
     byId("remove-bond").disabled = !bond.value;
     byId("add-atom").disabled =
       (graph?.atoms.length ?? 0) >= MOLECULAR_DRAFT_PROFILE.maxAtoms ||
       nextAtom === Number.MAX_SAFE_INTEGER;
+    for (const button of attach.querySelectorAll("button"))
+      button.disabled =
+        byId("add-atom").disabled ||
+        graph?.bonds.length >= MOLECULAR_DRAFT_PROFILE.maxBonds ||
+        nextBond === Number.MAX_SAFE_INTEGER;
     byId("add-bond").disabled =
       !atom.value ||
       !partner.value ||
@@ -342,11 +371,9 @@ export function mountMolecularDraftEditor(
       ]),
       "Choose bond",
     );
-    controls();
   }
 
   function reflectPreviewSelection() {
-    if (preview.hidden) return;
     view.setSelection(selection, view.state.accepted.scene.generation);
   }
 
@@ -358,13 +385,9 @@ export function mountMolecularDraftEditor(
   }
 
   function reflectTargetSelection() {
-    if (selection?.kind === "atom") atom.value = selection.semanticId;
-    if (selection?.kind === "bond") {
-      bond.value = selection.semanticId;
-      order.value = String(
-        graph.bonds.find(({ id }) => id === bond.value).order,
-      );
-    }
+    atom.value = selection?.kind === "atom" ? selection.semanticId : "";
+    bond.value = selection?.kind === "bond" ? selection.semanticId : "";
+    if (!atom.value || atom.value === partner.value) partner.value = "";
   }
 
   function showTools() {
@@ -380,15 +403,15 @@ export function mountMolecularDraftEditor(
 
   atom.onchange = () => {
     selection = atom.value ? { kind: "atom", semanticId: atom.value } : null;
-    reflectPreviewSelection();
-    controls();
+    reflectTargetSelection();
+    if (preview.hidden) controls();
+    else reflectPreviewSelection();
   };
   bond.onchange = () => {
-    const selected = graph?.bonds.find(({ id }) => id === bond.value);
-    if (selected) order.value = String(selected.order);
     selection = bond.value ? { kind: "bond", semanticId: bond.value } : null;
-    reflectPreviewSelection();
-    controls();
+    reflectTargetSelection();
+    if (preview.hidden) controls();
+    else reflectPreviewSelection();
   };
   partner.onchange = controls;
 
@@ -415,6 +438,14 @@ export function mountMolecularDraftEditor(
       throw Error("Prepared draft refused");
     }
     preview.hidden = false;
+    preview.title =
+      "Choose an atom or bond. Use arrow keys and Enter on the drawing.";
+    preview
+      .querySelector("svg")
+      .setAttribute(
+        "aria-label",
+        "Molecular draft. Choose an atom or bond with the arrow keys and Enter.",
+      );
     candidate.setPointerNavigation("disabled");
     candidate.fit();
     candidate.subscribeInteraction((event) => {
@@ -429,19 +460,30 @@ export function mountMolecularDraftEditor(
         : null;
       reflectTargetSelection();
       controls();
+      if (
+        event.pick &&
+        document.activeElement === preview.querySelector("svg")
+      ) {
+        const actions =
+          event.pick.kind === "atom" ? byId("attach") : byId("bond-order");
+        actions.scrollIntoView({ block: "nearest" });
+      }
     });
-    reflectPreviewSelection();
+    if (graph) reflectPreviewSelection();
     return true;
   }
 
-  function edit(operation, selectedAtom) {
-    let next;
+  function edit(operations, selectedAtom) {
+    let next = graph;
     try {
-      next = applyMolecularDraftEdit(graph, operation);
+      for (const operation of operations)
+        next = applyMolecularDraftEdit(next, operation);
     } catch {
       showStatus("The edit was refused. The draft is unchanged.");
       return;
     }
+    active?.abort();
+    active = null;
     history.record(historyEntry());
     graph = next;
     layout = null;
@@ -456,10 +498,13 @@ export function mountMolecularDraftEditor(
     reflectTargetSelection();
     controls();
     showStatus("Draft changed. Validate to update its drawing.");
+    return true;
   }
 
   async function restoreEdit(entry, message) {
     if (!entry) return;
+    active?.abort();
+    active = null;
     const generation = ++revision;
     const current = () => revision === generation;
     ({ graph, selection, layout } = entry);
@@ -482,44 +527,65 @@ export function mountMolecularDraftEditor(
     }
   }
 
-  byId("add-atom").onclick = () => {
-    const id = `draft-atom:${nextAtom++}`;
-    edit(
+  function addAtom(element, anchor) {
+    const id = `draft-atom:${nextAtom}`;
+    const operations = [
       {
         kind: "add-atom",
-        atom: {
-          id,
-          element: byId("element").value,
-          isotope: null,
-          formalCharge: 0,
-        },
+        atom: { id, element, isotope: null, formalCharge: 0 },
       },
-      id,
-    );
-  };
+    ];
+    if (anchor)
+      operations.push({
+        kind: "add-bond",
+        bond: { id: `draft-bond:${nextBond}`, atoms: [anchor, id], order: 1 },
+      });
+    if (!edit(operations, id)) return;
+    nextAtom++;
+    if (anchor) nextBond++;
+    controls();
+    if (anchor) atom.focus();
+  }
+
+  byId("add-atom").onclick = () => addAtom(byId("element").value);
+  for (const button of byId("attach").querySelectorAll("button"))
+    button.onclick = () => {
+      if (atom.value) addAtom(button.value, atom.value);
+    };
   byId("remove-atom").onclick = () => {
-    edit({ kind: "remove-atom", atomId: atom.value });
-    atom.focus({ preventScroll: true });
+    if (atom.value) edit([{ kind: "remove-atom", atomId: atom.value }]);
+    atom.focus();
   };
-  byId("add-bond").onclick = () =>
-    edit({
-      kind: "add-bond",
-      bond: {
-        id: `draft-bond:${nextBond++}`,
-        atoms: [atom.value, partner.value],
-        order: Number(order.value),
-      },
-    });
+  byId("add-bond").onclick = () => {
+    if (
+      edit([
+        {
+          kind: "add-bond",
+          bond: {
+            id: `draft-bond:${nextBond}`,
+            atoms: [atom.value, partner.value],
+            order: Number(order.value),
+          },
+        },
+      ])
+    ) {
+      nextBond++;
+      controls();
+    }
+  };
   byId("remove-bond").onclick = () => {
-    edit({ kind: "remove-bond", bondId: bond.value });
-    bond.focus({ preventScroll: true });
+    if (bond.value) edit([{ kind: "remove-bond", bondId: bond.value }]);
+    bond.focus();
   };
-  byId("change-bond").onclick = () => {
-    const selected = graph.bonds.find(({ id }) => id === bond.value);
-    const value = Number(order.value);
-    if (selected?.order !== value)
-      edit({ kind: "set-bond-order", bondId: bond.value, order: value });
-  };
+  for (const button of byId("bond-order").querySelectorAll("button"))
+    button.onclick = () => {
+      const value = Number(button.value);
+      const selected = graph?.bonds.find(({ id }) => id === bond.value);
+      if (selected && selected.order !== value) {
+        edit([{ kind: "set-bond-order", bondId: selected.id, order: value }]);
+        bond.focus();
+      }
+    };
 
   async function prepare(submitted, sourcePick) {
     if (active) return;
@@ -568,7 +634,9 @@ export function mountMolecularDraftEditor(
           !molecularDraftMatchesPreparation(received, source)
         )
           throw Error("Source graph mismatch");
+        if (!(await drawDraft(source, current)) || !current()) return;
         graph = received;
+        layout = source;
         // Only seed a new draft after the complete source graph has matched.
         // A restored draft and an edited graph own their selections.
         if (sourcePick?.kind === "atom" || sourcePick?.kind === "bond") {
@@ -581,7 +649,8 @@ export function mountMolecularDraftEditor(
         saved = JSON.stringify(snapshot());
         updateTargets();
         reflectTargetSelection();
-        showStatus("Draft opened from the original source.");
+        reflectPreviewSelection();
+        showStatus("Select an atom or bond on the drawing.");
         return;
       }
       const prepared = prepareSuppliedMolecule(result.document);
@@ -651,6 +720,7 @@ export function mountMolecularDraftEditor(
     nextBond = 1;
     resetTargets();
     byId("element").selectedIndex = 0;
+    byId("add").open = false;
     onSourceEdited(false);
     clearPreview();
     controls();

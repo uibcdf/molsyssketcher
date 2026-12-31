@@ -149,7 +149,9 @@ Use **Layout** to resize or stack a pair.
 With the editor enabled, try **Edit ethanol** from the starting page.
 For a [supported molecule](devguide/EDITOR.md#basic-molecular-editing-in-the-workspace),
 select an atom or bond in the original and choose **Edit molecule** above
-the drawing. The draft opens at that target. After a change, choose
+the drawing. The draft opens at that target. Pick an atom on the draft
+to remove it or attach a new atom. Pick a bond to change its order or
+remove it. After a change, choose
 **Validate with RDKit** to see the new drawing. Use **Show original**
 and **Go to draft** to compare the two.
 

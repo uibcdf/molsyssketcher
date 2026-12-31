@@ -320,12 +320,24 @@ focuses the corresponding field and shows the current order for a bond.
 With no selection the atom field starts empty. **Cancel opening** leaves
 the original available. A saved draft restores its own selection.
 
-The counts refer to explicit atoms and bonds in the draft. To change a
-bond, choose **Bond order**, then **Set order**. Removing an atom removes
-its incident bonds in the same operation. Surviving objects keep their
-identifiers. Choose **Validate with RDKit** to draw the current revision
-and see which chemical files are available. A rejected validation leaves
-the draft available for correction.
+The new draft uses the matched source depiction. Click an atom or bond
+on the draft, or focus the drawing and use the arrow keys and Enter.
+Escape clears the selection. The **Atom** and **Bond** fields offer the
+same targets. The counts refer to explicit atoms and bonds in the draft.
+
+- Select an atom and choose **C**, **N** or **O** under **Attach by
+  single bond**. One Undo removes the new atom and its bond together.
+  **Remove atom** removes the selected atom and all incident bonds.
+- Select a bond and choose **Single**, **Double**, **Triple** or
+  **Remove bond**. The highlighted order is the current declaration.
+- Expand **Add a separate atom or connect existing atoms** for an
+  isolated atom or a bond to an existing partner. Select the first
+  atom before setting the partner and new bond order.
+
+Surviving objects keep their identifiers. Each edit retires the drawing
+and its export actions. Choose **Validate with RDKit** to draw the current
+revision and see which chemical files are available. A rejected validation
+leaves the draft available for correction.
 
 Use **Show original** to inspect the source. **Go to draft** returns to
 the existing edits and selection. **Discard draft** removes the edits and

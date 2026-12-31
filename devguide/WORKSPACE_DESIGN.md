@@ -321,6 +321,8 @@ coordinates is needed.
   Select an atom or bond on the original before opening the draft to
   start on that target. Use **Show original** and **Go to draft** to
   compare the source with the validated drawing without losing edits.
+  Pick an atom or bond in the draft to reveal its actions. A change
+  retires the drawing until validation or a matching history restoration.
   Neutral implicit-H C/N/O drafts retain the existing size and chemistry
   guards. Preserve unsupported stereo declarations for inspection and
   original export. Require renewed validation after reopening a draft.

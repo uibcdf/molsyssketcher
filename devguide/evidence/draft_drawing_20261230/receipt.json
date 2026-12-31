@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-30",
+  "sourceBase": "f45a6413e5b4dc89784fac4435a9268f2282d3b6",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/90",
+  "scope": "Direct selection and editing on the draft drawing, explicit validation, history, original context and reopening.",
+  "selectors": "devguide/reporting_protocol.md#reading-a-contact-in-the-live-workspace",
+  "sourceSha256": {
+    "devtools/receive-workspace-draft.mjs": "020faea69202fd2d1f65a961c3cee8f47ff05c2a3d4c4a762e851c0c3961161a",
+    "devtools/receive-workspace-focus.mjs": "e4dca6d429873313f120c6638d7b0c30545234dbb8a606e972d51108d54f4f09",
+    "examples/workspace-draft.mjs": "08a6d7517bd19a9d93ed38ab74a14962b1eaf2a39260197429457fc2864eabda",
+    "examples/workspace.html": "674a426097c96828935dc93638c425f0ba781f7fc36d26ee68f61874fabc6deb"
+  },
+  "runtime": {
+    "host": "Ixtlilton, Linux x86-64, MolI_dev@3.14 with isolated source overlays",
+    "python": "3.14.10",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "pint": "0.25.3",
+    "rdkit": "2026.09.2",
+    "chromium": "159.0.8154.58",
+    "qtWebEngine": "6.11.2",
+    "molSysMTArchive": "250d8f8296865224a1d1b1e53c5eabb2b782bc01",
+    "readerVersion": "0+unknown",
+    "rustExtensionSha256": "b28804316ade486876b974a310fe9b0466c3cddc826225888bd255934a24cfbe",
+    "pyUnitWizardArchive": "0185077ff7654830a2f58be71b4d999e76f034a1",
+    "molSysViewerArchive": "0334ce2d6177bc026c064301695519f1e1ed6096",
+    "sabuesoDriverTree": "3bfcb55ee577355f642acb4780088b9bb74d549f",
+    "limits": {
+      "cpuQuotaPercent": 100,
+      "memoryHighMiB": 1536,
+      "memoryMaxMiB": 2048,
+      "swapMaxMiB": 0,
+      "tasksMax": 128
+    }
+  },
+  "sharedSha256": {
+    "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842",
+    "native/d49-20261203/barnase_barstar.h5msm": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "native/structures-20261212/4g0c-water-bridge.zip": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427"
+  },
+  "gallerySha256": "109eceda5b163584b5d502cc1d17f5afc201497cbb7767cebae8b792ae8ed850",
+  "manifestSha256": "7e6bded48052024b166a887de16075f05e117381b4bc0d10da09033c5374f315",
+  "baselineManifestSha256": "a1275b7e9da4291f2bef17c23bdcd107261d6fe4fc299a66677db1b54e9e41b0",
+  "hostChecksPassed": {
+    "chromiumHeadless": {
+      "focus": 109,
+      "draft": 56,
+      "start": 41,
+      "write": 37,
+      "reopen": 5
+    },
+    "qtOffscreen": {
+      "focus": 116,
+      "draft": 50,
+      "start": 55,
+      "write": 37,
+      "reopen": 7
+    }
+  },
+  "crossHostSha256": {
+    "selectedDraft": "01507f67c7eeb8b186099df46a61f385d8ea0c7e1515bd6f09735071cf822963",
+    "savedPairWithDraft": "0164f245b3898869d225dbf105ae7bdf0ce34df8400a6cab1422b863ae6ab3fc",
+    "focusWorkspace": "31ff1b35370ee77ab694de9b26cd406c63d237a4f38786ed2dc05ccd1f44c4f9"
+  },
+  "pointer": {
+    "host": "Chromium, default text size",
+    "units": "Viewport CSS pixels",
+    "initialDrawingBounds": {
+      "1366x768": [
+        246,
+        447
+      ],
+      "1024x640": [
+        317,
+        487
+      ],
+      "390x700": [
+        241,
+        425
+      ]
+    }
+  },
+  "attempts": [
+    "The first layout clipped validation at 1024 × 640. Moving the action above the drawing restored access. The receivers now expand the separate atom controls explicitly.",
+    "Qt requested a decision on reload after Undo because the draft still had pending changes. The focus journey now discards the draft before repeating the next size."
+  ],
+  "limits": [
+    "The focus receiver uses 150% root font size at 390 × 700. The initial drawing bounds use the default font size.",
+    "Automated Linux Chromium and staged Qt checks. The reader audit remains pending."
+  ]
+}

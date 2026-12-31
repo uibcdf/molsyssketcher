@@ -1,6 +1,6 @@
 # Current checkpoint
 
-Updated **2026-12-29** · Forgejo `main` · Linux `MolI_dev@3.14`
+Updated **2026-12-30** · Forgejo `main` · Linux `MolI_dev@3.14`
 
 ## Restart from here
 
@@ -17,7 +17,11 @@ on the then-current workspace. [Forgejo #85](https://git.uibcdf.org/MolI/molsyss
 tracks first opening, reading, editing, recovery after an error and sharing
 a filtered result. Keep the two R6 builds and files fixed.
 
-**Molecular editing.** [Forgejo #89](https://git.uibcdf.org/MolI/molsyssketcher/issues/89)
+**Molecular editing.** [Forgejo #90](https://git.uibcdf.org/MolI/molsyssketcher/issues/90)
+adds [actions on the draft drawing](READING_PLAN.md#editing-from-the-draft-drawing).
+Pick an atom to attach a new atom or remove the target. Pick a bond
+to change its order or remove it. Validate to draw the edited graph.
+[Forgejo #89](https://git.uibcdf.org/MolI/molsyssketcher/issues/89)
 opens the editor directly from **Edit ethanol**. On a supported source,
 select an atom or bond and choose **Edit molecule** to [start at that
 target](READING_PLAN.md#starting-a-molecular-draft). Compare the validated

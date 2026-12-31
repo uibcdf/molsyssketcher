@@ -189,8 +189,9 @@ The interaction page label still reports schema checks only.
 Choose **Edit ethanol** on the starting page to open a draft directly.
 To start from the original instead, open **Ethanol · chemical editing**
 in **Examples**, select an atom or bond and choose **Edit molecule**
-above the drawing. The editor focuses the matching field. Edit the
-graph and choose **Validate with RDKit** to see its drawing. Use
+above the drawing. The editor focuses the matching field. Pick an atom
+or bond on the draft and use the actions below it. Choose **Validate
+with RDKit** to draw the edited graph. Use
 **Show original** to compare, then **Go to draft** to resume.
 **Discard draft** removes the edits. The [editing profile](../devguide/EDITOR.md#basic-molecular-editing-in-the-workspace)
 describes the supported chemistry.

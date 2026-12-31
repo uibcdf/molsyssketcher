@@ -18,6 +18,9 @@ and [identify which views are saved with edits](READING_PLAN.md#choosing-a-file-
 The [editor follow-up](READING_PLAN.md#starting-a-molecular-draft)
 to W03 and W04 covers the selected source target, the validation result
 and the return to the original with edits intact.
+The [drawing controls](READING_PLAN.md#editing-from-the-draft-drawing)
+extend W03 and W04 with pointer and keyboard editing and a single Undo
+for an atom attached by a new bond.
 These changes preserve the earlier review scope.
 The [completed 0.2.0 ledger](IMPLEMENTATION_PLAN.md) retains its
 own 69 steps. Neither ledger measures readiness for public distribution.

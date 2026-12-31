@@ -303,8 +303,13 @@ export async function receiveFocus({
     check(
       "edit_shortcut_" + width,
       (await focused("#draft-atom")) &&
-        (await inView("#draft-atom", "#draft-validate")),
+        (await inView(
+          "#draft-atom",
+          "#draft-validate",
+          "[data-draft-preview] svg",
+        )),
     );
+    await editDrawing(width);
     await click("#draft-validate");
     await page.waitForFunction(
       () => !document.querySelector("#draft-export-owner").disabled,
@@ -315,6 +320,126 @@ export async function receiveFocus({
       (await focused("#draft-validate")) &&
         (await inView("#draft-validate", "[data-draft-preview] svg")),
     );
+    await click("#draft-discard");
+  }
+
+  async function editDrawing(width) {
+    const svg = "[data-draft-preview] svg";
+    const pick = async (endpoint) => {
+      const { x, y } = await page.evaluate((endpoint) => {
+        const line = document.querySelector(
+          '[data-draft-preview] [data-bond-id="bond:0"] line',
+        );
+        const point = new DOMPoint(
+          (line.x1.baseVal.value + line.x2.baseVal.value) / 2,
+          (line.y1.baseVal.value + line.y2.baseVal.value) / 2,
+        );
+        if (endpoint) {
+          point.x = line.x1.baseVal.value;
+          point.y = line.y1.baseVal.value;
+        }
+        return point.matrixTransform(line.getScreenCTM()).toJSON();
+      }, endpoint);
+      for (const type of ["mousePressed", "mouseReleased"])
+        await channel.send("Input.dispatchMouseEvent", {
+          type,
+          x,
+          y,
+          button: "left",
+          clickCount: 1,
+        });
+      await settled();
+    };
+    const undo = async () => {
+      await click("#draft-undo");
+      await page.waitForFunction(() =>
+        document
+          .querySelector("#draft-status")
+          .textContent.startsWith("Edit undone. Previous drawing restored."),
+      );
+      await settled();
+    };
+    await pick(false);
+    check(
+      "drawing_bond_" + width,
+      (await inView(svg, "#draft-bond-order button[value='2']")) &&
+        (await page.evaluate(
+          () =>
+            document.querySelector("#draft-bond").value === "bond:0" &&
+            !document.querySelector("#draft-atom").value &&
+            document.querySelector("#draft-attach").hidden &&
+            document.querySelector("#draft-export-owner").disabled,
+        )),
+    );
+    await page.screenshot({ path: join(output, "bond-" + width + ".png") });
+    await click("#draft-bond-order button[value='2']");
+    check(
+      "drawing_order_" + width,
+      await page.evaluate(
+        () =>
+          document
+            .querySelector("#draft-bond")
+            .selectedOptions[0].textContent.endsWith("double") &&
+          document.querySelector("[data-draft-preview]").hidden &&
+          document.querySelector("#draft-export-owner").disabled,
+      ),
+    );
+    await undo();
+    await pick(true);
+    check(
+      "drawing_atom_" + width,
+      (await inView(svg, "#draft-attach button[value='N']")) &&
+        (await page.evaluate(
+          () =>
+            document.querySelector("#draft-atom").value === "atom:0" &&
+            !document.querySelector("#draft-bond").value &&
+            document.querySelector("#draft-bond-order").hidden,
+        )),
+    );
+    await page.screenshot({ path: join(output, "atom-" + width + ".png") });
+    await click("#draft-attach button[value='N']");
+    check(
+      "attach_single_bond_" + width,
+      await page.evaluate(
+        () =>
+          document.querySelector("#draft-atom").value === "draft-atom:1" &&
+          document.querySelector("#draft-bond option[value='draft-bond:1']")
+            .textContent ===
+            "draft-bond:1 · C · atom:0 — N · draft-atom:1 · single" &&
+          document.querySelector("#draft-counts").textContent ===
+            "4 explicit atoms · 3 bonds" &&
+          document.querySelector('[data-draft-context="historical"]') &&
+          !workspaceExample.workspace.views.molecular.state.selection,
+      ),
+    );
+    await click("#draft-validate");
+    await page.waitForFunction(
+      () => !document.querySelector("#draft-export-owner").disabled,
+    );
+    check(
+      "validated_attachment_" + width,
+      await page.evaluate(
+        () =>
+          !!document.querySelector(
+            '[data-draft-preview] [data-atom-id="draft-atom:1"]',
+          ) &&
+          document.querySelector(
+            '[data-draft-preview] [data-bond-id="draft-bond:1"]',
+          ).dataset.bondStyle === "single",
+      ),
+    );
+    await undo();
+    check(
+      "undo_attachment_" + width,
+      await page.evaluate(
+        () =>
+          document.querySelector("#draft-atom").value === "atom:0" &&
+          document.querySelector("#draft-counts").textContent ===
+            "3 explicit atoms · 2 bonds" &&
+          document.querySelector("#draft-undo").disabled &&
+          document.querySelector("#draft-export-owner").disabled,
+      ),
+    );
   }
 
   async function editWithKeyboard() {
@@ -322,7 +447,32 @@ export async function receiveFocus({
       "draft_fields_and_validation_visible",
       await inView("#draft-atom", "#draft-bond", "#draft-validate"),
     );
-    await key("ArrowDown", 40);
+    const previous = async () => {
+      for (const type of ["keyDown", "keyUp"])
+        await channel.send("Input.dispatchKeyEvent", {
+          type,
+          key: "Tab",
+          code: "Tab",
+          modifiers: 8,
+          windowsVirtualKeyCode: 9,
+          nativeVirtualKeyCode: 9,
+        });
+    };
+    await previous();
+    check(
+      "initial_draft_keyboard_target",
+      await focused("[data-draft-preview] svg"),
+    );
+    await key("ArrowRight", 39);
+    await key("Enter", 13);
+    check(
+      "keyboard_selects_terminal_carbon",
+      await page.evaluate(
+        () =>
+          document.querySelector("#draft-atom").value === "atom:0" &&
+          !document.querySelector("#draft-attach").hidden,
+      ),
+    );
     await tabTo("#draft-remove-atom");
     await key("Enter", 13);
     check(
@@ -335,7 +485,8 @@ export async function receiveFocus({
             document.querySelector("#draft-exports").hidden,
         )),
     );
-    await tabTo("#draft-validate");
+    await previous();
+    check("keyboard_returns_to_validation", await focused("#draft-validate"));
     await key("Enter", 13);
     await page.waitForFunction(
       () => !document.querySelector("#draft-export-owner").disabled,
@@ -390,7 +541,9 @@ export async function receiveFocus({
         (await page.evaluate(
           () =>
             document.querySelector("#draft-bond").value === "bond:1" &&
-            document.querySelector("#draft-order").value === "1" &&
+            document.querySelector(
+              '#draft-bond-order button[aria-pressed="true"]',
+            )?.value === "1" &&
             !document.querySelector("#draft-remove-bond").disabled &&
             !document.querySelector("#draft-atom").value &&
             document.querySelector("#draft-save-state").textContent ===

@@ -487,6 +487,33 @@ canceling a pending opening ignored the delayed graph and moving focus
 elsewhere kept it there. Whether readers find the controls unaided
 remains part of the next audit.
 
+## Editing from the draft drawing
+
+[Forgejo #90](https://git.uibcdf.org/MolI/molsyssketcher/issues/90) ·
+[New draft](evidence/draft_drawing_20261230/initial.png) ·
+[Selected bond](evidence/draft_drawing_20261230/bond.png) ·
+[Selected atom](evidence/draft_drawing_20261230/atom.png) ·
+[Linux receipt](evidence/draft_drawing_20261230/receipt.json) ·
+[Repeat the checks](reporting_protocol.md#reading-a-contact-in-the-live-workspace)
+
+On f45a6413 the first drawing appeared after validation. With the same
+ethanol example, **Edit ethanol** now shows a selectable drawing as soon
+as the prepared source and the graph agree. At 1366 × 768 the drawing
+occupied y=246–447 in Chromium. The first click on a bond selects it.
+The next click sets its order. Selection alone leaves the graph intact.
+
+At 1024 × 640 and 390 × 700 the receivers clicked the middle of the
+first bond and the terminal carbon. They changed the order, undid the
+change, attached nitrogen by a single bond and validated the result.
+One Undo restored the original three explicit atoms, two bonds and
+the selected carbon. The ethanol–water observation stayed historical
+after the first edit. Each host required fresh validation for exports.
+
+The keyboard route selected the carbon on the drawing, removed it and
+validated the result. Reopening a saved draft still requires validation
+to display its graph. The next audit asks readers to find the action
+and identify the molecule described by the observation.
+
 ## Repeat the usability audit
 
 [Forgejo #85](https://git.uibcdf.org/MolI/molsyssketcher/issues/85) · Planned after R6
@@ -500,7 +527,7 @@ the controls. Cover the browser on a laptop and the local Qt application.
 | --- | --- |
 | Open one source and locate a specified atom | First file action tried, wrong picks, ability to distinguish the atom and its property at fit |
 | Find a contact and report the evidence | Participant, preparation, original value and unit, interpretation of missing data |
-| Make a molecular edit and compare it with the source | First target, which drawing changed, what the original contact describes, whether the reader can return to the edits |
+| Attach an atom to a specified carbon and compare the draft with the source | First target, whether the reader uses the drawing or a list, which bond was added, what the original contact describes, whether one Undo reverses the operation |
 | Resume work with a changed file, then with different software | What the reader expects to change, whether the previous selection and draft survive, which version the saved copy represents |
 | Share a filtered result and reopen it | Predicted and actual contents of the chosen file, including observations hidden from the drawing |
 

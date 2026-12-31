@@ -214,7 +214,7 @@ export async function receiveWorkspaceDraft(
     ),
   );
   await click("#draft-start");
-  await status("Draft opened from the original source.");
+  await status("Select an atom or bond on the drawing.");
   check(
     "source_oxygen_starts_clean_draft_at_the_same_atom",
     await page.evaluate(
@@ -237,8 +237,7 @@ export async function receiveWorkspaceDraft(
   );
 
   await choose("#draft-bond", "bond:0");
-  await choose("#draft-order", "2");
-  await click("#draft-change-bond");
+  await click('#draft-bond-order button[value="2"]');
   await validate();
   check(
     "changing_bond_order_draws_the_native_double_bond",
@@ -249,8 +248,7 @@ export async function receiveWorkspaceDraft(
   );
 
   await choose("#draft-bond", "bond:1");
-  await choose("#draft-order", "3");
-  await click("#draft-change-bond");
+  await click('#draft-bond-order button[value="3"]');
   await click("#draft-validate");
   await status("RDKit could not validate");
   check(
@@ -266,8 +264,7 @@ export async function receiveWorkspaceDraft(
       )),
   );
 
-  await choose("#draft-order", "1");
-  await click("#draft-change-bond");
+  await click('#draft-bond-order button[value="1"]');
   await choose("#draft-atom", "atom:0");
   await click("#draft-remove-atom");
   await validate();
@@ -291,6 +288,7 @@ export async function receiveWorkspaceDraft(
     ),
   );
 
+  await click("#draft-add summary");
   await choose("#draft-element", "N");
   await click("#draft-add-atom");
   await choose("#draft-partner", "atom:1");
@@ -383,7 +381,7 @@ export async function receiveWorkspaceDraft(
     await page.evaluate(() => document.querySelector("#show-examples").focus());
     await releaseDraftReply();
   }
-  await status("Draft opened from the original source.");
+  await status("Select an atom or bond on the drawing.");
   if (httpProvider)
     check(
       "source_reply_respects_moved_focus",
@@ -488,17 +486,17 @@ export async function receiveWorkspaceDraft(
   );
   const sourceWorkspace = await workspaceText();
   await click("#draft-start");
-  await status("Draft opened from the original source.");
+  await status("Select an atom or bond on the drawing.");
   check(
     "opening_an_unedited_draft_leaves_its_exact_source_page_current",
     !(await isHistorical()),
   );
 
+  await click("#draft-add summary");
   await click("#draft-add-atom");
   await click("#draft-remove-atom");
   await choose("#draft-bond", "bond:1");
-  await choose("#draft-order", "3");
-  await click("#draft-change-bond");
+  await click('#draft-bond-order button[value="3"]');
   await click("#draft-validate");
   await status("RDKit could not validate");
   check(
@@ -530,7 +528,8 @@ export async function receiveWorkspaceDraft(
     (await page.evaluate(
       () =>
         document.querySelector("#draft-bond").value === "bond:1" &&
-        document.querySelector("#draft-order").value === "3" &&
+        document.querySelector('#draft-bond-order button[aria-pressed="true"]')
+          ?.value === "3" &&
         !document.querySelector("#draft-undo").disabled &&
         document.querySelector("#draft-export-owner").disabled,
     ));
@@ -719,7 +718,9 @@ export async function receiveWorkspaceDraft(
       (await page.evaluate(
         () =>
           document.querySelector("#draft-bond").value === "bond:1" &&
-          document.querySelector("#draft-order").value === "3" &&
+          document.querySelector(
+            '#draft-bond-order button[aria-pressed="true"]',
+          )?.value === "3" &&
           document.querySelector("[data-draft-preview]").hidden,
       )),
   );
@@ -734,9 +735,12 @@ export async function receiveWorkspaceDraft(
       (await page.evaluate(
         () =>
           document.querySelector("#draft-bond").value === "bond:1" &&
-          document.querySelector("#draft-order").value === "3",
+          document.querySelector(
+            '#draft-bond-order button[aria-pressed="true"]',
+          )?.value === "3",
       )),
   );
+  await click("#draft-add summary");
   await click("#draft-add-atom");
   check(
     "reopened_drafts_never_reuse_retired_atom_identifiers",
@@ -755,8 +759,7 @@ export async function receiveWorkspaceDraft(
   if (httpProvider) {
     await holdNextDraftReply();
     await choose("#draft-bond", "bond:1");
-    await choose("#draft-order", "1");
-    await click("#draft-change-bond");
+    await click('#draft-bond-order button[value="1"]');
     await click("#draft-validate");
     await page.waitForFunction(() => !!window.releaseDraftReply);
     check(
@@ -777,7 +780,9 @@ export async function receiveWorkspaceDraft(
             document
               .querySelector("#draft-status")
               .textContent.startsWith("Draft restored.") &&
-            document.querySelector("#draft-order").value === "3" &&
+            document.querySelector(
+              '#draft-bond-order button[aria-pressed="true"]',
+            )?.value === "3" &&
             document.querySelector("#draft-export-owner").disabled &&
             document.querySelector("[data-draft-preview]").hidden,
         )),
@@ -786,7 +791,7 @@ export async function receiveWorkspaceDraft(
 
   await click("#draft-discard");
   await click("#draft-start");
-  await status("Draft opened from the original source.");
+  await status("Select an atom or bond on the drawing.");
   await choose("#draft-atom", "atom:0");
   await validate();
   const beforeRemoval = await draftDrawing();
@@ -828,14 +833,13 @@ export async function receiveWorkspaceDraft(
 
   await historyDrawing("#draft-undo", undoMessage);
   await choose("#draft-bond", "bond:0");
-  await click("#draft-change-bond");
+  await click('#draft-bond-order button[value="1"]');
   check(
     "a_noop_edit_preserves_the_redo_branch",
     await page.evaluate(() => !document.querySelector("#draft-redo").disabled),
   );
   const beforeBranch = await draftDrawing(false);
-  await choose("#draft-order", "2");
-  await click("#draft-change-bond");
+  await click('#draft-bond-order button[value="2"]');
   check(
     "a_new_chemical_edit_discards_the_redo_branch",
     await page.evaluate(() => document.querySelector("#draft-redo").disabled),
@@ -874,7 +878,7 @@ export async function receiveWorkspaceDraft(
 
   await click("#draft-discard");
   await click("#draft-start");
-  await status("Draft opened from the original source.");
+  await status("Select an atom or bond on the drawing.");
   const exportsDisabled = () =>
     page.evaluate(
       () =>
@@ -979,6 +983,7 @@ export async function receiveWorkspaceDraft(
   );
   await choose("#draft-atom", "atom:2");
   await click("#draft-remove-atom");
+  await click("#draft-add summary");
   await click("#draft-add-atom");
   await choose("#draft-partner", "atom:1");
   await choose("#draft-order", "2");
