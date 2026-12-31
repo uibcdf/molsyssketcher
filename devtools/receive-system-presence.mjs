@@ -92,8 +92,32 @@ export async function receivePresence({
       [indices, weights],
     );
   };
+  const preview = () =>
+    page.evaluate(
+      () => document.querySelector("#system-sample-preview").textContent,
+    );
+  async function tables(name, relations) {
+    check(
+      name + "_accepted_tables_available",
+      await page.evaluate(
+        (relations) =>
+          !document.querySelector("#system-coverage-csv").hidden &&
+          document.querySelector("#system-relations-csv").hidden === !relations,
+        relations,
+      ),
+    );
+    await save("#system-coverage-csv", name + "-coverage.csv");
+    if (relations) await save("#system-relations-csv", name + "-relations.csv");
+  }
   async function request(name, indices = "", weights = "", mode = "summary") {
     await edit(indices, weights);
+    if (name === "reference")
+      check(
+        "preview_uses_local_order_before_submission",
+        (await preview()).includes(
+          "2 → 50 · 0 → 2 · 1 → 1. Repeated indices count once.",
+        ),
+      );
     if (mode) await page.evaluate(intercept, mode);
     await click("#system-summarize");
     await wait();
@@ -119,9 +143,31 @@ export async function receivePresence({
             );
           }),
         );
+        for (const table of ["coverage", "relations"]) {
+          await page.keyboard.press("Tab");
+          check(
+            "keyboard_reaches_" + table + "_at_360",
+            await page.evaluate((table) => {
+              const button = document.querySelector(
+                "#system-" + table + "-csv",
+              );
+              const rect = button.getBoundingClientRect();
+              return (
+                button === document.activeElement &&
+                rect.width > 0 &&
+                rect.left >= 0 &&
+                rect.right <= innerWidth
+              );
+            }, table),
+          );
+        }
         await page.setViewportSize(original);
       }
       await save("#system-presence-svg", name + ".svg");
+      await tables(
+        name,
+        summaries[name].presence.summary.report.relations.length > 0,
+      );
     }
     return state();
   }
@@ -222,6 +268,7 @@ export async function receivePresence({
   );
   await expand();
   await save("#system-presence-svg", "filtered-sample.svg");
+  await tables("filtered-sample", true);
   for (const mode of ["corrupt", "occurrence"]) {
     await page.evaluate(intercept, mode);
     await click('[data-view-occurrence="0"]');
@@ -276,7 +323,16 @@ export async function receivePresence({
     isDeepStrictEqual(await inputs(), ["0,1,2", "0,-1,1", false]),
   );
   await save("#system-presence-svg", "after-refusal.svg");
+  check(
+    "invalid_weights_explain_local_count",
+    (await preview()).includes("3 nonnegative weights"),
+  );
+  await tables("after-refusal", true);
   await click("#system-restore-sample");
+  check(
+    "restored_weight_preview",
+    (await preview()).includes("1 → 1 · 2 → 50 · 0 → 2"),
+  );
   check(
     "restore_order_and_weights_without_replacing_the_diagram",
     isDeepStrictEqual(await inputs(), ["1,2,0", "2,1,50", true]) &&
@@ -342,8 +398,10 @@ export async function receivePresence({
   await open("synthetic-pages");
   check(
     "catalogue_retires_previous_export",
-    await page.evaluate(
-      () => document.querySelector("#system-presence-svg").hidden,
+    await page.evaluate(() =>
+      ["presence-svg", "coverage-csv", "relations-csv", "sample-preview"].every(
+        (id) => document.querySelector("#system-" + id).hidden,
+      ),
     ),
   );
   check(
@@ -354,6 +412,10 @@ export async function receivePresence({
   );
   const reader = await sessionReader({ page, click, load, previous: output });
   await reader.prompt("outside-sample");
+  check(
+    "unrelated_catalogue_not_offered",
+    await page.evaluate(() => document.querySelector("#session-reuse").hidden),
+  );
   await reader.chooseSource(join(previous, "temporal-presence.h5msm"));
   const result = await reader.finish();
   if (result !== reader.opened) throw Error(result);
@@ -375,6 +437,15 @@ export async function receivePresence({
   );
   await expand();
   await save("#system-presence-svg", "reopened.svg");
+  check("session_restores_preview", (await preview()).endsWith("1 → 1"));
+  await tables("reopened", false);
+  await reader.prompt("outside-sample");
+  await click("#session-reuse");
+  check(
+    "reuse_replays_accepted_subset",
+    (await reader.finish()) === reader.opened &&
+      isDeepStrictEqual(await state(), reopened),
+  );
   await open("synthetic-pages");
   await click("#system-open");
   await wait();
@@ -453,6 +524,10 @@ export async function receivePresence({
       isDeepStrictEqual(s, refused) && (await notice()).includes(reason),
     );
     await click("#system-restore-sample");
+    check(
+      mode + "_restores_permuted_preview",
+      (await preview()).endsWith("1 → 3 · 0 → 4"),
+    );
   }
   // No page is bound to this catalogue yet. The summary alone must
   // protect its immutable axes, including on a visit outside the sample.

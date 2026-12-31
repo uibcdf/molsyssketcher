@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { temporalCsv } from "../examples/workspace-exports.mjs";
 import { inspectInteractionTemporalSummary as inspect } from "../dist/index.js";
 import {
   checkPresence,
@@ -8,6 +9,7 @@ import {
   checkSourcePage,
   samplePosition,
   sampleRequest,
+  samplePreview,
 } from "../examples/system-presence.mjs";
 
 const supplied = JSON.parse(
@@ -91,6 +93,7 @@ function windowData() {
       atoms: { sourceIndices: [7, 8, 12] },
       frames: [2, 0, 1].map((analysisIndex) => ({
         analysisIndex,
+        structureIndex: analysisIndex + 10,
         chemicalStateIndex: 0,
       })),
     },
@@ -283,4 +286,27 @@ test("revisiting a summary checks original occurrence identity, preparation and 
     edit(incoming.page.native.page);
     assert.throws(() => checkSourcePage(w, incoming, atoms, frames[1]));
   }
+});
+
+test("weight preview and tables keep the requested order, source axes and owner fractions", () => {
+  assert.equal(
+    samplePreview(sample),
+    "Preview · local index → weight · 2 → 50 · 0 → 2 · 1 → 1. Repeated indices count once.",
+  );
+  assert.equal(
+    samplePreview(sampleRequest("2,0", "", 3)),
+    "Preview · local index → weight · 2 → 1 · 0 → 1",
+  );
+  const data = windowData();
+  checkPresence(data, sample, inspect);
+  const rows = temporalCsv(data, sample, "coverage").trimEnd().split("\r\n");
+  assert.equal(rows.length, 4);
+  assert.ok(rows[1].endsWith('2,18,12,0,"unevaluated",50,"[]","[]"'));
+  assert.ok(rows[2].endsWith('0,4,10,0,"with_occurrences",2,"[0,1]","[0,0]"'));
+  data.presence.summary.source.id = "=unsafe";
+  const relations = temporalCsv(data, sample, "relations");
+  assert.ok(relations.includes(`"'=unsafe"`));
+  assert.ok(relations.includes('"[2,0,1,0]","[2,1,50]"'));
+  assert.ok(relations.endsWith('"[0]",1,0.5,2,0.6666666666666666\r\n'));
+  assert.throws(() => temporalCsv(data, sample, "unknown"));
 });

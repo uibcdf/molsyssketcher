@@ -1815,7 +1815,7 @@
           id="system-sample"
           maxlength="1024"
           autocomplete="off"
-          aria-describedby="system-sample-help"
+          aria-describedby="system-sample-help system-sample-preview"
         />
       </label>
       <label
@@ -1825,7 +1825,7 @@
           maxlength="3072"
           placeholder="Uniform weights"
           autocomplete="off"
-          aria-describedby="system-sample-help"
+          aria-describedby="system-sample-help system-sample-preview"
         />
       </label>
       <button id="system-summarize">Summarize with MolSysMT</button>
@@ -1835,12 +1835,19 @@
       <button id="system-presence-svg" type="button" hidden>
         Export accepted summary SVG
       </button>
+      <button id="system-coverage-csv" type="button" hidden>
+        Export accepted coverage CSV
+      </button>
+      <button id="system-relations-csv" type="button" hidden>
+        Export accepted relations CSV
+      </button>
     </form>
     <p id="system-sample-help">
       Separate values with commas. Choose up to 64 distinct structures. Supply
       one weight per local structure, including those outside the sample, or
       leave weights blank for equal weights.
     </p>
+    <p id="system-sample-preview" hidden></p>
     <p id="system-sample-notice" role="status"></p>
     <div id="system-summary"></div>
   </details>

@@ -35,7 +35,11 @@ import {
   selectedOccurrence,
   selectionCaption,
 } from "./workspace-contact.mjs";
-import { interactionCsv, temporalFigure } from "./workspace-exports.mjs";
+import {
+  interactionCsv,
+  temporalCsv,
+  temporalFigure,
+} from "./workspace-exports.mjs";
 import { mountMolecularDetail } from "./workspace-detail.mjs";
 
 const element = (id) => document.getElementById(id);
@@ -198,12 +202,18 @@ const catalogue = document.querySelector('meta[name="system-inventory"]')
       renderMeasurements,
       inspectSummary: inspectInteractionTemporalSummary,
       renderSummary: renderInteractionTemporalSummary,
-      exportSummary: (accepted, request) =>
-        download(
-          temporalFigure(accepted, request, document),
-          "temporal-presence.svg",
-          "image/svg+xml",
-        ),
+      exportSummary: (accepted, request, table) =>
+        table === "figure"
+          ? download(
+              temporalFigure(accepted, request, document),
+              "temporal-presence.svg",
+              "image/svg+xml",
+            )
+          : download(
+              temporalCsv(accepted, request, table),
+              "temporal-" + table + ".csv",
+              "text/csv;charset=utf-8",
+            ),
       typeLabel: interactionTypeLabel,
       refresh: () => session?.refreshSystem(),
       inspect: inspectOccurrence,

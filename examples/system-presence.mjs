@@ -36,6 +36,16 @@ export function sampleRequest(sample, vector, size) {
   return { indices, weights };
 }
 
+// Explain the proposed mapping without predicting evaluation or presence.
+export function samplePreview({ indices, weights }) {
+  const order = [...new Set(indices)];
+  return (
+    "Preview · local index → weight · " +
+    order.map((i) => i + " → " + (weights?.[i] ?? 1)).join(" · ") +
+    (order.length === indices.length ? "" : ". Repeated indices count once.")
+  );
+}
+
 function requireMatch(ok) {
   if (!ok) throw Error("invalid-presence");
 }
@@ -244,19 +254,45 @@ export function mountPresence(
     notice = field("sample-notice");
   const heading = "Temporal presence";
   let entry, accepted, acceptedRequest, acceptedInputs;
-  const save = field("presence-svg");
-  save.onclick = () => {
-    if (accepted && acceptedRequest) exportSummary(accepted, acceptedRequest);
+  const preview = field("sample-preview");
+  const exports = {
+    figure: field("presence-svg"),
+    coverage: field("coverage-csv"),
+    relations: field("relations-csv"),
   };
+  for (const [table, button] of Object.entries(exports)) {
+    button.onclick = () => {
+      if (accepted && acceptedRequest && !button.hidden)
+        exportSummary(accepted, acceptedRequest, table);
+    };
+  }
+  function updatePreview() {
+    preview.hidden = !entry || (!sample.value.trim() && !vector.value.trim());
+    preview.textContent = "";
+    if (preview.hidden) return;
+    try {
+      preview.textContent = samplePreview(
+        sampleRequest(sample.value, vector.value, entry.nStructures),
+      );
+    } catch (error) {
+      preview.textContent =
+        error.message === "weights"
+          ? "Preview unavailable. Enter " +
+            entry.nStructures +
+            " nonnegative weights in local order."
+          : "Preview unavailable. Check the local structure indices.";
+    }
+  }
 
   function reset(row) {
     entry = row;
     accepted = undefined;
     acceptedRequest = null;
-    save.hidden = true;
+    for (const button of Object.values(exports)) button.hidden = true;
     acceptedInputs = null;
     restoreInputs.hidden = true;
     form.reset();
+    updatePreview();
     coverage.textContent = heading;
     position.textContent = "";
     output.replaceChildren();
@@ -291,6 +327,7 @@ export function mountPresence(
   }
   form.oninput = () => {
     cancel();
+    updatePreview();
     restoreInputs.hidden =
       !acceptedInputs ||
       (acceptedInputs.sample === sample.value &&
@@ -306,6 +343,7 @@ export function mountPresence(
     vector.value = acceptedInputs.vector;
     restoreInputs.hidden = true;
     notice.textContent = "";
+    updatePreview();
     sample.focus();
   };
   form.onsubmit = (event) => {
@@ -454,11 +492,13 @@ export function mountPresence(
             " evaluated");
       accepted = candidate;
       acceptedRequest = request;
-      save.hidden = false;
+      exports.figure.hidden = exports.coverage.hidden = false;
+      exports.relations.hidden = !relations.length;
       if (restore) {
         sample.value = request.indices.join(", ");
         vector.value = request.weights?.join(", ") ?? "";
       }
+      updatePreview();
       acceptedInputs = { sample: sample.value, vector: vector.value };
       restoreInputs.hidden = true;
       showFrame(current?.index);

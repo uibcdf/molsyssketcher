@@ -32,11 +32,7 @@ export function interactionCsv(
     retained: display.retainedCount,
     visible: display.visibleCount,
   };
-  const lines = [];
-  function add(row) {
-    if (!lines.length) lines.push(Object.keys(row).join(","));
-    lines.push(Object.values(row).map(cell).join(","));
-  }
+  const { add, finish } = csvTable();
   for (const row of inspection.observations) {
     if (!row.visible) continue;
     const identity = {
@@ -74,7 +70,74 @@ export function interactionCsv(
       }
     }
   }
-  return lines.length ? lines.join("\r\n") + "\r\n" : "";
+  return finish();
+}
+
+function csvTable() {
+  const lines = [];
+  function add(row) {
+    if (!lines.length) lines.push(Object.keys(row).join(","));
+    lines.push(Object.values(row).map(cell).join(","));
+  }
+  return {
+    add,
+    finish: () => (lines.length ? lines.join("\r\n") + "\r\n" : ""),
+  };
+}
+
+// Use the staged owner report and its checked joins. A blank fraction is
+// undefined, including the all-zero-weight case. Never derive it from counts.
+export function temporalCsv(result, request, table) {
+  const { summary, uniformDenominator, weightedDenominator } = result.presence;
+  const { source, report } = summary;
+  const scope = {
+    owner: source.owner,
+    analysis: source.id,
+    generation: source.generation,
+    source_id: report.source_id,
+    method: report.method,
+    evaluation_mode: report.evaluation_mode,
+    requested_structure_indices: JSON.stringify(
+      report.requested_structure_indices,
+    ),
+    weights_by_local_index: JSON.stringify(request.weights),
+    uniform_denominator: uniformDenominator,
+    weighted_denominator: weightedDenominator,
+  };
+  const { add, finish } = csvTable();
+  if (table === "coverage") {
+    for (const [i, row] of report.structures.entries()) {
+      const frame = result.attachment.frames[i];
+      add({
+        ...scope,
+        structure_index: row.structure_index,
+        source_structure_index: row.source_structure_index,
+        stored_structure_index: frame.structureIndex,
+        chemical_state_index: frame.chemicalStateIndex,
+        status: row.status,
+        weight: row.weight,
+        occurrence_indices: JSON.stringify(row.occurrence_indices),
+        relation_indices: JSON.stringify(result.structures[i].relationIndices),
+      });
+    }
+  } else if (table === "relations") {
+    for (const row of report.relations) {
+      add({
+        ...scope,
+        relation_index: row.relation_index,
+        interaction_type: row.interaction_type,
+        participants: JSON.stringify(row.participants),
+        presence_structure_indices: JSON.stringify(
+          row.presence_structure_indices,
+        ),
+        uniform_numerator: row.uniform.numerator,
+        uniform_fraction: row.uniform.fraction,
+        weighted_numerator: row.weighted.numerator,
+        weighted_fraction: row.weighted.fraction,
+      });
+    }
+  } else throw Error("Unknown temporal table");
+  return finish();
 }
 
 // Keep a standalone figure bounded horizontally. Long labels wrap, including

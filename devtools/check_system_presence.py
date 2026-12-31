@@ -1,6 +1,8 @@
 """Repeat the live summary queries from the exact inputs under two unit policies."""
 
 import argparse
+import csv
+import json
 from hashlib import sha256
 from pathlib import Path
 from xml.etree import ElementTree
@@ -96,6 +98,57 @@ def _check_summary(window, native, requested, vector):
             }
 
 
+def _tables(output, label, window, requested, vector):
+    """Compare every exported row with the separately checked native result."""
+    presence = window["presence"]
+    report = presence["summary"]["report"]
+    source = window["analysis"]
+    for table, records in (("coverage", report["structures"]), ("relations", report["relations"])):
+        path = output / f"{label}-{table}.csv"
+        if not records:
+            assert not path.exists()
+            continue
+        with path.open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        for i, (row, record) in enumerate(zip(rows, records, strict=True)):
+            assert row["owner"] == source["owner"]
+            assert row["analysis"] == source["id"]
+            assert row["generation"] == source["generation"]
+            for key in ("source_id", "method", "evaluation_mode"):
+                assert row[key] == report[key]
+            assert json.loads(row["requested_structure_indices"]) == requested
+            assert json.loads(row["weights_by_local_index"]) == vector
+            for name in ("uniform", "weighted"):
+                assert float(row[name + "_denominator"]) == presence[name + "Denominator"]
+            if table == "coverage":
+                frame = window["attachment"]["frames"][i]
+                assert int(row["stored_structure_index"]) == frame["structureIndex"]
+                assert int(row["chemical_state_index"]) == frame["chemicalStateIndex"]
+                assert row["status"] == record["status"]
+                for key in (
+                    "structure_index",
+                    "source_structure_index",
+                    "weight",
+                    "occurrence_indices",
+                ):
+                    assert json.loads(row[key]) == record[key]
+                assert (
+                    json.loads(row["relation_indices"])
+                    == window["structures"][i]["relationIndices"]
+                )
+            else:
+                assert row["interaction_type"] == record["interaction_type"]
+                for key in ("relation_index", "participants", "presence_structure_indices"):
+                    assert json.loads(row[key]) == record[key]
+                for name in ("uniform", "weighted"):
+                    assert float(row[name + "_numerator"]) == record[name]["numerator"]
+                    value = row[name + "_fraction"]
+                    assert (float(value) if value else None) == record[name]["fraction"]
+        other = {"reference": "filtered-sample", "alternate": "after-refusal", "empty": "reopened"}
+        if label in other:
+            assert path.read_bytes() == (output / f"{other[label]}-{table}.csv").read_bytes()
+
+
 def _figure(path, window, requested, weights):
     assert _read(path) == {
         "schemaVersion": 1,
@@ -174,6 +227,10 @@ def verify(inputs, outputs):
     ):
         original = (outputs[0] / local).read_bytes()
         assert all((path / local).read_bytes() == original for path in outputs)
+    tables = {path.name: path.read_bytes() for path in outputs[0].glob("*.csv")}
+    assert all(
+        {p.name: p.read_bytes() for p in output.glob("*.csv")} == tables for output in outputs
+    )
     received = _read(outputs[0] / "presence.json")
     assert received["summaries"].keys() == SAMPLES.keys()
     assert received["pages"].keys() == PAGES.keys()
@@ -190,6 +247,7 @@ def verify(inputs, outputs):
         for output in outputs:
             figure = output / (label + ".svg")
             _figure(figure, window, requested, vector)
+            _tables(output, label, window, requested, vector)
             assert figure.read_bytes() == (outputs[0] / figure.name).read_bytes()
             if label == "reference":
                 assert figure.read_bytes() == (output / "filtered-sample.svg").read_bytes()
