@@ -5,6 +5,7 @@ import { join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { receiveStructures } from "./receive-system-structures.mjs";
 import { receiveMolecules } from "./receive-system-molecules.mjs";
+import { receivePairs } from "./receive-system-pairs.mjs";
 import { receiveLinks } from "./receive-system-links.mjs";
 import { receivePresence } from "./receive-system-presence.mjs";
 import { receiveInterface } from "./receive-system-interface.mjs";
@@ -399,6 +400,7 @@ export const systemJourneys = new Map([
   ["structures", receiveStructures],
   ["molecules", receiveMolecules],
   ["links", receiveLinks],
+  ["pairs", receivePairs],
   ["presence", receivePresence],
   ["interface", receiveInterface],
   ["locate", receiveLocator],

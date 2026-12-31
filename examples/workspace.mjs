@@ -902,6 +902,7 @@ function mountMolecularSession(
   });
   const ui = element("reference-navigation").content.cloneNode(true);
   const [reference, participants, contact] = ui.children;
+  const returnToPair = contact.querySelector("[data-return-comparison]");
   const matches = document.createElement("div");
   matches.className = "reference-tools";
   matches.dataset.roleMatches = "";
@@ -997,7 +998,12 @@ function mountMolecularSession(
     if (disposed || workspace.views !== views) return;
     const current = molecular.state.accepted;
     const { accepted: page, selection } = interaction.state;
-    catalogue?.selection(page, selection, describeInteractionTarget);
+    catalogue?.selection(
+      page,
+      selection,
+      describeInteractionTarget,
+      returnToPair,
+    );
     if (switchingMolecule) {
       if (page !== diagram || (pendingRole && selection !== pendingRole))
         molecular.cancelPending();
@@ -1544,7 +1550,7 @@ function includeOccurrence(scene, occurrence) {
   };
 }
 
-function inspectOccurrence(diagram, occurrence) {
+function inspectOccurrence(diagram, occurrence, participant) {
   const { interaction } = workspace.views;
   let current = interaction.state.accepted;
   if (current?.document !== diagram || !current?.pageVerifiedByHost) return;
@@ -1559,13 +1565,34 @@ function inspectOccurrence(diagram, occurrence) {
     return;
   }
   if (interaction.state.accepted !== current) return;
-  const item = current.scene.observations.find(
-    (o) => o.occurrenceIndex === occurrence,
-  );
+  const item =
+    participant === undefined
+      ? current.scene.observations.find((o) => o.occurrenceIndex === occurrence)
+      : current.scene.incidences.find(
+          ({ member }) =>
+            member.occurrenceIndex === occurrence &&
+            member.participantIndex === participant,
+        );
   if (!item) return;
   interaction.setSelection(item.id, current.scene.generation);
   const panel = host.querySelector('[data-workspace-panel="interaction"]');
   activatePanel(panel);
+  if (participant !== undefined) {
+    // Inspection subscribers reveal the return control in a microtask.
+    const pick = interaction.state.selection;
+    queueMicrotask(() => {
+      if (
+        workspace.views.interaction !== interaction ||
+        interaction.state.selection !== pick
+      )
+        return;
+      const back = panel.querySelector("[data-return-comparison]");
+      if (back && !back.hidden) {
+        back.focus({ preventScroll: true });
+        back.scrollIntoView({ block: "center" });
+      }
+    });
+  }
 }
 
 // Structure navigation only replaces the interaction drawing. Always verify

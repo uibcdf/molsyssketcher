@@ -8,7 +8,11 @@ import {
   prepareInteractionPage,
 } from "../dist/index.js";
 import { deferred, reference } from "./fixtures.mjs";
-import { compareFrames } from "../examples/system-links.mjs";
+import {
+  compareFrames,
+  describePair,
+  filterPair,
+} from "../examples/system-links.mjs";
 
 const native = JSON.parse(
   readFileSync(new URL("./data/molsysmt-interactions.json", import.meta.url)),
@@ -164,22 +168,22 @@ test("native relation IDs survive compact catalogues and overlapping page offset
   );
 });
 
+function livePage(id) {
+  const diagram = frame(id);
+  return {
+    diagram,
+    frame: { preparation: diagram.page.document.parents[0].preparation },
+    atoms: {
+      sourceIndices: [0, 1, 2],
+      topologyIndices: [0, 2, 1],
+      chemicalAtomIndices: [0, 2, 1],
+      structureAtomIndices: [1, 2, 0],
+    },
+  };
+}
 test("the live frame comparison requires every host axis and the original preparation", () => {
-  function page(id) {
-    const diagram = frame(id);
-    return {
-      diagram,
-      frame: { preparation: diagram.page.document.parents[0].preparation },
-      atoms: {
-        sourceIndices: [0, 1, 2],
-        topologyIndices: [0, 2, 1],
-        chemicalAtomIndices: [0, 2, 1],
-        structureAtomIndices: [1, 2, 0],
-      },
-    };
-  }
-  const a = page("observed"),
-    b = page("evaluated-empty");
+  const a = livePage("observed"),
+    b = livePage("evaluated-empty");
   const result = compareFrames(a, b, compareInteractionDiagrams);
   assert.equal(result.status, "mapped");
   assert.deepEqual(
@@ -203,11 +207,11 @@ test("the live frame comparison requires every host axis and the original prepar
   }
   for (const which of ["unevaluated", "first-page"]) {
     assert.equal(
-      compareFrames(page(which), b, compareInteractionDiagrams).status,
+      compareFrames(livePage(which), b, compareInteractionDiagrams).status,
       "unavailable",
     );
     assert.equal(
-      compareFrames(b, page(which), compareInteractionDiagrams).status,
+      compareFrames(b, livePage(which), compareInteractionDiagrams).status,
       "unavailable",
     );
   }
@@ -285,4 +289,32 @@ test("retiring a controller cancels queued work and preserves monotonic acceptan
   assert.equal(recovered.status, "accepted");
   assert.equal(recovered.snapshot.generation, initial.snapshot.generation + 1);
   controller.dispose();
+});
+
+test("paired filters bind a whole source index to the same ordered role", () => {
+  const pair = [livePage("observed"), livePage("evaluated-empty")];
+  const report = describePair(
+    pair,
+    compareFrames(...pair, compareInteractionDiagrams),
+  );
+  const match = (role, source, presence = "all") =>
+    filterPair(report, presence, role, source)?.groups.map((g) => g.number);
+  assert.deepEqual(match("positive", "0"), [1]);
+  assert.deepEqual(match("positive", "1"), []);
+  assert.deepEqual(match("negative", "1"), [1, 2]);
+  assert.deepEqual(match("positive", "2", "left-only"), [2]);
+  assert.deepEqual(match("positive", "2", "right-only"), []);
+  assert.deepEqual(match("", "0", "both"), []);
+  assert.deepEqual(match("", "  "), [1, 2]);
+  for (const malformed of ["-1", "0x2", "1e1", "2.0", "+2", "9007199254740992"])
+    assert.equal(match("", malformed), undefined);
+  assert.deepEqual(report.groups[1].observations[1], []);
+  assert.deepEqual(
+    report.groups[1].observations[0][0].measurements.map((m) => m.value),
+    [0.3, 1, -1],
+  );
+  assert.throws(
+    () => describePair(pair, { status: "unavailable" }),
+    /unavailable-comparison/,
+  );
 });

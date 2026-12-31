@@ -457,19 +457,68 @@
     #system-observation:empty {
       display: none;
     }
+    #system-pair-context,
+    .pair-tools,
+    #system-pair-count {
+      margin: 7px 0 0;
+    }
+    .pair-tools,
+    .pair-tools label,
+    .comparison-reading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 3px 7px;
+    }
+    .pair-tools :is(input, select, label) {
+      min-width: 0;
+      max-width: 100%;
+      font-size: inherit;
+    }
+    .pair-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+      gap: 5px 12px;
+    }
+    .pair-columns > div {
+      min-width: 0;
+      padding: 5px 8px;
+      background: white;
+      border-inline-start: 3px solid #b6ced1;
+    }
+    #system-pair-context [data-active] {
+      border-color: #0b5d51;
+      background: #e1f1e9;
+    }
     #system-relations {
       margin: 0;
-      padding-left: 20px;
+      padding: 0;
+      list-style: none;
     }
     #system-relations li {
-      margin-top: 8px;
+      margin-top: 10px;
+      border-top: 1px solid #bfd7d6;
+      padding-top: 6px;
+    }
+    #system-relations .pair-columns {
+      margin-top: 4px;
     }
     .comparison-reading {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      margin-inline-end: 12px;
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    #system-relations button {
       max-width: 100%;
+      margin: 0;
+      scroll-margin-top: 6rem;
+    }
+    #system-relations [data-pair-participant]:not([data-current]) {
+      color: #0b5d51;
+      background: white;
+      border-color: #bfd7d6;
+    }
+    #system-relations [data-pair-participant]:hover {
+      text-decoration: underline;
     }
     [data-measurements] {
       font-size: 14px;
@@ -1861,7 +1910,37 @@
       Clear comparison
     </button>
     <span id="system-comparison-status"></span>
-    <ul id="system-relations"></ul>
+    <div id="system-pair" hidden>
+      <div id="system-pair-context" class="pair-columns"></div>
+      <div class="pair-tools">
+        <button type="button" id="system-reverse">Swap reference</button>
+        <label
+          >Show
+          <select id="system-pair-presence">
+            <option value="all">All groups</option>
+            <option value="both">Present in both</option>
+            <option value="left-only">Reference only</option>
+            <option value="right-only">Other only</option>
+          </select>
+        </label>
+        <label
+          >Role
+          <select id="system-pair-role"></select
+        ></label>
+        <label
+          >Source atom index
+          <input
+            type="search"
+            id="system-pair-atom"
+            inputmode="numeric"
+            placeholder="Any"
+            size="7"
+        /></label>
+        <button type="button" id="system-pair-reset">Reset filters</button>
+      </div>
+      <p id="system-pair-count"></p>
+      <ul id="system-relations"></ul>
+    </div>
     <p id="system-observation"></p>
   </section>
   <form id="system-targets" hidden>
@@ -1939,6 +2018,9 @@
       <div class="contact-scope">
         <span data-coverage></span>
         <span data-quantity-scope></span>
+        <button type="button" data-return-comparison hidden>
+          Back to comparison
+        </button>
       </div>
       <div data-contact-reading hidden></div>
       <div class="reference-tools" data-role-target hidden></div>

@@ -490,6 +490,7 @@ export function mountCatalogue({
   // Portable JSON, including a copy of the same diagram, has no live
   // coordinate evidence. Keep the result for the accepted object only.
   const coordinateChecks = new WeakMap();
+  let visitRequest;
   const comparison = mountComparison(
     field,
     compare,
@@ -500,6 +501,9 @@ export function mountCatalogue({
         ...options,
         coordinates: coordinateChecks.get(page)?.get(id),
       }),
+    () => {
+      if (visitRequest && active === visitRequest) cancel("");
+    },
   );
   const presence = mountPresence(
     field,
@@ -521,10 +525,15 @@ export function mountCatalogue({
     presence.reset(selected());
     refresh();
   }
-  function visit(target, occurrence) {
+  function visit(target, occurrence, participant) {
     if (active || !current) return;
-    if (current === target) inspect(current.diagram, occurrence);
-    else void navigate(target.index, target.offset, { target, occurrence });
+    if (current === target) inspect(current.diagram, occurrence, participant);
+    else
+      void navigate(target.index, target.offset, {
+        target,
+        occurrence,
+        participant,
+      });
   }
   async function loadModel(signal) {
     if (active || !current) throw Error("provider-busy");
@@ -739,7 +748,7 @@ export function mountCatalogue({
     presence.showFrame(i, revisit?.fromSummary);
     refresh();
     if (revisit?.occurrence !== undefined)
-      inspect(current.diagram, revisit.occurrence);
+      inspect(current.diagram, revisit.occurrence, revisit.participant);
   }
 
   async function navigate(i, pageOffset = 0, revisit) {
@@ -749,6 +758,7 @@ export function mountCatalogue({
     cancel("");
     const job = new AbortController();
     active = job;
+    if (revisit?.target) visitRequest = job;
     readingPage = true;
     stop.disabled = false;
     index.value = String(i);
@@ -802,6 +812,7 @@ export function mountCatalogue({
       clearTimeout(timer);
       if (active === job) {
         active = null;
+        visitRequest = undefined;
         readingPage = false;
         stop.disabled = true;
         resetIndex();
@@ -827,6 +838,7 @@ export function mountCatalogue({
     readingPage = false;
     readingMolecule = false;
     readingPresence = false;
+    visitRequest = undefined;
     previous.abort();
     stop.disabled = true;
     status.textContent = message;

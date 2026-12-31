@@ -1,5 +1,10 @@
 // Node receivers and the staged workspace use the same public entry point.
-const { sameJsonValue, getInteractionRecordConflict } = await import(
+const {
+  buildInteractionTopology,
+  getInteractionObservationMeasurements,
+  sameJsonValue,
+  getInteractionRecordConflict,
+} = await import(
   typeof window === "undefined"
     ? "../dist/index.js"
     : "./assets/share/molsyssketcher/dist/index.js"
@@ -168,40 +173,286 @@ export function compareFrames(a, b, compare) {
   });
 }
 
+// Build the list once from both complete pages. Drawing filters and visual
+// identifiers have no authority over this comparison or its exports.
+export function describePair(pair, result) {
+  if (result.status !== "mapped") throw Error("unavailable-comparison");
+  const { analysis, native } = pair[0].diagram.page;
+  const lookups = pair.map(({ diagram: { page } }) => {
+    const { observations } = buildInteractionTopology(page, {
+      instanceId: "pair",
+      generation: 1,
+    });
+    return new Map(
+      observations.map(
+        ({ occurrenceIndex, relationIndex, evidence, participants }) => [
+          occurrenceIndex,
+          {
+            occurrenceIndex,
+            relationIndex,
+            evidence,
+            participants: participants.map(
+              ({ participantIndex, role, atoms, image }) => ({
+                participantIndex,
+                role,
+                atomIndices: atoms.map((a) => a.index),
+                sourceAtomIndices: atoms.map((a) => a.sourceIndex),
+                image,
+              }),
+            ),
+            measurements: getInteractionObservationMeasurements(
+              page,
+              occurrenceIndex,
+            ),
+          },
+        ],
+      ),
+    );
+  });
+  const groups = result.rows.map((row, i) => ({
+    number: i + 1,
+    type: row.type,
+    presence: row.presence,
+    roles: row.roles.map(({ role, atomIndices }) => ({
+      role,
+      sourceAtomIndices: atomIndices.map(
+        (index) => pair[0].atoms.sourceIndices[index],
+      ),
+    })),
+    observations: [row.leftOccurrences, row.rightOccurrences].map((ids, side) =>
+      ids.map((id) => lookups[side].get(id)),
+    ),
+  }));
+  return {
+    analysis,
+    sourceId: native.page.source_id,
+    method: native.page.method,
+    parameters: native.page.parameters,
+    software: native.page.software,
+    evaluationScope: native.evaluationScope,
+    frames: pair.map(({ frame, diagram }) => ({
+      ...frame,
+      total: diagram.page.native.page.total_count,
+    })),
+    totalGroups: groups.length,
+    groups,
+  };
+}
+
+// Apply both role constraints to the same participant. Zero is a valid
+// source index. Partial numbers and scientific notation are not indices.
+export function filterPair(report, presence, role, text) {
+  const value = text.trim();
+  if (value && (!/^\d+$/u.test(value) || !Number.isSafeInteger(Number(value))))
+    return null;
+  const sourceAtomIndex = value ? Number(value) : null;
+  const groups = report.groups.filter(
+    (group) =>
+      (presence === "all" || group.presence === presence) &&
+      group.roles.some(
+        (r) =>
+          (!role || r.role === role) &&
+          (sourceAtomIndex === null ||
+            r.sourceAtomIndices.includes(sourceAtomIndex)),
+      ),
+  );
+  return {
+    ...report,
+    filter: { presence, role: role || null, sourceAtomIndex },
+    groups,
+  };
+}
+
+function element(tag, text) {
+  const item = document.createElement(tag);
+  if (text !== undefined) item.textContent = text;
+  return item;
+}
+
 export function mountComparison(
   field,
   compare,
   typeLabel,
   visit,
   renderMeasurements,
+  cancelVisit,
 ) {
   const panel = field("comparison"),
     pin = field("compare"),
     clear = field("clear-comparison");
   const status = field("comparison-status"),
-    list = field("relations");
-  const detail = field("observation");
-  let reference, other, active;
+    list = field("relations"),
+    detail = field("observation");
+  const body = field("pair"),
+    context = field("pair-context"),
+    count = field("pair-count");
+  const presence = field("pair-presence"),
+    role = field("pair-role"),
+    atom = field("pair-atom");
+  const reset = field("pair-reset"),
+    reverse = field("reverse");
+  let reference, other, active, report, selected, back;
 
-  function button(target, text, occurrence) {
-    const item = document.createElement("button");
+  function button(target, text, occurrence, participant) {
+    const item = element("button", text);
     item.type = "button";
-    item.textContent = text;
     if (occurrence !== undefined) {
       item.dataset.occurrence = String(occurrence);
       item.dataset.structure = String(target.index);
+      const label = "Structure " + target.index + " · Occurrence " + occurrence;
+      if (participant !== undefined)
+        item.dataset.pairParticipant = String(participant);
+      item.setAttribute(
+        "aria-label",
+        participant === undefined ? label : label + " · " + text,
+      );
     }
     item.onclick = () => {
-      if (item.isConnected) visit(target, occurrence);
+      if (item.isConnected && panel.contains(item))
+        visit(target, occurrence, participant);
     };
     return item;
   }
 
-  function show(current) {
-    active = current;
+  function renderGroup(group) {
+    const li = element("li");
+    li.dataset.pairGroup = String(group.number);
+    const roles = group.roles.map(
+      ({ role, sourceAtomIndices }) =>
+        role.replaceAll("_", " ") + " [" + sourceAtomIndices.join(", ") + "]",
+    );
+    const label =
+      group.presence === "both"
+        ? "Present in both"
+        : "Present only in structure " +
+          (group.presence === "left-only" ? reference.index : other.index);
+    li.append(
+      element(
+        "strong",
+        group.number + " · " + typeLabel(group.type) + " · " + label,
+      ),
+      " · Source atoms · " + roles.join(" · "),
+    );
+    const columns = element("div");
+    columns.className = "pair-columns";
+    for (const [i, target] of [reference, other].entries()) {
+      const rows = group.observations[i];
+      const side = element(
+        "div",
+        "Structure " + target.index + (rows.length ? "" : " · Absent"),
+      );
+      for (const { occurrenceIndex: id, participants, measurements } of rows) {
+        const entry = element("div");
+        entry.className = "comparison-reading";
+        entry.append(button(target, "Occurrence " + id, id));
+        for (const part of participants) {
+          const text =
+            part.role.replaceAll("_", " ") +
+            " [" +
+            part.sourceAtomIndices.join(", ") +
+            "]";
+          entry.append(button(target, text, id, part.participantIndex));
+        }
+        const values = renderMeasurements(target.diagram.page, id, {
+          compact: true,
+          verified: true,
+          measurements,
+        });
+        if (values) entry.append(values);
+        side.append(entry);
+      }
+      columns.append(side);
+    }
+    li.append(columns);
+    return li;
+  }
+
+  function mark() {
+    let match;
+    for (const item of list.querySelectorAll("button[data-occurrence]")) {
+      const chosen =
+        !!selected &&
+        Number(item.dataset.structure) === active.index &&
+        Number(item.dataset.occurrence) === selected.occurrence &&
+        item.dataset.pairParticipant ===
+          (selected.participant === undefined
+            ? undefined
+            : String(selected.participant));
+      item.toggleAttribute("data-current", chosen);
+      if (chosen) match = item;
+    }
+    detail.textContent = match ? selected.text : "";
+    if (back) {
+      back.hidden = !match;
+      back.onclick = match
+        ? () => {
+            if (match.isConnected && match.hasAttribute("data-current")) {
+              match.focus({ preventScroll: true });
+              match.scrollIntoView({ block: "center" });
+            }
+          }
+        : null;
+    }
+  }
+  function selection(accepted, pick, describe, control) {
+    back = control;
+    selected = undefined;
+    if (report && pick && accepted?.document === active.diagram) {
+      const occurrence =
+        pick.kind === "observation"
+          ? accepted.scene.observations.find((row) => row.id === pick.visualId)
+              ?.occurrenceIndex
+          : pick.member?.occurrenceIndex;
+      if (occurrence !== undefined)
+        selected = {
+          occurrence,
+          participant: pick.member?.participantIndex,
+          text:
+            "Structure " +
+            active.index +
+            " · " +
+            describe(accepted.scene, pick),
+        };
+    }
+    mark();
+  }
+
+  function render() {
     list.replaceChildren();
-    detail.textContent = "";
+    const visible =
+      report && filterPair(report, presence.value, role.value, atom.value);
+    atom.setAttribute("aria-invalid", String(visible === null));
+    if (!report) count.textContent = "";
+    else if (!visible)
+      count.textContent = "Enter a whole source atom index or leave it blank.";
+    else {
+      const n = visible.groups.length;
+      count.textContent = !report.totalGroups
+        ? "Both structures were evaluated with no observations."
+        : !n
+          ? "No groups match these filters. Reset filters to see the pair."
+          : n +
+            " of " +
+            report.totalGroups +
+            " groups · Includes observations hidden in the drawing.";
+      list.append(...visible.groups.map(renderGroup));
+    }
+    mark();
+  }
+
+  function resetFilters() {
+    presence.value = "all";
+    atom.value = role.value = "";
+  }
+  function show(current) {
+    const previous = active;
+    active = current;
+    if (previous?.diagram !== active?.diagram) selected = undefined;
+    report = undefined;
+    body.hidden = true;
+    context.replaceChildren();
     status.textContent = "";
+    render();
     panel.hidden =
       !current || current.diagram.page.native.page.n_structures < 2;
     if (panel.hidden) {
@@ -218,6 +469,9 @@ export function mountComparison(
         why ?? "Choose a reference, then open another structure.";
       return;
     }
+    const samePair =
+      other &&
+      (current.index === reference.index || current.index === other.index);
     if (current.index === reference.index) reference = current;
     else other = current;
     if (!other) {
@@ -228,95 +482,90 @@ export function mountComparison(
       return;
     }
     const pair = [reference, other];
-    const summary = pair
-      .map(
-        (v) => "Structure " + v.index + " (source " + v.frame.sourceIndex + ")",
-      )
-      .join(" vs ");
-    const result = compareFrames(reference, other, compare);
     const alternate = current === reference ? other : reference;
-    status.textContent = summary + " · ";
+    const result = compareFrames(reference, other, compare);
+    status.textContent =
+      pair
+        .map(
+          (v) =>
+            "Structure " + v.index + " (source " + v.frame.sourceIndex + ")",
+        )
+        .join(" vs ") + " · ";
     status.append(button(alternate, "View structure " + alternate.index));
     if (result.status !== "mapped") {
       status.append(" · Comparison unavailable. " + result.reason);
       return;
     }
-    const n = result.rows.length;
-    status.append(
-      " · " + (n === 1 ? "1 interaction group" : n + " interaction groups"),
-    );
-    for (const row of result.rows) {
-      const li = document.createElement("li");
-      const roles = row.roles.map(
-        ({ role, atomIndices }) =>
-          role.replaceAll("_", " ") +
-          " [" +
-          atomIndices.map((i) => reference.atoms.sourceIndices[i]).join(", ") +
-          "]",
+    report = describePair(pair, result);
+    body.hidden = false;
+    for (const [i, frame] of report.frames.entries()) {
+      const title =
+        (i ? "Other" : "Reference") + " · Structure " + frame.analysisIndex;
+      const here = frame.analysisIndex === active.index;
+      const box = element("div");
+      box.toggleAttribute("data-active", here);
+      box.append(
+        element("strong", title + (here ? " · In diagram" : "")),
+        element("br"),
+        "Source " +
+          frame.sourceIndex +
+          " · Stored " +
+          frame.structureIndex +
+          " · Chemical state " +
+          frame.chemicalStateIndex +
+          " · Evaluated · " +
+          frame.total +
+          (frame.total === 1 ? " observation" : " observations"),
       );
-      const presence =
-        row.presence === "both"
-          ? "Present in both"
-          : "Present only in structure " +
-            (row.presence === "left-only" ? reference.index : other.index);
-      const caption = document.createElement("strong");
-      caption.textContent = typeLabel(row.type) + " · " + presence;
-      li.append(caption, " · Source atoms · " + roles.join(" · "));
-      for (const [i, occurrences] of [
-        row.leftOccurrences,
-        row.rightOccurrences,
-      ].entries()) {
-        const side = document.createElement("div");
-        const label = "Structure " + pair[i].index;
-        side.textContent =
-          label + " · " + (occurrences.length === 0 ? "Absent" : "");
-        for (const id of occurrences) {
-          const entry = document.createElement("div");
-          entry.className = "comparison-reading";
-          entry.append(button(pair[i], "Occurrence " + id, id));
-          const measurements = renderMeasurements(pair[i].diagram.page, id, {
-            compact: true,
-            verified: true,
-          });
-          if (measurements) entry.append(measurements);
-          side.append(entry);
-        }
-        li.append(side);
-      }
-      list.append(li);
+      context.append(box);
     }
+    presence.options[2].text = "Only in structure " + reference.index;
+    presence.options[3].text = "Only in structure " + other.index;
+    const prior = role.value;
+    const roles = new Set(
+      report.groups.flatMap((group) => group.roles.map((r) => r.role)),
+    );
+    role.replaceChildren(
+      new Option("Any role", ""),
+      ...[...roles].map((name) => new Option(name.replaceAll("_", " "), name)),
+    );
+    if (samePair) role.value = prior;
+    else resetFilters();
+    render();
   }
+  reset.onclick = () => {
+    cancelVisit();
+    resetFilters();
+    render();
+  };
+  role.onchange =
+    presence.onchange =
+    atom.oninput =
+      () => {
+        cancelVisit();
+        render();
+      };
+  reverse.onclick = () => {
+    if (!report) return;
+    cancelVisit();
+    [reference, other] = [other, reference];
+    if (presence.value === "left-only") presence.value = "right-only";
+    else if (presence.value === "right-only") presence.value = "left-only";
+    show(active);
+  };
   pin.onclick = () => {
     if (!active || pin.disabled || pin.hidden) return;
     reference = active;
     show(active);
   };
   clear.onclick = () => {
+    cancelVisit();
     reference = other = undefined;
     show(active);
   };
-  function selection(accepted, pick, describe) {
-    if (!list.childElementCount) return;
-    const scene = accepted?.scene;
-    const observation =
-      accepted?.document === active.diagram && pick?.kind === "observation"
-        ? scene.observations.find((row) => row.id === pick.visualId)
-        : null;
-    for (const item of list.querySelectorAll("button[data-occurrence]")) {
-      const chosen =
-        !!observation &&
-        Number(item.dataset.structure) === active.index &&
-        Number(item.dataset.occurrence) === observation.occurrenceIndex;
-      item.toggleAttribute("data-current", chosen);
-    }
-    detail.textContent = observation
-      ? "Structure " + active.index + " · " + describe(scene, pick)
-      : "";
-  }
   return {
     show,
     selection,
-    // Keep the other side in scope even when the active page is empty.
     get alternate() {
       return active === reference ? other : reference;
     },

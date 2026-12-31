@@ -81,7 +81,9 @@ export async function receiveLinks({
           (li) => li.textContent,
         ),
         observations: Array.from(
-          document.querySelectorAll("#system-relations button"),
+          document.querySelectorAll(
+            "#system-relations button:not([data-pair-participant])",
+          ),
           (b) => b.dataset.occurrence,
         ),
         readings: Array.from(
@@ -131,7 +133,11 @@ export async function receiveLinks({
     else pages[name] = candidate;
   };
   const inspect = async (id, frame, value) => {
-    await action('#system-relations [data-occurrence="' + id + '"]');
+    await action(
+      '#system-relations :not([data-pair-participant])[data-occurrence="' +
+        id +
+        '"]',
+    );
     const s = await state();
     check(
       "inspect_structure_" + frame + "_occurrence_" + id + "_at_" + value,
@@ -166,7 +172,9 @@ export async function receiveLinks({
     ]),
   );
   await page.evaluate(intercept, "corrupt");
-  await click('#system-relations [data-occurrence="0"]');
+  await click(
+    '#system-relations :not([data-pair-participant])[data-occurrence="0"]',
+  );
   await wait();
   check(
     "changed_revisit_keeps_accepted_comparison",
