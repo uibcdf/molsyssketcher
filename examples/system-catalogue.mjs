@@ -949,7 +949,8 @@ export function mountCatalogue({
   // the workspace has also prepared, verified and published its candidate.
   async function stageSession(snapshot, file, signal) {
     const { buffer, digest } = await sourceBytes(file, signal);
-    if (digest !== snapshot.source.sha256) throw Error("wrong-file");
+    if (digest !== snapshot.source.sha256)
+      throw new Error("wrong-file", { cause: digest });
     const { page } = snapshot.interaction.document;
     let readerVersion;
     const read = async (request) => {
@@ -1064,7 +1065,17 @@ export function mountCatalogue({
     },
     async openSession(snapshot, signal) {
       cancel("");
-      return chooseSessionSource(snapshot, signal, stageSession, explain);
+      const reuse =
+        source && accepted?.fileSha256 === snapshot.source.sha256
+          ? () => new File([source], sourceName)
+          : null;
+      return chooseSessionSource(
+        snapshot,
+        signal,
+        stageSession,
+        explain,
+        reuse,
+      );
     },
     selection: comparison.selection,
     coordinates(page, id) {

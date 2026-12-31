@@ -686,6 +686,12 @@
     #session-picker code {
       overflow-wrap: anywhere;
     }
+    #session-picker code {
+      display: block;
+      max-width: 32.5ch;
+      font-size: 0.875em;
+      margin-block: 0.25rem;
+    }
     #session-request[hidden] + #session-message {
       border-inline-start: 3px solid #32756a;
       background: #eff7f5;
@@ -1953,6 +1959,7 @@
       </p>
     </div>
     <div class="exports">
+      <button type="button" id="session-reuse" hidden>Use open H5MSM</button>
       <button type="button" id="session-rebuild" hidden>
         Open as new session
       </button>

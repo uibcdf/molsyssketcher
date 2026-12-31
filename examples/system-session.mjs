@@ -60,17 +60,19 @@ function showVersions(notice, changes) {
 
 // Browser and Qt use the same explicit file picker. The session name is a
 // display hint. Never fetch a location supplied by a JSON document.
-export function chooseSessionSource(snapshot, signal, stage, explain) {
+export function chooseSessionSource(snapshot, signal, stage, explain, reuse) {
   signal.throwIfAborted();
   const field = (id) => document.getElementById("session-" + id);
   const dialog = field("picker"),
     input = field("source"),
+    useOpen = field("reuse"),
     notice = field("message"),
     rebuild = field("rebuild");
   field("name").textContent = snapshot.source.name;
   field("digest").textContent = snapshot.source.sha256;
   const showOffer = (offer) => {
     field("request").hidden = field("choose").hidden = offer;
+    useOpen.hidden = !reuse || offer;
     field("offer").hidden = rebuild.hidden = !offer;
     field("title").textContent = offer
       ? "Software versions differ"
@@ -80,7 +82,7 @@ export function chooseSessionSource(snapshot, signal, stage, explain) {
   showOffer(false);
   notice.textContent =
     "Your current work stays open until verification succeeds.";
-  input.disabled = false;
+  useOpen.disabled = input.disabled = false;
   dialog.showModal();
   return new Promise((resolve) => {
     const lifetime = new AbortController();
@@ -88,8 +90,13 @@ export function chooseSessionSource(snapshot, signal, stage, explain) {
       if (lifetime.signal.aborted) return;
       lifetime.abort();
       signal.removeEventListener("abort", cancel);
-      input.onchange = dialog.oncancel = field("cancel").onclick = null;
+      useOpen.onclick =
+        input.onchange =
+        dialog.oncancel =
+        field("cancel").onclick =
+          null;
       showOffer(false);
+      useOpen.hidden = true;
       dialog.close();
       resolve(candidate);
     };
@@ -99,11 +106,17 @@ export function chooseSessionSource(snapshot, signal, stage, explain) {
     }
     signal.addEventListener("abort", cancel, { once: true });
     dialog.oncancel = field("cancel").onclick = cancel;
-    input.onchange = async () => {
+    useOpen.onclick = () => {
+      if (reuse && !useOpen.disabled && rebuild.hidden) void check(reuse());
+    };
+    input.onchange = () => {
       const file = input.files[0];
       input.value = "";
-      if (!file || input.disabled || !rebuild.hidden) return;
-      input.disabled = true;
+      if (file) void check(file);
+    };
+    async function check(file) {
+      if (input.disabled || !rebuild.hidden) return;
+      useOpen.disabled = input.disabled = true;
       notice.textContent = "Checking file, analysis and saved views…";
       const deadline = AbortSignal.any([
         lifetime.signal,
@@ -120,14 +133,26 @@ export function chooseSessionSource(snapshot, signal, stage, explain) {
         field("cancel").focus();
       } catch (error) {
         if (lifetime.signal.aborted) return;
-        input.disabled = false;
-        notice.textContent = deadline.aborted
-          ? "Verification timed out. Try again."
-          : error.message === "wrong-file"
-            ? "Different file contents. Choose a copy with the expected SHA-256."
-            : (explain(error) ??
-              "The saved session does not match the freshly prepared source. Cancel and use the original software versions, or open the H5MSM separately to start a new analysis.");
+        useOpen.disabled = input.disabled = false;
+        if (deadline.aborted) {
+          notice.textContent = "Verification timed out. Try again.";
+        } else if (error.message === "wrong-file") {
+          const digest = document.createElement("code");
+          digest.textContent = error.cause;
+          const name = document.createElement("strong");
+          name.textContent = file.name;
+          notice.replaceChildren(
+            "Different file contents. Received SHA-256 for ",
+            name,
+            digest,
+            "Choose a copy with the expected SHA-256.",
+          );
+        } else {
+          notice.textContent =
+            explain(error) ??
+            "The saved session does not match the freshly prepared source. Cancel and use the original software versions, or open the H5MSM separately to start a new analysis.";
+        }
       }
-    };
+    }
   });
 }

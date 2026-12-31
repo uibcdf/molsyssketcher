@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
@@ -721,11 +722,71 @@ export async function openSession(ctx) {
   check("missing_source_retains_pair", await intact());
   await prompt("ionic");
   await load("#session-source", join(previous, "1brs-ionic.h5msm"));
+  const mismatchMessage = await finish();
+  const receivedDigest = createHash("sha256")
+    .update(readFileSync(join(previous, "1brs-ionic.h5msm")))
+    .digest("hex");
   check(
     "changed_bytes_retained_name_refused",
-    (await finish()).startsWith("Different file contents.") && (await intact()),
+    mismatchMessage.startsWith("Different file contents.") &&
+      mismatchMessage.includes("1brs-ionic.h5msm") &&
+      mismatchMessage.includes(receivedDigest) &&
+      receivedDigest !== json(previous, "ionic").source.sha256 &&
+      (await intact()),
   );
+  const viewport = page.viewportSize?.();
+  const narrow = { width: 360, height: 640 };
+  if (viewport) await page.setViewportSize(narrow);
+  else
+    await page.send("Emulation.setDeviceMetricsOverride", {
+      ...narrow,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+  check(
+    "mismatch_and_retry_fit_narrow_screen",
+    await page.evaluate(() => {
+      const dialog = document.querySelector("#session-picker");
+      const visible = (id) => {
+        const box = document.getElementById(id).getBoundingClientRect();
+        return (
+          box.width > 0 &&
+          box.left >= 0 &&
+          box.right <= innerWidth &&
+          box.top >= 0 &&
+          box.bottom <= innerHeight
+        );
+      };
+      const [expected, received] = dialog.querySelectorAll("code");
+      return (
+        innerWidth === 360 &&
+        dialog.scrollWidth <= dialog.clientWidth &&
+        expected.offsetWidth === received.offsetWidth &&
+        expected.offsetHeight === received.offsetHeight &&
+        [
+          "session-digest",
+          "session-message",
+          "session-reuse",
+          "session-choose",
+          "session-cancel",
+        ].every(visible)
+      );
+    }),
+  );
+  if (page.screenshot)
+    await page.screenshot({ path: join(output, "mismatch.png") });
+  if (viewport) await page.setViewportSize(viewport);
+  else await page.send("Emulation.clearDeviceMetricsOverride", {});
+  await page.evaluate(intercept, "delay");
+  await click("#session-reuse");
+  await page.waitForFunction(() => !!window.releaseStructure);
   await cancel();
+  await page.evaluate(() => {
+    const release = window.releaseStructure;
+    delete window.releaseStructure;
+    release();
+  });
+  check("canceled_reuse_after_wrong_file_preserves_both_picks", await intact());
   check(
     "wrong_session_frame_refused_before_source_prompt",
     (await refuseLocal("frame")) && (await intact()),
@@ -760,7 +821,7 @@ export async function openSession(ctx) {
   // Alter only the seal on the way to the actual Python verifier. At this
   // point the saved and freshly prepared documents match byte for byte.
   await alterVerification(page);
-  await source("ionic");
+  await click("#session-reuse");
   check(
     "fresh_verifier_refusal_preserves_both_picks",
     (await finish()) === refused &&

@@ -167,7 +167,7 @@ export async function rebuildSession(ctx) {
   );
   const linked = await saveAndCheck("ionic", ionic);
   await copy.prompt("new-ionic");
-  await chooseSource(source("ionic"));
+  await click("#session-reuse");
   check(
     "new_copy_reopens_strictly",
     (await finish()) === original.opened &&
@@ -179,6 +179,14 @@ export async function rebuildSession(ctx) {
   const selected = await state();
   const intact = async () =>
     selected.atom === "OD1" && same(await state(), selected);
+  await original.prompt("ionic");
+  await click("#session-reuse");
+  check(
+    "reuse_requires_separate_version_consent",
+    (await finish()).includes("MolSysMT") && (await offered()),
+  );
+  await cancel();
+  check("canceled_reuse_preserves_selected_oxygen", await intact());
   await offer("temporal");
   if (page.keyboard) await page.keyboard.press("Enter");
   else
@@ -247,7 +255,7 @@ export async function rebuildSession(ctx) {
   edited.molecular.document.depiction.atoms[0].x += 0.01;
   write("geometry");
   await copy.prompt("geometry");
-  await chooseSource(source("ionic"));
+  await click("#session-reuse");
   check(
     "different_drawing_refused",
     (await finish()).includes("does not match") &&
