@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-31",
+  "source": "6fe1979fdcf04bbaf334f7663c72886205297efc",
+  "base": "2c120123bd977d4b32fdbf602aeeab02a0d6b80c",
+  "issues": [
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/102",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/103",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/104",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/105",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/66",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/85"
+  ],
+  "selectors": "devguide/reporting_protocol.md#verify-a-molecular-property-table-and-annotated-figure",
+  "scope": "Focused Linux x86-64 development on Ixtlilton. Staged sources in headless Chromium and Qt WebEngine offscreen. No wheel, Conda build, full suite, release qualification or human review.",
+  "limits": {
+    "cpuQuotaPercent": 100,
+    "memoryHighMiB": 1536,
+    "memoryMaxMiB": 2048,
+    "swap": 0,
+    "gpu": 0,
+    "maxTasks": 128
+  },
+  "runtime": {
+    "python": "3.14.10",
+    "Qt": "6.11.2",
+    "molsysmt": "0.25.0+240.g02cc0e455",
+    "pyunitwizardRuntime": "0.29.8+1.g0185077",
+    "PySide6": "6.11.2",
+    "pint": "0.25.3",
+    "rdkit": "2026.9.2",
+    "pytest-receptor": "1.2.3+7.g894c3b6",
+    "smonitor": "0.27.0+46.g6f402c2",
+    "argdigest": "0.17.1+35.g6401c8d",
+    "depdigest": "0.16.0+2.g00703b0",
+    "node": "v24.22.1",
+    "npm": "11.19.1",
+    "molsysmtPackageArchive": "18b124b4e620c9a570ac2621a1d8a0d9d65989fa",
+    "molsysmtNativeExtensionSha256": "2f910d7d5a0fd1db066c0485a58c9fb8e27285fbc730daed209597ebf2d1e86a",
+    "molsysmtVersionStampSha256": "4e308dfafd42fbf668613f718394e6f09e591cf47619f89cbf28bd2f81c2e40a",
+    "pyunitwizardHead": "0185077ff7654830a2f58be71b4d999e76f034a1",
+    "sabuesoHead": "a14ee8d88bdd33baa53834e945e54f21cef4874e"
+  },
+  "molsysmtSource": "Archive of the recorded source revision with the local version stamp and native extension copied into an isolated overlay. The version stamp alone does not identify those sources.",
+  "sharedInputsSha256": {
+    "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842"
+  },
+  "inputs": {
+    "devguide/evidence/workspace_visual_review_guided_20261201.zip": "40345cea1e2cb5bfac859e0e49f55041418c91224854a8549537ffbc234f1c80",
+    "fullSamplesSha256": "ee6d5197539e1742583c81df3ee5225bcc0595b788b62c6c46f071f6ea06fb80",
+    "readingControlsSha256": "ea40679ee0a29653d7c9dbcb3b539a4d80f0998b04402d2a8f1bf4f8cf6d4375",
+    "origin": "Guided BTS with the reference atomic mass layer from RDKit, the intentionally missing mass demonstration, the independent 1IEP page and the ethanol and water editing example."
+  },
+  "manifests": {
+    "final": "a83089a973cad4e62c337689b71671e04067a239bfe9cb28db3d280e45fb9936",
+    "plain": "49404116d381a37dc84b8714e8b6ee4348123e71e705adf1aa674d191c412978"
+  },
+  "fullStageWorkers": {
+    "draft-preparer.pyz": "2854604823eb8174d21f016d6ea7ddd3decc07a80d08a6b31fdb97159a04a361",
+    "system-inventory.pyz": "549b14af53336c7a10fe714122a3e8667acc5c762e6c58d139f970deb8cd8ebb",
+    "verify-page.pyz": "349768e1ec9b53c2a19336db9d1cc13c15d9465910d529cfadafd7ecbdcb7ae8"
+  },
+  "focusedTests": {
+    "nativeNode": 34,
+    "pytestReceptor": 4,
+    "qtCancellationNode": 1,
+    "qtWorkerPytestReceptor": 15
+  },
+  "hosts": {
+    "chromium": {
+      "checksPassed": {
+        "annotations-final": 52,
+        "annotations-open-final": 7,
+        "annotations-open-plain": 5,
+        "detail-final": 46,
+        "start-final": 41
+      },
+      "browser": "159.0.8154.58",
+      "outputsSha256": {
+        "all.csv": "3b263c408fd5079bfbc3d940e56708e727de8d4895ff4658751b4f3e16562c28",
+        "atom1.csv": "87d7db3a8427c2db9536567ddd9d2c32c382e3fd4bdef1e8419ef78cdc629807",
+        "missing.csv": "9345d132ab6c2f1ffc940924caef435ac73142403e8245adf29c7fd9663afa45",
+        "reopened.csv": "3b263c408fd5079bfbc3d940e56708e727de8d4895ff4658751b4f3e16562c28",
+        "molecular.json": "9bacfb9cb8040bc3b48f12a8993890daa0463b409997e2dac39cb4b20f3aba5d",
+        "workspace.json": "914d3a848887695a2a52584cbd4dcbf1a185170a62b15b242b176b7958333315",
+        "marked-draft.json": "09f169b88c60728d209b6ee3eb7b8fecbe436af34e0157edb23d905dd40d1c77",
+        "molecular.svg": "6dacea32f3346341cd46d0d8924ae6cd6f942ff15eff22d88190ec7b92c61855",
+        "reopened.svg": "e955dba91b81aecc52989d548377623d5df739d89d1e483cd205eb6f4f9b41de"
+      },
+      "figureViewBox": "0 0 512.2061667788212 486.2160530231514",
+      "figureBounds": {
+        "x": -255.09789267723335,
+        "y": -78.07272925052473,
+        "width": 464.20616677882117,
+        "height": 153.21605302315137
+      }
+    },
+    "qtWebEngine": {
+      "checksPassed": {
+        "annotations-final": 55,
+        "annotations-open-final": 10,
+        "annotations-open-plain": 8,
+        "detail-final": 48,
+        "start-final": 57
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "MolSysSketcher/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "outputsSha256": {
+        "all.csv": "3b263c408fd5079bfbc3d940e56708e727de8d4895ff4658751b4f3e16562c28",
+        "atom1.csv": "87d7db3a8427c2db9536567ddd9d2c32c382e3fd4bdef1e8419ef78cdc629807",
+        "missing.csv": "9345d132ab6c2f1ffc940924caef435ac73142403e8245adf29c7fd9663afa45",
+        "reopened.csv": "3b263c408fd5079bfbc3d940e56708e727de8d4895ff4658751b4f3e16562c28",
+        "molecular.json": "9bacfb9cb8040bc3b48f12a8993890daa0463b409997e2dac39cb4b20f3aba5d",
+        "workspace.json": "914d3a848887695a2a52584cbd4dcbf1a185170a62b15b242b176b7958333315",
+        "marked-draft.json": "09f169b88c60728d209b6ee3eb7b8fecbe436af34e0157edb23d905dd40d1c77",
+        "molecular.svg": "2c5dd2519ea5a976a20a8584ae714cbbf5d72d9d5b5474f526c0cd72c248fab8",
+        "reopened.svg": "54af9c18b8f5c71d69b73443c029bc0ffd949cd6b342f5f2afdb859325f6db90"
+      },
+      "figureViewBox": "0 0 512.8311667788212 506.2160530231514",
+      "figureBounds": {
+        "x": -255.72289267723335,
+        "y": -78.57272925052473,
+        "width": 464.83116677882117,
+        "height": 154.21605302315137
+      }
+    }
+  },
+  "matchingFiles": [
+    "all.csv",
+    "atom1.csv",
+    "missing.csv",
+    "reopened.csv",
+    "molecular.json",
+    "workspace.json",
+    "marked-draft.json"
+  ],
+  "scientificReadback": {
+    "cases": [
+      "17 declared atomic masses in dalton and 17 deliberately missing values",
+      "BTS label, arrow and region added to three original marks",
+      "Independent 1IEP records",
+      "Ethanol source label on the carbon removed only in the draft"
+    ],
+    "propertyTable": "The reader checks the original field, unit, native records, result and preparation references, listed rows, record indices, display precision, color fractions and reasons for absence. The workspace itself checks correspondence and displays supplied values.",
+    "negativeCopiesRejected": [
+      "displayed mass",
+      "unit",
+      "missing reason",
+      "arrow target in reopened SVG",
+      "display ID"
+    ],
+    "reopening": "Both plain and editor-enabled processes opened the other host's annotated workspace and molecular JSON. Both editor-enabled processes also reopened and resaved the other draft.",
+    "figures": "The two complete SVGs from each host match after normalizing the instance-specific SVG IDs. Across hosts all metadata except drawing bounds agrees. Text metrics and line breaks change the outer page size.",
+    "geometry": "Both shaft and tip clear both strokes of BTS bond:2 in the live and exported SVG. The blocked arrow from atom:0 to atom:16 retains its direction in the key. No numerical calculation uses the drawing."
+  },
+  "developmentNotes": [
+    "The first property run lacked the separate reading fixture. The selector now prepares it explicitly.",
+    "The receiver distinguishes pending anchor buttons and expects a fresh scene generation on pinned return.",
+    "Review of the first exported SVG exposed an arrow over a double bond. The renderer now checks sampled paths and keeps the blocked case in the key."
+  ],
+  "qtReload": {
+    "earlierSource": "227c1c40b6d480f69e16dcbbdbbe9178f8488023",
+    "earlierBridgeSha256": "cc1a86baa4a9f026d1f91882a3bec5bee130fb32a8a9923a7a25b3424b048720",
+    "bridgeSha256": "e52c39b68f04ffc01fbd197d0365bc94cc199ee2c73c5c7b3d3a3dd8f7c0afb4",
+    "initialFailure": {
+      "passedChecks": 55,
+      "exception": "Error: Uncaught TypeError: channel.execCallbacks[message.id] is not a function"
+    },
+    "earlierSourceWithReloadProbe": "A retired reply completed the current call.",
+    "change": "The desktop bridge scopes native callback IDs to the current document and consumes each response once. The page exception gate stays active.",
+    "test": "Replay the preceding document's acknowledgement while a new method is pending. Deliver the current native response twice. Only the current call completes, once.",
+    "passingStartRuns": [
+      57,
+      57
+    ],
+    "counting": "The host total includes the first corrected start run only. The second is a separate repetition."
+  }
+}

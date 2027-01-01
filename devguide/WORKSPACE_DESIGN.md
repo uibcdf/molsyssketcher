@@ -111,6 +111,71 @@ drawing. Its text and atom ID also appear in the complete SVG legend.
 
 ![BTS with the selected carbon, its reference mass and an unobstructed ring](evidence/detail_20261228/bts.png)
 
+## Annotate a molecular figure
+
+Open **1IEP · independent BTS**. The molecular drawing is BTS. Its
+measurements and marks belong to that reference throughout this example.
+The other view retains the 1IEP page.
+
+### Find a property
+
+1. Expand **Reference atomic mass** below the molecule. All 17 atoms
+   have a value in dalton. Expand **Source** for the original field,
+   result ID and generation. Opening checks that each row maps to the
+   exact drawing. Use the provider to verify the quantity record.
+2. Type `atom:1` and press Enter. This selects a single carbon. The
+   search also accepts a complete display ID, a provider index or an
+   element such as `O`. Availability and search apply together. Use
+   Down from the search field to enter the list, the arrow keys or
+   Home and End to browse, and Enter to select. **Find selected atom**
+   returns to the row, clearing the filters if needed.
+3. Use **Export listed CSV** to share just those rows. Choose **Show all**
+   for the full list. Changing this list leaves the drawing, the complete
+   figure, the other view and saved documents intact. The
+   [file profile](MOLECULAR_SVG_PROFILE.md#property-tables) explains
+   the retained indices and display precision.
+4. For an example of missing values, use **Missing mass demonstration**.
+   Its 17 rows give the reason for the dashed outlines. An ordinary
+   molecule without a property layer has no property table.
+
+### Add and revise marks
+
+Expand **Annotate figure**. Choose atoms on the drawing, in the property
+list or with **Inspect target** and **Select target**.
+
+| Mark | How to place it |
+| --- | --- |
+| Label | Select an atom, enter text and press Enter or **Add label**. **Edit text** keeps its original atom even if you select another. |
+| Arrow | Choose the tail and press **Set start**. Select a different atom and press **Draw arrow**. |
+| Region | Use **Include atom** on each of two or more atoms. Click a pending atom to remove it. Press **Draw region** to enclose the remaining anchors. |
+
+Use the atom buttons next to each mark to revisit its anchors.
+**Remove**, **Undo mark** and **Redo mark** affect only the marks.
+Up to 32 changes remain available on the current drawing. A new edit
+clears redo. A failed edit preserves the marks, history, camera and
+selection. A crowded label can appear in the key. If the label exceeds
+the drawing, shorten the text and try again.
+
+**Save annotated molecule** downloads the original molecule with its layer
+and marks. Use **Save workspace** for both views, or **Save draft** to
+include chemical edits. Removing an atom from a draft leaves its source
+label on the original drawing. **Export molecular SVG** includes the
+complete source figure and the declared anchors. A region may enclose
+other atoms. Only the listed anchors define it.
+
+In the [exported BTS example](evidence/annotated_bts_20261231.svg),
+the curved blue arrow leaves both strokes of the double bond visible.
+If an arrow would cover chemistry on every route tried, use **Locate
+tip of arrow** below the drawing. Its direction stays in the legend.
+The string `C <1> & α` exercises literal text in a label.
+
+The workspace asks before leaving a drawing whose marks differ from the
+ones opened. Download requests alone do not confirm a write. Check your
+copy before choosing **Leave drawing**. **Keep editing** and Escape cancel
+the opening. A pinned return restores the marks, camera and selection.
+Return to the pinned molecule to save its changes. Reopening or returning
+starts a new mark history. Only committed marks travel with the file.
+
 ## Compare hydrogen bonds
 
 Open `1brs-historical.h5msm` with **Open H5MSM**, then choose **Open

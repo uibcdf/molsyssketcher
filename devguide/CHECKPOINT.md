@@ -10,6 +10,24 @@ for the frozen R6 pair, S16 sessions and W14 gallery. The
 [preflight receipt](evidence/lab_review_20261230.json) records the
 technical checks. Collect R6 answers before the audit with the same readers.
 
+**Molecular figures.** The [property and annotation walkthrough](WORKSPACE_DESIGN.md#annotate-a-molecular-figure)
+extends W03–W06, W11 and R3/R5 on development sources. In
+**1IEP · independent BTS**, open **Reference atomic mass**, select a
+row, mark its atom and save either the molecule or both views.
+[#102](https://git.uibcdf.org/MolI/molsyssketcher/issues/102) covers
+the table, exact search, linked selection and listed CSV.
+[#103](https://git.uibcdf.org/MolI/molsyssketcher/issues/103) covers
+labels, arrows, regions and their separate history.
+[#104](https://git.uibcdf.org/MolI/molsyssketcher/issues/104) covers
+replacement protection and [cross-host reopening](reporting_protocol.md#verify-a-molecular-property-table-and-annotated-figure).
+The [Linux receipt](evidence/molecular_figures_20261231.json) and
+[exported BTS figure](evidence/annotated_bts_20261231.svg) include
+the double-bond clearance check. During opening,
+[#105](https://git.uibcdf.org/MolI/molsyssketcher/issues/105) also
+exposed a late Qt reply after reload. The bridge now scopes callback
+IDs to the current document. Keep the frozen laboratory inputs and
+their review order unchanged.
+
 **Two-structure comparisons.** [#99](https://git.uibcdf.org/MolI/molsyssketcher/issues/99),
 [#100](https://git.uibcdf.org/MolI/molsyssketcher/issues/100) and
 [#101](https://git.uibcdf.org/MolI/molsyssketcher/issues/101) extend S10.

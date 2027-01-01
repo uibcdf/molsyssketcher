@@ -6,6 +6,17 @@ GitHub access and mirroring are paused. Cite internal work as
 `uibcdf/molsyssketcher#number` in existing source records. Numbers cited in the
 imported source text retain their GitHub meaning.
 
+## Molecular figures and atom properties
+
+[Atom properties #102](https://git.uibcdf.org/MolI/molsyssketcher/issues/102),
+[source annotations #103](https://git.uibcdf.org/MolI/molsyssketcher/issues/103)
+and [reopening #104](https://git.uibcdf.org/MolI/molsyssketcher/issues/104)
+share the [two-host figure checks](reporting_protocol.md#verify-a-molecular-property-table-and-annotated-figure).
+[Qt reload #105](https://git.uibcdf.org/MolI/molsyssketcher/issues/105)
+adds a delayed native reply to the same opening journey.
+The [human audit #85](https://git.uibcdf.org/MolI/molsyssketcher/issues/85)
+awaits R6.
+
 ## Comparing two prepared structures
 
 [Frame filters #99](https://git.uibcdf.org/MolI/molsyssketcher/issues/99),

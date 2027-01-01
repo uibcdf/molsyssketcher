@@ -134,6 +134,11 @@ can find the answers without guidance.
 
 ## R3 in the live workspace
 
+The [property and annotation controls](WORKSPACE_DESIGN.md#annotate-a-molecular-figure)
+extend R3 and R5 on development sources. The [technical receipt](evidence/molecular_figures_20261231.json)
+separates the table, the marked source and the chemical draft.
+Keep these controls outside the frozen R6 comparison.
+
 [Repeat the checks](reporting_protocol.md#reading-a-contact-in-the-live-workspace) ·
 [Linux receipt](evidence/detail_20261228/receipt.json) ·
 [BTS before](evidence/detail_20261228/bts-before.png) ·

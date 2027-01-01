@@ -19,6 +19,13 @@ The [import and draft checks](reporting_protocol.md#protect-edits-reopen-a-sourc
 extend W03 and W04 with the active input, the draft history shortcuts,
 and recovery from a canceled discard. The original W14 candidate stays fixed.
 
+The [molecular figure follow-up](WORKSPACE_DESIGN.md#annotate-a-molecular-figure)
+extends W03–W06 and W11 with atom property filters, keyboard selection,
+annotations on the source and independent chemical history. The
+[two-host checks](reporting_protocol.md#verify-a-molecular-property-table-and-annotated-figure)
+cover the staged application and reopening on a host without the editor.
+They leave W14 and its reviewed inputs unchanged.
+
 The [editor follow-up](READING_PLAN.md#starting-a-molecular-draft)
 to W03 and W04 covers the selected source target, the validation result
 and the return to the original with edits intact.

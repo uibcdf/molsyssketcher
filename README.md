@@ -289,6 +289,14 @@ temporarily** beside STI. **Return to BTS** restores the camera, selection,
 mass layer and annotations. Saving during a visit keeps the displayed pair.
 The return point lasts for the current session.
 
+To [inspect a property and annotate the figure](devguide/WORKSPACE_DESIGN.md#annotate-a-molecular-figure),
+open **Reference atomic mass** below BTS. Enter `atom:0` and press
+Enter to select the carbon at 12.01100 dalton. **Export listed CSV**
+keeps the rows that match your search. Open **Annotate figure** to
+add a label, arrow or region to the source drawing. **Save annotated
+molecule** keeps the marks in a reopenable JSON file. **Export
+molecular SVG** includes them in the complete figure.
+
 To [follow a role to its atom](devguide/INTERACTION_SNAPSHOT_PROFILE.md#following-a-role-to-an-atom),
 search for `acceptor` in the interaction inspector, choose occurrence 3
 and press **Select target**. Use the action above the diagram to highlight

@@ -359,6 +359,26 @@ carbon-13 under an alternate PyUnitWizard configuration.
 [Exact evidence](evidence/molecular_atom_mass_20261125.json) ·
 [Forgejo #24](https://git.uibcdf.org/MolI/molsyssketcher/issues/24)
 
+### Property tables
+
+The [workspace](WORKSPACE_DESIGN.md#find-a-property) exports
+`atom-properties.csv` in supplied row order. The list and the export
+have the same filters. Each row identifies the document and depiction,
+molecule, chemical state, structure, preparation, layer and result with
+their supplied references. The two counts describe all depicted atoms
+and the current list. The atom ID, element, optional isotope, display ID
+and provider index travel together. A present row retains its record
+index, formatted text and category or calibrated fraction. A missing
+row carries its reason and leaves the record index and value empty.
+Indices keep their original values in a subset.
+
+The CSV uses UTF-8 and CRLF. It quotes text and prefixes formula-like
+strings with an apostrophe for spreadsheet import. The export stops
+before 6,500,000 UTF-16 code units are exceeded, including repeated
+references. Narrow the list or save JSON if the table is too large.
+Use the original quantity record in the snapshot or figure metadata
+for numerical work. The table contains the provider's display precision.
+
 ### Anchored annotations and calibrated scales
 
 `prepareMolecularAnnotations(input, document)` receives up to 32 host marks in
@@ -370,6 +390,17 @@ chemical picking, with pointer events disabled. `view.setAnnotations(input,
 expectedSceneGeneration)` replaces this group or clears it with null.
 Layer and annotation toggles preserve the accepted molecule, camera and
 selection. Successful molecule replacement retires both overlays.
+
+Annotation arrows try the straight segment and six sampled arcs, three
+on each side. The renderer checks the shaft and head against the drawing
+bounds, protected atom boxes, bond primitives and continuation strokes.
+In BTS the arrow from `atom:2` to `atom:3` curves outside the two strokes
+of the double bond. A long arrow from `atom:0` to `atom:16` has no clear
+candidate. It keeps both anchors in the figure legend and metadata, and
+the workspace key locates its tip. The finite search can miss usable
+space. It makes no guarantee about crossings between annotations.
+The complete figure names each arrow in order from tail to tip and lists
+the anchors of each region.
 
 Use `placeMolecularLabels(scene, sizes)` for an independent overlay.
 Supply up to 32 entries with a depicted semantic `atomId` and positive

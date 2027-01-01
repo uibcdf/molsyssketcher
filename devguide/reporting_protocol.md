@@ -1492,6 +1492,90 @@ node devtools/receive-workspace-start.mjs "$work/start/molsyssketcher_desktop/si
 node devtools/receive-desktop-draft.mjs "$work/start" "$work/qt-start" "$SABUESO" start --staged
 ```
 
+## Verify a molecular property table and annotated figure
+
+Use the [measurement readers](WORKSPACE.md#measurement-readers), pinned
+Node and npm, and a fresh absolute scratch directory in `$work`.
+Point `$SABUESO` at the checkout providing the standalone Qt probe.
+The technical run uses the guided BTS inputs in the desktop stage.
+Use a new destination for every journey.
+
+```bash
+export MOLSYSSKETCHER_PROVIDER_ROOT="$PWD"
+export MOLSYSSKETCHER_BROWSER_EXECUTABLE=/usr/bin/google-chrome
+npm run build:experiment
+node --test --test-isolation=none tests/atom-layer.test.mjs tests/workspace-exports.test.mjs \
+  tests/workspace.test.mjs tests/workspace-draft.test.mjs tests/system-presence.test.mjs
+python -B -m pytest --receptor=llm -p no:cacheprovider devtools/tests/test_atom_mass.py \
+  devtools/molsysmt_adapter/tests/test_system_worker.py::test_desktop_admits_the_optional_viewer_only_as_a_complete_matching_set
+python -B desktop/build.py "$work/full" --stage-only --editor --systems
+python -B desktop/build.py "$work/plain" --stage-only
+mkdir "$work/inputs"
+python -B -m devtools.rdkit_adapter.reading "$work/inputs/reading.json"
+for stage in full plain
+do
+  cp -R "$work/$stage/molsyssketcher_desktop/site" "$work/site-$stage"
+done
+for journey in annotations detail
+do
+  node devtools/receive-system-catalogue.mjs "$work/site-full" \
+    "$work/browser-$journey" "$work/inputs" "$journey"
+  node devtools/receive-desktop-draft.mjs "$work/full" "$work/qt-$journey" \
+    "$SABUESO" "$journey" "$work/inputs" --staged
+done
+for host in browser qt
+do
+  python -B -m devtools.check_owner_exports annotations "$work/site-full/samples.json" \
+    "$work/$host-annotations"
+done
+for stage in full plain
+do
+  node devtools/receive-system-catalogue.mjs "$work/site-$stage" \
+    "$work/browser-open-$stage" "$work/qt-annotations" annotations-open
+  node devtools/receive-desktop-draft.mjs "$work/$stage" "$work/qt-open-$stage" \
+    "$SABUESO" annotations-open "$work/browser-annotations" --staged
+done
+node devtools/receive-workspace-start.mjs "$work/site-full" "$work/browser-start"
+node devtools/receive-desktop-draft.mjs "$work/full" "$work/qt-start" \
+  "$SABUESO" start "$work/inputs" --staged
+node devtools/receive-desktop-draft.mjs "$work/full" "$work/qt-start-repeat" \
+  "$SABUESO" start "$work/inputs" --staged
+node --test --test-isolation=none --test-name-pattern='a canceled Qt job' \
+  tests/system-catalogue.test.mjs
+python -B -m pytest --receptor=llm -p no:cacheprovider \
+  devtools/molsysmt_adapter/tests/test_system_worker.py \
+  -k 'qt_reader_and_refresh_share_one_worker or qt_parent_reclaims_private_staging'
+```
+
+The [Qt reload check](https://git.uibcdf.org/MolI/molsyssketcher/issues/105)
+captures a native acknowledgement on each side of a reload. It delivers
+the first response while the second call is pending, then delivers the
+second twice. Require the new call to complete exactly once with its own
+reply. Treat any uncaught page exception as a failure even if all named
+checks pass. Use the current receiver against the earlier desktop stage
+at `227c1c4` to reproduce the retired reply completing the new call.
+
+The [property checks](https://git.uibcdf.org/MolI/molsyssketcher/issues/102)
+cover complete, filtered, empty and all-missing lists. The native tests
+include partial coverage, categories, exact matches, spreadsheet escaping
+and bounded output. The [mark checks](https://git.uibcdf.org/MolI/molsyssketcher/issues/103)
+include an oversized label, a bad anchor, cancellation, pinned return,
+separate chemical undo and a new history after replacement. The arrow
+check measures the signed distance from both double-bond strokes in
+the live drawing and the exported figure. A blocked route keeps a
+locatable tip and a legend entry.
+
+The [cross-host check](https://git.uibcdf.org/MolI/molsyssketcher/issues/104)
+uses the other process's JSON files and compares the complete table.
+The plain stage has no chemistry editor. The full stage also reopens the
+annotated ethanol draft. The Python reader compares the four CSV downloads,
+both SVG metadata blocks, the independent 1IEP records and all 17 reference
+masses with the staged originals. Check numeric values against the sealed
+record for this exact BTS fixture. General display text can be rounded.
+For negative controls, work on a disposable copy of the outputs. Change
+one value, unit, reason, display ID or SVG anchor at a time. Require a
+nonzero reader exit and restore the original before the next check.
+
 ## Verify a structure comparison
 
 Use the [measurement readers](WORKSPACE.md#measurement-readers), pinned
