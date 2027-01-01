@@ -259,6 +259,52 @@ const { child, assertRunning, closeLog } = launchOwned(
   },
 );
 const exited = once(child, "exit");
+
+// Hold the first native method acknowledgement of two fresh documents.
+// Deliver the earlier one while the new method is still awaiting its reply.
+async function probeReload(page, desktop) {
+  const capture = async (old) => {
+    await page.waitForFunction(() => !!window.workspaceExample);
+    return page.evaluate(async (old) => {
+      const provider = await window.molsyssketcherProvider;
+      const transport = qt.webChannelTransport;
+      const deliver = transport.onmessage;
+      let resolve;
+      const pending = new Promise((done) => (resolve = done));
+      transport.onmessage = (event) => {
+        const data =
+          typeof event.data === "string" ? JSON.parse(event.data) : event.data;
+        if (data.type !== QWebChannelMessageTypes.response)
+          return deliver.call(transport, event);
+        transport.onmessage = deliver;
+        resolve(data);
+      };
+      let received = 0;
+      const request = provider.cancel("no-active-job").then(() => ++received);
+      const current = await pending;
+      if (old) {
+        deliver.call(transport, { data: old });
+        await Promise.resolve();
+        if (received)
+          throw Error("A retired reply completed the current call.");
+      }
+      deliver.call(transport, { data: current });
+      await request;
+      if (old) deliver.call(transport, { data: current });
+      return { current, received };
+    }, old);
+  };
+  const first = await capture(null);
+  await desktop("reload", "clean");
+  const next = await capture(first.current);
+  check(
+    "reload_retires_old_callback_and_delivers_once",
+    first.received === 1 &&
+      next.received === 1 &&
+      next.current.id !== first.current.id,
+  );
+}
+
 let browser;
 try {
   const deadline = Date.now() + 15000;
@@ -336,6 +382,7 @@ try {
       );
       unlinkSync(reply);
     };
+    if (cycle === "start") await probeReload(page, desktop);
     const journey =
       cycle === "verify"
         ? async (ctx) => {

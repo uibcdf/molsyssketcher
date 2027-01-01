@@ -50,7 +50,31 @@ def install_workspace_provider(page, worker, inventory, verifier):
         bytes(library.readAll()).decode("utf-8")
         + """
         window.molsyssketcherProvider = new Promise((resolve) => {
-          new QWebChannel(qt.webChannelTransport, (channel) => {
+          // A reload gets a new QWebChannel whose callback IDs start at zero.
+          // Scope echoed IDs to this document, including the initial handshake.
+          // Worker keys and signals use the application's separate protocol.
+          const native = qt.webChannelTransport;
+          const prefix = crypto.randomUUID() + "/";
+          const calls = new Map();
+          const transport = {
+            send(text) {
+              const message = JSON.parse(text);
+              if (!Object.hasOwn(message, "id")) return native.send(text);
+              const id = prefix + message.id;
+              calls.set(id, message.id);
+              native.send(JSON.stringify({...message, id}));
+            }
+          };
+          native.onmessage = ({data}) => {
+            const message = typeof data === "string" ? JSON.parse(data) : data;
+            if (message.type !== QWebChannelMessageTypes.response)
+              return transport.onmessage({data: message});
+            if (!calls.has(message.id)) return;
+            const id = calls.get(message.id);
+            calls.delete(message.id);
+            transport.onmessage({data: {...message, id}});
+          };
+          new QWebChannel(transport, (channel) => {
             resolve(channel.objects.workspaceProvider);
           });
         });
