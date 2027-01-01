@@ -1,6 +1,7 @@
 """Verify native record seals in actual JSON and SVG downloads from the example receivers."""
 
 import argparse
+import csv
 import json
 from collections import Counter
 from hashlib import sha256
@@ -123,6 +124,81 @@ def _workspace(directory, inputs):
     for artifact in (received, interaction):
         _page(artifact, original["document"])
     print("Workspace and complete figures retain exact owner records, source, and presentation.")
+
+
+def _annotations(directory, inputs):
+    """Read the exported BTS tables against the independent, staged reference."""
+    reference = inputs["1iep-bts"]
+    original = reference["molecular"]
+    layer = original["atomLayer"]
+    saved = _read(directory / "workspace.json")
+    molecule = _read(directory / "molecular.json")
+    assert molecule == saved["molecular"]
+    assert molecule["document"] == original["document"]
+    assert saved["interaction"] == reference["interaction"]
+    _page(saved["interaction"], reference["interaction"]["document"])
+    notes = molecule["annotations"]
+    assert notes == {
+        **original["annotations"],
+        "marks": [
+            *original["annotations"]["marks"],
+            {"kind": "label", "id": "mark-1", "atomId": "atom:1", "text": "C <1> & α"},
+            {"kind": "arrow", "id": "mark-2", "from": "atom:2", "to": "atom:3"},
+            {"kind": "region", "id": "mark-3", "atomIds": ["atom:4", "atom:5", "atom:6"]},
+        ],
+    }
+    for name in ("molecular.json", "molecular.svg", "reopened.svg"):
+        received = _read(directory / name)
+        assert received["annotations"] == notes
+        assert received["atomLayer"] == layer
+        _layer(received["atomLayer"], layer)
+        if name.endswith(".svg"):
+            assert received["figure"]["scope"] == "complete-molecule"
+            assert received["source"] == original["document"]["original"]["source"]
+
+    masses = layer["quantity"]["record"]["values"]
+    atoms = {atom["id"]: atom for atom in original["document"]["atoms"]}
+    for name in ("all", "atom1", "missing", "reopened"):
+        expected = inputs["missing-mass"]["molecular"]["atomLayer"] if name == "missing" else layer
+        selection = [
+            row for row in expected["atoms"] if name != "atom1" or row["atomId"] == "atom:1"
+        ]
+        with (directory / f"{name}.csv").open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        assert len(rows) == len(selection) == (1 if name == "atom1" else 17)
+        for actual, row in zip(rows, selection, strict=True):
+            assert actual["field"] == "atomic_mass" and actual["unit"] == "dalton"
+            assert actual["depicted_count"] == "17" and actual["listed_count"] == str(len(rows))
+            target = expected["target"]
+            assert actual["document_id"] == target["documentId"]
+            assert actual["depiction_generation"] == target["depictionGeneration"]
+            assert actual["chemical_state"] == target["context"]["chemicalState"]
+            assert actual["structure"] == target["context"]["structure"]
+            assert actual["layer_id"] == expected["id"]
+            for key in ("result", "molecule", "preparation"):
+                ref = expected[key] if key == "result" else target["context"][key]
+                for field in ("owner", "id", "generation"):
+                    assert actual[f"{key}_{field}"] == ref[field]
+            assert actual["atom_id"] == row["atomId"]
+            assert actual["element"] == atoms[row["atomId"]]["element"]
+            assert actual["provider_index"] == str(row["providerIndex"])
+            assert actual["display_id"] == row["displayId"]
+            assert actual["status"] == row["status"]
+            if name == "missing":
+                assert (
+                    actual["record_index"]
+                    == actual["formatted_value"]
+                    == actual["scale_fraction"]
+                    == ""
+                )
+                assert actual["missing_reason"] == row["reason"]
+            else:
+                assert actual["missing_reason"] == ""
+                assert actual["record_index"] == str(row["recordIndex"])
+                assert actual["formatted_value"] == row["formattedValue"]
+                assert float(actual["formatted_value"]) == masses[row["recordIndex"]]
+                assert float(actual["scale_fraction"]) == row["fraction"]
+    print("BTS marks, 17 atomic masses, filtered and missing rows, both figures and 1IEP verified.")
 
 
 def _molecular(directory, inputs):
@@ -686,6 +762,7 @@ def main():
             "peptide",
             "open-fragments",
             "workspace",
+            "annotations",
             "stereo-interface",
             "topology",
             "real-interface",
@@ -704,6 +781,7 @@ def main():
         "peptide": _peptides,
         "open-fragments": _open_fragments,
         "workspace": _workspace,
+        "annotations": _annotations,
         "stereo-interface": _stereo_interface,
         "topology": _topology,
         "real-interface": _real_interface,

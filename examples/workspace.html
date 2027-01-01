@@ -717,6 +717,7 @@
       margin-block: 12px;
     }
     #session-picker,
+    #annotation-guard,
     #draft-guard {
       box-sizing: border-box;
       max-width: min(30rem, 92vw);
@@ -726,15 +727,18 @@
       border-radius: 8px;
     }
     #session-picker::backdrop,
+    #annotation-guard::backdrop,
     #draft-guard::backdrop {
       background: #17323b66;
     }
     #session-picker h2,
+    #annotation-guard h2,
     #draft-guard h2 {
       margin: 0;
       font-size: 1.15rem;
     }
     #session-picker button,
+    #annotation-guard button,
     #draft-guard button {
       padding: 0.4rem 0.6rem;
       margin-block: 0.2rem;
@@ -855,7 +859,7 @@
       border-radius: 6px;
       background: #f7fafb;
     }
-    .figure-tools details {
+    .figure-tools > details {
       padding: 8px 12px;
     }
     .figure-tools details:not([hidden]) + details {
@@ -868,6 +872,14 @@
     }
     .figure-tools p {
       margin: 0.45em 0;
+    }
+    .figure-tools [data-property-source] {
+      margin-top: 0.5em;
+      color: #304e61;
+    }
+    .figure-tools [data-property-source] summary {
+      color: inherit;
+      font-weight: 500;
     }
     .figure-actions,
     .property-key {
@@ -922,6 +934,37 @@
       box-shadow: inset 3px 0 #397568;
     }
     .property-rows button[aria-current="true"] {
+      color: white;
+      background: #185744;
+    }
+    .figure-actions input[type="text"] {
+      box-sizing: border-box;
+      min-width: 0;
+      padding: 0.36em 0.65em;
+      color: inherit;
+      border: 1px solid #b5c9cd;
+      border-radius: 6px;
+    }
+    .figure-actions[hidden] {
+      display: none;
+    }
+    [data-mark-list] {
+      margin: 0.5em 0;
+      padding: 0;
+      list-style: none;
+    }
+    [data-mark-list] li {
+      padding: 6px 0;
+      border-top: 1px solid #d2e0e0;
+    }
+    [data-mark-list] strong {
+      margin-inline-end: auto;
+      white-space: pre-wrap;
+    }
+    [data-mark-status][data-error] {
+      color: #9e3427;
+    }
+    [data-add-mark]:enabled {
       color: white;
       background: #185744;
     }
@@ -2112,7 +2155,12 @@
     <div class="figure-tools">
       <details data-properties>
         <summary></summary>
-        <p data-property-source></p>
+        <details data-property-source>
+          <summary></summary>
+          <p></p>
+          Opening checks the atom mapping. Use the original provider to verify
+          the supplied quantity record.
+        </details>
         <div class="property-key"></div>
         <div class="figure-actions">
           <label
@@ -2147,9 +2195,55 @@
           <button type="button" data-property-csv>Export listed CSV</button>
         </div>
         <p>
-          These values describe the source drawing. Save the workspace to keep
-          the original record.
+          Use ↑ and ↓ to browse rows and Enter to select an atom. Values
+          describe the source drawing. Save the workspace to keep the original
+          record.
         </p>
+      </details>
+      <details data-annotations>
+        <summary>Annotate figure</summary>
+        <p>
+          Choose atoms on the source drawing or in its inspector. Marks describe
+          this figure only.
+        </p>
+        <div class="figure-actions">
+          <label
+            >Mark
+            <select data-mark-kind>
+              <option value="label">Label</option>
+              <option value="arrow">Arrow</option>
+              <option value="region">Region</option>
+            </select>
+          </label>
+          <label
+            >Label text
+            <input
+              data-label-text
+              type="text"
+              maxlength="96"
+              autocomplete="off"
+          /></label>
+        </div>
+        <p data-mark-target></p>
+        <div class="figure-actions" data-anchors></div>
+        <div class="figure-actions">
+          <button type="button" data-anchor></button>
+          <button type="button" data-add-mark></button>
+          <button type="button" data-cancel-mark>Cancel</button>
+        </div>
+        <p data-mark-status role="status"></p>
+        <div class="figure-actions">
+          <button type="button" data-undo-mark>Undo mark</button>
+          <button type="button" data-redo-mark>Redo mark</button>
+          <button type="button" data-save-figure>
+            Save annotated molecule
+          </button>
+        </div>
+        <p>
+          Save workspace keeps both views. Export molecular SVG includes the
+          marks. History stays on this drawing.
+        </p>
+        <ul data-mark-list aria-label="Figure marks"></ul>
       </details>
     </div>
   </template>
@@ -2207,6 +2301,20 @@
       </label>
       <button type="button" id="session-cancel">Cancel</button>
     </div>
+  </dialog>
+  <dialog id="annotation-guard" aria-labelledby="annotation-title">
+    <form method="dialog">
+      <h2 id="annotation-title">Leave your annotated drawing?</h2>
+      <p>
+        The marks have changed since opening. Check that you have a copy before
+        leaving. Choose Keep editing to save the drawing first.
+      </p>
+      <p id="annotation-pinned" hidden>
+        Your pinned reference has changes. Return to it to save them.
+      </p>
+      <button value="stay" autofocus>Keep editing</button>
+      <button value="leave">Leave drawing</button>
+    </form>
   </dialog>
   <dialog
     id="draft-guard"

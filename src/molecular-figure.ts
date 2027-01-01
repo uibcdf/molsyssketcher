@@ -104,6 +104,14 @@ export function renderMolecularFigure(
   if (scene.warnings.includes("overlapping-labels"))
     detail("Some atom labels overlap.");
   for (const entry of key) detail("Annotation · " + entry);
+  // An authored arrow may sit beside a dative bond. Identify its exact
+  // direction and distinguish a region's anchors from enclosed bystanders.
+  for (const mark of annotations?.marks ?? []) {
+    if (mark.kind === "arrow")
+      detail(`Annotation arrow · ${mark.from} → ${mark.to}`);
+    if (mark.kind === "region")
+      detail("Region anchors · " + mark.atomIds.join(", "));
+  }
   if (scene.bonds.some((bond) => bond.dative))
     detail("Dative bond arrows point from donor to acceptor.");
   if (scene.bonds.some(({ assignedDoubleStereo }) => assignedDoubleStereo))

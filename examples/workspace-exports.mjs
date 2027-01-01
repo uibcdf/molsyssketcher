@@ -78,7 +78,8 @@ export function interactionCsv(
 export function propertyCsv(layer, rows) {
   const { context, documentId, depictionGeneration } = layer.target;
   const { molecule, preparation } = context;
-  const { add, finish } = csvTable();
+  // A long shared identifier repeats on each listed row.
+  const { add, finish } = csvTable(6_500_000);
   for (const { row, atom } of rows) {
     add({
       document_id: documentId,
@@ -117,11 +118,17 @@ export function propertyCsv(layer, rows) {
   return finish();
 }
 
-function csvTable() {
+function csvTable(remaining = Infinity) {
   const lines = [];
   function add(row) {
-    if (!lines.length) lines.push(Object.keys(row).join(","));
-    lines.push(Object.values(row).map(cell).join(","));
+    if (!lines.length) {
+      lines.push(Object.keys(row).join(","));
+      remaining -= lines[0].length + 2;
+    }
+    const line = Object.values(row).map(cell).join(",");
+    remaining -= line.length + 2;
+    if (remaining < 0) throw new RangeError("Table exceeds the export limit.");
+    lines.push(line);
   }
   return {
     add,

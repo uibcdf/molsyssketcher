@@ -37,7 +37,7 @@ if (
   !["write", "reopen", "start", "verify"].includes(cycle)
 )
   throw Error(
-    "Use write, reopen, start, systems, structures, molecules, links, pairs, presence, interface, contact, focus, comparison, review, detail, locate, viewer, session, session-open, session-order, session-rebuild, session-lifetime or verify.",
+    "Use write, reopen, start, verify or a workspace journey from receive-system-catalogue.mjs.",
   );
 if (!installedArg || !outputArg || !sabuesoArg)
   throw Error(
@@ -62,13 +62,17 @@ const receipt = {
   displayProfile: onDisplay ? "qt-xcb-display" : "qt-offscreen",
   application: staged ? "staged-source" : "installed",
   manifestSha256: sha("site/handoff-manifest.json"),
-  workerSha256: sha(
-    systemJourneys.has(cycle)
-      ? "system-inventory.pyz"
-      : cycle === "verify"
-        ? "verify-page.pyz"
-        : "draft-preparer.pyz",
-  ),
+  workerSha256:
+    cycle === "annotations-open" &&
+    !existsSync(join(pkg, "system-inventory.pyz"))
+      ? null
+      : sha(
+          systemJourneys.has(cycle)
+            ? "system-inventory.pyz"
+            : cycle === "verify"
+              ? "verify-page.pyz"
+              : "draft-preparer.pyz",
+        ),
   checks: {},
   errors: [],
 };
@@ -115,7 +119,7 @@ def depart(window):
         def answer():
             for widget in QApplication.topLevelWidgets():
                 if isinstance(widget, QMessageBox) and widget.isVisible():
-                    assert widget.windowTitle() == "Unsaved draft"
+                    assert widget.windowTitle() == "Unsaved changes"
                     assert widget.defaultButton() == widget.button(QMessageBox.StandardButton.Cancel)
                     reply.write_text(choice)
                     widget.button(getattr(QMessageBox.StandardButton, choice)).click()

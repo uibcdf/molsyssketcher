@@ -246,3 +246,11 @@ test("property CSV retains indices, scope, zero, opaque display precision and ex
   layer.atoms[0].category = "light";
   assert.ok(csv("atom:10").endsWith(',"light",,,\r\n'));
 });
+
+test("very long result identities cannot expand into an unbounded repeated table", () => {
+  const { layer, atoms } = exampleProperty();
+  layer.result.generation = "x".repeat(100_000);
+  const rows = propertyRows(layer, atoms, "", "present");
+  assert.throws(() => propertyCsv(layer, Array(70).fill(rows[0])), RangeError);
+  assert.ok(propertyCsv(layer, rows).includes(layer.result.generation));
+});

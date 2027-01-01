@@ -123,6 +123,8 @@ function revealReading(target) {
   let end;
   if (target.matches(".contact-scope select"))
     end = target.closest(".diagram-key");
+  else if (target.matches("[data-properties] input, [data-properties] select"))
+    end = target.closest("[data-properties]").querySelector(".property-rows");
   else if (inspector && target.matches('input[type="search"], select'))
     end = inspector.querySelector(":scope > button");
   else return;
@@ -407,7 +409,21 @@ let session;
 let draftBeforeOpening;
 let switchingMolecule = false;
 const guard = element("draft-guard");
+const annotationGuard = element("annotation-guard");
 const recovery = element("save-recovery");
+
+function confirmAnnotations(pinned) {
+  element("annotation-pinned").hidden = !pinned;
+  annotationGuard.returnValue = "stay";
+  annotationGuard.showModal();
+  return new Promise((resolve) =>
+    annotationGuard.addEventListener(
+      "close",
+      () => resolve(annotationGuard.returnValue === "leave"),
+      { once: true },
+    ),
+  );
+}
 
 function protectDraft(event) {
   event.preventDefault();
@@ -923,6 +939,7 @@ function mountMolecularSession(
     selectAtom,
     locate,
     download,
+    saveMolecule: () => saveSources("molecular"),
   });
   const ui = element("reference-navigation").content.cloneNode(true);
   const [reference, participants, contact] = ui.children;
@@ -960,6 +977,10 @@ function mountMolecularSession(
   });
   let pinned = false;
   let original;
+  function protectAnnotations(event) {
+    if (detail.notes?.changed || original?.marksChanged) protectDraft(event);
+  }
+  window.addEventListener("beforeunload", protectAnnotations);
   let source, diagram, match, link, rolePick, pendingRole, atomPick;
   let choices = [];
   let disposed = false;
@@ -1207,6 +1228,7 @@ function mountMolecularSession(
     !disposed &&
     !switchingMolecule &&
     !guard.open &&
+    !annotationGuard.open &&
     element("cancel").disabled &&
     workspace.views === views &&
     source === molecular.state.accepted &&
@@ -1324,6 +1346,16 @@ function mountMolecularSession(
     element("undo").disabled = true;
     mountedDraft?.setOpening?.(true);
     try {
+      const returning = !parent && !request;
+      const keepReference = !returning && pinned && !original;
+      if (
+        !keepReference &&
+        detail.notes?.changed &&
+        !(await confirmAnnotations(false))
+      ) {
+        status.textContent = "Opening canceled.";
+        return;
+      }
       const decision = mountedDraft?.fileState?.().dirty
         ? await confirmReplacement(mountedDraft)
         : true;
@@ -1340,21 +1372,21 @@ function mountMolecularSession(
         status.textContent = "The target changed. Choose it again.";
         return;
       }
-      const returning = !parent && !request;
-      const saved =
-        !returning && pinned && !original
-          ? {
-              context: source.document.context,
-              restore: molecular.createReturnPoint(),
-              editor:
-                decision === "discard"
-                  ? undefined
-                  : {
-                      draft: mountedDraft?.snapshot(),
-                      baseline: mountedDraft?.baseline,
-                    },
-            }
-          : original;
+      const saved = keepReference
+        ? {
+            context: source.document.context,
+            restore: molecular.createReturnPoint(),
+            marksChanged: detail.notes.changed,
+            markBaseline: detail.notes.baseline,
+            editor:
+              decision === "discard"
+                ? undefined
+                : {
+                    draft: mountedDraft?.snapshot(),
+                    baseline: mountedDraft?.baseline,
+                  },
+          }
+        : original;
       if (request) {
         cancelImport.disabled = false;
         status.textContent = "Preparing molecule…";
@@ -1388,6 +1420,7 @@ function mountMolecularSession(
           ? `Returned to ${source.document.context.molecule.id}.`
           : `Showing ${parent.label} in Molecular View.`;
       updateActions();
+      if (returning) detail.notes.baseline = saved.markBaseline;
       if (request) revealDrawing(molecularPanel);
       else if (
         pendingRole &&
@@ -1427,6 +1460,12 @@ function mountMolecularSession(
   mountEditor(initialDraft);
   refresh();
   return {
+    get marksChanged() {
+      return detail.notes?.changed || original?.marksChanged;
+    },
+    get pinnedChanges() {
+      return original?.marksChanged;
+    },
     refreshSystem() {
       if (!disposed && !switchingMolecule && workspace.views === views)
         updateActions();
@@ -1434,6 +1473,7 @@ function mountMolecularSession(
     restoreDraft: mountEditor,
     dispose() {
       disposed = true;
+      window.removeEventListener("beforeunload", protectAnnotations);
       stopMolecular();
       stopOverlays();
       detail.dispose();
@@ -1691,7 +1731,7 @@ function isDraft(kind) {
 }
 
 async function open(input) {
-  if (guard.open || switchingMolecule) return;
+  if (guard.open || annotationGuard.open || switchingMolecule) return;
   const request = ++intent;
   openProblem.textContent = "";
   cancelOpening();
@@ -1781,10 +1821,18 @@ async function open(input) {
           : null;
     if (single === "interaction") prepareInteractionDiagramSnapshot(file);
     if (single === "molecular") prepareMolecularViewSnapshot(file);
-    if (single !== "interaction" && mountedDraft?.fileState?.().dirty) {
+    if (
+      single !== "interaction" &&
+      (session.marksChanged || mountedDraft?.fileState?.().dirty)
+    ) {
       if (input && !draftFile && !single)
         prepareSketcherWorkspaceSnapshot(file);
-      const proceed = await confirmReplacement(mountedDraft);
+      let proceed =
+        !session.marksChanged ||
+        (await confirmAnnotations(session.pinnedChanges));
+      if (request !== intent) return;
+      if (proceed && mountedDraft?.fileState?.().dirty)
+        proceed = await confirmReplacement(mountedDraft);
       if (request !== intent) return;
       if (!proceed) {
         status.textContent = "Opening canceled.";

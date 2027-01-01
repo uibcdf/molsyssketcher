@@ -142,9 +142,14 @@ function badge({ box, from, to }, index) {
 export function mountMolecularDetail(
   panel,
   { molecular, interaction },
-  { ready, selectAtom, locate, download },
+  { ready, selectAtom, locate, download, saveMolecule },
 ) {
-  const figure = mountFigureTools(molecular, { ready, selectAtom, download });
+  const figure = mountFigureTools(molecular, {
+    ready,
+    selectAtom,
+    download,
+    saveMolecule,
+  });
   const strip = document.createElement("div");
   strip.className = "molecular-detail";
   const key = document.createElement("div");
@@ -253,6 +258,9 @@ export function mountMolecularDetail(
   }
   return {
     refresh,
+    get notes() {
+      return figure.notes;
+    },
     layer: () => figure.refresh(strip),
     mark,
     select,

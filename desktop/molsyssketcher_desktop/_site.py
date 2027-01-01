@@ -24,6 +24,7 @@ ENTRY_MIME_TYPES = {
     "app.mjs": b"application/javascript",
     "deposited-boundaries.mjs": b"application/javascript",
     "workspace-comparison.mjs": b"application/javascript",
+    "workspace-annotations.mjs": b"application/javascript",
     "workspace-contact.mjs": b"application/javascript",
     "workspace-detail.mjs": b"application/javascript",
     "workspace-exports.mjs": b"application/javascript",

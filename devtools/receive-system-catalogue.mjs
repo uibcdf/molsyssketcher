@@ -11,6 +11,10 @@ import { receivePresence } from "./receive-system-presence.mjs";
 import { receiveInterface } from "./receive-system-interface.mjs";
 import { receiveLocator } from "./receive-workspace-locator.mjs";
 import { receiveDetail } from "./receive-workspace-detail.mjs";
+import {
+  receiveAnnotations,
+  reopenAnnotations,
+} from "./receive-workspace-annotations.mjs";
 import { receiveComparison } from "./receive-workspace-comparison.mjs";
 import { receiveFocus } from "./receive-workspace-focus.mjs";
 import { receivePageTimings } from "./receive-page-timings.mjs";
@@ -411,6 +415,8 @@ export const systemJourneys = new Map([
   ["comparison", receiveComparison],
   ["review", receiveReview],
   ["detail", receiveDetail],
+  ["annotations", receiveAnnotations],
+  ["annotations-open", reopenAnnotations],
   ["viewer", receiveViewer],
   ["session", writeSession],
   ["session-open", openSession],

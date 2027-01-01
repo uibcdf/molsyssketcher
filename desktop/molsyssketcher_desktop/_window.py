@@ -91,8 +91,8 @@ def open_window(site, *, draft_worker=None, inventory_worker=None, verifier=None
             buttons = QMessageBox.StandardButton
             answer = QMessageBox.warning(
                 window,
-                "Unsaved draft",
-                "Discard your draft changes? Choose Cancel to return and save the draft.",
+                "Unsaved changes",
+                "Leave the drawing? Choose Cancel to save draft or annotation changes first.",
                 buttons.Cancel | buttons.Discard,
                 buttons.Cancel,
             )
@@ -102,7 +102,7 @@ def open_window(site, *, draft_worker=None, inventory_worker=None, verifier=None
         closing = False
 
         def closeEvent(self, event):
-            if self.closing or provider is None:
+            if self.closing:
                 super().closeEvent(event)
                 return
             # A widget close alone bypasses WebEngine's beforeunload checks.
