@@ -27,6 +27,7 @@ ENTRY_MIME_TYPES = {
     "workspace-contact.mjs": b"application/javascript",
     "workspace-detail.mjs": b"application/javascript",
     "workspace-exports.mjs": b"application/javascript",
+    "workspace-figure.mjs": b"application/javascript",
     "samples.json": b"application/json",
 }
 

@@ -29,6 +29,7 @@ OUTPUTS = {
     "temporal-coverage.csv": ("Export sample coverage", "CSV table (*.csv)"),
     "temporal-relations.csv": ("Export relation presence", "CSV table (*.csv)"),
     "temporal-presence.svg": ("Export temporal presence", "SVG figure (*.svg)"),
+    "atom-properties.csv": ("Export listed atom properties", "CSV table (*.csv)"),
     "interaction-measurements.csv": ("Export visible measurements", "CSV table (*.csv)"),
     "interaction-participants.csv": ("Export visible participants", "CSV table (*.csv)"),
 }

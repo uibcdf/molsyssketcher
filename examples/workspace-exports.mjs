@@ -73,6 +73,50 @@ export function interactionCsv(
   return finish();
 }
 
+// Keep the provider's display text separate from the opaque quantity record.
+// A filtered table may skip record indices. Never renumber the remaining rows.
+export function propertyCsv(layer, rows) {
+  const { context, documentId, depictionGeneration } = layer.target;
+  const { molecule, preparation } = context;
+  const { add, finish } = csvTable();
+  for (const { row, atom } of rows) {
+    add({
+      document_id: documentId,
+      depiction_generation: depictionGeneration,
+      molecule_owner: molecule.owner,
+      molecule_id: molecule.id,
+      molecule_generation: molecule.generation,
+      chemical_state: context.chemicalState,
+      structure: context.structure,
+      preparation_owner: preparation.owner,
+      preparation_id: preparation.id,
+      preparation_generation: preparation.generation,
+      layer_id: layer.id,
+      result_owner: layer.result.owner,
+      result_id: layer.result.id,
+      result_generation: layer.result.generation,
+      field: layer.quantity.field,
+      unit: layer.quantity.unit,
+      depicted_count: layer.atoms.length,
+      listed_count: rows.length,
+      atom_id: row.atomId,
+      element: atom.element,
+      isotope: atom.isotope,
+      display_id: row.displayId,
+      provider_index: row.providerIndex,
+      status: row.status,
+      record_index: row.recordIndex,
+      formatted_value: row.formattedValue,
+      missing_reason: row.reason,
+      category: row.category,
+      scale_fraction: row.fraction,
+      scale_min: layer.scale?.domain[0],
+      scale_max: layer.scale?.domain[1],
+    });
+  }
+  return finish();
+}
+
 function csvTable() {
   const lines = [];
   function add(row) {

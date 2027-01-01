@@ -848,6 +848,83 @@
       border-color: #639a8f;
       background: #e5f4ef;
     }
+    .figure-tools {
+      font-size: max(14px, 0.875rem);
+      overflow-wrap: anywhere;
+      border: 1px solid #b9cccc;
+      border-radius: 6px;
+      background: #f7fafb;
+    }
+    .figure-tools details {
+      padding: 8px 12px;
+    }
+    .figure-tools details:not([hidden]) + details {
+      border-top: 1px solid #d2e0e0;
+    }
+    .figure-tools summary {
+      cursor: pointer;
+      color: #155846;
+      font-weight: 650;
+    }
+    .figure-tools p {
+      margin: 0.45em 0;
+    }
+    .figure-actions,
+    .property-key {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 0.5em;
+    }
+    .figure-actions label {
+      min-width: 0;
+      flex: 1 1 10em;
+    }
+    .figure-actions :is(input, select) {
+      width: 100%;
+    }
+    .property-key i {
+      display: inline-block;
+      vertical-align: middle;
+      width: 0.85em;
+      height: 0.85em;
+      margin-inline-end: 4px;
+      border-radius: 50%;
+      border: 1px solid #527278;
+    }
+    .property-rows {
+      max-height: 16rem;
+      overflow: auto;
+      background: white;
+      border-block: 1px solid #b9cccc;
+    }
+    .property-rows table {
+      width: 100%;
+      table-layout: fixed;
+      border-spacing: 0;
+      text-align: left;
+    }
+    .property-rows :is(th, td) {
+      padding: 4px;
+      border-bottom: 1px solid #e6eeee;
+    }
+    .property-rows th {
+      position: sticky;
+      top: 0;
+      background: #e6eeee;
+    }
+    .property-rows button {
+      scroll-margin-block: 3em 0.5em;
+    }
+    .property-rows tr:has([aria-current="true"]) {
+      background: #e5f4ef;
+      box-shadow: inset 3px 0 #397568;
+    }
+    .property-rows button[aria-current="true"] {
+      color: white;
+      background: #185744;
+    }
     .molecular-detail:not(:has(:is(.atom-detail, .molecular-key):not(:empty))) {
       display: none;
     }
@@ -2030,6 +2107,51 @@
       </div>
       <p data-warning hidden></p>
     </details>
+  </template>
+  <template id="molecular-figure-tools">
+    <div class="figure-tools">
+      <details data-properties>
+        <summary></summary>
+        <p data-property-source></p>
+        <div class="property-key"></div>
+        <div class="figure-actions">
+          <label
+            >Exact atom ID, index or element
+            <input type="search" placeholder="atom:0, 0 or C" />
+          </label>
+          <label
+            >Availability
+            <select>
+              <option value="">All atoms</option>
+              <option value="present">With a value</option>
+              <option value="missing">Missing</option>
+            </select>
+          </label>
+        </div>
+        <p data-listed role="status"></p>
+        <div class="property-rows">
+          <table aria-label="Source atom properties">
+            <thead>
+              <tr>
+                <th>Atom</th>
+                <th>Provider index</th>
+                <th>Value or reason</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="figure-actions">
+          <button type="button" data-selected-row>Find selected atom</button>
+          <button type="button" data-all-rows>Show all</button>
+          <button type="button" data-property-csv>Export listed CSV</button>
+        </div>
+        <p>
+          These values describe the source drawing. Save the workspace to keep
+          the original record.
+        </p>
+      </details>
+    </div>
   </template>
   <template id="reference-navigation">
     <div class="reference-tools" hidden>

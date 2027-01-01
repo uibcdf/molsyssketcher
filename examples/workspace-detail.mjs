@@ -1,5 +1,6 @@
 import { placeMolecularLabels } from "./assets/share/molsyssketcher/dist/index.js";
 import { selectionCaption } from "./workspace-contact.mjs";
+import { mountFigureTools } from "./workspace-figure.mjs";
 
 function svgNode(tag, attrs) {
   const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
@@ -141,8 +142,9 @@ function badge({ box, from, to }, index) {
 export function mountMolecularDetail(
   panel,
   { molecular, interaction },
-  { ready, selectAtom, locate },
+  { ready, selectAtom, locate, download },
 ) {
+  const figure = mountFigureTools(molecular, { ready, selectAtom, download });
   const strip = document.createElement("div");
   strip.className = "molecular-detail";
   const key = document.createElement("div");
@@ -153,6 +155,7 @@ export function mountMolecularDetail(
   let svg,
     entries = [];
   function select() {
+    figure.select();
     info.replaceChildren();
     const { selection: pick, accepted } = molecular.state;
     if (!svg || pick?.kind !== "atom") return;
@@ -187,11 +190,13 @@ export function mountMolecularDetail(
     const { accepted: source, annotations } = molecular.state;
     const diagram = interaction.state.accepted;
     if (!source || !svg) {
+      figure.dispose();
       strip.remove();
       return;
     }
     const location = panel.querySelector(".selection-location");
     (location && !location.hidden ? location : svg).after(strip);
+    figure.refresh(strip);
     for (const node of svg.querySelectorAll("[data-annotation-key]")) {
       const atom = source.document.atoms.find(
         (a) => a.id === node.dataset.annotationAtom,
@@ -248,9 +253,11 @@ export function mountMolecularDetail(
   }
   return {
     refresh,
+    layer: () => figure.refresh(strip),
     mark,
     select,
     dispose() {
+      figure.dispose();
       clear();
       strip.remove();
       svg = undefined;

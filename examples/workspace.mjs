@@ -922,6 +922,7 @@ function mountMolecularSession(
     ready: () => ready(),
     selectAtom,
     locate,
+    download,
   });
   const ui = element("reference-navigation").content.cloneNode(true);
   const [reference, participants, contact] = ui.children;
@@ -1417,7 +1418,10 @@ function mountMolecularSession(
       detail.refresh({ match, link });
       detail.mark();
     }
-    if (kind === "atom-layer") detail.select();
+    if (kind === "atom-layer") {
+      detail.layer();
+      detail.select();
+    }
   });
   const stopInteraction = interaction.subscribeInspection(refresh);
   mountEditor(initialDraft);
