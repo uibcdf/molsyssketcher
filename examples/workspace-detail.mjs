@@ -209,6 +209,10 @@ export function mountMolecularDetail(
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = "Locate " + node.textContent;
+      if (node.dataset.annotationKind === "arrow") {
+        button.dataset.arrowTip = "";
+        button.textContent = "Locate tip of " + node.textContent;
+      }
       button.onclick = () => {
         if (!button.isConnected || !ready()) return;
         selectAtom(atom);

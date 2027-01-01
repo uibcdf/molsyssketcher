@@ -184,7 +184,17 @@ export function mountAnnotations(
     current = view.state.annotations;
     reset();
     inventory();
-    message(messageText);
+    const keyed = root
+      .closest("[data-workspace-panel]")
+      .querySelector(
+        ':scope > svg [data-annotation-kind="arrow"][data-annotation-key]',
+      );
+    message(
+      keyed
+        ? messageText +
+            " An arrow would cover the drawing. Use its key below the molecule."
+        : messageText,
+    );
   }
   function change(items, text) {
     const { id, context, depiction } = source.document;

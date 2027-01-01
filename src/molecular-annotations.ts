@@ -1,12 +1,78 @@
 import { SketcherError } from "./diagnostics.js";
-import { expandRect, unionRects } from "./geometry.js";
+import { distanceBetweenSegments, expandRect, unionRects } from "./geometry.js";
 import type { Point } from "./geometry.js";
-import { placeAroundMarks } from "./molecular-labels.js";
+import {
+  crosses,
+  drawingObstacles,
+  placeAroundMarks,
+} from "./molecular-labels.js";
 import type { MolecularScene, TextMeasurer } from "./scene.js";
 import { SVG_COLORS, textStyle } from "./svg.js";
 import type { MolecularAnnotations } from "./types.js";
 
 const NS = "http://www.w3.org/2000/svg";
+
+// Check exactly the segments we draw. The first candidate is straight. The
+// other candidates follow sampled quadratic arcs on either side of the chord.
+function arrowPath(
+  scene: MolecularScene,
+  obstacles: ReturnType<typeof drawingObstacles>,
+  from: Point,
+  to: Point,
+): Point[] | null {
+  const x = to.x - from.x,
+    y = to.y - from.y;
+  const length = Math.hypot(x, y);
+  if (length < 1e-6)
+    throw new SketcherError(
+      "invalid-input",
+      "Arrow anchors share a drawing position.",
+    );
+  const { boxes, strokes, gap } = obstacles;
+  const clear = (a: Point, b: Point, pad: number) => {
+    const r = expandRect(scene.bounds, -pad);
+    return (
+      [a, b].every(
+        (p) =>
+          p.x >= r.x &&
+          p.x <= r.x + r.width &&
+          p.y >= r.y &&
+          p.y <= r.y + r.height,
+      ) &&
+      !boxes.some((box) => crosses([a, b], expandRect(box, pad))) &&
+      !strokes.some(
+        ([u, v]) => distanceBetweenSegments(a, b, u, v) <= gap + pad,
+      )
+    );
+  };
+  for (const bow of [0, 10, -10, 16, -16, 23, -23]) {
+    const speed = Math.hypot(length, 4 * bow);
+    const inset = 18 / speed;
+    if (inset >= 0.4) continue;
+    const point = (t: number) => {
+      const offset = (4 * bow * t * (1 - t)) / length;
+      return { x: from.x + x * t - y * offset, y: from.y + y * t + x * offset };
+    };
+    const tip = point(1 - inset);
+    const end = 1 - inset - 8 / speed;
+    if (
+      end <= inset ||
+      Math.hypot(tip.x - point(inset).x, tip.y - point(inset).y) < 13
+    )
+      continue;
+    const steps = bow ? 12 : 1;
+    const points = Array.from({ length: steps + 1 }, (_, i) =>
+      point(inset + ((end - inset) * i) / steps),
+    );
+    if (
+      !clear(points.at(-1)!, tip, 4) ||
+      points.some((p, i) => i > 0 && !clear(points[i - 1]!, p, 1))
+    )
+      continue;
+    return [...points, tip];
+  }
+  return null;
+}
 
 export function showMolecularAnnotations(
   svg: SVGSVGElement,
@@ -66,9 +132,28 @@ export function showMolecularAnnotations(
       unionRects(ids.map((id) => ({ ...atoms.get(id)!, width: 0, height: 0 }))),
       padding,
     );
+  const arrows = new Map<string, Point[]>();
+  let obstacles: ReturnType<typeof drawingObstacles> | undefined;
   const reserved = annotations.marks.flatMap((mark) => {
     if (mark.kind === "region") return [bounds(mark.atomIds, 9)];
-    if (mark.kind === "arrow") return [bounds([mark.from, mark.to], 4)];
+    if (mark.kind === "arrow") {
+      obstacles ??= drawingObstacles(scene);
+      const path = arrowPath(
+        scene,
+        obstacles,
+        atoms.get(mark.from)!,
+        atoms.get(mark.to)!,
+      );
+      if (path) {
+        arrows.set(mark.id, path);
+        return [
+          expandRect(
+            unionRects(path.map((p) => ({ ...p, width: 0, height: 0 }))),
+            4,
+          ),
+        ];
+      }
+    }
     return [];
   });
   const placements = placeAroundMarks(scene, sizes, reserved);
@@ -94,26 +179,38 @@ export function showMolecularAnnotations(
       );
       group.prepend(node);
     } else if (mark.kind === "arrow") {
-      const from = atoms.get(mark.from)!,
-        to = atoms.get(mark.to)!;
-      const length = Math.hypot(to.x - from.x, to.y - from.y);
-      if (length < 1e-6)
-        throw new SketcherError(
-          "invalid-input",
-          "Arrow anchors share a drawing position.",
-        );
-      const dx = (to.x - from.x) / length,
-        dy = (to.y - from.y) / length;
-      const inset = Math.min(10, length * 0.2),
-        head = Math.min(8, length * 0.18);
-      const tail = { x: from.x + dx * inset, y: from.y + dy * inset };
-      const tip = { x: to.x - dx * inset, y: to.y - dy * inset };
-      const base = { x: tip.x - dx * head, y: tip.y - dy * head };
-      const wing = head / 2;
+      const path = arrows.get(mark.id);
+      if (!path) {
+        // The workspace key locates the tip. The complete figure always
+        // lists both anchors, even when no shaft can clear the chemistry.
+        const title = element("title", {});
+        title.textContent = "arrow " + mark.from + " → " + mark.to;
+        node.dataset.annotationKey = "";
+        node.dataset.annotationAtom = mark.to;
+        node.append(title);
+        group.append(node);
+        continue;
+      }
+      const tip = path.at(-1)!,
+        base = path.at(-2)!;
+      const dx = (tip.x - base.x) / 2,
+        dy = (tip.y - base.y) / 2;
+      const points = (items: Point[]) =>
+        items.map((p) => p.x + "," + p.y).join(" ");
       node.append(
-        line(tail, base),
+        element("polyline", {
+          points: points(path.slice(0, -1)),
+          stroke: colors.selection,
+          "stroke-width": 1.6,
+          "stroke-linejoin": "round",
+          fill: "none",
+        }),
         element("polygon", {
-          points: `${tip.x},${tip.y} ${base.x - dy * wing},${base.y + dx * wing} ${base.x + dy * wing},${base.y - dx * wing}`,
+          points: points([
+            tip,
+            { x: base.x - dy, y: base.y + dx },
+            { x: base.x + dy, y: base.y - dx },
+          ]),
           fill: colors.selection,
         }),
       );

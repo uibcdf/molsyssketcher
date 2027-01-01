@@ -19,7 +19,7 @@ export interface MolecularLabelPlacement {
 type Segment = readonly [Point, Point];
 
 // Separating axes of the box and segment. Include touching edges.
-function crosses([a, b]: Segment, r: Rect): boolean {
+export function crosses([a, b]: Segment, r: Rect): boolean {
   if (
     Math.max(a.x, b.x) < r.x ||
     Math.min(a.x, b.x) > r.x + r.width ||
@@ -35,6 +35,47 @@ function crosses([a, b]: Segment, r: Rect): boolean {
     ) <=
     Math.abs(dx) * r.height + Math.abs(dy) * r.width
   );
+}
+
+// Both leaders and annotation arrows use the actual protected glyphs, wedges,
+// bond strokes and covalent continuations of the accepted drawing.
+export function drawingObstacles(scene: MolecularScene) {
+  const strokes: Segment[] = [];
+  // Protect the mass halos and the whole glyph group, including charge,
+  // isotope, hydrogen count, radical electrons and stereo descriptors.
+  const masks = new Map<string, Rect[]>();
+  for (const { displayId, mask } of scene.glyphs) {
+    const group = masks.get(displayId) ?? [];
+    group.push(expandRect(mask, 3));
+    masks.set(displayId, group);
+  }
+  const atoms = new Map(
+    scene.atoms.map((atom) => {
+      const p = atom.position;
+      const box = unionRects([
+        expandRect({ ...p, width: 0, height: 0 }, 11),
+        ...(masks.get(atom.displayId) ?? []),
+      ]);
+      return [atom.semanticId, { p, box }];
+    }),
+  );
+  const boxes = [...atoms.values()].map((a) => a.box);
+  for (const bond of scene.bonds)
+    for (const { kind, points } of bond.primitives) {
+      if (kind === "polygon") {
+        // Keep the interior of a filled wedge or arrowhead clear too.
+        boxes.push(
+          unionRects(points.map((p) => ({ ...p, width: 0, height: 0 }))),
+        );
+      } else {
+        for (let i = 1; i < points.length; i++)
+          strokes.push([points[i - 1]!, points[i]!]);
+      }
+    }
+  for (const { from, to, cap } of scene.covalentContinuations?.strokes ?? [])
+    strokes.push([from, to], cap);
+  const gap = Math.max(3, scene.strokeWidth / 2 + 2);
+  return { atoms, boxes, strokes, gap };
 }
 
 const clamp = (x: number, lo: number, hi: number) =>
@@ -74,42 +115,8 @@ export function placeAroundMarks(
     throw new SketcherError("input-limit", "Supply up to 32 molecular labels.");
   if (!labels.length) return [];
   const bounds = expandRect(scene.bounds, -1);
-  const strokes: Segment[] = [];
-  // Protect the mass halos and the whole glyph group, including charge,
-  // isotope, hydrogen count, radical electrons and stereo descriptors.
-  const masks = new Map<string, Rect[]>();
-  for (const { displayId, mask } of scene.glyphs) {
-    const group = masks.get(displayId) ?? [];
-    group.push(expandRect(mask, 3));
-    masks.set(displayId, group);
-  }
-  const atoms = new Map(
-    scene.atoms.map((atom) => {
-      const p = atom.position;
-      const box = unionRects([
-        expandRect({ ...p, width: 0, height: 0 }, 11),
-        ...(masks.get(atom.displayId) ?? []),
-      ]);
-      return [atom.semanticId, { p, box }];
-    }),
-  );
-  const boxes = [...atoms.values()].map((a) => a.box);
+  const { atoms, boxes, strokes, gap } = drawingObstacles(scene);
   boxes.push(...reserved);
-  for (const bond of scene.bonds)
-    for (const { kind, points } of bond.primitives) {
-      if (kind === "polygon") {
-        // Keep the interior of a filled wedge or arrowhead clear too.
-        boxes.push(
-          unionRects(points.map((p) => ({ ...p, width: 0, height: 0 }))),
-        );
-      } else {
-        for (let i = 1; i < points.length; i++)
-          strokes.push([points[i - 1]!, points[i]!]);
-      }
-    }
-  for (const { from, to, cap } of scene.covalentContinuations?.strokes ?? [])
-    strokes.push([from, to], cap);
-  const gap = Math.max(3, scene.strokeWidth / 2 + 2);
   return Array.from(labels, (label) => {
     const anchor = atoms.get(label?.atomId);
     if (

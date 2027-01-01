@@ -11,6 +11,38 @@ const add = "[data-add-mark]";
 const anchor = "[data-anchor]";
 const edit = '[data-mark-id="mark-1"] [data-edit-mark]';
 
+// Both strokes of BTS bond:2 must have the entire arrow on one side.
+// The signed distance of each segment is linear between its endpoints.
+function arrowClear(svgText) {
+  const root = svgText
+    ? new DOMParser().parseFromString(svgText, "image/svg+xml")
+    : document.querySelector("[data-workspace-panel=molecular] > svg");
+  const arrow = root.querySelector('[data-annotation-id="mark-2"]');
+  const lines = root.querySelectorAll('[data-bond-id="bond:2"] line');
+  const tip = arrow.querySelector("polygon").points;
+  const points = [...arrow.querySelector("polyline").points, ...tip];
+  const against = [];
+  for (const line of lines) {
+    const x = line.x1.baseVal.value,
+      y = line.y1.baseVal.value;
+    const dx = line.x2.baseVal.value - x,
+      dy = line.y2.baseVal.value - y;
+    for (const p of points)
+      against.push(((p.x - x) * dy - (p.y - y) * dx) / Math.hypot(dx, dy));
+  }
+  const { atoms } =
+    workspaceExample.workspace.views.molecular.state.accepted.scene;
+  const distance = (id) => {
+    const p = atoms.find((a) => a.semanticId === id).position;
+    return Math.hypot(tip[0].x - p.x, tip[0].y - p.y);
+  };
+  return (
+    lines.length === 2 &&
+    (Math.min(...against) > 2.5 || Math.max(...against) < -2.5) &&
+    distance("atom:3") < distance("atom:2")
+  );
+}
+
 export async function receiveAnnotations({
   page,
   click,
@@ -312,6 +344,11 @@ export async function receiveAnnotations({
       same(JSON.parse(file("workspace.json")), saved),
   );
   await save("#molecular-svg", "molecular.svg");
+  check("live_arrow_clears_both_strokes", await page.evaluate(arrowClear));
+  check(
+    "exported_arrow_clears_both_strokes",
+    await page.evaluate(arrowClear, file("molecular.svg")),
+  );
   check(
     "standalone_figure",
     await page.evaluate((text) => {
@@ -476,6 +513,33 @@ export async function receiveAnnotations({
   await click(table + " > summary");
   await csv("reopened");
   check("csv_reopens_exactly", file("all.csv") === file("reopened.csv"));
+  await click(notes + " summary");
+  await change(kind, "arrow");
+  await choose(0);
+  await click(anchor);
+  await choose(16);
+  await click(add);
+  check(
+    "blocked_arrow_in_key_and_legend",
+    await page.evaluate(() => {
+      const blocked = document.querySelector('[data-annotation-id="mark-4"]');
+      const { molecular } = workspaceExample.workspace.views;
+      return (
+        blocked.hasAttribute("data-annotation-key") &&
+        !blocked.querySelector("polyline, polygon") &&
+        molecular
+          .exportFigureSvg()
+          .includes("Annotation arrow · atom:0 → atom:16")
+      );
+    }),
+  );
+  await choose(1);
+  await click(".molecular-key button[data-arrow-tip]");
+  check(
+    "key_locates_blocked_arrow_tip",
+    (await state()).pick.semanticId === "atom:16",
+  );
+  await click("[data-undo-mark]");
   // Exercise a source with neither overlay and an independent chemical draft.
   await open("ethanol-water");
   const ethanol = (await state()).pair;
