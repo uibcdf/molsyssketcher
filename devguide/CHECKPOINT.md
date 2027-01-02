@@ -10,6 +10,15 @@ for the frozen R6 pair, S16 sessions and W14 gallery. The
 [preflight receipt](evidence/lab_review_20261230.json) records the
 technical checks. Collect R6 answers before the audit with the same readers.
 
+**Author notes.** The [contact note walkthrough](WORKSPACE_DESIGN.md#annotate-a-contact)
+extends W06, W08 and W11. Open **1IEP · independent BTS**, choose a
+role and expand **Filter and export** then **Author notes**.
+[#109](https://git.uibcdf.org/MolI/molsyssketcher/issues/109) covers exact anchors and edit history. [#110](https://git.uibcdf.org/MolI/molsyssketcher/issues/110) covers [snapshot schema 6](INTERACTION_SNAPSHOT_PROFILE.md#author-notes-on-a-retained-page)
+and the [filtered figure](evidence/1iep_notes_20270101.svg).
+[#111](https://git.uibcdf.org/MolI/molsyssketcher/issues/111) records [development checks](reporting_protocol.md#verify-contact-notes)
+and the [Linux receipt](evidence/contact_notes_20270101.json).
+Run the full suite and package checks in a separate Ixtlilton turn.
+
 **Contact list and figures.** The [walkthrough](WORKSPACE_DESIGN.md#find-and-share-a-contact)
 extends W06, W08, W11 and R3. In **1IEP · independent BTS**, open
 **Filter and export**. Search for `atom:35` to find occurrence 4.

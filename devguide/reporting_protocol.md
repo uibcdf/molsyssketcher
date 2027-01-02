@@ -1492,6 +1492,33 @@ node devtools/receive-workspace-start.mjs "$work/start/molsyssketcher_desktop/si
 node devtools/receive-desktop-draft.mjs "$work/start" "$work/qt-start" "$SABUESO" start --staged
 ```
 
+## Verify contact notes
+
+Use the [contact list setup](#verify-the-contact-list-and-printed-roles)
+through the staging command. Use the same `$site`, `$work/app`,
+`$work/controls` and `$SABUESO` with fresh output directories.
+
+```bash
+node --test --test-isolation=none tests/interaction-filter.test.mjs tests/interaction-source-summary.test.mjs   tests/workspace.test.mjs tests/workspace-draft.test.mjs tests/system-catalogue.test.mjs
+node devtools/receive-system-catalogue.mjs "$site" "$work/browser-notes" "$work/controls" notes
+node devtools/receive-desktop-draft.mjs "$work/app" "$work/qt-notes" "$SABUESO" notes "$work/controls" --staged
+node devtools/receive-system-catalogue.mjs "$site" "$work/browser-open" "$work/qt-notes" notes-open
+node devtools/receive-desktop-draft.mjs "$work/app" "$work/qt-open" "$SABUESO" notes-open "$work/browser-notes" --staged
+for host in browser qt
+do
+  python -B -m devtools.check_owner_exports notes "$site/samples.json" "$work/$host-notes"
+done
+```
+
+The native controls reject foreign scopes, invalid participant positions
+and duplicate notes. The two hosts check keyboard editing, narrow layout,
+filtering, cancellation, historical draft context and an H5MSM session.
+Each fresh process opens the other host's diagram, workspace and draft.
+The reader checks both printed figures and the original quantities for
+1IEP and the ethanol draft. Compare the visible captions with the
+retained notes in metadata. The [receipt](evidence/contact_notes_20270101.json)
+records the staged development scope.
+
 ## Verify the contact list and printed roles
 
 Use the [measurement readers](WORKSPACE.md#measurement-readers), pinned

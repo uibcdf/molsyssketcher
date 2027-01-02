@@ -6,6 +6,14 @@ GitHub access and mirroring are paused. Cite internal work as
 `uibcdf/molsyssketcher#number` in existing source records. Numbers cited in the
 imported source text retain their GitHub meaning.
 
+## Interaction notes
+
+[#109](https://git.uibcdf.org/MolI/molsyssketcher/issues/109) covers author text and its native anchors. [#110](https://git.uibcdf.org/MolI/molsyssketcher/issues/110) covers
+persistence and visible captions. [#111](https://git.uibcdf.org/MolI/molsyssketcher/issues/111) links the [receivers](reporting_protocol.md#verify-contact-notes)
+and [technical evidence](evidence/contact_notes_20270101.json).
+The [reader audit](https://git.uibcdf.org/MolI/molsyssketcher/issues/85)
+awaits the R6 comparison.
+
 ## Interaction contacts and printed roles
 
 [#106](https://git.uibcdf.org/MolI/molsyssketcher/issues/106) covers contact browsing and visibility. [#107](https://git.uibcdf.org/MolI/molsyssketcher/issues/107) covers ordered

@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "date": "2027-01-01",
+  "source": "5b8c70379ca2b38f4aa34a4a0be749e1894c9d36",
+  "base": "f581d19e98410b5ce3abe752d872fab69a288baf",
+  "scope": "Ixtlilton Linux x86-64, MolI_dev@3.14. Staged source checks on headless Chromium and offscreen Qt WebEngine. Full suite and package checks deferred to a separate turn. Human reviews pending.",
+  "limits": {
+    "cpuQuotaPercent": 100,
+    "memoryHighMiB": 1536,
+    "memoryMaxMiB": 2048,
+    "swap": 0,
+    "maxTasks": 128,
+    "gpu": 0
+  },
+  "issues": [
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/109",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/110",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/111",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/1",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/85"
+  ],
+  "selector": "devguide/reporting_protocol.md#verify-contact-notes",
+  "runtime": {
+    "PySide6": "6.11.2",
+    "pyunitwizard": "0.29.8+1.g0185077",
+    "molsysmt": "0.25.0+240.g02cc0e455",
+    "pint": "0.25.3",
+    "rdkit": "2026.9.2",
+    "pytest-receptor": "1.2.3+7.g894c3b6",
+    "recorda": "0.3.3",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "python": "Python 3.14.10",
+    "molsysmtHead": "09729441a2b907ec18046d2079e1fe09f755290e",
+    "molsysmtChangedPackageFiles": {
+      "molsysmt/basic/get.py": "74ea27e6e9f72741dedd7e510b803cc23e5f118b454fb5a2a80162bb04c479b2",
+      "molsysmt/form/mdtraj_Topology/get_topological_attributes.py": "a88a12fa87d2b87ff5bf1897205674335a38458094507c272ea37674a2abadbd",
+      "molsysmt/form/openmm_Topology/get_topological_attributes.py": "7cf5fd96067aa19ae7b15b45f1100bab31c58600278c6a27e5f345561a7dffc7"
+    },
+    "pyunitwizardHead": "0185077ff7654830a2f58be71b4d999e76f034a1",
+    "pyunitwizardChangedPackageFiles": {},
+    "sabuesoHead": "65cffcea3f34001e29e6886c08dd6447e61bda9f",
+    "sabuesoChangedPackageFiles": {},
+    "sourceNote": "Editable checkout identities and changed package files observed at receipt assembly. The MolSysMT checkout includes local edits.",
+    "driver": {
+      "cdp_driver.mjs": "c7be8ee8287e0dde73931c2f01d28392b1424b34b640df7b8e6a690265e31995",
+      "owned_process.mjs": "bdba473d91fb8776dba40a6fe3418f2bac8d99c77ddc9ff0b3636c749821a9d6"
+    },
+    "nativeExtensionSha256": "2f910d7d5a0fd1db066c0485a58c9fb8e27285fbc730daed209597ebf2d1e86a"
+  },
+  "manifestSha256": "517f8ed1a215fce4b1966b9e083311bc5c4599d8e99af62b016692ded500c9d7",
+  "samplesSha256": "ee6d5197539e1742583c81df3ee5225bcc0595b788b62c6c46f071f6ea06fb80",
+  "workers": {
+    "draft-preparer.pyz": "2854604823eb8174d21f016d6ea7ddd3decc07a80d08a6b31fdb97159a04a361",
+    "system-inventory.pyz": "549b14af53336c7a10fe714122a3e8667acc5c762e6c58d139f970deb8cd8ebb",
+    "verify-page.pyz": "349768e1ec9b53c2a19336db9d1cc13c15d9465910d529cfadafd7ecbdcb7ae8"
+  },
+  "inputs": {
+    "1brs-historical.h5msm": "453641ba9547487076ba9b5ca181435ca789b389c9deef24a6b20905c783d183",
+    "reading.json": "ea40679ee0a29653d7c9dbcb3b539a4d80f0998b04402d2a8f1bf4f8cf6d4375"
+  },
+  "reviewArchiveSha256": "40345cea1e2cb5bfac859e0e49f55041418c91224854a8549537ffbc234f1c80",
+  "hosts": {
+    "chromium": {
+      "checksPassed": {
+        "notes": 36,
+        "notes-open": 5,
+        "contacts": 41,
+        "annotations": 52
+      },
+      "downloads": {
+        "notes": {
+          "historical.svg": "76b3b0a1c59e1b23866c599b7d6f3ded4f0d83b0887ea122d284363f50bf4084",
+          "interaction.json": "b1fe4c67fde81382fc9f07dd180a09db525bfaf0dffc1bf10e482125ed56c3ff",
+          "interaction.svg": "e1b271df65c9b9c65e60ba9b37e10e0033eb0b3101687ea5e8a88505d0fe8b75",
+          "marked-draft.json": "80391d8010cedf4f320d1ff5d6284439612e0d12e6e5be693d703fcb7c232e73",
+          "reopened.svg": "e896a856d187eecdfad51d17a27b44498f633d12569a5ac502d959f95ea327f0",
+          "session.json": "5777acea99b309541123961b08f7b3ca608a746b8660b26c484071f94d883382",
+          "workspace.json": "7d1129bd33dada67654bd369887704427fc09b0deeeda7878c107c051cea56c1"
+        },
+        "notes-open": {
+          "other-historical.svg": "b5d687388bc78effaed4539a80ec1d23df29e6428f28748fdce19469dcd9167a",
+          "other.svg": "8df43e158f19530c38a9d27dbc971aaf6cdf9ba896e0c5b6a0fa177551160ac3"
+        }
+      },
+      "browser": "159.0.8154.112"
+    },
+    "qtWebEngine": {
+      "checksPassed": {
+        "notes": 38,
+        "notes-open": 7,
+        "contacts": 43,
+        "annotations": 55
+      },
+      "downloads": {
+        "notes": {
+          "historical.svg": "4caf002fc24cc8de5987a8a0c849225590a287713b5911b3a522c9233e8e2731",
+          "interaction.json": "b1fe4c67fde81382fc9f07dd180a09db525bfaf0dffc1bf10e482125ed56c3ff",
+          "interaction.svg": "ca825fbcb2f41de4c7879b15ba5feb5edd4f17c01ed5c11d8ae388b20c39071a",
+          "marked-draft.json": "80391d8010cedf4f320d1ff5d6284439612e0d12e6e5be693d703fcb7c232e73",
+          "reopened.svg": "3d17e6cc57d4a284e1817d9caf342ea68675349df77c91bd443acf57277e3c60",
+          "session.json": "5777acea99b309541123961b08f7b3ca608a746b8660b26c484071f94d883382",
+          "workspace.json": "7d1129bd33dada67654bd369887704427fc09b0deeeda7878c107c051cea56c1"
+        },
+        "notes-open": {
+          "other-historical.svg": "cf3219a686e0c3150a878c8395be7924f8d2836057dd7bfc9efa225982a2797e",
+          "other.svg": "1079e24d0519624214425a91005926a04744377bf972b51201b4310200e547d5"
+        }
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "MolSysSketcher/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      }
+    }
+  },
+  "byteIdentical": [
+    "workspace.json",
+    "interaction.json",
+    "marked-draft.json",
+    "session.json"
+  ],
+  "focusedTests": {
+    "node": 38,
+    "browser": 4,
+    "pytestReceptorRecorda": 3
+  },
+  "readback": {
+    "1IEP": "Three retained notes, two visible on occurrence 3, one hidden on occurrence 4. Original BTS source, native measurements and ordered role bindings survive. The hidden note remains in metadata.",
+    "draft": "The original interaction retains its note and historical label after removing the first carbon from the ethanol draft.",
+    "session": "The verified historical 1BRS donor note survives a canceled page change. The next page has a fresh history. Reopening with the same H5MSM restores the first page and note.",
+    "crossHost": "Each fresh process opened the other host's diagram, workspace and draft. The exported note text, keys and visible subsets agree."
+  },
+  "negativeCopies": [
+    "changed visible text",
+    "changed participant position",
+    "hidden occurrence in a printed note"
+  ],
+  "developmentNotes": [
+    "The initial browser receiver used an ambiguous edit button selector. The revised selector identifies the first note explicitly.",
+    "At 390 CSS pixels the note input overflowed its container. Border-box sizing corrected the field in both hosts."
+  ]
+}

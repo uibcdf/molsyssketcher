@@ -26,6 +26,11 @@ Search for `atom:35` in 1IEP. Select the acceptor, then use **Show
 listed only** to export that occurrence. The complete SVG prints the
 visible roles and their atom identities.
 
+To [annotate a contact](devguide/WORKSPACE_DESIGN.md#annotate-a-contact),
+choose a role and expand **Author notes** within **Filter and export**.
+Use **Add note** and **Save diagram** to keep the text with that page.
+The SVG prints notes for visible contacts.
+
 The [0.4.0 development plan](devguide/SYSTEMS_PLAN.md) covers prepared
 systems and multiple structures. The [local Python inventory](devguide/SYSTEMS_PROFILE.md)
 lists analyses saved in a trusted H5MSM file and distinguishes evaluated

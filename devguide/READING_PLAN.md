@@ -134,6 +134,11 @@ can find the answers without guidance.
 
 ## R3 in the live workspace
 
+The [author note controls](WORKSPACE_DESIGN.md#annotate-a-contact) let
+readers distinguish a comment on a role from the measurement itself.
+The [technical receipt](evidence/contact_notes_20270101.json) covers
+the two staged hosts. Keep the R6 comparison files fixed.
+
 The [contact list](WORKSPACE_DESIGN.md#find-and-share-a-contact) lets
 readers find a participant by identity and inspect a hidden role. The
 [printed key](INTERACTION_INSPECTION_PROFILE.md#visible-participants)

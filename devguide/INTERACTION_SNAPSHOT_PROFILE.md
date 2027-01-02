@@ -451,15 +451,17 @@ const result = await view.replace(received);
 
 | Field | Current meaning |
 | --- | --- |
-| `schemaVersion` | `1` for the original seven-field format, `2` for an explicit filter in original diagrams, `3` for source summaries with a filter, `4` for a comparable atom-layer bundle with a filter |
+| `schemaVersion` | `1` for the original seven-field format, `2` for an explicit filter in original diagrams, `3` for source summaries with a filter, `4` for a comparable atom-layer bundle with a filter, `5` for pharmacophore data, `6` for author notes |
 | `kind` | `interaction-diagram-snapshot` |
 | `coordinateSystem` | `nonphysical-drawing-units` |
 | `routingAlgorithm` | Exact current `rectilinear-congestion@2`; unsupported algorithms refuse |
 | `document` | Complete supplied `InteractionDiagram`: original prepared declarations, semantic/display and source bindings, native page/provenance/quantity records, composition and explicit groups |
 | `pins` | Complete explicit parent/observation panel positions; empty deliberately restores automatic placement |
 | `presentation` | Complete current chemical-detail declaration and optional `observationLayout`; empty `collapsedParents` deliberately restores full detail |
-| `filter` | Required for schemas 2–4. `occurrenceIndices: null` shows all retained native observations |
-| `atomLayers` | Required for schema 4. Exact comparable prepared-participant layers, including native results, units, scale, atom bindings and missing values |
+| `filter` | Required for schemas 2–6. `occurrenceIndices: null` shows all retained native observations |
+| `atomLayers` | Required for schemas 4–6. Schemas 5 and 6 allow null. Exact comparable prepared-participant layers, including native results, units, scale, atom bindings and missing values |
+| `pharmacophore` | Required for schemas 5 and 6. Schema 6 allows null. |
+| `notes` | Required only for schema 6. The page target and ordered author notes. |
 
 For layer-free files, source-summary diagram schema 2 uses snapshot schema 3
 and original diagram schema 1 uses schemas 1/2. Schema 4 admits both diagram
@@ -478,7 +480,7 @@ required whole-observation `filter`; older readers cannot read schema 2. Capture
 emits schema 1 for `occurrenceIndices: null`, schema 2 for an explicit set. See the
 [filter/inspection extension](INTERACTION_INSPECTION_PROFILE.md) for current receiving.
 
-Capture emits schema 4 whenever a quantitative layer is active. Admission uses
+Capture emits schema 4 for a quantitative layer alone. Admission uses
 the normal `prepareInteractionAtomLayers` validator and requires exact page,
 parent and provider correspondence. Reopen restores the layer and its filter
 with a fresh scene and a fitted camera. A stale layer rejects the whole incoming
@@ -508,6 +510,46 @@ New files use atom-layer schema 2 for this profile. The prior nested schema
 remains readable. The surface envelope binds the original owner record and
 both prepared participants to the same source frame and chemical state.
 [Surface profile](INTERFACE_SURFACE_PROFILE.md)
+
+### Author notes on a retained page
+
+Use `interactionPageTarget(document)` for the document ID, analysis,
+structure index, native offset and ordered occurrence indices. The
+`prepareInteractionNotes(input, document)` validator accepts a bundle
+with this exact `target` and an array `notes`. Each entry contains
+`occurrenceIndex`, `relationIndex`, `participantIndex` and `text`.
+A null participant addresses the whole occurrence. Otherwise the index
+is the zero-based native position in that relation. Only one note per
+anchor is allowed. Use one to 32 single-line notes of at most 240 UTF-16
+code units each. The text must be trimmed and free of control characters.
+
+```ts
+const { document, scene } = view.state.accepted!;
+const row = scene.topology.observations[0]!;
+view.setNotes({
+  target: interactionPageTarget(document),
+  notes: [{
+    occurrenceIndex: row.occurrenceIndex,
+    relationIndex: row.relationIndex,
+    participantIndex: null,
+    text: "Check the source preparation",
+  }],
+}, scene.generation);
+```
+
+The immutable `view.notes` bundle survives relayout and filtering.
+`setNotes(null, scene.generation)` clears it. A stale generation or an
+invalid bundle leaves the previous notes intact. A new document takes
+only its own supplied notes. The snapshot uses schema 6 while notes are
+present. Clearing them restores the schema selected by the remaining
+layers and filter. Existing schemas 1–5 continue to open.
+
+The complete SVG includes all committed notes in `figure.authorNotes`.
+Only visible occurrences have printed note text. The caption carries
+`data-author-note` with the occurrence index and, for role notes,
+`data-note-participant` with the native participant position.
+The [reader](reporting_protocol.md#verify-contact-notes) compares the
+anchors, printed text and the original page's quantity records.
 
 ## Exact owner quantity JSON
 

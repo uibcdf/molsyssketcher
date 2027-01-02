@@ -115,6 +115,34 @@ atoms of the negative group in order. The [technical checks](reporting_protocol.
 also cover the two deuteriums in the 4G0C bridge and page changes in
 historical 1BRS.
 
+## Annotate a contact
+
+Open **1IEP · independent BTS**. Under **Filter and export**, expand
+**Author notes**. Each note belongs to the current retained page.
+
+1. Use **Inspect** on occurrence 3 to comment on the whole hydrogen bond.
+   To comment on its acceptor, choose the acceptor button instead. Check
+   the target above the text field. Type a single line and press Enter or
+   **Add note**. The target stays fixed while typing.
+2. Use **Edit** to revise the text and **Update note** to commit it.
+   Escape in the field or **Cancel** abandons the entry. **Remove** deletes
+   the note. **Undo note** and **Redo note** track up to 32 changes on
+   this page, independently of the chemical draft and visibility history.
+3. Add a note to the acceptor of occurrence 4. Select occurrence 3 and
+   choose **Show only occurrence 3**. The note list keeps the hidden
+   entry. Its **Show** button adds occurrence 4 to the drawing and
+   selects the original role. **Undo filter** restores the previous
+   visible set.
+4. Commit the text before saving. **Save diagram** saves just this view.
+   **Save workspace**, **Save draft** and **Save session** include the
+   committed notes when they include the diagram. The [example figure](evidence/1iep_notes_20270101.svg)
+   prints two notes on occurrence 3. The hidden note on occurrence 4
+   remains in SVG metadata. Check the file before leaving.
+
+Opening another page or replacing the diagram asks about changed notes.
+**Keep editing** cancels the change. Reopening starts a fresh note history.
+A successful page change retires the notes from the previous page.
+
 ## Inspect an atom
 
 Select an explicit H in STI. The strip below the molecular drawing

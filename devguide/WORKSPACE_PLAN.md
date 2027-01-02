@@ -19,6 +19,11 @@ The [import and draft checks](reporting_protocol.md#protect-edits-reopen-a-sourc
 extend W03 and W04 with the active input, the draft history shortcuts,
 and recovery from a canceled discard. The original W14 candidate stays fixed.
 
+The [author note follow-up](WORKSPACE_DESIGN.md#annotate-a-contact)
+extends W06 and W08 with contact and participant anchors. The
+[reopening checks](reporting_protocol.md#verify-contact-notes) extend
+W11 with a filtered figure, a saved draft and a verified H5MSM session.
+
 The [contact list](WORKSPACE_DESIGN.md#find-and-share-a-contact) extends
 W06 and W08 with search across retained observations, direct role selection
 and reversible visibility. The [printed role check](reporting_protocol.md#verify-the-contact-list-and-printed-roles)
