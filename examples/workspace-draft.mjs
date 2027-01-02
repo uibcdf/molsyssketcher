@@ -12,6 +12,7 @@ import {
   prepareMolecularOwnerExports,
   prepareSuppliedMolecule,
   sameMolecularDraftGraph,
+  sameJsonValue,
   molecularDraftSourceRestriction,
   SketcherError,
 } from "./assets/share/molsyssketcher/dist/index.js";
@@ -40,6 +41,13 @@ function refusal(code) {
       return "The RDKit provider is unavailable in the current Python environment.";
     case "provider-busy":
       return "RDKit is still finishing a request. Try again.";
+    case "provider-timeout":
+      return "RDKit did not respond in time. Try validation again.";
+    case "provider-unavailable":
+      return "The draft worker is unavailable. Check the Python host.";
+    case "invalid-request":
+    case "MSS-RDKIT-ARGUMENT":
+      return "The draft request was refused. Check the graph and its source.";
     default:
       return "Draft preparation failed.";
   }
@@ -81,6 +89,61 @@ async function requestDraft(payload, signal, importing = false) {
     body,
     deadline,
   );
+}
+
+function checkReceipt(result, version, token) {
+  if (
+    !result ||
+    Object.keys(result).length !== 7 ||
+    result.kind !== "molecular-draft-result" ||
+    result.schemaVersion !== version ||
+    result.revision !== token ||
+    result.provider?.name !== "RDKit" ||
+    Object.keys(result.provider).length !== 2 ||
+    typeof result.provider.version !== "string" ||
+    !result.provider.version.trim() ||
+    result.provider.version.trim() !== result.provider.version ||
+    !Object.hasOwn(result, "exports")
+  )
+    throw Error("Unbound draft receipt");
+}
+
+function matchesAxes(document, graph) {
+  return (
+    molecularDraftMatchesPreparation(graph, document) &&
+    document.atoms.every(
+      ({ id, providerIndex }) => graph.atoms[providerIndex]?.id === id,
+    ) &&
+    document.bonds.every(
+      ({ id, providerIndex }) => graph.bonds[providerIndex]?.id === id,
+    )
+  );
+}
+
+function checkDrawing(document, graph, token, version) {
+  const ref = {
+    owner: "molsyssketcher",
+    id: "molecular-draft",
+    generation: token,
+  };
+  const context = {
+    molecule: ref,
+    chemicalState: token,
+    structure: "no-physical-structure",
+    preparation: ref,
+  };
+  if (
+    document.id !== ref.id ||
+    !sameJsonValue(document.context, context) ||
+    document.original.format !== "mol" ||
+    !sameJsonValue(document.original.source, ref) ||
+    document.depiction.generation !== token ||
+    document.provider.name !== "RDKit" ||
+    document.provider.route !== "python-rdkit-draft" ||
+    document.provider.version !== version ||
+    !matchesAxes(document, graph)
+  )
+    throw Error("Prepared draft mismatch");
 }
 
 function offerOriginal(notice, source, download) {
@@ -502,17 +565,21 @@ export function mountMolecularDraftEditor(
   const historyEntry = () => Object.freeze({ graph, selection, layout });
 
   async function drawDraft(prepared, current) {
-    clearPreview();
-    const candidate = createMolecularSvgView(preview, {
-      instanceId: "workspace-draft",
-      labelLayout: "fit",
-    });
+    // A graph edit already retired its earlier drawing. For the same graph,
+    // let the view commit a replacement only after it has been prepared.
+    const existing = !!view;
+    const candidate =
+      view ??
+      createMolecularSvgView(preview, {
+        instanceId: "workspace-draft",
+        labelLayout: "fit",
+      });
     view = candidate;
     const drawnRevision = revision;
     const replacement = await candidate.replace(prepared);
     if (!current()) return false;
     if (replacement.status !== "accepted") {
-      clearPreview();
+      if (!existing) clearPreview();
       throw Error("Prepared draft refused");
     }
     preview.hidden = false;
@@ -526,27 +593,28 @@ export function mountMolecularDraftEditor(
       );
     candidate.setPointerNavigation("disabled");
     candidate.fit();
-    candidate.subscribeInteraction((event) => {
-      if (
-        view !== candidate ||
-        revision !== drawnRevision ||
-        event.kind !== "selection"
-      )
-        return;
-      selection = event.pick
-        ? { kind: event.pick.kind, semanticId: event.pick.semanticId }
-        : null;
-      reflectTargetSelection();
-      controls();
-      if (
-        event.pick &&
-        document.activeElement === preview.querySelector("svg")
-      ) {
-        const actions =
-          event.pick.kind === "atom" ? byId("attach") : byId("bond-order");
-        actions.scrollIntoView({ block: "nearest" });
-      }
-    });
+    if (!existing)
+      candidate.subscribeInteraction((event) => {
+        if (
+          view !== candidate ||
+          revision !== drawnRevision ||
+          event.kind !== "selection"
+        )
+          return;
+        selection = event.pick
+          ? { kind: event.pick.kind, semanticId: event.pick.semanticId }
+          : null;
+        reflectTargetSelection();
+        controls();
+        if (
+          event.pick &&
+          document.activeElement === preview.querySelector("svg")
+        ) {
+          const actions =
+            event.pick.kind === "atom" ? byId("attach") : byId("bond-order");
+          actions.scrollIntoView({ block: "nearest" });
+        }
+      });
     if (graph) reflectPreviewSelection();
     return true;
   }
@@ -704,6 +772,7 @@ export function mountMolecularDraftEditor(
     active = request;
     validatedSnapshot = null;
     const current = () => active === request && revision === generation;
+    let receivedReply = false;
     showStatus(
       submitted ? "Validating with RDKit…" : "Reading the original source…",
     );
@@ -723,7 +792,8 @@ export function mountMolecularDraftEditor(
         request.signal,
       );
       if (!current()) return;
-      if (result.status === "failed") {
+      receivedReply = true;
+      if (result?.status === "failed") {
         if (
           !submitted &&
           ["MSS-RDKIT-UNSUPPORTED", "MSS-RDKIT-DRAFT-STEREO"].includes(
@@ -735,21 +805,14 @@ export function mountMolecularDraftEditor(
         showStatus(refusal(result.code));
         return;
       }
-      if (
-        result.kind !== "molecular-draft-result" ||
-        result.schemaVersion !== schemaVersion ||
-        result.revision !== token ||
-        result.provider?.name !== "RDKit" ||
-        typeof result.provider.version !== "string" ||
-        !result.provider.version
-      )
-        throw Error("Unbound draft receipt");
+      checkReceipt(result, schemaVersion, token);
       const received = prepareMolecularDraftGraph(result.graph);
       checkDraftHalogens(received);
       if (!submitted) {
         if (
           result.document !== null ||
-          !molecularDraftMatchesPreparation(received, source)
+          result.exports !== null ||
+          !matchesAxes(source, received)
         )
           throw Error("Source graph mismatch");
         if (!(await drawDraft(source, current)) || !current()) return;
@@ -772,17 +835,11 @@ export function mountMolecularDraftEditor(
         return;
       }
       const prepared = prepareSuppliedMolecule(result.document);
-      if (
-        !sameMolecularDraftGraph(received, submitted) ||
-        prepared.context.preparation.generation !== token ||
-        prepared.context.molecule.generation !== token ||
-        prepared.provider.route !== "python-rdkit-draft" ||
-        prepared.provider.version !== result.provider.version ||
-        !molecularDraftMatchesPreparation(received, prepared)
-      )
-        throw Error("Prepared draft mismatch");
+      if (!sameMolecularDraftGraph(received, submitted))
+        throw Error("Draft graph mismatch");
+      checkDrawing(prepared, received, token, result.provider.version);
       const exports =
-        result.exports == null
+        result.exports === null
           ? null
           : prepareMolecularOwnerExports(result.exports, prepared);
       if (!(await drawDraft(prepared, current)) || !current()) return;
@@ -801,12 +858,16 @@ export function mountMolecularDraftEditor(
       showStatus(
         `Draft validated by RDKit ${result.provider.version}.${validatedSnapshot ? "" : " Chemical files are unavailable from this provider."}`,
       );
-    } catch {
+    } catch (error) {
       if (current())
         showStatus(
-          submitted
-            ? "Draft preparation failed. The source and draft are available."
-            : "Could not start the draft. The original molecule is still open.",
+          error?.name === "TimeoutError"
+            ? refusal("provider-timeout")
+            : receivedReply
+              ? "The RDKit reply does not match this draft. Check the source and validate again."
+              : submitted
+                ? "Draft preparation failed. The source and draft are available."
+                : "Could not start the draft. The original molecule is still open.",
         );
     } finally {
       if (active === request) {

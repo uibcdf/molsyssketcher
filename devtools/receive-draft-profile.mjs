@@ -1,6 +1,117 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
+// Observe only the real host request and the resulting DOM commits. No
+// source, draft content or provider reply is stored in the timing report.
+async function observeDraft(page) {
+  await page.evaluate(async () => {
+    const runs = (window.draftPhases = []);
+    let action;
+    document.addEventListener(
+      "click",
+      ({ target }) => {
+        const button = target.closest("button");
+        if (
+          !button ||
+          !button.closest("#draft-tools, #draft-entry, #quick-start")
+        )
+          return;
+        const id =
+          button.id || button.closest("#draft-attach")?.id || "shortcut";
+        if (
+          ![
+            "draft-start",
+            "draft-validate",
+            "draft-apply-replacement",
+            "draft-attach",
+            "draft-remove-atom",
+            "shortcut",
+          ].includes(id)
+        )
+          return;
+        action = { id, start: performance.now() };
+      },
+      true,
+    );
+    const requests = new Map();
+    function send(key, body) {
+      const submitted = JSON.parse(body).graph !== null;
+      const start = performance.now();
+      const run = {
+        action: action.id,
+        submitted,
+        waitMs: start - action.start,
+        sent: start,
+      };
+      requests.set(key, run);
+    }
+    function reply(key) {
+      const run = requests.get(key);
+      if (!run) return;
+      requests.delete(key);
+      run.received = performance.now();
+      run.transportMs = run.received - run.sent;
+      runs.push(run);
+    }
+    const qt = window.molsyssketcherDraftChannel;
+    if (qt) {
+      const bridge = await qt;
+      const submit = bridge.submit.bind(bridge);
+      bridge.submit = (key, body) => {
+        send(key, body);
+        return submit(key, body);
+      };
+      bridge.prepared.connect(reply);
+    } else {
+      const fetch = window.fetch.bind(window);
+      window.fetch = async (url, options) => {
+        if (url !== "./prepare-draft") return fetch(url, options);
+        const key = JSON.parse(options.body).revision;
+        send(key, options.body);
+        const response = await fetch(url, options);
+        const json = response.json.bind(response);
+        response.json = async () => {
+          const result = await json();
+          reply(key);
+          return result;
+        };
+        return response;
+      };
+    }
+    new MutationObserver((changes) => {
+      const run = runs.at(-1);
+      if (!run || run.readyMs !== undefined) return;
+      const preview = document.querySelector("[data-draft-preview]");
+      if (!preview) return;
+      if (
+        run.drawingMs === undefined &&
+        changes.some(({ addedNodes }) =>
+          Array.from(addedNodes).some(
+            (node) => node.matches?.("svg") && preview.contains(node),
+          ),
+        )
+      ) {
+        run.drawingMs = performance.now() - run.received;
+      }
+      if (run.drawingMs === undefined || preview.hidden) return;
+      if (
+        run.submitted
+          ? document.querySelector("#draft-export-owner").disabled
+          : document.querySelector("#draft-atom").options.length < 2
+      )
+        return;
+      run.readyMs = performance.now() - run.received;
+      delete run.sent;
+      delete run.received;
+    }).observe(document.body, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ["disabled", "hidden"],
+    });
+  });
+}
+
 export async function receiveDraftProfile({
   page,
   check,
@@ -71,6 +182,7 @@ export async function receiveDraftProfile({
     });
   };
   await page.waitForFunction(() => !!window.workspaceExample);
+  await observeDraft(page);
   await click("#quick-start button:nth-child(3)");
   await page.waitForFunction(
     () => !!document.querySelector("#draft-atom option[value='atom:2']"),
@@ -220,9 +332,11 @@ export async function receiveDraftProfile({
     );
     await click("#draft-discard");
   }
+  const phases = await page.evaluate(() => window.draftPhases);
   if (desktop) await desktop("reload", "clean");
   else await page.reload();
   await page.waitForFunction(() => !!window.workspaceExample);
+  await observeDraft(page);
   await page.evaluate(() => {
     document.querySelector("#import-tools").open = true;
     document.querySelector("#source-text").value = "CCCl";
@@ -248,5 +362,103 @@ export async function receiveDraftProfile({
   await click("#draft-discard");
   await open("source-halogen.json");
   await click("#draft-discard");
+  phases.push(...(await page.evaluate(() => window.draftPhases)));
+  writeFileSync(join(output, "phases.json"), JSON.stringify(phases, null, 2));
+  check(
+    "phase_boundaries",
+    phases.length === 21 &&
+      phases.every(
+        (run) =>
+          run.waitMs >= 0 &&
+          run.transportMs > 0 &&
+          run.drawingMs >= 0 &&
+          run.readyMs >= run.drawingMs,
+      ),
+  );
   writeFileSync(join(output, "elapsed-ms.json"), JSON.stringify(elapsed));
+}
+
+// A different process and host must receive the file without inheriting
+// its preview or validated exports. Only the new native reply can export.
+export async function reopenDraftProfile({
+  page,
+  check,
+  click,
+  save,
+  load,
+  output,
+  previous,
+}) {
+  await page.waitForFunction(() => !!window.workspaceExample);
+  for (const [name, smiles] of [
+    ["nitrogen", "CCN"],
+    ["F", "CCF"],
+    ["Cl", "CCCl"],
+    ["Br", "CCBr"],
+    ["I", "CCI"],
+    ["source-halogen", "CC"],
+  ]) {
+    const path = join(previous, name + ".json");
+    const saved = JSON.parse(readFileSync(path, "utf8"));
+    await page.evaluate(() => {
+      document.querySelector("#status").textContent = "";
+    });
+    await load("#open-file", path);
+    await page.waitForFunction(
+      () => document.querySelector("#status").textContent === "Draft opened.",
+    );
+    check(
+      name + "_requires_confirmation",
+      await page.evaluate(
+        ({ saved }) => {
+          const { workspace } = workspaceExample;
+          const molecule = workspace.views.molecular.exportSnapshot();
+          const target = saved.draft.selection;
+          return (
+            document.querySelector("[data-draft-preview]").hidden &&
+            document.querySelector("#draft-export-owner").disabled &&
+            document.querySelector("#draft-atom").value ===
+              (target?.semanticId ?? "") &&
+            JSON.stringify(molecule) ===
+              JSON.stringify(saved.workspace?.molecular ?? saved.molecular) &&
+            (!saved.workspace ||
+              JSON.stringify(workspace.exportSnapshot()) ===
+                JSON.stringify(saved.workspace))
+          );
+        },
+        { saved },
+      ),
+    );
+    await click("#draft-validate");
+    await page.waitForFunction(
+      () => !document.querySelector("#draft-export-owner").disabled,
+    );
+    await save("#draft-export-owner", name + "-owner.json");
+    const owner = JSON.parse(
+      readFileSync(join(output, name + "-owner.json"), "utf8"),
+    );
+    const source = (saved.workspace?.molecular ?? saved.molecular).document;
+    check(
+      name + "_validated",
+      owner.schemaVersion === saved.schemaVersion &&
+        owner.exports.smiles === smiles &&
+        owner.source.documentId === source.id &&
+        JSON.stringify(owner.source.original) ===
+          JSON.stringify(source.original) &&
+        JSON.stringify(owner.source.context) ===
+          JSON.stringify(source.context) &&
+        JSON.stringify(owner.graph) === JSON.stringify(saved.draft.graph),
+    );
+    if (name !== "nitrogen" && name !== "source-halogen") {
+      const first = JSON.parse(
+        readFileSync(join(previous, name + "-owner.json"), "utf8"),
+      );
+      check(
+        name + "_fresh_revision",
+        first.revision !== owner.revision &&
+          JSON.stringify(first.exports) === JSON.stringify(owner.exports),
+      );
+    }
+    await click("#draft-discard");
+  }
 }

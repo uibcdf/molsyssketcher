@@ -82,6 +82,39 @@ def _native_graph(molecule, Chem, atom_ids, bond_ids, version):
     return {"atoms": atoms, "bonds": bonds}
 
 
+def _allocated(identifier, kind):
+    # The workspace counter must still have room for the next safe integer.
+    prefix = f"draft-{kind}:"
+    if not identifier.startswith(prefix):
+        return False
+    ordinal = identifier[len(prefix) :]
+    return (
+        ordinal.isascii()
+        and ordinal.isdecimal()
+        and not ordinal.startswith("0")
+        and int(ordinal) < 2**53 - 1
+    )
+
+
+def _check_lineage(graph, source):
+    atoms = {atom["id"]: atom for atom in source["atoms"]}
+    bonds = {bond["id"]: set(bond["atoms"]) for bond in source["bonds"]}
+    for atom in graph["atoms"]:
+        identifier = atom["id"]
+        if identifier in atoms:
+            if atoms[identifier] != atom:
+                raise UnsupportedFeatureError(reason="reassigning a retained source atom")
+        elif not _allocated(identifier, "atom"):
+            raise UnsupportedFeatureError(reason="unknown draft atom identity")
+    for bond in graph["bonds"]:
+        identifier = bond["id"]
+        if identifier in bonds:
+            if bonds[identifier] != set(bond["atoms"]):
+                raise UnsupportedFeatureError(reason="reassigning a retained source bond")
+        elif not _allocated(identifier, "bond"):
+            raise UnsupportedFeatureError(reason="unknown draft bond identity")
+
+
 def _prepare_graph(graph, revision, Chem, rdBase, version):
     if not graph["atoms"]:
         raise MalformedInputError()
@@ -141,14 +174,27 @@ def _prepare_graph(graph, revision, Chem, rdBase, version):
     smiles = result["reference"]["isomericSmiles"]
     if not isinstance(smiles, str):
         raise UnsupportedDraftStereoError()
+    return prepared, {"smiles": smiles, "mol": result["reference"]["molBlock"]}
+
+
+def _check_exports(graph, exports, version, Chem, rdBase):
+    """Verify both owner files and the ordered native axis before exposing them."""
     with rdBase.BlockLogs():
-        reread, _ = _read_molecule("smiles", smiles, Chem)
-    if reread is None or Chem.MolToSmiles(reread, isomericSmiles=True) != smiles:
-        raise PreparationError(stage="draft SMILES export verification")
-    return prepared, {
-        "smiles": smiles,
-        "mol": result["reference"]["molBlock"],
-    }
+        smiles, _ = _read_molecule("smiles", exports["smiles"], Chem)
+        molecule, _ = _read_molecule("mol", exports["mol"], Chem)
+    if smiles is None or Chem.MolToSmiles(smiles, isomericSmiles=True) != exports["smiles"]:
+        raise PreparationError(stage="draft SMILES correspondence")
+    atom_ids = [atom["id"] for atom in graph["atoms"]]
+    bond_ids = [bond["id"] for bond in graph["bonds"]]
+    if (
+        molecule is None
+        or molecule.GetNumAtoms() != len(atom_ids)
+        or molecule.GetNumBonds() != len(bond_ids)
+        or Chem.MolToSmiles(molecule, isomericSmiles=True) != exports["smiles"]
+        or _native_graph(molecule, Chem, atom_ids, bond_ids, version) != graph
+    ):
+        raise PreparationError(stage="draft MOL correspondence")
+    return molecule
 
 
 @signal(tags=["molsyssketcher", "rdkit", "draft"], capture_policy=METADATA_ONLY)
@@ -190,14 +236,9 @@ def prepare_draft(request):
     document = None
     exports = None
     if graph is not None:
-        source_atoms = {atom["id"]: atom for atom in source_graph["atoms"]}
-        source_bonds = {bond["id"]: set(bond["atoms"]) for bond in source_graph["bonds"]}
-        if any(source_atoms.get(atom["id"], atom) != atom for atom in graph["atoms"]) or any(
-            bond["id"] in source_bonds and source_bonds[bond["id"]] != set(bond["atoms"])
-            for bond in graph["bonds"]
-        ):
-            raise UnsupportedFeatureError(reason="reassigning a retained source identity")
+        _check_lineage(graph, source_graph)
         document, exports = _prepare_graph(graph, revision, Chem, rdBase, version)
+        _check_exports(graph, exports, version, Chem, rdBase)
     return {
         "schemaVersion": version,
         "kind": "molecular-draft-result",
@@ -218,18 +259,6 @@ def receive_draft_molecule(request, exports):
 
     from rdkit import Chem, rdBase
 
-    with rdBase.BlockLogs():
-        molecule, _ = _read_molecule("mol", exports["mol"], Chem)
-    graph = validation["graph"]
-    atom_ids = [atom["id"] for atom in graph["atoms"]]
-    bond_ids = [bond["id"] for bond in graph["bonds"]]
-    if (
-        molecule is None
-        or molecule.GetNumAtoms() != len(atom_ids)
-        or molecule.GetNumBonds() != len(bond_ids)
-        or Chem.MolToSmiles(molecule, isomericSmiles=True) != exports["smiles"]
-        or _native_graph(molecule, Chem, atom_ids, bond_ids, request["schemaVersion"]) != graph
-    ):
-        raise PreparationError(stage="submitted draft MOL correspondence")
+    molecule = _check_exports(validation["graph"], exports, request["schemaVersion"], Chem, rdBase)
     molecule.RemoveAllConformers()
     return molecule, validation["provider"]

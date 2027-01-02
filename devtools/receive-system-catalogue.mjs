@@ -18,7 +18,11 @@ import {
 import { receiveComparison } from "./receive-workspace-comparison.mjs";
 import { receiveFocus } from "./receive-workspace-focus.mjs";
 import { receivePageTimings } from "./receive-page-timings.mjs";
-import { receiveDraftProfile } from "./receive-draft-profile.mjs";
+import { receiveDraftRefusals } from "./receive-draft-refusals.mjs";
+import {
+  receiveDraftProfile,
+  reopenDraftProfile,
+} from "./receive-draft-profile.mjs";
 import { receiveNotes, reopenNotes } from "./receive-workspace-notes.mjs";
 import { receiveContacts } from "./receive-workspace-contacts.mjs";
 import { receiveRoundTrip } from "./receive-workspace-round-trip.mjs";
@@ -418,6 +422,8 @@ export const systemJourneys = new Map([
   ["notes-open", reopenNotes],
   ["focus", receiveFocus],
   ["draft-profile", receiveDraftProfile],
+  ["draft-profile-open", reopenDraftProfile],
+  ["draft-refusals", receiveDraftRefusals],
   ["page-timings", receivePageTimings],
   ["comparison", receiveComparison],
   ["review", receiveReview],

@@ -7,6 +7,7 @@ import pytest
 
 from devtools.rdkit_adapter._private.smonitor import (
     ArgumentError,
+    PreparationError,
     UnsupportedDraftStereoError,
     UnsupportedFeatureError,
 )
@@ -92,3 +93,64 @@ def test_version_does_not_expand_unrelated_chemistry():
         prepare_draft({**draft_request("CC(O)Cl"), "schemaVersion": 2})
     with pytest.raises(ArgumentError):
         prepare_draft({**draft_request("CCCl"), "schemaVersion": 3})
+
+
+@pytest.mark.parametrize("kind", ["atom", "bond"])
+@pytest.mark.parametrize(
+    "identifier",
+    [
+        "{kind}:99",
+        "draft-{kind}:0",
+        "draft-{kind}:01",
+        "draft-{kind}:9007199254740991",
+        "draft-{kind}:١",
+        "other:1",
+    ],
+)
+def test_native_draft_refuses_foreign_identity(kind, identifier):
+    request = draft_request("CCO")
+    graph = prepare_draft(request)["graph"]
+    original = graph[kind + "s"][-1]
+    original["id"] = identifier.format(kind=kind)
+    if kind == "atom":
+        graph["bonds"][-1]["atoms"][-1] = original["id"]
+    request["graph"] = graph
+    with pytest.raises(UnsupportedFeatureError):
+        prepare_draft(request)
+
+
+def test_native_draft_preserves_retained_bond_endpoints_and_allows_order_changes():
+    request = draft_request("CCO")
+    graph = prepare_draft(request)["graph"]
+    request["graph"] = graph
+    graph["bonds"][0]["order"] = 2
+    assert prepare_draft(request)["exports"]["smiles"] == "C=CO"
+    graph["bonds"][0]["atoms"] = ["atom:0", "atom:2"]
+    with pytest.raises(UnsupportedFeatureError):
+        prepare_draft(request)
+
+
+@pytest.mark.parametrize("fault", ["smiles", "mol", "axis"])
+def test_bad_native_files_never_leave_the_draft_provider(monkeypatch, fault):
+    from rdkit import Chem
+
+    from devtools.rdkit_adapter import draft
+
+    request = draft_request("CCO")
+    request["graph"] = prepare_draft(request)["graph"]
+    prepare = draft._prepare_graph
+
+    def mixed(*args):
+        document, exports = prepare(*args)
+        if fault == "smiles":
+            exports["smiles"] = "CCN"
+        elif fault == "mol":
+            exports["mol"] = Chem.MolToMolBlock(Chem.MolFromSmiles("CCN"))
+        else:
+            molecule = Chem.MolFromMolBlock(exports["mol"])
+            exports["mol"] = Chem.MolToMolBlock(Chem.RenumberAtoms(molecule, [2, 1, 0]))
+        return document, exports
+
+    monkeypatch.setattr(draft, "_prepare_graph", mixed)
+    with pytest.raises(PreparationError):
+        prepare_draft(request)

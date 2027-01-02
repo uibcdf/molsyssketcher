@@ -119,6 +119,15 @@ def test_owner_rechecks_the_retained_source_identity(snapshot):
         receive_validated_draft(json.dumps(snapshot).encode())
 
 
+@pytest.mark.parametrize("kind", ["atom", "bond"])
+def test_owner_refuses_an_identity_outside_the_retained_source(snapshot, kind):
+    snapshot["graph"][kind + "s"][0]["id"] = kind + ":99"
+    if kind == "atom":
+        snapshot["graph"]["bonds"][0]["atoms"][0] = "atom:99"
+    with pytest.raises(UnsupportedFeatureError):
+        receive_validated_draft(json.dumps(snapshot).encode())
+
+
 def test_owner_refuses_smiles_from_a_different_revision(snapshot):
     snapshot["exports"]["smiles"] = "CCO"
     with pytest.raises(PreparationError):
