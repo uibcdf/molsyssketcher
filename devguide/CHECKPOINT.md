@@ -4,6 +4,15 @@ Updated **2027-01-01** · Forgejo `main` · Linux `MolI_dev@3.14`
 
 ## Restart from here
 
+**Contact navigation.** The [0.3.0 development tag](https://git.uibcdf.org/MolI/molsyssketcher/src/tag/0.3.0)
+pins `c0bdf4e`. The [source checks](https://git.uibcdf.org/MolI/molsyssketcher/issues/114)
+passed on Linux. After that tag the [navigation follow-up](READING_PLAN.md#returning-from-an-atom-to-a-contact)
+reduced the 1IEP keyboard path from 18 to 7 presses. Use the
+[walkthrough](WORKSPACE_DESIGN.md#read-a-contact) and
+[technical receipt](evidence/contact_round_trip_20270101.json)
+for the current workspace. The [issue ledger](ISSUE_TRACKING.md#contact-navigation-after-030)
+covers #115 through #124.
+
 **Laboratory session.** The maintainer deferred human reviews until the
 next visit. Use the [verified review kit](RESUMING.md#laboratory-reviews)
 for the frozen R6 pair, S16 sessions and W14 gallery. The
@@ -16,9 +25,8 @@ covers [#112](https://git.uibcdf.org/MolI/molsyssketcher/issues/112)
 and [#113](https://git.uibcdf.org/MolI/molsyssketcher/issues/113).
 Both hosts refused the exchanged 1IEP acceptors and retained the live
 selection, filter and history. Affected saves stop for unfinished notes
-or labels. The two hosts reopened each other's files. D61 schedules
-the exact-source Linux checks for the 0.3.0 development tag independently
-of W14. The [workspace plan](WORKSPACE_PLAN.md) tracks the review.
+or labels. The two hosts reopened each other's files. D61 separates
+the 0.3.0 development tag from W14. The [workspace plan](WORKSPACE_PLAN.md) tracks the review.
 The [reader audit](READING_PLAN.md#repeat-the-usability-audit) follows R6.
 
 **Author notes.** The [contact note walkthrough](WORKSPACE_DESIGN.md#annotate-a-contact)

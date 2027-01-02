@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 1,
+  "date": "2027-01-01",
+  "source": "9643295c65052ca0791f3c2535cf8e91c35d2698",
+  "base": "c0bdf4e91ddd8f24533f6dbf9ed2dffb830090f7",
+  "scope": "Linux x86-64 on Ixtlilton. Chromium headless and Qt WebEngine offscreen. Technical follow-up only. The W14, R6 and S16 review inputs stay fixed.",
+  "issues": [
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/115",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/116",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/117",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/118",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/119",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/120",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/121",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/122",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/123",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/124"
+  ],
+  "selector": "devguide/reporting_protocol.md#verify-the-contact-round-trip",
+  "limits": {
+    "cpuQuotaPercent": 100,
+    "memoryHighMiB": 1536,
+    "memoryMaxMiB": 2048,
+    "swap": 0,
+    "maxTasks": 128,
+    "gpu": 0
+  },
+  "runtime": {
+    "python": "3.14.10",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "packages": {
+      "PySide6": "6.11.2",
+      "pyunitwizard": "0.29.8+1.g0185077",
+      "molsysmt": "0.25.0+240.g02cc0e455",
+      "pint": "0.25.3",
+      "rdkit": "2026.9.2",
+      "pytest-receptor": "1.2.3+7.g894c3b6",
+      "recorda": "0.3.3",
+      "bindingmt": "0.5.0+33.g69d88cc5"
+    },
+    "editableSources": {
+      "molsysmt": {
+        "head": "89717147730e23021375331ffdbca5a5eb174f7d",
+        "changed": {}
+      },
+      "pyunitwizard": {
+        "head": "0185077ff7654830a2f58be71b4d999e76f034a1",
+        "changed": {}
+      },
+      "sabueso": {
+        "head": "bf9b202bd2fe8dd30f486f743021240e950f0401",
+        "changed": {}
+      },
+      "bindingmt": {
+        "head": "69d88cc557c39a9027f72260fbaf8d3111451a2e",
+        "changed": {}
+      }
+    },
+    "sourceNote": "Checkout heads observed at receipt assembly. The MolSysMT package and Sabueso standalone driver did not change between the observed heads during the host checks."
+  },
+  "inputs": {
+    "samplesSha256": "ee6d5197539e1742583c81df3ee5225bcc0595b788b62c6c46f071f6ea06fb80",
+    "baselineManifestSha256": "8951cc4e2f3eb35e186b660842d280167a6837ccc8458051d555110c8c5800d6",
+    "currentManifestSha256": "2ec3bb4d737cf070c827c1ae4f08c1444e8d0a66e860d08ca6e9ec96a42aed2f",
+    "historicalControlSha256": "1453f4128991827cfc34231ff483693e66afd876262cf7a39b48bb96e43fcbf3",
+    "linkedFiles": {
+      "1brs-historical.h5msm": "1d2bedd3e36396972d3e9191ea317a9d52bd2566df8fa96f769a1a6e8dacb089",
+      "1brs-ionic.h5msm": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+      "1iep-cation-pi.h5msm": "71787b4917e2c84cf547cf87766daa8ec2bb5eb8b25c9deff6feb0993602e78c",
+      "4g0c-moved.h5msm": "67432f5ba4c83f4814aa97a9e81ce0822e33ab0cd0f2b1e746e17e5134c4a87b",
+      "4g0c-threshold.h5msm": "178e98dbd8e955b4ea522052f15627cfe0394fe8a2e13c3216c3dee2dc1caab5",
+      "4g0c-water-bridge.h5msm": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+      "absent.h5msm": "83c2bbbfabd38f2ea29d27acf986d903ae589f0c322e4bc88bad7c9dfd518101",
+      "broken.h5msm": "61225d9dcea81817e18f108ff297c41ed52dd59ca4c87820e09d2080c7c648da",
+      "empty.h5msm": "d5fda4b408328bbfebf3b077459e033fb829e66de31a52bce73987cde1c7b236",
+      "independent.h5msm": "fe99a8e302e9e8311abf66cfe4f5f082be888041071bd7fbef98493e733affe0",
+      "names.h5msm": "501c628013caa0bf91e71df1c8fece2faf11578491cde65ad53ad4097f70b367",
+      "negative-distance.h5msm": "de8bbc392a357d46bc123c64d6a9d63df1daca306a75192ea3a136a08b657aaf",
+      "oversize.h5msm": "4459f957d031a8b782dfee09d2c7070a4b5e6c33130a8f20ac35393fd97fc57a",
+      "synthetic-empty-pair.h5msm": "2ce2b906b3fe0d2123946305aa108168e8b6fa653860210248367ba315e5401b",
+      "synthetic-linked.h5msm": "c8407043ffe27d39ded3795c9b23100f69bced57ed65d6355191a284eab2a12f",
+      "synthetic-pages.h5msm": "84298240fb829571d5f280491a33e53213c0fc80cb1ba0fb49efc9c03822f0b6",
+      "synthetic-relations.h5msm": "7ae67f7b2d6843c2eb6b279e3e0e2582b84730500a9315362121e96da53b8a84",
+      "temporal-presence.h5msm": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c"
+    }
+  },
+  "measurement": "One automation run per host and condition at height 768 CSS pixels. The large setting uses 150% root text. Starting from the focused shortcut, both paths use three Down keys. The original pointer path needed a programmatic focus step. Travel sums absolute changes in scroll position at four stops. Wall time includes driver and rendering delays.",
+  "hosts": {
+    "Chromium": {
+      "browser": "159.0.8154.112",
+      "baseline": {
+        "390-pointer": {
+          "keys": 3,
+          "clicks": 3,
+          "focusAssist": true,
+          "elapsedMs": 2139,
+          "travelCssPx": 3590,
+          "pickerVisibleAtEntry": false,
+          "returnVisibleBesideAtom": false,
+          "readingVisibleOnReturn": true
+        },
+        "390-keyboard": {
+          "keys": 18,
+          "clicks": 0,
+          "focusAssist": false,
+          "elapsedMs": 754,
+          "travelCssPx": 3590,
+          "pickerVisibleAtEntry": true,
+          "returnVisibleBesideAtom": false,
+          "readingVisibleOnReturn": true
+        },
+        "1366-pointer": {
+          "keys": 3,
+          "clicks": 3,
+          "focusAssist": true,
+          "elapsedMs": 3006,
+          "travelCssPx": 212,
+          "pickerVisibleAtEntry": true,
+          "returnVisibleBesideAtom": false,
+          "readingVisibleOnReturn": false
+        },
+        "1366-keyboard": {
+          "keys": 18,
+          "clicks": 0,
+          "focusAssist": false,
+          "elapsedMs": 3048,
+          "travelCssPx": 212,
+          "pickerVisibleAtEntry": true,
+          "returnVisibleBesideAtom": false,
+          "readingVisibleOnReturn": false
+        },
+        "390-large-pointer": {
+          "keys": 3,
+          "clicks": 3,
+          "focusAssist": true,
+          "elapsedMs": 1680,
+          "travelCssPx": 4579,
+          "pickerVisibleAtEntry": false,
+          "returnVisibleBesideAtom": false,
+          "readingVisibleOnReturn": true
+        },
+        "390-large-keyboard": {
+          "keys": 18,
+          "clicks": 0,
+          "focusAssist": false,
+          "elapsedMs": 840,
+          "travelCssPx": 4579,
+          "pickerVisibleAtEntry": true,
+          "returnVisibleBesideAtom": false,
+          "readingVisibleOnReturn": true
+        }
+      },
+      "current": {
+        "390-pointer": {
+          "keys": 3,
+          "clicks": 3,
+          "focusAssist": false,
+          "elapsedMs": 1800,
+          "travelCssPx": 2837,
+          "pickerVisibleAtEntry": true,
+          "returnVisibleBesideAtom": true,
+          "readingVisibleOnReturn": true
+        },
+        "390-keyboard": {
+          "keys": 7,
+          "clicks": 0,
+          "focusAssist": false,
+          "elapsedMs": 818,
+          "travelCssPx": 2837,
+          "pickerVisibleAtEntry": true,
+          "returnVisibleBesideAtom": true,
+          "readingVisibleOnReturn": true
+        },
+        "1366-pointer": {
+          "keys": 3,
+          "clicks": 3,
+          "focusAssist": false,
+          "elapsedMs": 2122,
+          "travelCssPx": 0,
+          "pickerVisibleAtEntry": true,
+          "returnVisibleBesideAtom": true,
+          "readingVisibleOnReturn": true
+        },
+        "1366-keyboard": {
+          "keys": 7,
+          "clicks": 0,
+          "focusAssist": false,
+          "elapsedMs": 2058,
+          "travelCssPx": 0,
+          "pickerVisibleAtEntry": true,
+          "returnVisibleBesideAtom": true,
+          "readingVisibleOnReturn": true
+        },
+        "390-large-pointer": {
+          "keys": 3,
+          "clicks": 3,
+          "focusAssist": false,
+          "elapsedMs": 1219,
+          "travelCssPx": 4210,
+          "pickerVisibleAtEntry": true,
+          "returnVisibleBesideAtom": true,
+          "readingVisibleOnReturn": true
+        },
+        "390-large-keyboard": {
+          "keys": 7,
+          "clicks": 0,
+          "focusAssist": false,
+          "elapsedMs": 591,
+          "travelCssPx": 4210,
+          "pickerVisibleAtEntry": true,
+          "returnVisibleBesideAtom": true,
+          "readingVisibleOnReturn": true
+        }
+      },
+      "routes": {
+        "round-trip": {
+          "checks": 95,
+          "receiptSha256": "683dc0d9cafd275779d4ec93401554614c0a9ab9d72218b205e21a1d96fee3be"
+        },
+        "focus": {
+          "checks": 128,
+          "receiptSha256": "233f264d8ccafb2a656dad375e670cb06e14df10a7e31660cd72c9868ee3964c"
+        },
+        "contact": {
+          "checks": 42,
+          "receiptSha256": "dbf80cba261e5e015938f1efe96ecc3c99a5c308d28432621f830531e41141f6"
+        },
+        "notes": {
+          "checks": 45,
+          "receiptSha256": "0e852e486764905e09bd15df3950e494b5a08df793abb767f65e3b3c82d0aa0b"
+        },
+        "notes-open": {
+          "checks": 5,
+          "receiptSha256": "eb83808380044522e61e64ce71379b79e2644aa26c27cd1f85c325fd8cf5da22"
+        },
+        "links": {
+          "checks": 33,
+          "receiptSha256": "2c40a0e6b22cdc1cc5ab19b3662c1029662b2721bc12db60b9a4ddf8276f385f"
+        }
+      }
+    },
+    "Qt": {
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "MolSysSketcher/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "baseline": {
+        "390-pointer": {
+          "keys": 3,
+          "clicks": 3,
+          "focusAssist": true,
+          "elapsedMs": 499,
+          "travelCssPx": 3739,
+          "pickerVisibleAtEntry": false,
+          "returnVisibleBesideAtom": false,
+          "readingVisibleOnReturn": true
+        },
+        "390-keyboard": {
+          "keys": 18,
+          "clicks": 0,
+          "focusAssist": false,
+          "elapsedMs": 503,
+          "travelCssPx": 3739,
+          "pickerVisibleAtEntry": true,
+          "returnVisibleBesideAtom": false,
+          "readingVisibleOnReturn": true
+        },
+        "1366-pointer": {
+          "keys": 3,
+          "clicks": 3,
+          "focusAssist": true,
+          "elapsedMs": 603,
+          "travelCssPx": 212,
+          "pickerVisibleAtEntry": true,
+          "returnVisibleBesideAtom": false,
+          "readingVisibleOnReturn": false
+        },
+        "1366-keyboard": {
+          "keys": 18,
+          "clicks": 0,
+          "focusAssist": false,
+          "elapsedMs": 667,
+          "travelCssPx": 212,
+          "pickerVisibleAtEntry": true,
+          "returnVisibleBesideAtom": false,
+          "readingVisibleOnReturn": false
+        },
+        "390-large-pointer": {
+          "keys": 3,
+          "clicks": 3,
+          "focusAssist": true,
+          "elapsedMs": 399,
+          "travelCssPx": 4796,
+          "pickerVisibleAtEntry": false,
+          "returnVisibleBesideAtom": false,
+          "readingVisibleOnReturn": true
+        },
+        "390-large-keyboard": {
+          "keys": 18,
+          "clicks": 0,
+          "focusAssist": false,
+          "elapsedMs": 533,
+          "travelCssPx": 4796,
+          "pickerVisibleAtEntry": true,
+          "returnVisibleBesideAtom": false,
+          "readingVisibleOnReturn": true
+        }
+      },
+      "current": {
+        "390-pointer": {
+          "keys": 3,
+          "clicks": 3,
+          "focusAssist": false,
+          "elapsedMs": 502,
+          "travelCssPx": 3007,
+          "pickerVisibleAtEntry": true,
+          "returnVisibleBesideAtom": true,
+          "readingVisibleOnReturn": true
+        },
+        "390-keyboard": {
+          "keys": 7,
+          "clicks": 0,
+          "focusAssist": false,
+          "elapsedMs": 385,
+          "travelCssPx": 3007,
+          "pickerVisibleAtEntry": true,
+          "returnVisibleBesideAtom": true,
+          "readingVisibleOnReturn": true
+        },
+        "1366-pointer": {
+          "keys": 3,
+          "clicks": 3,
+          "focusAssist": false,
+          "elapsedMs": 518,
+          "travelCssPx": 139,
+          "pickerVisibleAtEntry": true,
+          "returnVisibleBesideAtom": true,
+          "readingVisibleOnReturn": true
+        },
+        "1366-keyboard": {
+          "keys": 7,
+          "clicks": 0,
+          "focusAssist": false,
+          "elapsedMs": 471,
+          "travelCssPx": 0,
+          "pickerVisibleAtEntry": true,
+          "returnVisibleBesideAtom": true,
+          "readingVisibleOnReturn": true
+        },
+        "390-large-pointer": {
+          "keys": 3,
+          "clicks": 3,
+          "focusAssist": false,
+          "elapsedMs": 366,
+          "travelCssPx": 4427,
+          "pickerVisibleAtEntry": true,
+          "returnVisibleBesideAtom": true,
+          "readingVisibleOnReturn": true
+        },
+        "390-large-keyboard": {
+          "keys": 7,
+          "clicks": 0,
+          "focusAssist": false,
+          "elapsedMs": 366,
+          "travelCssPx": 4427,
+          "pickerVisibleAtEntry": true,
+          "returnVisibleBesideAtom": true,
+          "readingVisibleOnReturn": true
+        }
+      },
+      "routes": {
+        "round-trip": {
+          "checks": 102,
+          "receiptSha256": "8ed461bdf15382e0e9a8e2eeb83f04d433b3a77e55bc9723803714cdffca9de3"
+        },
+        "focus": {
+          "checks": 135,
+          "receiptSha256": "0e887722f87a2f4dc83b735e5587641647b11854b44f51219be5e2f92675d010"
+        },
+        "contact": {
+          "checks": 44,
+          "receiptSha256": "e7f723b264fb3ab55be5099340361f0e51cec0f8cb9b6f63ac18d5bd3c1a5627"
+        },
+        "notes": {
+          "checks": 47,
+          "receiptSha256": "aa226ad5fabe753ab859ead71936dfcffc252a3e45576ef7c96bc81431941fa3"
+        },
+        "notes-open": {
+          "checks": 7,
+          "receiptSha256": "79c6e000d354beebd6795423e8185eff0a9c5922bab89b937147cb53b5cd9b26"
+        },
+        "links": {
+          "checks": 35,
+          "receiptSha256": "0ece848d7e9bd29e51e4e94e3e8a2a47dd6118c85067e2a4f01b62d090b397a7"
+        }
+      }
+    }
+  },
+  "contracts": 39,
+  "mappedReadback": "Five native pages and the ionic workspace matched across hosts in nm/ps and pm/fs.",
+  "mappedReceiverSha256": "62a236052545a4819c2addbad0f674187a429e877a7fe7906a7ad7d027b17fdb",
+  "readback": "Both hosts reopened the other host’s filtered diagram, workspace and historical draft. The native readers verified original quantities, ordered roles, and visible and hidden notes. The mapped controls check source identity separately.",
+  "attempts": [
+    "A separate mapped-page receiver used a selector that also matched the nested notes summary. It now targets the direct summary of the filter. The two hosts repeated that journey on the same application stage.",
+    "The first receiver tried to reuse a hidden starting shortcut. Each repetition now starts with a fresh workspace. The Qt driver requires open and save dialogs, exercised after the timed steps.",
+    "The compact inspector changed height between pointerdown and pointerup. Deferring activation to the follow action kept the control in place. Both hosts passed the repeat."
+  ]
+}

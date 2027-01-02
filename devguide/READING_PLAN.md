@@ -39,6 +39,25 @@ relevant R5 controls with each increment.
 R6 is the human review of this proposal. Technical work can proceed
 while screen reviews are deferred.
 
+## Returning from an atom to a contact
+
+The [workspace walkthrough](WORKSPACE_DESIGN.md#read-a-contact) and
+[round-trip checks](reporting_protocol.md#verify-the-contact-round-trip)
+extend R1, R2 and R3. In 1IEP, the starting shortcut puts the role
+picker in view for both input methods. Following an acceptor moves
+focus to its matching role beside the drawing. Returning to that
+reading preserves both picks and the filter. A separate return
+restores a pinned molecular reference. The [technical receipt](evidence/contact_round_trip_20270101.json)
+compares the 0.3.0 source with the new controls.
+
+Both hosts went from 18 to 7 key presses from the focused shortcut
+through occurrence 3, STI N atom:4 and back to the measurement.
+At 390 CSS pixels the page still moves between the two drawings.
+The receiver measures automation time and page positions, with
+one run per condition. It cannot establish how quickly a reader
+understands the evidence. Keep R6 and the reader audit under #85
+on their own inputs and record first answers before giving help.
+
 ## R1 in the live workspace
 
 [Repeat the checks](reporting_protocol.md#reading-a-contact-in-the-live-workspace) ·

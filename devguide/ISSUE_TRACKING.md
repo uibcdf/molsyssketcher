@@ -6,6 +6,21 @@ GitHub access and mirroring are paused. Cite internal work as
 `uibcdf/molsyssketcher#number` in existing source records. Numbers cited in the
 imported source text retain their GitHub meaning.
 
+## Contact navigation after 0.3.0
+
+[Baseline #115](https://git.uibcdf.org/MolI/molsyssketcher/issues/115),
+[shortcut #116](https://git.uibcdf.org/MolI/molsyssketcher/issues/116),
+[reverse link #117](https://git.uibcdf.org/MolI/molsyssketcher/issues/117)
+and [reading #118](https://git.uibcdf.org/MolI/molsyssketcher/issues/118)
+cover the round trip. [Camera #119](https://git.uibcdf.org/MolI/molsyssketcher/issues/119),
+[layouts #120](https://git.uibcdf.org/MolI/molsyssketcher/issues/120),
+[pinned return #121](https://git.uibcdf.org/MolI/molsyssketcher/issues/121),
+[retired actions #122](https://git.uibcdf.org/MolI/molsyssketcher/issues/122)
+and [group members #123](https://git.uibcdf.org/MolI/molsyssketcher/issues/123)
+cover the transitions. [Verification #124](https://git.uibcdf.org/MolI/molsyssketcher/issues/124)
+links the [two-host receipt](evidence/contact_round_trip_20270101.json).
+R6 and the reader audit stay open under #80 and #85.
+
 ## January technical audit
 
 [Role identity #112](https://git.uibcdf.org/MolI/molsyssketcher/issues/112)

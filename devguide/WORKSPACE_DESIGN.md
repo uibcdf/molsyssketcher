@@ -51,7 +51,12 @@ visible count, retained count and original query total.
    is MET 318 on chain A. The acceptor is N `atom:4` of STI. Read the
    hydrogen–acceptor distance of 0.19556027203908244 nm.
 2. Press Tab and Enter on **Select atom in Molecular View** to mark the
-   nitrogen. Change the role to **Occurrence 4 · Acceptor**. ASP 381
+   nitrogen. Beside the drawing, **Return to acceptor · occurrence 3 ·
+   participant 2** returns focus to the same role and measurement.
+   Press Enter to use this action directly after following the atom.
+   If the atom was outside the camera, use **Restore view** to recover
+   the previous zoom and position. Change the role to **Occurrence 4 ·
+   Acceptor**. ASP 381
    on chain A donates to O `atom:35`, with a distance of
    0.19644004174302146 nm. The molecular selection stays on the
    nitrogen until you explicitly follow the oxygen. A blue action
@@ -66,7 +71,8 @@ visible count, retained count and original query total.
 
 For a comparison, open **1IEP · independent BTS** and pin the reference.
 Select the same acceptor. **Inspect temporarily** opens STI and selects
-its nitrogen. **Return to BTS** restores the independent drawing. Even
+its nitrogen. The return beside the atom leads to the reading.
+**Return to BTS** restores the independent drawing. Even
 if BTS also has an `atom:4`, that number alone cannot connect it to STI.
 
 In **1BRS · barstar ASP D39**, choose **Occurrence 0 · Negative**.

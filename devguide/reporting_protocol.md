@@ -1492,6 +1492,41 @@ node devtools/receive-workspace-start.mjs "$work/start/molsyssketcher_desktop/si
 node devtools/receive-desktop-draft.mjs "$work/start" "$work/qt-start" "$SABUESO" start --staged
 ```
 
+## Verify the contact round trip
+
+Use the [contact list setup](#verify-the-contact-list-and-printed-roles)
+through the desktop stage. Use a fresh output directory for each host.
+Run the [notes and cross-host checks](#verify-contact-notes) on the same
+stage. Keep the frozen laboratory kit outside this run.
+
+```bash
+for journey in round-trip contact focus
+do
+  node devtools/receive-system-catalogue.mjs "$site" "$work/browser-$journey" "$work/controls" "$journey"
+  node devtools/receive-desktop-draft.mjs "$work/app" "$work/qt-$journey" "$SABUESO" "$journey" "$work/controls" --staged
+done
+```
+
+Start from the focused 1IEP shortcut. Use three Down keys on the native
+picker in both routes. The pointer route clicks the shortcut, follow
+and return actions. The keyboard route uses Tab and Enter. The driver
+records elapsed time and the sum of absolute changes in page position
+at four stops. Inspect `round-trip.json` for 1366 and 390 CSS pixels
+and 150% text at 390. The [receipt](evidence/contact_round_trip_20270101.json)
+includes the earlier 0.3.0 measurements. Its pointer baseline used a
+focus assist when the shortcut left the picker outside the viewport.
+
+Check that returning to the same role sends no extra selection and
+keeps the measurement, unit and verification status visible. Exercise
+off-screen camera restoration, compact and expanded views, a pinned
+visit, stale actions and both ionic groups. The mediated control uses
+two roles on the same water oxygen. Verify that the selected leg stays
+exact. For filtered notes, check the original native data and the text
+of visible and hidden entries after the round trip.
+For the mapped route repeat the [S10 controls](#executable-selectors)
+with `--linked`, the same stage and fresh inputs. Check all five
+native pages and the ionic workspace under both Pint unit policies.
+
 ## Verify contact notes
 
 Use the [contact list setup](#verify-the-contact-list-and-printed-roles)
