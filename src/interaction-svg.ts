@@ -14,6 +14,7 @@ import {
   textStyle,
 } from "./svg.js";
 import type { AtomOutlineStyle } from "./svg.js";
+import type { InteractionNotes } from "./interaction-notes.js";
 import type { InteractionAtomLayers } from "./interaction-atom-layers.js";
 import type {
   InteractionPharmacophore,
@@ -710,6 +711,7 @@ export function renderInteractionFigure(
   pharmacophore: InteractionPharmacophore | null,
   pageVerifiedByHost: boolean,
   draftContext?: "historical",
+  authorNotes: InteractionNotes | null = null,
 ): SVGSVGElement {
   const create = svgElements(document);
   const { width, height } = scene.bounds;
@@ -773,6 +775,7 @@ export function renderInteractionFigure(
     ...(pharmacophore && { pharmacophore }),
     figure: {
       scope: "complete-visible-diagram",
+      ...(authorNotes && { authorNotes }),
       bounds: scene.bounds,
       ...(draftContext === "historical" && { draftContext }),
     },
@@ -1002,6 +1005,50 @@ export function renderInteractionFigure(
           details.push(label);
         }
       }
+    }
+  }
+  if (authorNotes) {
+    const notes = authorNotes.notes.filter((note) =>
+      display.visibleOccurrenceIndices.includes(note.occurrenceIndex),
+    );
+    const heading =
+      "Author notes · " +
+      notes.length +
+      " visible of " +
+      authorNotes.notes.length +
+      " retained";
+    y += 28;
+    line(heading, 24, 16);
+    details.push(heading);
+    for (const note of notes) {
+      const row = visible.find(
+        (o) => o.occurrenceIndex === note.occurrenceIndex,
+      )!;
+      const member =
+        note.participantIndex === null
+          ? null
+          : row.participants[note.participantIndex]!;
+      const anchor =
+        "Occurrence " +
+        note.occurrenceIndex +
+        (member
+          ? " · " +
+            member.participantIndex +
+            " · " +
+            member.role.replaceAll("_", " ")
+          : " · whole contact");
+      y += 24;
+      line(anchor, 24, 14);
+      y += 21;
+      line(note.text, 40, 13);
+      const entry = print.lastElementChild!;
+      entry.setAttribute("data-author-note", String(note.occurrenceIndex));
+      if (member)
+        entry.setAttribute(
+          "data-note-participant",
+          String(member.participantIndex),
+        );
+      details.push(anchor, note.text);
     }
   }
   if (pharmacophore) {

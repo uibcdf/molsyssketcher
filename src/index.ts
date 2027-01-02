@@ -231,6 +231,9 @@ export type {
 export type { InteractionDiagramPin } from "./interaction-layout.js";
 export type { InteractionDiagramPresentation } from "./interaction-presentation.js";
 export { supportsSummaryLaneLayout } from "./interaction-presentation.js";
+export { prepareInteractionNotes } from "./interaction-notes.js";
+export type { InteractionNotes, InteractionNote } from "./interaction-notes.js";
+export { interactionPageTarget } from "./interaction-page.js";
 export { prepareInteractionDiagramSnapshot } from "./interaction-snapshot.js";
 export type { InteractionDiagramSnapshot } from "./interaction-snapshot.js";
 

@@ -126,6 +126,85 @@ def _workspace(directory, inputs):
     print("Workspace and complete figures retain exact owner records, source, and presentation.")
 
 
+def _notes(directory, inputs):
+    from .check_system_interface import _printed_participants, _printed_readings
+
+    def verify(snapshot, sample, expected, names):
+        original = inputs[sample]
+        assert snapshot["molecular"] == original["molecular"]
+        diagram = original["interaction"]["document"]
+        interaction = snapshot["interaction"]
+        assert interaction["document"] == diagram and interaction["schemaVersion"] == 6
+        _page(interaction, diagram)
+        page = diagram["page"]
+        native = page["native"]["page"]
+        notes = interaction["notes"]
+        assert notes["target"] == {
+            "documentId": diagram["id"],
+            "analysis": page["analysis"],
+            "structureIndex": page["structureIndex"],
+            "pageOffset": native["offset"],
+            "occurrenceIndices": native["occurrence_indices"],
+        }
+        visible = [3] if sample == "1iep-bts" else [0]
+        entries, printed = [], []
+        for occurrence, participant, text in expected:
+            row = native["occurrence_indices"].index(occurrence)
+            relation = native["relation_indices"][row]
+            slot = native["relation_catalog_indices"].index(relation)
+            start, stop = native["relation_participant_offsets"][slot : slot + 2]
+            if participant is not None:
+                assert start + participant < stop
+                assert native["participant_roles"][start + participant] == "acceptor"
+            entries.append(
+                dict(
+                    occurrenceIndex=occurrence,
+                    relationIndex=relation,
+                    participantIndex=participant,
+                    text=text,
+                )
+            )
+            if occurrence in visible:
+                printed.append(
+                    (str(occurrence), None if participant is None else str(participant), text)
+                )
+        assert notes["notes"] == entries
+        for name in names:
+            path = directory / name
+            figure = _read(path)
+            _page(figure, diagram)
+            assert figure["figure"]["authorNotes"] == notes
+            assert figure["inspection"]["display"]["visibleOccurrenceIndices"] == visible
+            legend = ElementTree.parse(path).find(".//*[@data-layer='figure-legend']")
+            captions = [
+                (n.get("data-author-note"), n.get("data-note-participant"), "".join(n.itertext()))
+                for n in legend.findall("./*[@data-author-note]")
+            ]
+            assert captions == printed
+            _printed_participants(path, diagram, visible)
+            _printed_readings(path, native, visible, verified=False)
+            if sample == "ethanol-water":
+                assert figure["figure"]["draftContext"] == "historical"
+
+    snapshot = _read(directory / "workspace.json")
+    assert _read(directory / "interaction.json") == snapshot["interaction"]
+    verify(
+        snapshot,
+        "1iep-bts",
+        [(3, None, "Contact <3> & α"), (4, 2, "O accepts"), (3, 2, "N accepts · checked")],
+        ["interaction.svg", "reopened.svg"],
+    )
+    draft = _read(directory / "marked-draft.json")
+    assert all(a["id"] != "atom:0" for a in draft["draft"]["graph"]["atoms"])
+    verify(
+        draft["workspace"],
+        "ethanol-water",
+        [(0, None, "Original hydrogen bond")],
+        ["historical.svg"],
+    )
+    print("1IEP and historical draft notes, printed scope, roles and original quantities verified.")
+
+
 def _contacts(directory, inputs):
     from .check_system_interface import _printed_participants, _printed_readings
 
@@ -818,6 +897,7 @@ def main():
             "workspace",
             "annotations",
             "contacts",
+            "notes",
             "stereo-interface",
             "topology",
             "real-interface",
@@ -838,6 +918,7 @@ def main():
         "workspace": _workspace,
         "annotations": _annotations,
         "contacts": _contacts,
+        "notes": _notes,
         "stereo-interface": _stereo_interface,
         "topology": _topology,
         "real-interface": _real_interface,

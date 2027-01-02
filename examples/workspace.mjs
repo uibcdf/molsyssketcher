@@ -43,6 +43,7 @@ import {
   temporalCsv,
   temporalFigure,
 } from "./workspace-exports.mjs";
+import { mountContactNotes } from "./workspace-notes.mjs";
 import { mountMolecularDetail } from "./workspace-detail.mjs";
 
 const element = (id) => document.getElementById(id);
@@ -417,7 +418,9 @@ const guard = element("draft-guard");
 const annotationGuard = element("annotation-guard");
 const recovery = element("save-recovery");
 
-function confirmAnnotations(pinned) {
+function confirmAnnotations(pinned, contact = false, molecular = true) {
+  element("annotation-contact").hidden = !contact;
+  element("annotation-molecular").hidden = !molecular;
   element("annotation-pinned").hidden = !pinned;
   annotationGuard.returnValue = "stay";
   annotationGuard.showModal();
@@ -538,7 +541,7 @@ function mountObservationFilter(panel, view, ready) {
   panel.querySelector(".diagram-legend").append(filter);
 
   const undo = filter.querySelector("[data-restore-filter]");
-  let generation, list, previous, last;
+  let generation, list, notes, previous, last;
   function refresh() {
     const { accepted, selection } = view.state;
     const rows = accepted?.scene.topology.observations ?? [];
@@ -549,6 +552,23 @@ function mountObservationFilter(panel, view, ready) {
       previous = last = undefined;
       list = rows.length
         ? mountContactList(filter, accepted.scene, inspect)
+        : undefined;
+      const container = filter.querySelector("[data-contact-notes]");
+      const replacement = element("observation-filter")
+        .content.querySelector("[data-contact-notes]")
+        .cloneNode(true);
+      container.replaceWith(replacement);
+      replacement.querySelector("[data-save-noted-diagram]").onclick = () => {
+        if (replacement.isConnected && ready()) saveSources("interaction");
+      };
+      notes = list
+        ? mountContactNotes(
+            replacement,
+            view,
+            accepted,
+            () => ready() && element("system-cancel").disabled,
+            inspect,
+          )
         : undefined;
       if (!list) items.replaceChildren();
     }
@@ -565,6 +585,7 @@ function mountObservationFilter(panel, view, ready) {
         ? "CSV · visible observations only"
         : "Show an observation to export CSV.";
     list.refresh(accepted, selection);
+    notes.refresh(selection, shown);
     if (last !== accepted.scene.filter) previous = undefined;
     undo.disabled = !previous;
     const selected = selectedOccurrence(accepted, selection);
@@ -707,7 +728,12 @@ function mountObservationFilter(panel, view, ready) {
       }
     };
   }
-  return refresh;
+  return {
+    refresh,
+    get changed() {
+      return notes?.changed;
+    },
+  };
 }
 
 function mountSourceLabels(
@@ -979,7 +1005,7 @@ function mountMolecularSession(
     participants,
     contact,
   );
-  const refreshFilter = mountObservationFilter(
+  const contactTools = mountObservationFilter(
     interactionPanel,
     interaction,
     () => ready(),
@@ -996,7 +1022,8 @@ function mountMolecularSession(
   let pinned = false;
   let original;
   function protectAnnotations(event) {
-    if (detail.notes?.changed || original?.marksChanged) protectDraft(event);
+    if (detail.notes?.changed || original?.marksChanged || contactTools.changed)
+      protectDraft(event);
   }
   window.addEventListener("beforeunload", protectAnnotations);
   let source, diagram, match, link, rolePick, pendingRole, atomPick;
@@ -1074,6 +1101,7 @@ function mountMolecularSession(
     }
     if (source === current && diagram === page) {
       if (selection !== rolePick) updateRole();
+      else contactTools.refresh();
       if (atomPick !== molecular.state.selection) updateMatches();
       return;
     }
@@ -1215,7 +1243,7 @@ function mountMolecularSession(
   function updateRole() {
     rolePick = interaction.state.selection;
     detail.mark();
-    refreshFilter();
+    contactTools.refresh();
     reading.refresh({ link, match, pinned, original, source });
   }
 
@@ -1481,6 +1509,9 @@ function mountMolecularSession(
     get marksChanged() {
       return detail.notes?.changed || original?.marksChanged;
     },
+    get notesChanged() {
+      return contactTools.changed;
+    },
     get pinnedChanges() {
       return original?.marksChanged;
     },
@@ -1683,7 +1714,12 @@ function inspectOccurrence(diagram, occurrence, participant) {
 // Structure navigation only replaces the interaction drawing. Always verify
 // this exact candidate, even when ordinary JSON imports use schema checks.
 async function openStructure(diagram, signal, revisit) {
-  if (guard.open || switchingMolecule || !element("cancel").disabled)
+  if (
+    guard.open ||
+    annotationGuard.open ||
+    switchingMolecule ||
+    !element("cancel").disabled
+  )
     return false;
   const { interaction } = workspace.views;
   const cancel = () => interaction.cancelPending();
@@ -1691,6 +1727,11 @@ async function openStructure(diagram, signal, revisit) {
   signal.addEventListener("abort", cancel, { once: true });
   try {
     let candidate = diagram;
+    if (!revisit && session.notesChanged) {
+      const leave = await confirmAnnotations(false, true, false);
+      signal.throwIfAborted();
+      if (!leave || workspace.views.interaction !== interaction) return false;
+    }
     if (revisit) {
       const current = interaction.state.accepted;
       if (
@@ -1700,7 +1741,7 @@ async function openStructure(diagram, signal, revisit) {
         throw Error("invalid-structure");
       // Stage the subset with the incoming document. A refused page must
       // never publish a new filter or transiently show all observations.
-      if (current.scene.filter.occurrenceIndices !== null)
+      if (current.scene.filter.occurrenceIndices !== null || interaction.notes)
         candidate = {
           ...interaction.exportSnapshot(),
           document: diagram,
@@ -1839,17 +1880,22 @@ async function open(input) {
           : null;
     if (single === "interaction") prepareInteractionDiagramSnapshot(file);
     if (single === "molecular") prepareMolecularViewSnapshot(file);
-    if (
-      single !== "interaction" &&
-      (session.marksChanged || mountedDraft?.fileState?.().dirty)
-    ) {
+    const protectMolecule = single !== "interaction" && session.marksChanged;
+    const protectNotes = single !== "molecular" && session.notesChanged;
+    const protectEditor =
+      single !== "interaction" && mountedDraft?.fileState?.().dirty;
+    if (protectMolecule || protectNotes || protectEditor) {
       if (input && !draftFile && !single)
         prepareSketcherWorkspaceSnapshot(file);
       let proceed =
-        !session.marksChanged ||
-        (await confirmAnnotations(session.pinnedChanges));
+        (!protectMolecule && !protectNotes) ||
+        (await confirmAnnotations(
+          protectMolecule && session.pinnedChanges,
+          protectNotes,
+          protectMolecule,
+        ));
       if (request !== intent) return;
-      if (proceed && mountedDraft?.fileState?.().dirty)
+      if (proceed && protectEditor)
         proceed = await confirmReplacement(mountedDraft);
       if (request !== intent) return;
       if (!proceed) {

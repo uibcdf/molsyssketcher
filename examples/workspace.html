@@ -27,6 +27,7 @@
     button,
     select,
     input[type="search"],
+    [data-note-text],
     textarea,
     .file-action {
       box-sizing: border-box;
@@ -1440,6 +1441,36 @@
       min-width: 0;
       padding: 0.35rem;
     }
+    [data-contact-notes] {
+      padding: 0.5rem;
+      background: white;
+      border-radius: 5px;
+      overflow-wrap: anywhere;
+    }
+    [data-contact-notes] input {
+      width: 100%;
+      min-width: 0;
+      padding: 0.4rem;
+    }
+    [data-note-list] {
+      padding: 0;
+      list-style: none;
+    }
+    [data-note-list] li {
+      border-top: 1px solid #bbd4d6;
+      padding: 0.35rem;
+    }
+    [data-note-list] li[data-current] {
+      border-left: 3px solid #15486c;
+    }
+    [data-note-list] span {
+      display: block;
+      white-space: pre-wrap;
+    }
+    [data-note-list] button {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
     [data-contact-row] {
       background: white;
       border: 1px solid #bbd4d6;
@@ -2200,6 +2231,30 @@
       </div>
       <p data-contact-count></p>
       <p data-contact-verification></p>
+      <details data-contact-notes>
+        <summary>Author notes</summary>
+        <p>
+          Notes belong to this page. Save the diagram or workspace to keep them.
+          The SVG prints notes for visible contacts.
+        </p>
+        <label data-note-target for="contact-note"></label>
+        <input
+          id="contact-note"
+          data-note-text
+          type="text"
+          maxlength="240"
+          placeholder="Write a note"
+        />
+        <div role="group" aria-label="Edit contact notes">
+          <button type="button" data-note-submit>Add note</button>
+          <button type="button" data-note-cancel>Cancel</button>
+          <button type="button" data-note-undo>Undo note</button>
+          <button type="button" data-note-redo>Redo note</button>
+          <button type="button" data-save-noted-diagram>Save diagram</button>
+        </div>
+        <p data-note-status></p>
+        <ul data-note-list></ul>
+      </details>
       <p data-warning hidden></p>
       <div data-choices></div>
       <div role="group" aria-label="Export visible observations" data-tables>
@@ -2363,9 +2418,13 @@
   <dialog id="annotation-guard" aria-labelledby="annotation-title">
     <form method="dialog">
       <h2 id="annotation-title">Leave your annotated drawing?</h2>
-      <p>
+      <p id="annotation-molecular">
         The marks have changed since opening. Check that you have a copy before
         leaving. Choose Keep editing to save the drawing first.
+      </p>
+      <p id="annotation-contact" hidden>
+        Your contact notes have changed. Finish the note and save the diagram
+        before leaving.
       </p>
       <p id="annotation-pinned" hidden>
         Your pinned reference has changes. Return to it to save them.

@@ -47,6 +47,8 @@ import type { InteractionDiagramPin } from "./interaction-layout.js";
 import { createDiagramRouteCache } from "./interaction-routing.js";
 import { supportsSummaryLaneLayout } from "./interaction-presentation.js";
 import type { InteractionDiagramPresentation } from "./interaction-presentation.js";
+import { prepareInteractionNotes } from "./interaction-notes.js";
+import type { InteractionNotes } from "./interaction-notes.js";
 import { prepareInteractionDiagramSnapshot } from "./interaction-snapshot.js";
 import type { InteractionDiagramFilter } from "./interaction-filter.js";
 import {
@@ -129,12 +131,14 @@ export class InteractionSvgView {
     svg: SVGSVGElement;
     atomLayers: InteractionAtomLayers | null;
     pharmacophore: InteractionPharmacophore | null;
+    notes: InteractionNotes | null;
   } | null = null;
   #accepted: AcceptedInteractionView | null = null;
   #historical: HistoricalInteractionView | null = null;
   #svg: SVGSVGElement | null = null;
   #atomLayers: InteractionAtomLayers | null = null;
   #pharmacophore: InteractionPharmacophore | null = null;
+  #notes: InteractionNotes | null = null;
   #selection: InteractionDiagramPick | null = null;
   #navigation: SvgNavigation | null = null;
   #pointerNavigation: PointerNavigationMode = "primary";
@@ -250,7 +254,8 @@ export class InteractionSvgView {
           svg,
           atomLayers: saved && "atomLayers" in saved ? saved.atomLayers : null,
           pharmacophore:
-            saved?.schemaVersion === 5 ? saved.pharmacophore : null,
+            saved && "pharmacophore" in saved ? saved.pharmacophore : null,
+          notes: saved?.schemaVersion === 6 ? saved.notes : null,
         };
         return document;
       },
@@ -308,6 +313,7 @@ export class InteractionSvgView {
         candidate.verified,
         candidate.atomLayers,
         candidate.pharmacophore,
+        candidate.notes,
       );
       // Focusing the new SVG can synchronously run host handlers.
       if (this.#disposed || intent !== this.#intent)
@@ -656,6 +662,19 @@ export class InteractionSvgView {
     showInteractionPharmacophore(this.#svg!, scene, layer);
     this.#pharmacophore = layer;
   }
+  get notes(): InteractionNotes | null {
+    return this.#notes;
+  }
+  /** Notes change neither the drawing geometry nor its scientific inputs. */
+  setNotes(
+    input: InteractionNotes | null,
+    expectedSceneGeneration: number,
+  ): void {
+    const { document } = this.#requireCurrent(expectedSceneGeneration);
+    this.#notes =
+      input === null ? null : prepareInteractionNotes(input, document);
+    this.#inspectionUpdates.notify();
+  }
   #requireCurrent(expectedSceneGeneration: number): AcceptedInteractionView {
     if (this.#disposed)
       throw new SketcherError("disposed", "The diagram has been disposed.");
@@ -699,6 +718,7 @@ export class InteractionSvgView {
       current.pageVerifiedByHost === true,
       this.#atomLayers,
       this.#pharmacophore,
+      this.#notes,
     );
     if (hadSelection && this.#accepted === accepted && !this.#selection)
       this.#select(null);
@@ -782,6 +802,7 @@ export class InteractionSvgView {
       this.#pharmacophore,
       this.#accepted.pageVerifiedByHost === true,
       options?.draftContext,
+      this.#notes,
     );
     return new XMLSerializer().serializeToString(figure);
   }
@@ -797,24 +818,32 @@ export class InteractionSvgView {
       );
     const { document, scene } = this.#accepted;
     return prepareInteractionDiagramSnapshot({
-      ...(this.#pharmacophore
+      ...(this.#notes
         ? {
-            schemaVersion: 5,
+            schemaVersion: 6,
             filter: scene.filter,
             atomLayers: this.#atomLayers,
             pharmacophore: this.#pharmacophore,
+            notes: this.#notes,
           }
-        : this.#atomLayers
+        : this.#pharmacophore
           ? {
-              schemaVersion: 4,
+              schemaVersion: 5,
               filter: scene.filter,
               atomLayers: this.#atomLayers,
+              pharmacophore: this.#pharmacophore,
             }
-          : document.schemaVersion === 2
-            ? { schemaVersion: 3, filter: scene.filter }
-            : scene.filter.occurrenceIndices === null
-              ? { schemaVersion: 1 }
-              : { schemaVersion: 2, filter: scene.filter }),
+          : this.#atomLayers
+            ? {
+                schemaVersion: 4,
+                filter: scene.filter,
+                atomLayers: this.#atomLayers,
+              }
+            : document.schemaVersion === 2
+              ? { schemaVersion: 3, filter: scene.filter }
+              : scene.filter.occurrenceIndices === null
+                ? { schemaVersion: 1 }
+                : { schemaVersion: 2, filter: scene.filter }),
       kind: "interaction-diagram-snapshot",
       coordinateSystem: "nonphysical-drawing-units",
       routingAlgorithm: scene.routing.algorithm,
@@ -855,6 +884,7 @@ export class InteractionSvgView {
     this.#svg = null;
     this.#atomLayers = null;
     this.#pharmacophore = null;
+    this.#notes = null;
     this.#focus = null;
     if (svg) {
       this.#wire(svg, false);
@@ -869,6 +899,7 @@ export class InteractionSvgView {
     verified: boolean,
     atomLayers: InteractionAtomLayers | null = null,
     pharmacophore: InteractionPharmacophore | null = null,
+    notes: InteractionNotes | null = null,
   ): AcceptedInteractionView {
     if (atomLayers) showInteractionAtomLayers(svg, scene, atomLayers);
     if (pharmacophore) showInteractionPharmacophore(svg, scene, pharmacophore);
@@ -889,6 +920,7 @@ export class InteractionSvgView {
     this.#svg = svg;
     this.#atomLayers = atomLayers;
     this.#pharmacophore = pharmacophore;
+    this.#notes = notes;
     this.#navigation = navigation;
     this.#selection = null;
     this.#focus = null;

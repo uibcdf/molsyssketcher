@@ -7,6 +7,8 @@ import {
   inspectDiagramTarget,
   hitTestInteractionDiagramScene,
   prepareInteractionDiagramSnapshot,
+  interactionPageTarget,
+  prepareInteractionNotes,
 } from "../dist/index.js";
 const cases = JSON.parse(
   readFileSync(new URL("./data/interaction-diagrams.json", import.meta.url)),
@@ -213,4 +215,82 @@ test("schema 1 stays exact while schema 2 explicitly reopens filters with no hid
     assert.throws(() => prepareInteractionDiagramSnapshot(input), {
       code: "invalid-input",
     });
+});
+
+test("author notes bind only to the exact retained page and ordered role", () => {
+  const c = cases.find((c) => c.id === "hydrogen-bonds-interface-centered");
+  const scene = build(c.input, { occurrenceIndices: [1] });
+  const { document } = scene;
+  const { occurrenceIndex, relationIndex } = scene.topology.observations[0];
+  const note = {
+    occurrenceIndex,
+    relationIndex,
+    participantIndex: 0,
+    text: "Check donor",
+  };
+  const notes = {
+    target: interactionPageTarget(document),
+    notes: [note, { ...note, participantIndex: null, text: "Check contact" }],
+  };
+  const snapshot = {
+    schemaVersion: 6,
+    kind: "interaction-diagram-snapshot",
+    coordinateSystem: "nonphysical-drawing-units",
+    routingAlgorithm: scene.routing.algorithm,
+    document,
+    filter: scene.filter,
+    pins: scene.pins,
+    presentation: scene.presentation,
+    atomLayers: null,
+    pharmacophore: null,
+    notes,
+  };
+  const saved = prepareInteractionDiagramSnapshot(snapshot);
+  assert.deepEqual(saved.notes, notes);
+  assert.ok(Object.isFrozen(saved.notes.notes[0]));
+  assert.deepEqual(
+    prepareInteractionDiagramSnapshot(JSON.parse(JSON.stringify(saved))),
+    saved,
+  );
+  for (const change of [
+    { occurrenceIndex: 99 },
+    { participantIndex: 99 },
+    { participantIndex: -1 },
+    { relationIndex: 999 },
+    { text: " " },
+    { text: "a".repeat(241) },
+    { text: "a\u0000b" },
+    { extra: true },
+  ])
+    assert.throws(
+      () =>
+        prepareInteractionNotes(
+          { ...notes, notes: [{ ...note, ...change }] },
+          document,
+        ),
+      { code: "invalid-input" },
+    );
+  for (const change of [
+    { pageOffset: 1 },
+    { structureIndex: 1 },
+    { documentId: "other" },
+    { occurrenceIndices: [0] },
+  ])
+    assert.throws(
+      () =>
+        prepareInteractionNotes(
+          { ...notes, target: { ...notes.target, ...change } },
+          document,
+        ),
+      { code: "invalid-input" },
+    );
+  for (const bad of [[], [note, note], Array.from({ length: 33 }, () => note)])
+    assert.throws(
+      () => prepareInteractionNotes({ ...notes, notes: bad }, document),
+      { code: "invalid-input" },
+    );
+  assert.throws(
+    () => prepareInteractionDiagramSnapshot({ ...snapshot, schemaVersion: 5 }),
+    { code: "invalid-input" },
+  );
 });
