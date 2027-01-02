@@ -143,6 +143,14 @@ Opening another page or replacing the diagram asks about changed notes.
 **Keep editing** cancels the change. Reopening starts a fresh note history.
 A successful page change retires the notes from the previous page.
 
+Finish or cancel any text in the views you are saving. The workspace
+blocks a save or SVG export that would omit unfinished text and names
+the affected field. A diagram-only save can proceed during a molecular
+label edit. A pinned visit asks before leaving an unfinished label.
+**Keep editing** preserves the text and anchor. **Leave drawing**
+allows the change. The [snapshot profile](INTERACTION_SNAPSHOT_PROFILE.md#author-notes-on-a-retained-page)
+explains recovery of older notes.
+
 ## Inspect an atom
 
 Select an explicit H in STI. The strip below the molecular drawing
@@ -209,7 +217,7 @@ list or with **Inspect target** and **Select target**.
 
 | Mark | How to place it |
 | --- | --- |
-| Label | Select an atom, enter text and press Enter or **Add label**. **Edit text** keeps its original atom even if you select another. |
+| Label | Select an atom, enter text and press Enter or **Add label**. Both new labels and **Edit text** keep their original atom even if you select another. |
 | Arrow | Choose the tail and press **Set start**. Select a different atom and press **Draw arrow**. |
 | Region | Use **Include atom** on each of two or more atoms. Click a pending atom to remove it. Press **Draw region** to enclose the remaining anchors. |
 

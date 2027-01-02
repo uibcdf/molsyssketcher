@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "date": "2027-01-01",
+  "source": "2bd29dc8ee228d5bfeacd72e818b4436551b224a",
+  "base": "469819885265cd8bf74413fe31b21c3e0c373e6e",
+  "scope": "Ixtlilton Linux x86-64, MolI_dev@3.14. Staged source, Chromium headless and Qt WebEngine offscreen. W14, R6 and S16 retain their review inputs. The complete source tag validation has a separate record.",
+  "issues": [
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/112",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/113",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/1"
+  ],
+  "selector": "devguide/reporting_protocol.md#verify-contact-notes",
+  "limits": {
+    "cpuQuotaPercent": 100,
+    "memoryHighMiB": 1536,
+    "memoryMaxMiB": 2048,
+    "swap": 0,
+    "maxTasks": 128,
+    "gpu": 0
+  },
+  "runtime": {
+    "python": "3.14.10",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "packages": {
+      "PySide6": "6.11.2",
+      "pyunitwizard": "0.29.8+1.g0185077",
+      "molsysmt": "0.25.0+240.g02cc0e455",
+      "pint": "0.25.3",
+      "rdkit": "2026.9.2",
+      "pytest-receptor": "1.2.3+7.g894c3b6",
+      "recorda": "0.3.3",
+      "bindingmt": "0.5.0+33.g69d88cc5"
+    },
+    "nativeExtensionSha256": "2f910d7d5a0fd1db066c0485a58c9fb8e27285fbc730daed209597ebf2d1e86a",
+    "editableSources": {
+      "molsysmt": {
+        "head": "b4428219f750e6c7bf40e09d5b601c1300b52a64",
+        "changed": {
+          "molsysmt/form/_coordinate_iterator.py": "2bfefb7fcfeee5498c8eb9f070e6a4dd532434aec60eafe0dfd93d55a20981d4",
+          "molsysmt/form/file_h5/iterators.py": "c773c003e7fbac72bfb4dfb20fa7d4618c166d25ced3db4670627553c570b1d5",
+          "molsysmt/form/mdtraj_AmberRestartFile/iterators.py": "42c06d79202690ed6a44a154a48a965233e1635457937da82ca7dce5bc04b502",
+          "molsysmt/form/mdtraj_GroTrajectoryFile/attributes.py": "180399650e3d8207c875729196676e114c343842fbaf3d1db167644143eeebfd",
+          "molsysmt/form/mdtraj_GroTrajectoryFile/get_structural_attributes.py": "5be5b0937838b419565293ea445d4c5a8b19ff43be2a0fc8f18247f21856332f",
+          "molsysmt/form/mdtraj_GroTrajectoryFile/get_topological_attributes.py": "203400b8fd624e5a02d8a71f6b768b6ad9a0e1cd8fdea6ce4439e37c3b12a187",
+          "molsysmt/form/mdtraj_GroTrajectoryFile/has_attribute.py": "a38632581035e8aa1cb5caa28a57d9f9e43eecc9ae18a5e24187341c45b56128",
+          "molsysmt/form/mdtraj_GroTrajectoryFile/iterators.py": "98a6ea322f9b096c49aec477f9cc3a161ab8750ec1be8ef605bca798cce9bf1b",
+          "molsysmt/form/mdtraj_GroTrajectoryFile/to_molsysmt_Structures.py": "548e50fa8179891d96a31b72aed703b79d748bad227f29aa9c018fe18feff555",
+          "molsysmt/form/mdtraj_PDBTrajectoryFile/attributes.py": "a2684cff9436178fa8379dba269751b665fcc3e16a03d956042fcad46d9e4829",
+          "molsysmt/form/mdtraj_PDBTrajectoryFile/get_structural_attributes.py": "6e93e17e4d36e560c568db3c3caa5bc9cae87f4fa934aae722f08350960c7c42",
+          "molsysmt/form/mdtraj_PDBTrajectoryFile/get_topological_attributes.py": "94d2fd882de8793b7528855b2637f74a20ffea9fba7c9910033d948586d9c491",
+          "molsysmt/form/mdtraj_PDBTrajectoryFile/iterators.py": "1f68dc693c89c059ae86c7de69603579b190cfbc09a97bace7c63d354d19e9b5"
+        }
+      },
+      "pyunitwizard": {
+        "head": "0185077ff7654830a2f58be71b4d999e76f034a1",
+        "changed": {}
+      },
+      "sabueso": {
+        "head": "8f23c0f705916adf4882d8e6c445df4d8ce21b8f",
+        "changed": {
+          "sabueso/core/assembly_candidates.py": "ed6ca72d261f800456a8473ff65dade2ce14954117a0f542f2a12bfdf2abe240",
+          "sabueso/core/construct_comparison.py": "fa04c1a7c8c1575f57105eba59588b90bf178e32e5a6c1f1d2c8bbf3ab99d38d",
+          "sabueso/core/construct_query.py": "26bf441189a651ce6d67fcbb5195650da3019011f435bb0445d0d897da3a42cc",
+          "sabueso/core/deposited_compounds.py": "e6b19d9ef398e59c834261c20e73aeb668922c84b94310b3af3ec0b74ccd2e05",
+          "sabueso/core/protein_reading.py": "58487ad3225da918beaed13a33daea500b9ff4332c776849d57d03c9a5529201",
+          "sabueso/core/relationship_store.py": "461f1770e7c7fdf501b41e1429d688868aa778c442c74fae90ef763e2b8c03a4",
+          "sabueso/mappings/rcsb_structures.py": "db93bbe7d5371fbbc770baea0942a9cb4df30d514eb0ce99df55ae8fa42b2faf",
+          "sabueso/tools/tile.py": "bd9a4bcc5dc3df5860830512428bd4c9ccc31e6027a3f27b8da1ca26cef94ed6"
+        }
+      },
+      "bindingmt": {
+        "head": "69d88cc557c39a9027f72260fbaf8d3111451a2e",
+        "changed": {}
+      }
+    }
+  },
+  "manifestSha256": "94cd3ea9df093574f5b8b818e247e8a84f16ca2294c746ceb5d8cde4c7c39f49",
+  "inputs": {
+    "site-b/samples.json": "ee6d5197539e1742583c81df3ee5225bcc0595b788b62c6c46f071f6ea06fb80",
+    "inputs/reading.json": "ea40679ee0a29653d7c9dbcb3b539a4d80f0998b04402d2a8f1bf4f8cf6d4375",
+    "inputs/1brs-historical.h5msm": "4975210effa5ab51e5c5a3e2e94714daf9cfc60697f0c70567eb525e0ae50230"
+  },
+  "hosts": {
+    "Chromium": {
+      "browser": "159.0.8154.112",
+      "routes": {
+        "notes": {
+          "checks": 44,
+          "receiptSha256": "ca18011c6fb8e0edcc74bc755285c5dc69fa0f9815dc2adda23dbcb07ff3abd3"
+        },
+        "annotations": {
+          "checks": 58,
+          "receiptSha256": "91fa262d50efef35001975be38973c0618c27e16a9a98ad700e8cc4a4c417522"
+        },
+        "notes-open": {
+          "checks": 5,
+          "receiptSha256": "c391486f7ffec25bdb500fdbeec3a9b9d739203b52fc38fdadacfbdd733ecc29"
+        },
+        "annotations-open": {
+          "checks": 7,
+          "receiptSha256": "c9017abf8531c4960bb815e5a53d0e9cc77bc6c92145adb0b0b0b6498072e46a"
+        }
+      }
+    },
+    "Qt": {
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "MolSysSketcher/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "routes": {
+        "notes": {
+          "checks": 46,
+          "receiptSha256": "e542b4b63888e86e664a422d18c4b919692d23c25e83eb5951679dea1a033095"
+        },
+        "annotations": {
+          "checks": 61,
+          "receiptSha256": "436a3e269da9470e8b6154dcc87ecff4306b6195a2d04e5bc453211fc58391fb"
+        },
+        "notes-open": {
+          "checks": 7,
+          "receiptSha256": "e335344ecf90fbeced4cd7a806e07e8ec853f912e5a25cd5d2caca8e3dc35a7f"
+        },
+        "annotations-open": {
+          "checks": 10,
+          "receiptSha256": "38fa27548b2ad6e20b88f0cc61cc2b566802e6bd07b3258f374a4d193c0d6dd8"
+        }
+      }
+    }
+  },
+  "results": {
+    "node": 39,
+    "pytestReceptorRecorda": 5,
+    "ownerExportChecks": 4,
+    "ruff": "check and format passed",
+    "notes": "The exchanged acceptors and schema 6 were refused with both views, selection, filter and history intact. Native group membership, periodic images and complete contacts were checked separately.",
+    "labels": "New and edited text retains its anchor. Canceling a pinned visit retains the label and undo history. Affected source, draft, session and SVG saves stop before download.",
+    "reopen": "Each host read the other host’s files. Independent readers checked the original values and role bindings, printed scope and BTS masses."
+  },
+  "attempts": [
+    "The first Qt notes receiver timed out because a previous refusal could satisfy the next file check. The receiver now clears the previous message and waits for completion and the expected diagnostic on every file. Both hosts passed the revised receiver."
+  ]
+}

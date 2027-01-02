@@ -11,6 +11,10 @@ imported source text retain their GitHub meaning.
 [Role identity #112](https://git.uibcdf.org/MolI/molsyssketcher/issues/112)
 and [pending text #113](https://git.uibcdf.org/MolI/molsyssketcher/issues/113)
 track the [reproduced cases](TECHNICAL_AUDIT_20270101.md#findings-to-resolve-first).
+The [annotation integrity receipt](evidence/annotation_integrity_20270101.json) covers the fixes at `2bd29dc`,
+including cross-host reopening and independent owner checks.
+[Recorda #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1)
+tracks the recording boundary.
 
 ## Interaction notes
 

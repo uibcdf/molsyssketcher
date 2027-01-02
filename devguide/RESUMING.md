@@ -1,6 +1,6 @@
 # Resuming development on Forgejo
 
-Status on **2026-12-14**. The 69-step plan is complete for the documented
+Status on **2027-01-01**. The 69-step plan is complete for the documented
 profiles. The [annotated tag `0.2.0`](https://git.uibcdf.org/MolI/molsyssketcher/src/tag/0.2.0)
 pins the accepted source milestone. Forgejo `main` carries the proposed
 [workspace plan](WORKSPACE_PLAN.md) and [prepared systems plan](SYSTEMS_PLAN.md).
@@ -25,7 +25,7 @@ Check the local clone and its Forgejo references.
 git status --short --branch
 git remote get-url --push origin
 git rev-parse HEAD
-git ls-remote origin refs/heads/main 'refs/tags/0.2.0^{}'
+git ls-remote origin refs/heads/main 'refs/tags/0.3.0^{}' 'refs/tags/0.2.0^{}'
 git log --oneline refs/remotes/origin/main..HEAD
 node --version
 npm --version
@@ -384,6 +384,10 @@ The connected Qt performance launchers use the verified Sabueso 0.17.0
 source tag on Nauta.
 [Performance commands](SABUESO_HANDOFF.md#nauta-review-of-the-sabueso-0170-source-tag)
 Forgejo source tags follow the applicable exact-source Linux checks.
+D61 separates the 0.3.0 source checkpoint from the physical review.
+Use the [workspace plan](WORKSPACE_PLAN.md) and
+[annotation checks](reporting_protocol.md#verify-contact-notes)
+for the post-audit changes. The development packages retain `0.0.0`.
 D53 defers new Conda package builds and publication and macOS and Windows CI.
 [Development decision D53](DECISIONS.md)
 [BTS worker #149](https://git.uibcdf.org/MolI/sabueso/issues/149) ·

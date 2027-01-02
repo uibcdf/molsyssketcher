@@ -1499,7 +1499,9 @@ through the staging command. Use the same `$site`, `$work/app`,
 `$work/controls` and `$SABUESO` with fresh output directories.
 
 ```bash
-node --test --test-isolation=none tests/interaction-filter.test.mjs tests/interaction-source-summary.test.mjs   tests/workspace.test.mjs tests/workspace-draft.test.mjs tests/system-catalogue.test.mjs
+node --test --test-isolation=none tests/interaction-filter.test.mjs tests/interaction-source-summary.test.mjs \
+  tests/workspace.test.mjs tests/workspace-draft.test.mjs tests/system-catalogue.test.mjs
+python -B -m devtools.rdkit_adapter.reading "$work/controls/reading.json"
 node devtools/receive-system-catalogue.mjs "$site" "$work/browser-notes" "$work/controls" notes
 node devtools/receive-desktop-draft.mjs "$work/app" "$work/qt-notes" "$SABUESO" notes "$work/controls" --staged
 node devtools/receive-system-catalogue.mjs "$site" "$work/browser-open" "$work/qt-notes" notes-open
@@ -1508,6 +1510,17 @@ for host in browser qt
 do
   python -B -m devtools.check_owner_exports notes "$site/samples.json" "$work/$host-notes"
 done
+node devtools/receive-system-catalogue.mjs "$site" "$work/browser-annotations" "$work/controls" annotations
+node devtools/receive-desktop-draft.mjs "$work/app" "$work/qt-annotations" "$SABUESO" annotations "$work/controls" --staged
+node devtools/receive-system-catalogue.mjs "$site" "$work/browser-annotations-open" "$work/qt-annotations" annotations-open
+node devtools/receive-desktop-draft.mjs "$work/app" "$work/qt-annotations-open" "$SABUESO" annotations-open "$work/browser-annotations" --staged
+for host in browser qt
+do
+  python -B -m devtools.check_owner_exports annotations "$site/samples.json" "$work/$host-annotations"
+done
+python -B -m pytest --receptor=llm -p no:cacheprovider \
+  devtools/molsysmt_adapter/tests/test_measurements.py devtools/molsysmt_adapter/tests/test_system_inventory.py \
+  devtools/molsysmt_adapter/tests/test_workspace_draft_handoff.py -k recorda
 ```
 
 The native controls reject foreign scopes, invalid participant positions
@@ -1516,8 +1529,14 @@ filtering, cancellation, historical draft context and an H5MSM session.
 Each fresh process opens the other host's diagram, workspace and draft.
 The reader checks both printed figures and the original quantities for
 1IEP and the ethanol draft. Compare the visible captions with the
-retained notes in metadata. The [receipt](evidence/contact_notes_20270101.json)
-records the staged development scope.
+retained notes in metadata. The [original receipt](evidence/contact_notes_20270101.json)
+covers the earlier development format. The [annotation integrity receipt](evidence/annotation_integrity_20270101.json)
+covers schema 7. Check the ordered ring atoms, all mediated participants
+and periodic images. Exchange entries 2 and 5 in the saved 1IEP
+participant array and verify refusal, then repeat with a schema 6 file.
+Check selection, history and visibility after each refusal. Exercise an
+unfinished label on a pinned visit and a hidden role note. Confirm the
+save diagnostics and the continued availability of the original text.
 
 ## Verify the contact list and printed roles
 

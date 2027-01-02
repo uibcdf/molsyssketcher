@@ -29,7 +29,10 @@ visible roles and their atom identities.
 To [annotate a contact](devguide/WORKSPACE_DESIGN.md#annotate-a-contact),
 choose a role and expand **Author notes** within **Filter and export**.
 Use **Add note** and **Save diagram** to keep the text with that page.
-The SVG prints notes for visible contacts.
+The SVG prints notes for visible contacts. Finish or cancel pending
+labels and notes before saving the affected views. The
+[snapshot profile](devguide/INTERACTION_SNAPSHOT_PROFILE.md#author-notes-on-a-retained-page)
+explains exact participant bindings and how to recover older notes.
 
 The [0.4.0 development plan](devguide/SYSTEMS_PLAN.md) covers prepared
 systems and multiple structures. The [local Python inventory](devguide/SYSTEMS_PROFILE.md)

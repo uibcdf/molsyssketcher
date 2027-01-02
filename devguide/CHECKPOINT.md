@@ -11,19 +11,25 @@ for the frozen R6 pair, S16 sessions and W14 gallery. The
 technical checks. Collect R6 answers before the audit with the same readers.
 
 **Technical audit.** The [January review](TECHNICAL_AUDIT_20270101.md)
-identifies two priorities before the next candidate. Verify original
-role bindings under [#112](https://git.uibcdf.org/MolI/molsyssketcher/issues/112)
-and protect pending text under [#113](https://git.uibcdf.org/MolI/molsyssketcher/issues/113).
+led to the fixes in `2bd29dc`. The [annotation integrity receipt](evidence/annotation_integrity_20270101.json)
+covers [#112](https://git.uibcdf.org/MolI/molsyssketcher/issues/112)
+and [#113](https://git.uibcdf.org/MolI/molsyssketcher/issues/113).
+Both hosts refused the exchanged 1IEP acceptors and retained the live
+selection, filter and history. Affected saves stop for unfinished notes
+or labels. The two hosts reopened each other's files. D61 schedules
+the exact-source Linux checks for the 0.3.0 development tag independently
+of W14. The [workspace plan](WORKSPACE_PLAN.md) tracks the review.
 The [reader audit](READING_PLAN.md#repeat-the-usability-audit) follows R6.
 
 **Author notes.** The [contact note walkthrough](WORKSPACE_DESIGN.md#annotate-a-contact)
 extends W06, W08 and W11. Open **1IEP · independent BTS**, choose a
 role and expand **Filter and export** then **Author notes**.
-[#109](https://git.uibcdf.org/MolI/molsyssketcher/issues/109) covers exact anchors and edit history. [#110](https://git.uibcdf.org/MolI/molsyssketcher/issues/110) covers [snapshot schema 6](INTERACTION_SNAPSHOT_PROFILE.md#author-notes-on-a-retained-page)
+[#109](https://git.uibcdf.org/MolI/molsyssketcher/issues/109) covers exact anchors and edit history. [#110](https://git.uibcdf.org/MolI/molsyssketcher/issues/110) covers the original development format
 and the [filtered figure](evidence/1iep_notes_20270101.svg).
 [#111](https://git.uibcdf.org/MolI/molsyssketcher/issues/111) records [development checks](reporting_protocol.md#verify-contact-notes)
-and the [Linux receipt](evidence/contact_notes_20270101.json).
-Run the full suite and package checks in a separate Ixtlilton turn.
+and the [original Linux receipt](evidence/contact_notes_20270101.json).
+Use [schema 7](INTERACTION_SNAPSHOT_PROFILE.md#author-notes-on-a-retained-page)
+for notes. Recreate older notes only after reviewing the original page.
 
 **Contact list and figures.** The [walkthrough](WORKSPACE_DESIGN.md#find-and-share-a-contact)
 extends W06, W08, W11 and R3. In **1IEP · independent BTS**, open
@@ -90,8 +96,8 @@ the current workspace. Preserve the earlier review kit and its providers.
 covers [terminal replacement and neutral halogens](EDITOR_SCOPE.md).
 The [Linux receipt](evidence/draft_profile_20261231.json) records both
 hosts, schema compatibility and the native topology checks. The provisional
-0.5.0 and 0.6.0 horizons have development evidence. The next source tag
-under consideration is 0.3.0 after W14 and exact-source checks.
+0.5.0 and 0.6.0 horizons have development evidence. The 0.3.0 source
+milestone follows the exact-source checks in D61. W14 remains open.
 
 **Session opening during editing.** [Forgejo #93](https://git.uibcdf.org/MolI/molsyssketcher/issues/93)
 coordinates the Qt draft and session requests. The [audit preflight](READING_PLAN.md#repeat-the-usability-audit)
