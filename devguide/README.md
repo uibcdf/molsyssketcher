@@ -1,7 +1,7 @@
 # MolSysSketcher developer guide
 
 Start with the [current checkpoint](CHECKPOINT.md#restart-from-here),
-[restart commands](RESUMING.md) and [current work](ISSUE_TRACKING.md#interaction-notes).
+[restart commands](RESUMING.md) and [current work](ISSUE_TRACKING.md#january-technical-audit).
 Forgejo is the working origin and `MolI_dev@3.14` the development environment.
 D49 records the frozen-source Ixtlilton validation and private Conda
 qualification. D53 describes the current shared Linux development profile.
@@ -17,6 +17,7 @@ preserves the pre-migration controls and source identities.
 
 | Document | Question it answers |
 | --- | --- |
+| [Technical audit](TECHNICAL_AUDIT_20270101.md) | Which risks should we address before the next candidate? |
 | [Recording review](WORKSPACE.md#review-recorda-coverage) | Who owns persistent decisions and which provider operations can be reopened? |
 | [Project](PROJECT.md) | What are we building, for whom, and within which boundaries? |
 | [Architecture](ARCHITECTURE.md) | How are the document, scene, interaction, chemistry and hosts separated? |

@@ -19,6 +19,10 @@ The [import and draft checks](reporting_protocol.md#protect-edits-reopen-a-sourc
 extend W03 and W04 with the active input, the draft history shortcuts,
 and recovery from a canceled discard. The original W14 candidate stays fixed.
 
+The [technical audit](TECHNICAL_AUDIT_20270101.md) adds regression
+targets for W04, W06 and W11. The two findings concern changes after
+the original W14 candidate. Keep its review inputs fixed.
+
 The [author note follow-up](WORKSPACE_DESIGN.md#annotate-a-contact)
 extends W06 and W08 with contact and participant anchors. The
 [reopening checks](reporting_protocol.md#verify-contact-notes) extend

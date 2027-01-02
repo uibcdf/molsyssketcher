@@ -6,6 +6,12 @@ GitHub access and mirroring are paused. Cite internal work as
 `uibcdf/molsyssketcher#number` in existing source records. Numbers cited in the
 imported source text retain their GitHub meaning.
 
+## January technical audit
+
+[Role identity #112](https://git.uibcdf.org/MolI/molsyssketcher/issues/112)
+and [pending text #113](https://git.uibcdf.org/MolI/molsyssketcher/issues/113)
+track the [reproduced cases](TECHNICAL_AUDIT_20270101.md#findings-to-resolve-first).
+
 ## Interaction notes
 
 [#109](https://git.uibcdf.org/MolI/molsyssketcher/issues/109) covers author text and its native anchors. [#110](https://git.uibcdf.org/MolI/molsyssketcher/issues/110) covers

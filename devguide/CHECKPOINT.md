@@ -10,6 +10,12 @@ for the frozen R6 pair, S16 sessions and W14 gallery. The
 [preflight receipt](evidence/lab_review_20261230.json) records the
 technical checks. Collect R6 answers before the audit with the same readers.
 
+**Technical audit.** The [January review](TECHNICAL_AUDIT_20270101.md)
+identifies two priorities before the next candidate. Verify original
+role bindings under [#112](https://git.uibcdf.org/MolI/molsyssketcher/issues/112)
+and protect pending text under [#113](https://git.uibcdf.org/MolI/molsyssketcher/issues/113).
+The [reader audit](READING_PLAN.md#repeat-the-usability-audit) follows R6.
+
 **Author notes.** The [contact note walkthrough](WORKSPACE_DESIGN.md#annotate-a-contact)
 extends W06, W08 and W11. Open **1IEP · independent BTS**, choose a
 role and expand **Filter and export** then **Author notes**.
