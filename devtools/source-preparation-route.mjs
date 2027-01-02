@@ -7,6 +7,8 @@ import { isAbsolute, join } from "node:path";
 const INPUT_BYTES = 1_000_000;
 const OUTPUT_BYTES = 2_000_000;
 const NATIVE_DEADLINE_MS = 10_000;
+const DRAFT_IDLE_MS = 15_000;
+const DRAFT_BATCH = 16;
 
 const errors = new Map([
   ["MSS-RDKIT-ARGUMENT", 400],
@@ -127,7 +129,122 @@ function prepare(body, response, onChild, module, resultKind, scratch) {
   });
 }
 
-function createEndpoint(module, resultKind, { binary = false } = {}) {
+// A single loopback server owns this worker. Never queue a second request
+// on its stream or let an interrupted process service another revision.
+function draftSession(module) {
+  let worker;
+  let stopping = false;
+  const retiring = new Set();
+  function start() {
+    const processHandle = spawn("python", module, {
+      cwd: process.env.MOLSYSSKETCHER_PROVIDER_ROOT ?? process.cwd(),
+      stdio: ["pipe", "pipe", "ignore"],
+    });
+    let count = 0;
+    let timer;
+    let request;
+    let chunks = [];
+    let size = 0;
+    const retired = new Promise((resolve) => {
+      processHandle.once("close", () => {
+        failWorker();
+        retiring.delete(retired);
+        resolve();
+      });
+    });
+    retiring.add(retired);
+    const session = {
+      run(body, response) {
+        clearTimeout(timer);
+        return new Promise((resolve) => {
+          request = { body, response, resolve };
+          response.once("close", canceled);
+          timer = setTimeout(
+            () => failWorker(504, "provider-timeout"),
+            NATIVE_DEADLINE_MS,
+          );
+          processHandle.stdin.write(body.toString("base64") + "\n");
+        });
+      },
+      stop() {
+        failWorker();
+        return retired;
+      },
+    };
+
+    function finish(result) {
+      clearTimeout(timer);
+      if (!request) return;
+      request.response.off("close", canceled);
+      const { resolve } = request;
+      request = undefined;
+      chunks = [];
+      size = 0;
+      resolve(result);
+    }
+    function failWorker(status = 502, code = "provider-failed") {
+      if (worker === session) worker = undefined;
+      finish([status, { status: "failed", code }]);
+      if (processHandle.exitCode === null && processHandle.signalCode === null)
+        processHandle.kill("SIGKILL");
+    }
+    function canceled() {
+      if (request && !request.response.writableEnded) failWorker();
+    }
+    processHandle.once("error", () => failWorker());
+    processHandle.stdin.on("error", () => failWorker());
+    processHandle.stdout.on("data", (chunk) => {
+      if (!request || (size += chunk.length) > OUTPUT_BYTES)
+        return failWorker();
+      chunks.push(chunk);
+      const newline = chunk.indexOf(10);
+      if (newline === -1) return;
+      if (newline !== chunk.length - 1) return failWorker();
+      let result;
+      try {
+        const reply = JSON.parse(Buffer.concat(chunks, size));
+        if (
+          reply?.kind === "molecular-draft-result" &&
+          typeof reply.revision === "string" &&
+          reply.revision === JSON.parse(request.body).revision
+        ) {
+          result = [200, reply];
+        } else if (reply?.status === "failed" && errors.has(reply.code)) {
+          result = [
+            errors.get(reply.code),
+            { status: "failed", code: reply.code },
+          ];
+        }
+      } catch {
+        // Treat an incomplete or foreign reply as a failed worker.
+      }
+      if (!result) return failWorker();
+      finish(result);
+      if (++count === DRAFT_BATCH) failWorker();
+      else timer = setTimeout(failWorker, DRAFT_IDLE_MS);
+    });
+    return session;
+  }
+  return {
+    run(body, response) {
+      if (stopping) return [502, { status: "failed", code: "provider-failed" }];
+      worker ??= start();
+      return worker.run(body, response);
+    },
+    stop() {
+      stopping = true;
+      worker?.stop();
+      return Promise.all(retiring);
+    },
+  };
+}
+
+function createEndpoint(
+  module,
+  resultKind,
+  { binary = false, draft = false } = {},
+) {
+  const session = draft ? draftSession(module) : null;
   let occupied = false;
   let child = null;
   return {
@@ -156,16 +273,18 @@ function createEndpoint(module, resultKind, { binary = false } = {}) {
         if (response.destroyed) return;
         // The parent owns the file even when a timeout kills the reader.
         if (binary) scratch = mkdtempSync(join(tmpdir(), "sketcher-h5msm-"));
-        const [status, result] = await prepare(
-          body,
-          response,
-          (active) => {
-            child = active;
-          },
-          binary && structure ? [...module, "--structure"] : module,
-          resultKind,
-          scratch,
-        );
+        const [status, result] = session
+          ? await session.run(body, response)
+          : await prepare(
+              body,
+              response,
+              (active) => {
+                child = active;
+              },
+              binary && structure ? [...module, "--structure"] : module,
+              resultKind,
+              scratch,
+            );
         reply(response, status, result);
       } catch {
         fail(response, 400, "invalid-request");
@@ -176,6 +295,7 @@ function createEndpoint(module, resultKind, { binary = false } = {}) {
       }
     },
     stop() {
+      if (session) return session.stop();
       const active = child;
       if (!active) return Promise.resolve();
       return new Promise((done) => {
@@ -215,7 +335,8 @@ export function createQuantityVerificationEndpoint() {
 
 export function createDraftPreparationEndpoint() {
   return createEndpoint(
-    ["-B", "-m", "devtools.rdkit_adapter", "--draft-stdio"],
+    ["-B", "-m", "devtools.rdkit_adapter", "--draft-stream"],
     "molecular-draft-result",
+    { draft: true },
   );
 }

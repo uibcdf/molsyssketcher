@@ -27,6 +27,8 @@ INPUT_BYTES = 1_000_000
 SYSTEM_BYTES = 8 * 1024**2
 OUTPUT_BYTES = 2_000_000
 DEADLINE_MS = 10_000
+DRAFT_IDLE_MS = 15_000
+DRAFT_BATCH = 16
 
 
 def _failure(code):
@@ -34,7 +36,7 @@ def _failure(code):
 
 
 def install_workspace_provider(page, worker, inventory, verifier):
-    provider = WorkspaceProvider(page, worker, inventory, verifier)
+    provider = WorkspaceProvider(page, worker, inventory, verifier, draft_stream=True)
     channel = QWebChannel(page)
     channel.registerObject("workspaceProvider", provider)
     page.setWebChannel(channel)
@@ -96,11 +98,96 @@ class _Request:
     deadline: float
 
 
+class _DraftProcess(QProcess):
+    """One bounded worker retained by one workspace. Only an active job owns a reply."""
+
+    def __init__(self, owner, path):
+        super().__init__(owner)
+        self.owner = owner
+        self.job = None
+        self.data = bytearray()
+        self.count = 0
+        self.deadline = QTimer(self)
+        self.deadline.setSingleShot(True)
+        self.deadline.timeout.connect(self._timeout)
+        self.started.connect(self._send)
+        self.readyReadStandardOutput.connect(self._collect)
+        self.finished.connect(self._finished)
+        self.errorOccurred.connect(self._error)
+        self.setProgram(sys.executable)
+        self.setArguments(["-I", "-B", str(path), "--draft-stream"])
+        self.setStandardErrorFile(QProcess.nullDevice())
+
+    def submit(self, job, remaining_ms):
+        self.job = job
+        self.deadline.start(remaining_ms)
+        if self.state() == QProcess.ProcessState.Running:
+            self._send()
+        else:
+            self.start()
+
+    def _send(self):
+        if self.job is not None:
+            self.write(base64.b64encode(self.job.body) + b"\n")
+
+    def _timeout(self):
+        self._retire(_failure("provider-timeout"))
+
+    def _error(self, error):
+        if error == QProcess.ProcessError.FailedToStart:
+            self._finished()
+
+    def _finished(self):
+        self._retire()
+        self.deleteLater()
+
+    def _retire(self, failure=None):
+        self.deadline.stop()
+        if self.owner._draft is self:
+            self.owner._draft = None
+        if self.state() != QProcess.ProcessState.NotRunning:
+            self.kill()
+        if self.job is not None:
+            self.job = None
+            self.owner._complete(self, failure or _failure("provider-failed"))
+
+    def _collect(self):
+        chunk = bytes(self.readAllStandardOutput())
+        if self.job is None or len(self.data) + len(chunk) > OUTPUT_BYTES:
+            self._retire()
+            return
+        self.data.extend(chunk)
+        if b"\n" not in chunk:
+            return
+        if self.data.count(b"\n") != 1 or not self.data.endswith(b"\n"):
+            self._retire()
+            return
+        try:
+            payload = json.loads(self.data)
+        except (ValueError, RecursionError):
+            self._retire()
+            return
+        if not isinstance(payload, dict) or not (
+            (payload.get("kind") == self.job.kind and payload.get("revision") == self.job.key)
+            or (payload.get("status") == "failed" and isinstance(payload.get("code"), str))
+        ):
+            self._retire()
+            return
+        self.data.clear()
+        self.job = None
+        self.count += 1
+        if self.count == DRAFT_BATCH:
+            self._retire()
+        else:
+            self.deadline.start(DRAFT_IDLE_MS)
+        self.owner._complete(self, payload)
+
+
 class WorkspaceProvider(QObject):
     prepared = Signal(str, str)
     draftSaveFinished = Signal(str, str)
 
-    def __init__(self, parent, worker, inventory, verifier=None):
+    def __init__(self, parent, worker, inventory, verifier=None, *, draft_stream=False):
         super().__init__(parent)
         self.worker = worker
         self.inventory = inventory
@@ -109,6 +196,8 @@ class WorkspaceProvider(QObject):
         self.request_id = None
         self._kind = None
         self._waiting = None
+        self._draft = None
+        self._draft_stream = draft_stream
 
     def _reply(self, request_id, payload):
         self.prepared.emit(request_id, json.dumps(payload, ensure_ascii=True))
@@ -187,6 +276,14 @@ class WorkspaceProvider(QObject):
         if remaining_ms <= 0:
             self._reply(job.key, _failure("provider-timeout"))
             return
+        if self._draft_stream and job.route == "--draft-stdio":
+            if self._draft is None:
+                self._draft = _DraftProcess(self, job.worker)
+            self.process = self._draft
+            self.request_id = job.key
+            self._kind = job.kind
+            self._draft.submit(job, remaining_ms)
+            return
         try:
             scratch = TemporaryDirectory(prefix="sketcher-h5msm-") if job.binary else None
         except OSError:
@@ -228,9 +325,6 @@ class WorkspaceProvider(QObject):
                 return
             timer.stop()
             collect()
-            self.process = None
-            accepted_id = self.request_id
-            self.request_id = None
             result = _failure("provider-timeout" if timed_out else "provider-failed")
             if not timed_out and not overflow:
                 try:
@@ -245,12 +339,7 @@ class WorkspaceProvider(QObject):
             try:
                 if scratch:
                     scratch.cleanup()
-                self._kind = None
-                waiting, self._waiting = self._waiting, None
-                if waiting is not None:
-                    self._start(waiting)
-                if accepted_id is not None:
-                    self._reply(accepted_id, result)
+                self._complete(process, result)
             finally:
                 process.deleteLater()
 
@@ -270,6 +359,18 @@ class WorkspaceProvider(QObject):
         timer.start(remaining_ms)
         process.start()
 
+    def _complete(self, process, result):
+        if self.process is not process:
+            return
+        self.process = None
+        accepted_id, self.request_id = self.request_id, None
+        self._kind = None
+        waiting, self._waiting = self._waiting, None
+        if waiting is not None:
+            self._start(waiting)
+        if accepted_id is not None:
+            self._reply(accepted_id, result)
+
     @Slot(str)
     def cancel(self, request_id):
         if self._waiting is not None and self._waiting.key == request_id:
@@ -277,12 +378,19 @@ class WorkspaceProvider(QObject):
             return
         if self.process is not None and self.request_id == request_id:
             self.request_id = None
-            self.process.kill()
+            if self.process is self._draft:
+                self._draft._retire()
+            else:
+                self.process.kill()
 
     def stop(self):
         self._waiting = None
+        self.request_id = None
+        draft = self._draft
+        if draft is not None:
+            draft._retire()
+            draft.waitForFinished(1000)
         process = self.process
         if process is not None:
-            self.request_id = None
             process.kill()
             process.waitForFinished(1000)

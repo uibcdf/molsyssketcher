@@ -1,5 +1,6 @@
 """Receive the private worker outside the source checkout using its stdio CLI."""
 
+import base64
 import json
 import subprocess
 import sys
@@ -120,3 +121,57 @@ def test_worker_rejects_ambiguous_or_invalid_json_before_writing_output(tmp_path
         file = subprocess.run([*run, str(request), str(output)], cwd=tmp_path, capture_output=True)
         assert file.returncode == 2 and not output.exists()
         assert json.loads(file.stderr.splitlines()[-1])["code"] == "MSS-RDKIT-ARGUMENT"
+
+
+def test_draft_stream_reuses_only_the_process(tmp_path):
+    """Compare unrelated, malformed and repeated drafts with fresh native workers."""
+    archive = tmp_path / "draft.pyz"
+    subprocess.run(
+        [sys.executable, str(BUILDER), "--draft", str(archive)], check=True, capture_output=True
+    )
+    command = [sys.executable, "-I", "-B", str(archive)]
+    source = json.loads((ROOT / "tests/data/editor-experiment.json").read_text())["source"]
+    request = {
+        "schemaVersion": 1,
+        "kind": "molecular-draft-request",
+        "revision": "first",
+        "source": {
+            "schemaVersion": 1,
+            "kind": "molecular-preparation-request",
+            "documentId": source["id"],
+            "original": source["original"],
+            "context": source["context"],
+        },
+        "graph": None,
+    }
+
+    def run(mode, data):
+        return subprocess.run(
+            [*command, mode], cwd=tmp_path, input=data, capture_output=True, timeout=15
+        )
+
+    first = json.dumps(request, indent=2).encode()
+    opened = json.loads(run("--draft-stdio", first).stdout)
+    request["graph"] = opened["graph"]
+    request["revision"] = "validated"
+    edit = json.dumps(request).encode()
+    request["source"]["original"]["data"] = "CCN"
+    request["revision"] = "unrelated"
+    request["graph"] = None
+    other = json.dumps(request).encode()
+    invalid = [b'{"revision":"a","revision":"b"}', b"\xff", b"{"]
+    payloads = [first, edit, *invalid, other, edit]
+    batch = b"".join(base64.b64encode(item) + b"\n" for item in payloads)
+    received = run("--draft-stream", batch)
+    assert received.returncode == 0
+    assert received.stdout.splitlines() == [
+        run("--draft-stdio", data).stdout.rstrip(b"\n") for data in payloads
+    ]
+    assert all(
+        json.loads(row)["code"] == "MSS-RDKIT-ARGUMENT" for row in received.stdout.splitlines()[2:5]
+    )
+    assert run("--draft-stream", b"AA==\n" * 17).stdout.count(b"\n") == 16
+    assert run("--draft-stream", b"AA==").returncode == 2
+    assert run("--draft-stream", b"A" * 1_333_337 + b"\n").returncode == 2
+    oversized = base64.b64encode(b" " * 1_000_001) + b"\n"
+    assert json.loads(run("--draft-stream", oversized).stdout)["code"] == "MSS-RDKIT-ARGUMENT"

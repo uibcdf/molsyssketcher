@@ -33,7 +33,7 @@ ENTRY = """import sys
 try:
     from devtools.rdkit_adapter.__main__ import main
 except ModuleNotFoundError as error:
-    if error.name not in {"argdigest", "depdigest", "smonitor"} or sys.argv[1:] not in (["--stdio"], ["--draft-stdio"]):
+    if error.name not in {"argdigest", "depdigest", "smonitor"} or sys.argv[1:] not in (["--stdio"], ["--draft-stdio"], ["--draft-stream"]):
         raise
     print('{"status":"failed","code":"MSS-RDKIT-MISSING"}')
     raise SystemExit(2) from None

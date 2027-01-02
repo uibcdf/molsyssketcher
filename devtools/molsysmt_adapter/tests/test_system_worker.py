@@ -244,6 +244,7 @@ def test_qt_parent_reclaims_private_staging_after_killing_worker(tmp_path, monke
     assert results == [("second", "provider-busy"), ("timeout", "provider-timeout")]
 
 
+@pytest.mark.parametrize("stream", [False, True])
 @pytest.mark.parametrize("draft_first", [True, False])
 @pytest.mark.parametrize(
     "reader,action",
@@ -257,7 +258,9 @@ def test_qt_parent_reclaims_private_staging_after_killing_worker(tmp_path, monke
         ("verify", "finish"),
     ],
 )
-def test_qt_reader_and_refresh_share_one_worker(tmp_path, monkeypatch, draft_first, reader, action):
+def test_qt_reader_and_refresh_share_one_worker(
+    tmp_path, monkeypatch, draft_first, reader, action, stream
+):
     """A busy reader must not silently discard an independent draft or page."""
     qt = pytest.importorskip("PySide6.QtCore")
     from desktop.molsyssketcher_desktop import _draft_provider as provider
@@ -268,7 +271,9 @@ def test_qt_reader_and_refresh_share_one_worker(tmp_path, monkeypatch, draft_fir
     worker.write_text(
         "import json,sys,time\n"
         "from pathlib import Path\n"
-        "name=sys.stdin.buffer.read().decode()\n"
+        "import base64\n"
+        "stream='--draft-stream' in sys.argv\n"
+        "name=(base64.b64decode(sys.stdin.buffer.readline()) if stream else sys.stdin.buffer.read()).decode()\n"
         "root=Path(__file__).parent\n"
         "(root/name).touch()\n"
         "while not (root/'ready').exists(): time.sleep(0.01)\n"
@@ -277,7 +282,8 @@ def test_qt_reader_and_refresh_share_one_worker(tmp_path, monkeypatch, draft_fir
         "else:\n"
         "    assert (name=='structure') == ('--structure' in sys.argv)\n"
         "    kind='h5msm-analysis-inventory'\n"
-        "print(json.dumps(dict(kind=kind,name=name)))\n"
+        "print(json.dumps(dict(kind=kind,name=name,revision=name)),flush=True)\n"
+        "if stream: sys.stdin.buffer.read()\n"
     )
 
     def wait(condition):
@@ -287,7 +293,7 @@ def test_qt_reader_and_refresh_share_one_worker(tmp_path, monkeypatch, draft_fir
             time.sleep(0.01)
         assert condition()
 
-    bridge = provider.WorkspaceProvider(None, worker, worker, worker)
+    bridge = provider.WorkspaceProvider(None, worker, worker, worker, draft_stream=stream)
     replies = []
     bridge.prepared.connect(lambda key, text: replies.append((key, json.loads(text))))
 
@@ -333,5 +339,69 @@ def test_qt_reader_and_refresh_share_one_worker(tmp_path, monkeypatch, draft_fir
         ]
         assert errors == ([(second, "provider-timeout")] if action == "expire" else [])
         assert not list(tmp_path.glob("sketcher-h5msm-*"))
+    finally:
+        _retire(qt, bridge)
+
+
+def test_qt_draft_stream_retirement_and_recovery(tmp_path, monkeypatch):
+    qt = pytest.importorskip("PySide6.QtCore")
+    from desktop.molsyssketcher_desktop import _draft_provider as provider
+
+    app = qt.QCoreApplication.instance() or qt.QCoreApplication([])
+    worker = tmp_path / "draft.py"
+    worker.write_text(
+        "import base64,json,os,sys,time\n"
+        "for line in sys.stdin.buffer:\n"
+        "    key=base64.b64decode(line).decode()\n"
+        "    if key=='crash': sys.exit(1)\n"
+        "    if key=='stall': time.sleep(30)\n"
+        "    if key=='bad': print('{',flush=True); continue\n"
+        "    if key=='large': print('a'*2000001,flush=True); continue\n"
+        "    if key=='extra': print('{}\\n{}',flush=True); continue\n"
+        "    if key=='failure': print(json.dumps(dict(status='failed',code='MSS-RDKIT-MALFORMED')),flush=True); continue\n"
+        "    print(json.dumps(dict(kind='molecular-draft-result',revision='other' if key=='wrong' else key,pid=os.getpid())),flush=True)\n"
+    )
+    bridge = provider.WorkspaceProvider(None, worker, None, draft_stream=True)
+    replies = []
+    bridge.prepared.connect(lambda key, text: replies.append((key, json.loads(text))))
+
+    def wait(condition):
+        until = time.monotonic() + 4
+        while not condition() and time.monotonic() < until:
+            app.processEvents()
+            time.sleep(0.005)
+        assert condition()
+
+    def submit(key):
+        bridge.submit(key, key)
+        wait(lambda: bool(replies))
+        received, payload = replies.pop(0)
+        assert received == key and not replies and bridge.process is None
+        return payload
+
+    try:
+        first = submit("first")["pid"]
+        assert submit("failure")["code"] == "MSS-RDKIT-MALFORMED"
+        for i in range(2, provider.DRAFT_BATCH):
+            assert submit(str(i))["pid"] == first
+        assert bridge._draft is None
+        assert submit("next")["pid"] != first
+        for key in ("bad", "wrong", "extra", "large", "crash"):
+            before = submit("before")["pid"]
+            assert submit(key)["code"] == "provider-failed"
+            assert bridge._draft is None and submit("after")["pid"] != before
+        before = submit("retire")["pid"]
+        bridge.submit("stall", "stall")
+        bridge.cancel("stall")
+        assert not replies and submit("recovered")["pid"] != before
+        monkeypatch.setattr(provider, "DEADLINE_MS", 80)
+        assert submit("stall")["code"] == "provider-timeout"
+        monkeypatch.setattr(provider, "DEADLINE_MS", 10000)
+        monkeypatch.setattr(provider, "DRAFT_IDLE_MS", 60)
+        before = submit("idle")["pid"]
+        wait(lambda: bridge._draft is None)
+        assert submit("live")["pid"] != before
+        bridge.stop()
+        assert bridge._draft is None and bridge.process is None and not replies
     finally:
         _retire(qt, bridge)
