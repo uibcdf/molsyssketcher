@@ -6,6 +6,13 @@ GitHub access and mirroring are paused. Cite internal work as
 `uibcdf/molsyssketcher#number` in existing source records. Numbers cited in the
 imported source text retain their GitHub meaning.
 
+## Interaction contacts and printed roles
+
+[#106](https://git.uibcdf.org/MolI/molsyssketcher/issues/106) covers contact browsing and visibility. [#107](https://git.uibcdf.org/MolI/molsyssketcher/issues/107) covers ordered
+role labels in the complete figure. [#108](https://git.uibcdf.org/MolI/molsyssketcher/issues/108) links the [two-host checks](reporting_protocol.md#verify-the-contact-list-and-printed-roles)
+and the [independent readback](evidence/contact_list_20270101.json).
+The later audit remains under [#85](https://git.uibcdf.org/MolI/molsyssketcher/issues/85).
+
 ## Molecular figures and atom properties
 
 [Atom properties #102](https://git.uibcdf.org/MolI/molsyssketcher/issues/102),

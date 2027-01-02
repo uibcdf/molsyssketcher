@@ -19,6 +19,11 @@ The [import and draft checks](reporting_protocol.md#protect-edits-reopen-a-sourc
 extend W03 and W04 with the active input, the draft history shortcuts,
 and recovery from a canceled discard. The original W14 candidate stays fixed.
 
+The [contact list](WORKSPACE_DESIGN.md#find-and-share-a-contact) extends
+W06 and W08 with search across retained observations, direct role selection
+and reversible visibility. The [printed role check](reporting_protocol.md#verify-the-contact-list-and-printed-roles)
+extends W11 with the ordered native participant and atom identities.
+
 The [molecular figure follow-up](WORKSPACE_DESIGN.md#annotate-a-molecular-figure)
 extends W03–W06 and W11 with atom property filters, keyboard selection,
 annotations on the source and independent chemical history. The

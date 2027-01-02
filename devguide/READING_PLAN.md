@@ -134,6 +134,12 @@ can find the answers without guidance.
 
 ## R3 in the live workspace
 
+The [contact list](WORKSPACE_DESIGN.md#find-and-share-a-contact) lets
+readers find a participant by identity and inspect a hidden role. The
+[printed key](INTERACTION_INSPECTION_PROFILE.md#visible-participants)
+links each visible occurrence to its ordered atoms. Use the [technical run](evidence/contact_list_20270101.json)
+for the current development workspace. The R6 files stay fixed.
+
 The [property and annotation controls](WORKSPACE_DESIGN.md#annotate-a-molecular-figure)
 extend R3 and R5 on development sources. The [technical receipt](evidence/molecular_figures_20261231.json)
 separates the table, the marked source and the chemical draft.

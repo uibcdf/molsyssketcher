@@ -79,6 +79,42 @@ explains why searching for `2896` finds two different oxygens.
 
 ![Ionic 1BRS with OD1 selected, the three group members and the group minimum distance](evidence/controls_20261228/1brs.png)
 
+## Find and share a contact
+
+Open **1IEP · independent BTS** and expand **Filter and export** below
+the interaction drawing. Each entry shows its measurements in the
+declared units and the roles in native order. The status above the list
+reports whether the host verified the page quantities.
+
+1. Enter `atom:35` in **Find contacts**. Occurrence 4 contains the STI
+   acceptor. Search also accepts an occurrence number, a parent label,
+   a role such as `acceptor` or an interaction type. For a prepared H5MSM
+   page try `OD1`, `prepared 17` or `deposited 2896` on ionic 1BRS.
+   Use `native 17` for a page atom index and `source 17` for the source axis.
+   A bare number matches an occurrence exactly. Numeric atom IDs and
+   qualified indices match exactly. Other terms match part of a label.
+2. Press Down to focus the first **Inspect** button. Use Up, Down,
+   Home and End between contacts. Enter inspects the focused contact.
+   Enter in the search field inspects a single match. Choose a role button
+   to inspect its exact participant. **Find selected** returns to the
+   selected contact and clears the list filters if it was outside them.
+3. Search and **Visible** or **Hidden** narrow the list. Use **Show
+   listed only** to apply a nonempty list to the drawing. Individual
+   checkboxes toggle whole contacts. Inspecting a hidden role adds its
+   occurrence to the visible set and selects that role. **Undo filter**
+   restores the previous set once. A role that stays visible keeps its
+   selection. A hidden selection clears.
+4. Use **Measurements CSV**, **Participants CSV** or **Export interaction
+   SVG**. The two tables and the printed key follow the visible set.
+   **Save workspace** preserves the filter and both sources. Opening the
+   file resets search, selection and filter history. The independent BTS
+   reference stays available.
+
+The [ionic figure](evidence/ionic_roles_20270101.svg) shows the three
+atoms of the negative group in order. The [technical checks](reporting_protocol.md#verify-the-contact-list-and-printed-roles)
+also cover the two deuteriums in the 4G0C bridge and page changes in
+historical 1BRS.
+
 ## Inspect an atom
 
 Select an explicit H in STI. The strip below the molecular drawing

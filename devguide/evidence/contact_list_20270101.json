@@ -1,0 +1,214 @@
+{
+  "date": "2027-01-01",
+  "schemaVersion": 1,
+  "source": "6a1dd006555e1c2308261dd435976e6a19e1e7ed",
+  "base": "b41b15ea1ec901bbb7cd98e0db585783ec7d938c",
+  "scope": "Ixtlilton Linux x86-64, MolI_dev@3.14, staged sources, Chromium headless and Qt WebEngine offscreen. Focused checks. Full suite and packaging deferred to a later turn. Human review pending.",
+  "issues": [
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/106",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/107",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/108",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/85",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/66",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/67"
+  ],
+  "selector": "devguide/reporting_protocol.md#verify-the-contact-list-and-printed-roles",
+  "limits": {
+    "cpuQuotaPercent": 100,
+    "memoryHighMiB": 1536,
+    "memoryMaxMiB": 2048,
+    "swap": 0,
+    "maxTasks": 128,
+    "gpu": 0
+  },
+  "manifestSha256": "2c631b85bed150d6e47efd7831a978696488442d264e161d157b825471dfe85c",
+  "workerSha256": {
+    "draft-preparer.pyz": "2854604823eb8174d21f016d6ea7ddd3decc07a80d08a6b31fdb97159a04a361",
+    "system-inventory.pyz": "549b14af53336c7a10fe714122a3e8667acc5c762e6c58d139f970deb8cd8ebb",
+    "verify-page.pyz": "349768e1ec9b53c2a19336db9d1cc13c15d9465910d529cfadafd7ecbdcb7ae8"
+  },
+  "samplesSha256": "ee6d5197539e1742583c81df3ee5225bcc0595b788b62c6c46f071f6ea06fb80",
+  "sharedInputsSha256": {
+    "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842",
+    "native/d49-20261203/barnase_barstar.h5msm": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "native/structures-20261212/4g0c-water-bridge.zip": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427"
+  },
+  "controlsSha256": {
+    "1brs-historical.h5msm": "772a3cf8bb7fe411563c89bf81068e603476be4a877807b45947bfa5ffa6818b",
+    "1brs-ionic.h5msm": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+    "1iep-cation-pi.h5msm": "71787b4917e2c84cf547cf87766daa8ec2bb5eb8b25c9deff6feb0993602e78c",
+    "4g0c-water-bridge.h5msm": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+    "temporal-presence.h5msm": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c"
+  },
+  "runtime": {
+    "PySide6": "6.11.2",
+    "pint": "0.25.3",
+    "rdkit": "2026.9.2",
+    "pytest-receptor": "1.2.3+7.g894c3b6",
+    "smonitor": "0.27.0+46.g6f402c2",
+    "argdigest": "0.17.1+35.g6401c8d",
+    "depdigest": "0.16.0+2.g00703b0",
+    "pyunitwizard": "0.29.8+1.g0185077",
+    "molsysmt": "0.25.0+240.g02cc0e455",
+    "python": "3.14.10",
+    "node": "v24.22.1",
+    "npm": "11.19.1",
+    "molsysmtHead": "09729441a2b907ec18046d2079e1fe09f755290e",
+    "molsysmtChanges": {
+      "molsysmt/basic/get.py": "c2f4961224791043f5639e499f57904d5f6599dea43314a29d2993e6fcc81393",
+      "molsysmt/form/mdtraj_Topology/get_topological_attributes.py": "50cf365dd9f9fa4887e2cb9b72d7239c64b9235247412873019ef91496424b0f",
+      "molsysmt/form/openmm_Topology/get_topological_attributes.py": "0e75a5ea8b9720f314ad0130a57d33025defe8c6691394f2a755d83fb20b67f0"
+    },
+    "pyunitwizardHead": "0185077ff7654830a2f58be71b4d999e76f034a1",
+    "sabuesoHead": "f3d16813ea4bf1616377a85804c6fa48ba853a72",
+    "nativeExtension": "2f910d7d5a0fd1db066c0485a58c9fb8e27285fbc730daed209597ebf2d1e86a",
+    "driver": {
+      "cdp_driver.mjs": "c7be8ee8287e0dde73931c2f01d28392b1424b34b640df7b8e6a690265e31995",
+      "owned_process.mjs": "bdba473d91fb8776dba40a6fe3418f2bac8d99c77ddc9ff0b3636c749821a9d6"
+    },
+    "sourceNote": "The editable MolSysMT checkout was active during this run. These are the observed final package file hashes. The topology provider files also changed during the session. This run does not pin a clean provider revision."
+  },
+  "hosts": {
+    "chromium": {
+      "checksPassed": {
+        "contacts": 41,
+        "interface": 92
+      },
+      "downloadsSha256": {
+        "contacts": {
+          "contacts.json": "3648292fac919ba79b547c856c83699b3ce5ecaae19a5760ecb3c774db47bf36",
+          "contacts.svg": "ec51fe51e7822efab5c64b294293c5b2eb31ab390f644f6e35e84db3606b5ba1",
+          "measurements.csv": "edec298f99f43f585ef3dabfacef07cf78b1a9c7073b903e1ab05c367a46daef",
+          "participants.csv": "7eca360848a6ed06b06f8ab2e40a612621d32ef49cf96869eac3dde7a3d9c271",
+          "reopened.svg": "469cc2f5284af3872c6779c1ce0f96cd17a72d4c8b660bb87abbc9afac59d4b6"
+        },
+        "interface": {
+          "bridge-measurements.csv": "c08a08638f19ea8e4a2598548e361347c459f13ea18233f32f8ecdddc2f83b83",
+          "bridge-participants.csv": "1890514943d3ea2938cc87f3394a5f58b53afb7f11fd53ea47b19b2e149ea106",
+          "bridge.json": "62674bb2afdd8c61a1dd3ce4bb376441094279116cf23f6521a4286dbc57396b",
+          "bridge.svg": "96410913f44815026be8a72b0929946ad737650832c18ddf2a75c04700b15b25",
+          "charge.json": "2fa6c4e4f20b4a79f8de55516618775793d417db5006d7694c72fbdd3c572021",
+          "charge.svg": "0094e069079c8bd65d1409b62c428f6f2f03f79a7729cc6d6d2f5292643d4f06",
+          "column-measurements.csv": "71ae36066712f9ecb378bbb8cc8f6b799ea597fd385d9d827226c1f0721364a4",
+          "column-participants.csv": "a2622346ce5dee039f2ef25c0c91e6d9209a15c14ecc03bbf4165d64ab707a33",
+          "column.json": "4164db01d207e173846415154d6f40e165cd76db5f93ac486ebbcc167f3efa83",
+          "column.svg": "541b4d0bc33ab6adaa7de0c12f5c6511342921d32a0e8abd37f2d37a4ac0b7ff",
+          "filtered-measurements.csv": "71ae36066712f9ecb378bbb8cc8f6b799ea597fd385d9d827226c1f0721364a4",
+          "filtered-participants.csv": "a2622346ce5dee039f2ef25c0c91e6d9209a15c14ecc03bbf4165d64ab707a33",
+          "filtered.json": "74640ca40f0da491f87ae6a335d41dd5bbd5f2838c6fbd72aae68c3e0157606e",
+          "filtered.svg": "c8cea6a32e75a66d7e4a7531ea52e8ca94d71280fd56008e445be1ad45506506",
+          "first.json": "bf19ad14fc86bdc6bdf7f106d6d744a91d5f72f7fa71a5d121304b0c14d93de6",
+          "first.svg": "208d2425860b51731a9e876df8291018306fb4f1892ff0bff75e355c4cf894b6",
+          "hidden.json": "7bda3ee923b3eec0911861cbaa09c9a537a09706bed749735cc21f0e4be09790",
+          "hidden.svg": "22ea8838d6e87e8cc7e139294cfda168a42cd567a69ace6b8cfd5d3eed978e83",
+          "ionic-measurements.csv": "53ddde1554d07d1ceeda08b246572515417051be902c1560ff173cc2fe1f4fe4",
+          "ionic-participants.csv": "e1f3b4228eb071b5c52fd027b99cf792f6ecd81b8f6484e92a2d03a5ef0172e8",
+          "ionic.json": "6132601155ceac73d9c1fc4c28af80ee88ab9c2a1290d2e8442d511a563026b7",
+          "ionic.svg": "89ddca1ec948e54c83b34faf55d04e5130a20601a13caada19ed6a5e0e2875c3",
+          "last.json": "8c6382d78c8e7bf77b780b9d053194bfa3fba859535dbe360a8dcbb4f3e8aa3c",
+          "last.svg": "e66704e2823a3dedcfff90f2cf00116ebd514e07e56857f8eb4fe1615dce5b26",
+          "temporal.json": "bccb7685beb01b14c773cfbbede52d837f12cdc8f0851e93a9630b314d06b955",
+          "temporal.svg": "793e36725e733582aba185fd5d767c48b00391336adcc032237c96acaf2a76aa",
+          "toolbar-measurements.csv": "71ae36066712f9ecb378bbb8cc8f6b799ea597fd385d9d827226c1f0721364a4",
+          "toolbar-participants.csv": "a2622346ce5dee039f2ef25c0c91e6d9209a15c14ecc03bbf4165d64ab707a33",
+          "unverified-measurements.csv": "b4d78e30e7f74b259149a8119aff6867cc2a6a044a452be1699d6e57699f9ce7",
+          "unverified-participants.csv": "4f4e675a008d79adc9562618a130ebb5df9ae63acac08e6710205209a8792625",
+          "unverified.svg": "965a97aaba6549fd13e3b8d6a7cc776fd65637ffb056ebb52d9c93ed549fc077"
+        }
+      },
+      "browser": "159.0.8154.58",
+      "printedAtoms": {
+        "ionic": 7,
+        "bridge": 6,
+        "first": 24,
+        "last": 24,
+        "filtered": 6,
+        "column": 6,
+        "hidden": 0
+      }
+    },
+    "qtWebEngine": {
+      "checksPassed": {
+        "contacts": 43,
+        "interface": 91
+      },
+      "downloadsSha256": {
+        "contacts": {
+          "contacts.json": "3648292fac919ba79b547c856c83699b3ce5ecaae19a5760ecb3c774db47bf36",
+          "contacts.svg": "82c3711038088a1e03efae1fc88b86527cced6e549025208287887bc6d2218d0",
+          "measurements.csv": "edec298f99f43f585ef3dabfacef07cf78b1a9c7073b903e1ab05c367a46daef",
+          "participants.csv": "7eca360848a6ed06b06f8ab2e40a612621d32ef49cf96869eac3dde7a3d9c271",
+          "reopened.svg": "0266aa397ca5236432c36c1dfb343796c4e08b899582c90e986b6aae022e54c4"
+        },
+        "interface": {
+          "bridge-measurements.csv": "c08a08638f19ea8e4a2598548e361347c459f13ea18233f32f8ecdddc2f83b83",
+          "bridge-participants.csv": "1890514943d3ea2938cc87f3394a5f58b53afb7f11fd53ea47b19b2e149ea106",
+          "bridge.json": "62674bb2afdd8c61a1dd3ce4bb376441094279116cf23f6521a4286dbc57396b",
+          "bridge.svg": "083a5b55f1e378251fa23620c1c53766eaf8b178097135ec3050e34d7cc96384",
+          "charge.json": "2fa6c4e4f20b4a79f8de55516618775793d417db5006d7694c72fbdd3c572021",
+          "charge.svg": "443302684b53a1a533406a83544538d20a2c933c4ae768f5ebc777ebfbd42ac1",
+          "column-measurements.csv": "71ae36066712f9ecb378bbb8cc8f6b799ea597fd385d9d827226c1f0721364a4",
+          "column-participants.csv": "a2622346ce5dee039f2ef25c0c91e6d9209a15c14ecc03bbf4165d64ab707a33",
+          "column.json": "4164db01d207e173846415154d6f40e165cd76db5f93ac486ebbcc167f3efa83",
+          "column.svg": "a638284a68a0de7349e14d5550da97184ec7cf2d7ec5aef90c2c19d00b9c8cfe",
+          "filtered-measurements.csv": "71ae36066712f9ecb378bbb8cc8f6b799ea597fd385d9d827226c1f0721364a4",
+          "filtered-participants.csv": "a2622346ce5dee039f2ef25c0c91e6d9209a15c14ecc03bbf4165d64ab707a33",
+          "filtered.json": "74640ca40f0da491f87ae6a335d41dd5bbd5f2838c6fbd72aae68c3e0157606e",
+          "filtered.svg": "9aa25f8cf0539402bd751cf549912702221db1671c2b4f65e7af46f0cabb7452",
+          "first.json": "bf19ad14fc86bdc6bdf7f106d6d744a91d5f72f7fa71a5d121304b0c14d93de6",
+          "first.svg": "44707bd35a5766dd394f93570e5a95a01326b7b68656b2b5f73530c8cb01e5ea",
+          "hidden.json": "7bda3ee923b3eec0911861cbaa09c9a537a09706bed749735cc21f0e4be09790",
+          "hidden.svg": "773e0dc0a7021c94bc9903e128a61e119cf0ec84ebcd3b01449fd06d3e343c44",
+          "ionic-measurements.csv": "53ddde1554d07d1ceeda08b246572515417051be902c1560ff173cc2fe1f4fe4",
+          "ionic-participants.csv": "e1f3b4228eb071b5c52fd027b99cf792f6ecd81b8f6484e92a2d03a5ef0172e8",
+          "ionic.json": "6132601155ceac73d9c1fc4c28af80ee88ab9c2a1290d2e8442d511a563026b7",
+          "ionic.svg": "31c7f64063b2bae57c483d4ad04e75c5d51f68b9fa5c06a41da7da777387aa4d",
+          "last.json": "8c6382d78c8e7bf77b780b9d053194bfa3fba859535dbe360a8dcbb4f3e8aa3c",
+          "last.svg": "1bc9baf3371cbb3d89336ff80798af42a76f8d20209358fca5a5e2713bbcd8a2",
+          "temporal.json": "bccb7685beb01b14c773cfbbede52d837f12cdc8f0851e93a9630b314d06b955",
+          "temporal.svg": "d3987a9a5d3dab955f962d06565c75c6408367205e8b178ef3f4dab11ef93537",
+          "toolbar-measurements.csv": "71ae36066712f9ecb378bbb8cc8f6b799ea597fd385d9d827226c1f0721364a4",
+          "toolbar-participants.csv": "a2622346ce5dee039f2ef25c0c91e6d9209a15c14ecc03bbf4165d64ab707a33",
+          "unverified-measurements.csv": "b4d78e30e7f74b259149a8119aff6867cc2a6a044a452be1699d6e57699f9ce7",
+          "unverified-participants.csv": "4f4e675a008d79adc9562618a130ebb5df9ae63acac08e6710205209a8792625",
+          "unverified.svg": "465bc30972c187ece2c9b1c3d1c750b146de9ecb5e599903d14f9cc34bde9f85"
+        }
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "MolSysSketcher/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "printedAtoms": {
+        "ionic": 7,
+        "bridge": 6,
+        "first": 24,
+        "last": 24,
+        "filtered": 6,
+        "column": 6,
+        "hidden": 0
+      }
+    }
+  },
+  "readback": {
+    "guided": "The independent BTS molecule stays with the filtered 1IEP diagram. Inspect occurrence 3 and reopen the saved workspace. Match 5 measurements and 3 participants across the two figures and CSVs. Occurrence 4 stays in metadata. The guided page is unverified in the UI.",
+    "native": "Read six H5MSM pages and their exports under Pint nm/ps and pm/fs. Match the printed identities to the native relation and participant offsets. Check the ionic groups, 4G0C's six roles, both deuteriums and the water oxygen twice. The historical page retains eight contacts. The two-contact figure prints six entries and the empty filter prints none.",
+    "rejectedCopies": [
+      "changed role",
+      "changed atom position",
+      "changed deposited index"
+    ]
+  },
+  "developmentNotes": [
+    "Both hosts initially revealed a hidden contact while retaining the earlier selection. The new scene now resolves the requested role before deferred inspection updates.",
+    "The first negative index expectation was wrong. Prepared index 3 is an acceptor in 4G0C. The receiver now checks 3 and 31 as present and 2 as absent."
+  ],
+  "focusedTests": {
+    "node": 48,
+    "chromiumBrowserTests": 4,
+    "pytestReceptor": 19
+  }
+}

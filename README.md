@@ -20,6 +20,12 @@ Watch the donor, ligand atom and H ··· A distance change together.
 The [illustrated walkthrough](devguide/WORKSPACE_DESIGN.md#read-a-contact)
 also covers independent molecules and the two charged groups in 1BRS.
 
+Open **Filter and export** below the interaction drawing to [find a
+contact](devguide/WORKSPACE_DESIGN.md#find-and-share-a-contact).
+Search for `atom:35` in 1IEP. Select the acceptor, then use **Show
+listed only** to export that occurrence. The complete SVG prints the
+visible roles and their atom identities.
+
 The [0.4.0 development plan](devguide/SYSTEMS_PLAN.md) covers prepared
 systems and multiple structures. The [local Python inventory](devguide/SYSTEMS_PROFILE.md)
 lists analyses saved in a trusted H5MSM file and distinguishes evaluated

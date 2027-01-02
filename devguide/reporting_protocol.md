@@ -1492,6 +1492,43 @@ node devtools/receive-workspace-start.mjs "$work/start/molsyssketcher_desktop/si
 node devtools/receive-desktop-draft.mjs "$work/start" "$work/qt-start" "$SABUESO" start --staged
 ```
 
+## Verify the contact list and printed roles
+
+Use the [measurement readers](WORKSPACE.md#measurement-readers), pinned
+Node and npm and an empty absolute directory in `$work`. Set `$SABUESO`
+to the local checkout supplying the Qt driver. Use the historical
+1BRS file from the [shared register](WORKSPACE.md#shared-development-data-on-ixtlilton).
+
+```bash
+export MOLI_DEV_DATA_ROOT="${MOLI_DEV_DATA_ROOT:-/fast_data_2/MolI}"
+export MOLSYSSKETCHER_HISTORICAL_1BRS="$MOLI_DEV_DATA_ROOT/molsyssketcher/local_data/native/d49-20261203/barnase_barstar.h5msm"
+export MOLSYSSKETCHER_PROVIDER_ROOT="$PWD"
+export MOLSYSSKETCHER_BROWSER_EXECUTABLE=/usr/bin/google-chrome
+npm run build:experiment
+python -B -m devtools.system_catalogue_inputs "$work/controls" --interface
+python -B desktop/build.py "$work/app" --stage-only --editor --systems
+site="$work/app/molsyssketcher_desktop/site"
+for journey in contacts interface
+do
+  node devtools/receive-system-catalogue.mjs "$site" "$work/browser-$journey" "$work/controls" "$journey"
+  node devtools/receive-desktop-draft.mjs "$work/app" "$work/qt-$journey" "$SABUESO" "$journey" "$work/controls" --staged
+done
+for host in browser qt
+do
+  python -B -m devtools.check_owner_exports contacts "$site/samples.json" "$work/$host-contacts"
+done
+python -B -m devtools.check_system_interface "$work/controls" "$work/browser-interface" "$work/qt-interface"
+```
+
+The first journey checks search, keyboard movement, reveal, undo, stale
+controls and reopening with a filtered 1IEP page. The second checks
+native pages including empty and unevaluated structures. The independent
+readers resolve visible roles from the native relation catalogue and
+participant offsets. Check the original unit, atom position and mapping,
+including the same oxygen in both legs of 4G0C. For a negative control
+change one printed role, atom position or deposited index in a disposable
+copy. The corresponding reader must reject the copy.
+
 ## Verify a molecular property table and annotated figure
 
 Use the [measurement readers](WORKSPACE.md#measurement-readers), pinned

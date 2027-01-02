@@ -1,6 +1,6 @@
 # Current checkpoint
 
-Updated **2026-12-31** · Forgejo `main` · Linux `MolI_dev@3.14`
+Updated **2027-01-01** · Forgejo `main` · Linux `MolI_dev@3.14`
 
 ## Restart from here
 
@@ -9,6 +9,15 @@ next visit. Use the [verified review kit](RESUMING.md#laboratory-reviews)
 for the frozen R6 pair, S16 sessions and W14 gallery. The
 [preflight receipt](evidence/lab_review_20261230.json) records the
 technical checks. Collect R6 answers before the audit with the same readers.
+
+**Contact list and figures.** The [walkthrough](WORKSPACE_DESIGN.md#find-and-share-a-contact)
+extends W06, W08, W11 and R3. In **1IEP · independent BTS**, open
+**Filter and export**. Search for `atom:35` to find occurrence 4.
+[#106](https://git.uibcdf.org/MolI/molsyssketcher/issues/106) covers the list, exact indices, linked selection and visibility.
+[#107](https://git.uibcdf.org/MolI/molsyssketcher/issues/107) covers the printed role key. [#108](https://git.uibcdf.org/MolI/molsyssketcher/issues/108) covers the [technical checks](reporting_protocol.md#verify-the-contact-list-and-printed-roles)
+and [Linux receipt](evidence/contact_list_20270101.json). The [ionic figure](evidence/ionic_roles_20270101.svg)
+shows both charged groups with the prepared and deposited identities.
+Run the full suite and packaging checks in a separate Ixtlilton turn.
 
 **Molecular figures.** The [property and annotation walkthrough](WORKSPACE_DESIGN.md#annotate-a-molecular-figure)
 extends W03–W06, W11 and R3/R5 on development sources. In

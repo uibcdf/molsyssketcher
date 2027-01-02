@@ -145,6 +145,23 @@ exports retain the prepared geometry and layer definitions and omit ephemeral
 selection/focus indicators. The development gallery offers both download
 controls and reopens files with the active comparable layer in schema 4.
 
+### Visible participants
+
+The printed key follows the measurement table in a complete figure.
+Each visible occurrence has a heading and each participant has one
+line per bound atom. The line identifies the participant position, role,
+parent and atom. Where supplied, the source mapping includes the prepared
+or deposited index and isotope. Group positions in text start at one.
+The `data-occurrence`, `data-participant` and `data-atom-position` attributes
+carry the native occurrence and zero-based positions. Repeated atoms in
+different roles keep separate entries. Long captions follow the figure
+text limit. The full inspection in metadata retains the hidden rows,
+including their original values and bindings.
+
+[Example](evidence/ionic_roles_20270101.svg) · [Checks](reporting_protocol.md#verify-the-contact-list-and-printed-roles)
+
+### Earlier receiving
+
 The focused receiver takes fresh MolSysMT scope controls and RDKit/PyUnitWizard
 mass layers. Both Chromium and Sabueso Qt test real input, computed accessible
 descriptions and the gallery's file input. The complete figures cover both an
