@@ -113,6 +113,9 @@ function activatePanel(panel) {
 }
 for (const type of ["focusin", "pointerdown"])
   host.addEventListener(type, (event) => {
+    // Following a role activates its destination. Switching the compact
+    // inspector on pointerdown can move the button before pointerup.
+    if (event.target.closest("[data-follow-role]")) return;
     const panel = event.target.closest("[data-workspace-panel]");
     if (panel && !panel.hasAttribute("data-active")) activatePanel(panel);
   });
@@ -385,8 +388,7 @@ for (const [key, title, hint] of [
   const detail = document.createElement("span");
   detail.textContent = hint;
   button.append(detail);
-  button.onclick = async (event) => {
-    const keyboard = event.detail === 0 && document.activeElement === button;
+  button.onclick = async () => {
     element("sample").value = key;
     element("example-scope").value = "workspace";
     const opened = await open(() => samples[key]);
@@ -398,10 +400,10 @@ for (const [key, title, hint] of [
       mountedDraft?.start?.(stillHere);
       return;
     }
-    if (!keyboard || !stillHere) return;
+    if (!stillHere) return;
     const target = host.querySelector(".contact-scope select");
     if (!target) return;
-    target.focus();
+    target.focus({ preventScroll: true });
     revealReading(target);
   };
   quick.append(button);
@@ -1019,7 +1021,7 @@ function mountMolecularSession(
     locate: locateRole,
     coordinates: (page, id) => catalogue?.coordinates(page, id),
     follow(parent, atom, current) {
-      if (current) selectAtom(atom);
+      if (current) selectAtom(atom, true);
       else void switchMolecule(parent, atom);
     },
   });
@@ -1104,9 +1106,11 @@ function mountMolecularSession(
       return;
     }
     if (source === current && diagram === page) {
-      if (selection !== rolePick) updateRole();
+      const changedRole = selection !== rolePick;
+      if (changedRole) updateRole();
       else contactTools.refresh();
-      if (atomPick !== molecular.state.selection) updateMatches();
+      if (changedRole || atomPick !== molecular.state.selection)
+        updateMatches();
       return;
     }
     // An independent molecular replacement also retires the old editor.
@@ -1125,12 +1129,6 @@ function mountMolecularSession(
     syncPanes(source, diagram);
     const id = source?.document.context.molecule.id;
     link = catalogue?.binding(source?.document, diagram?.document);
-    // Keep mapped actions beside the drawings, ahead of the editor.
-    if (link) {
-      molecularPanel.querySelector(":scope > svg").after(matches);
-    } else {
-      if (matches.nextElementSibling) molecularPanel.append(matches);
-    }
     match = refreshLabels(link);
     detail.refresh({ match, link });
     reviseScope?.();
@@ -1185,6 +1183,18 @@ function mountMolecularSession(
     const roles = link
       ? link.matches(diagram.scene, pick.semanticId)
       : workspace.matchingRoles;
+    const active = roles.find(
+      ({ visualId }) => visualId && visualId === rolePick?.visualId,
+    );
+    // Keep the existing reverse link by the atom detail when the two picks
+    // agree. Other matches retain their order and filtered state.
+    if (link || active) {
+      const drawing = molecularPanel.querySelector(":scope > svg");
+      const anchor =
+        molecularPanel.querySelector(".selection-location:not([hidden])") ??
+        drawing;
+      if (anchor.nextElementSibling !== matches) anchor.after(matches);
+    } else if (matches.nextElementSibling) molecularPanel.append(matches);
     const count = roles.filter((row) => row.visualId !== null).length;
     const label = document.createElement("span");
     label.textContent =
@@ -1197,23 +1207,46 @@ function mountMolecularSession(
             : `${pick.semanticId} · No matching roles in this page.`;
     matches.append(label);
     const page = diagram;
+    const selectedRole = rolePick;
     for (const { member, visualId } of roles) {
       const button = document.createElement("button");
       button.type = "button";
       button.dataset.matchRole = member.role;
       button.textContent = `${member.role.replaceAll("_", " ")} · occurrence ${member.occurrenceIndex} · participant ${member.participantIndex}${visualId === null ? " (filtered)" : ""}`;
       button.disabled = visualId === null;
+      if (active && active.visualId === visualId) {
+        button.dataset.currentRole = "";
+        button.textContent = "Return to " + button.textContent;
+        button.title =
+          "Read this role and its measurements in Interaction View.";
+      }
       button.onclick = () => {
         if (
           !ready() ||
           !button.isConnected ||
           !visualId ||
           page !== diagram ||
-          molecular.state.selection !== pick
+          molecular.state.selection !== pick ||
+          interaction.state.selection !== selectedRole
         )
           return;
-        interaction.setSelection(visualId, page.scene.generation);
-        revealDrawing(interactionPanel);
+        if (rolePick?.visualId !== visualId)
+          interaction.setSelection(visualId, page.scene.generation);
+        // A different role updates the picker after the view transition.
+        queueMicrotask(() => {
+          if (
+            !ready() ||
+            page !== diagram ||
+            molecular.state.selection !== pick ||
+            interaction.state.selection?.visualId !== visualId
+          )
+            return;
+          const target = contact.querySelector(".contact-scope select");
+          if (!target || target.value !== visualId) return;
+          activatePanel(interactionPanel);
+          target.focus({ preventScroll: true });
+          revealReading(target);
+        });
       };
       matches.append(button);
     }
@@ -1251,20 +1284,18 @@ function mountMolecularSession(
     reading.refresh({ link, match, pinned, original, source });
   }
 
-  function selectAtom(atom) {
+  function selectAtom(atom, fromRole = false) {
     const { accepted, viewport } = molecular.state;
     const { scene } = accepted;
     const { position } = scene.atoms.find(
       (item) => item.semanticId === atom.id,
     );
     const box = viewportBounds(scene.bounds, viewport);
-    if (
+    const outside =
       position.x < box.x ||
       position.x > box.x + box.width ||
       position.y < box.y ||
-      position.y > box.y + box.height
-    )
-      molecular.fit();
+      position.y > box.y + box.height;
     molecular.setSelection(
       { kind: "atom", semanticId: atom.id },
       scene.generation,
@@ -1272,6 +1303,23 @@ function mountMolecularSession(
     if (disposed || molecular.state.accepted !== accepted) return;
     status.textContent = `Selected ${atom.element} ${atom.id} in ${accepted.document.context.molecule.id}.`;
     revealDrawing(molecularPanel);
+    if (outside) locate();
+    if (!fromRole || outside) return;
+    const pick = molecular.state.selection;
+    const role = interaction.state.selection;
+    // Inspection updates rebuild the reverse links in a microtask.
+    queueMicrotask(() => {
+      if (
+        !ready() ||
+        molecular.state.selection !== pick ||
+        interaction.state.selection !== role
+      )
+        return;
+      const action = matches.querySelector("[data-current-role]");
+      if (!action) return;
+      action.focus({ preventScroll: true });
+      action.scrollIntoView({ block: "nearest" });
+    });
   }
 
   const ready = () =>
@@ -1477,9 +1525,12 @@ function mountMolecularSession(
         interaction.state.selection === pendingRole &&
         interaction.state.accepted === diagram
       )
-        selectAtom(atom);
-      else if (returning) pin.focus({ preventScroll: true });
-      else if (original) back.focus({ preventScroll: true });
+        selectAtom(atom, true);
+      else if (returning) {
+        activatePanel(molecularPanel);
+        pin.focus({ preventScroll: true });
+        pin.scrollIntoView({ block: "nearest" });
+      } else if (original) back.focus({ preventScroll: true });
     } catch {
       if (!disposed) status.textContent = "The molecule could not be opened.";
     } finally {

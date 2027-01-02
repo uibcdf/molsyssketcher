@@ -21,6 +21,7 @@ import { receivePageTimings } from "./receive-page-timings.mjs";
 import { receiveDraftProfile } from "./receive-draft-profile.mjs";
 import { receiveNotes, reopenNotes } from "./receive-workspace-notes.mjs";
 import { receiveContacts } from "./receive-workspace-contacts.mjs";
+import { receiveRoundTrip } from "./receive-workspace-round-trip.mjs";
 import { receiveContact } from "./receive-workspace-contact.mjs";
 import { receiveViewer } from "./receive-system-viewer.mjs";
 import {
@@ -411,6 +412,7 @@ export const systemJourneys = new Map([
   ["interface", receiveInterface],
   ["locate", receiveLocator],
   ["contact", receiveContact],
+  ["round-trip", receiveRoundTrip],
   ["contacts", receiveContacts],
   ["notes", receiveNotes],
   ["notes-open", reopenNotes],

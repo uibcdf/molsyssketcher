@@ -249,6 +249,15 @@ export async function receiveNotes(ctx) {
   );
   await click("[data-note-cancel]");
   check("hidden_role_cancel_preserves_history", same(filtered, await state()));
+  await click("[data-pin]");
+  await click("[data-follow-role]");
+  await page.waitForFunction(
+    () => !!document.querySelector("[data-current-role]"),
+  );
+  await click("[data-current-role]");
+  await click("[data-return]");
+  await wait("Returned to BTS.");
+  check("return_preserves_filtered_notes", same(filtered, await state()));
   await save("[data-save-noted-diagram]", "interaction.json");
   await save("#save", "workspace.json");
   await save("#interaction-svg", "interaction.svg");
