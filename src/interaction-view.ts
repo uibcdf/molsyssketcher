@@ -255,7 +255,7 @@ export class InteractionSvgView {
           atomLayers: saved && "atomLayers" in saved ? saved.atomLayers : null,
           pharmacophore:
             saved && "pharmacophore" in saved ? saved.pharmacophore : null,
-          notes: saved?.schemaVersion === 6 ? saved.notes : null,
+          notes: saved?.schemaVersion === 7 ? saved.notes : null,
         };
         return document;
       },
@@ -820,7 +820,7 @@ export class InteractionSvgView {
     return prepareInteractionDiagramSnapshot({
       ...(this.#notes
         ? {
-            schemaVersion: 6,
+            schemaVersion: 7,
             filter: scene.filter,
             atomLayers: this.#atomLayers,
             pharmacophore: this.#pharmacophore,

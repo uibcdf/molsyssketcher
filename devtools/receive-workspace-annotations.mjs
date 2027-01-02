@@ -216,6 +216,47 @@ export async function receiveAnnotations({
   await change(label, "   ");
   check("blank_label_refused", await disabled(add));
   await change(label, "Anchor");
+  await choose(2);
+  await click("#save");
+  check(
+    "workspace_blocks_pending_label",
+    await page.evaluate(
+      () =>
+        !document.querySelector("#save-recovery").hidden &&
+        document
+          .querySelector("#save-problem")
+          .textContent.includes("molecular label") &&
+        document.querySelector("[data-label-text]").value === "Anchor",
+    ),
+  );
+  await click("[data-save-figure]");
+  check(
+    "single_save_blocks_pending_label",
+    await page.evaluate(
+      () =>
+        !document.querySelector("#save-recovery").hidden &&
+        document.querySelector("[data-label-text]").value === "Anchor",
+    ),
+  );
+  await page.evaluate(() => {
+    document.querySelector("#sample").value = "1brs-asp";
+  });
+  await click("#open-example");
+  await page.waitForFunction(
+    () => document.querySelector("#annotation-guard").open,
+  );
+  await key("Escape", 27);
+  await wait("Opening canceled.");
+  check(
+    "label_survives_cancellation",
+    await page.evaluate(
+      () =>
+        document.querySelector("[data-label-text]").value === "Anchor" &&
+        document
+          .querySelector("[data-mark-target]")
+          .textContent.includes("atom:1"),
+    ),
+  );
   await enter(label);
   check(
     "keyboard_label",
@@ -417,6 +458,28 @@ export async function receiveAnnotations({
     picker.selectedIndex = picker.options.length - 1;
     picker.dispatchEvent(new Event("change"));
   });
+  await click('[data-mark-id="label-a"] [data-edit-mark]');
+  await change(label, "Pinned revision");
+  await click("[data-visit]");
+  await page.waitForFunction(
+    () => document.querySelector("#annotation-guard").open,
+  );
+  await key("Escape", 27);
+  await wait("Opening canceled.");
+  check(
+    "pin_keeps_pending_label",
+    same(accepted, await state()) &&
+      (await page.evaluate(
+        () =>
+          document.querySelector("[data-label-text]").value ===
+            "Pinned revision" &&
+          document
+            .querySelector("[data-mark-target]")
+            .textContent.includes("atom:0"),
+      )),
+  );
+  await click("[data-cancel-mark]");
+  check("cancel_restores_history", !(await disabled("[data-redo-mark]")));
   await click("[data-visit]");
   await page.waitForFunction(
     () => !document.querySelector("[data-return]").hidden,
@@ -579,6 +642,24 @@ export async function receiveAnnotations({
   await page.waitForFunction(
     () => !document.querySelector("#draft-undo").disabled,
   );
+  await click('[data-mark-id="mark-1"] [data-edit-mark]');
+  await change(label, "Unsaved carbon");
+  await page.evaluate(
+    () => (document.querySelector("#save-recovery").hidden = true),
+  );
+  await click("#save-active-draft");
+  check(
+    "draft_blocks_pending_label",
+    await page.evaluate(
+      () =>
+        !document.querySelector("#save-recovery").hidden &&
+        document
+          .querySelector("#save-problem")
+          .textContent.includes("molecular label") &&
+        document.querySelector("[data-label-text]").value === "Unsaved carbon",
+    ),
+  );
+  await click("[data-cancel-mark]");
   await save("#save-active-draft", "marked-draft.json");
   const draft = JSON.parse(file("marked-draft.json"));
   check(

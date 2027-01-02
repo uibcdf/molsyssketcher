@@ -134,7 +134,7 @@ def _notes(directory, inputs):
         assert snapshot["molecular"] == original["molecular"]
         diagram = original["interaction"]["document"]
         interaction = snapshot["interaction"]
-        assert interaction["document"] == diagram and interaction["schemaVersion"] == 6
+        assert interaction["document"] == diagram and interaction["schemaVersion"] == 7
         _page(interaction, diagram)
         page = diagram["page"]
         native = page["native"]["page"]
@@ -145,7 +145,11 @@ def _notes(directory, inputs):
             "structureIndex": page["structureIndex"],
             "pageOffset": native["offset"],
             "occurrenceIndices": native["occurrence_indices"],
+            "parents": page["document"]["parents"],
+            "frames": page["correspondence"]["frames"],
+            "query": page.get("query"),
         }
+        atoms = {a["index"]: a for a in page["correspondence"]["atoms"]}
         visible = [3] if sample == "1iep-bts" else [0]
         entries, printed = [], []
         for occurrence, participant, text in expected:
@@ -156,8 +160,26 @@ def _notes(directory, inputs):
             if participant is not None:
                 assert start + participant < stop
                 assert native["participant_roles"][start + participant] == "acceptor"
+            bindings = []
+            for pos in range(start, stop):
+                if participant is not None and pos != start + participant:
+                    continue
+                lo, hi = native["participant_atom_offsets"][pos : pos + 2]
+                image = (
+                    None
+                    if native["image_vectors"] is None
+                    else native["image_vectors"][native["image_offsets"][row] + pos - start]
+                )
+                bindings.append(
+                    dict(
+                        role=native["participant_roles"][pos],
+                        atoms=[atoms[i] for i in native["participant_atoms"][lo:hi]],
+                        image=image,
+                    )
+                )
             entries.append(
                 dict(
+                    bindings=bindings,
                     occurrenceIndex=occurrence,
                     relationIndex=relation,
                     participantIndex=participant,

@@ -1,4 +1,7 @@
-import { interactionPageTarget } from "./assets/share/molsyssketcher/dist/index.js";
+import {
+  createInteractionNote,
+  interactionNotesTarget,
+} from "./assets/share/molsyssketcher/dist/index.js";
 import { selectedOccurrence } from "./workspace-contact.mjs";
 
 // Notes belong to the native page. Selection may change while the author
@@ -145,7 +148,7 @@ export function mountContactNotes(root, view, accepted, ready, inspect) {
   function change(items, message) {
     apply(
       items.length
-        ? { target: interactionPageTarget(page), notes: items }
+        ? { target: interactionNotesTarget(page), notes: items }
         : null,
       message,
       null,
@@ -171,13 +174,15 @@ export function mountContactNotes(root, view, accepted, ready, inspect) {
     if (!live() || submit.disabled) return;
     const anchor = editing ?? target;
     const text = input.value.trim();
-    const next = {
-      occurrenceIndex: anchor.occurrenceIndex,
-      relationIndex: anchor.relationIndex,
-      participantIndex: anchor.participantIndex,
-      text,
-    };
     const old = notes().find((n) => same(n, anchor));
+    let next;
+    try {
+      next = old ? { ...old, text } : createInteractionNote(page, anchor, text);
+    } catch {
+      status.textContent =
+        "Use a single line of plain text, up to 240 characters.";
+      return;
+    }
     change(
       old ? notes().map((n) => (n === old ? next : n)) : [...notes(), next],
       old ? "Note updated." : "Note added.",
@@ -212,6 +217,9 @@ export function mountContactNotes(root, view, accepted, ready, inspect) {
       }
       controls();
       mark();
+    },
+    get pendingText() {
+      return !!editing;
     },
     get changed() {
       return !!editing || JSON.stringify(current) !== baseline;

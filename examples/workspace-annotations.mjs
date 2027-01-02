@@ -21,9 +21,10 @@ export function mountAnnotations(
   let current = view.state.annotations;
   let baseline = JSON.stringify(current);
   let writing = false;
-  let selected, editing;
+  let selected, editing, labelTarget;
   let anchors = [];
   const marks = () => current?.marks ?? [];
+  const pendingText = () => !!label.value || !!editing;
   const live = () =>
     root.isConnected &&
     ready() &&
@@ -39,7 +40,8 @@ export function mountAnnotations(
     const text = kind.value === "label";
     const arrow = kind.value === "arrow";
     label.parentElement.hidden = !text;
-    const target = editing?.atomId ?? selected;
+    const target = editing?.atomId ?? labelTarget ?? selected;
+    label.disabled = !target;
     const direction = arrow
       ? anchors.length
         ? " Choose a different atom for the tip."
@@ -75,8 +77,14 @@ export function mountAnnotations(
         : arrow
           ? !anchors.length || !selected || selected === anchors[0]
           : anchors.length < 2);
-    undo.disabled = !past.length;
-    redo.disabled = !future.length;
+    const locked = pendingText();
+    kind.disabled = locked;
+    undo.disabled = locked || !past.length;
+    redo.disabled = locked || !future.length;
+    for (const button of list.querySelectorAll(
+      "[data-edit-mark], [data-remove-mark]",
+    ))
+      button.disabled = locked;
   }
   function pending() {
     const group = get("anchors");
@@ -97,7 +105,7 @@ export function mountAnnotations(
     controls();
   }
   function reset() {
-    editing = undefined;
+    editing = labelTarget = undefined;
     anchors = [];
     label.value = "";
     message("");
@@ -211,9 +219,16 @@ export function mountAnnotations(
     apply(items.length ? { ...group, marks: items } : null, text, null, past);
   }
   kind.onchange = cancel.onclick = reset;
-  label.oninput = controls;
+  label.oninput = () => {
+    if (!label.value) labelTarget = undefined;
+    else if (!editing && !labelTarget) labelTarget = selected;
+    controls();
+  };
   label.onkeydown = (event) => {
-    if (event.key === "Enter" && !event.isComposing) {
+    if (event.key === "Escape" && !event.isComposing && pendingText()) {
+      event.preventDefault();
+      reset();
+    } else if (event.key === "Enter" && !event.isComposing) {
       event.preventDefault();
       add.click();
     }
@@ -240,17 +255,23 @@ export function mountAnnotations(
     const id = "mark-" + index;
     const mark =
       kind.value === "label"
-        ? { id, kind: "label", atomId: selected, text: label.value }
+        ? {
+            id,
+            kind: "label",
+            atomId: labelTarget ?? selected,
+            text: label.value,
+          }
         : kind.value === "arrow"
           ? { id, kind: "arrow", from: anchors[0], to: selected }
           : { id, kind: "region", atomIds: anchors };
     change([...items, mark], "Mark added.");
   };
   undo.onclick = () => {
-    if (past.length) apply(past.at(-1), "Mark change undone.", past, future);
+    if (!pendingText() && past.length)
+      apply(past.at(-1), "Mark change undone.", past, future);
   };
   redo.onclick = () => {
-    if (future.length)
+    if (!pendingText() && future.length)
       apply(future.at(-1), "Mark change redone.", future, past);
   };
   get("save-figure").onclick = () => {
@@ -277,8 +298,11 @@ export function mountAnnotations(
     set baseline(value) {
       baseline = value;
     },
+    get pendingText() {
+      return pendingText();
+    },
     get changed() {
-      return JSON.stringify(current) !== baseline;
+      return pendingText() || JSON.stringify(current) !== baseline;
     },
   };
 }

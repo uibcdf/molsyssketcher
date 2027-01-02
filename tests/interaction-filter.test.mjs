@@ -7,7 +7,8 @@ import {
   inspectDiagramTarget,
   hitTestInteractionDiagramScene,
   prepareInteractionDiagramSnapshot,
-  interactionPageTarget,
+  createInteractionNote,
+  interactionNotesTarget,
   prepareInteractionNotes,
 } from "../dist/index.js";
 const cases = JSON.parse(
@@ -222,18 +223,24 @@ test("author notes bind only to the exact retained page and ordered role", () =>
   const scene = build(c.input, { occurrenceIndices: [1] });
   const { document } = scene;
   const { occurrenceIndex, relationIndex } = scene.topology.observations[0];
-  const note = {
-    occurrenceIndex,
-    relationIndex,
-    participantIndex: 0,
-    text: "Check donor",
-  };
+  const note = createInteractionNote(
+    document,
+    { occurrenceIndex, relationIndex, participantIndex: 0 },
+    "Check donor",
+  );
   const notes = {
-    target: interactionPageTarget(document),
-    notes: [note, { ...note, participantIndex: null, text: "Check contact" }],
+    target: interactionNotesTarget(document),
+    notes: [
+      note,
+      createInteractionNote(
+        document,
+        { occurrenceIndex, relationIndex, participantIndex: null },
+        "Check contact",
+      ),
+    ],
   };
   const snapshot = {
-    schemaVersion: 6,
+    schemaVersion: 7,
     kind: "interaction-diagram-snapshot",
     coordinateSystem: "nonphysical-drawing-units",
     routingAlgorithm: scene.routing.algorithm,
@@ -252,7 +259,21 @@ test("author notes bind only to the exact retained page and ordered role", () =>
     prepareInteractionDiagramSnapshot(JSON.parse(JSON.stringify(saved))),
     saved,
   );
+  assert.throws(
+    () => prepareInteractionDiagramSnapshot({ ...snapshot, schemaVersion: 6 }),
+    { code: "unsupported-schema" },
+  );
   for (const change of [
+    { bindings: [] },
+    { bindings: [{ ...note.bindings[0], role: "other" }] },
+    {
+      bindings: [
+        {
+          ...note.bindings[0],
+          atoms: [{ ...note.bindings[0].atoms[0], sourceIndex: 999 }],
+        },
+      ],
+    },
     { occurrenceIndex: 99 },
     { participantIndex: 99 },
     { participantIndex: -1 },
@@ -271,6 +292,9 @@ test("author notes bind only to the exact retained page and ordered role", () =>
       { code: "invalid-input" },
     );
   for (const change of [
+    { parents: [] },
+    { frames: [] },
+    { query: { mode: "within_selection", atomIndices: [0] } },
     { pageOffset: 1 },
     { structureIndex: 1 },
     { documentId: "other" },
@@ -293,4 +317,53 @@ test("author notes bind only to the exact retained page and ordered role", () =>
     () => prepareInteractionDiagramSnapshot({ ...snapshot, schemaVersion: 5 }),
     { code: "invalid-input" },
   );
+});
+
+test("notes retain every ordered ring member, mediated leg and periodic image", () => {
+  for (const id of [
+    "rings-parallel-interface-centered",
+    "two-water-periodic-interface-centered",
+  ]) {
+    const { document, topology } = build(cases.find((c) => c.id === id).input);
+    const { occurrenceIndex, relationIndex, participants } =
+      topology.observations[0];
+    const key = { occurrenceIndex, relationIndex, participantIndex: null };
+    const whole = createInteractionNote(
+      document,
+      key,
+      "Inspect all participants",
+    );
+    assert.equal(whole.bindings.length, participants.length);
+    const note = createInteractionNote(
+      document,
+      { ...key, participantIndex: 0 },
+      "Inspect first role",
+    );
+    assert.deepEqual(note.bindings, [whole.bindings[0]]);
+    const changed = structuredClone(whole);
+    if (id.startsWith("rings")) {
+      assert.equal(changed.bindings[0].atoms.length, 6);
+      changed.bindings[0].atoms.reverse();
+    } else {
+      assert.equal(changed.bindings.length, 9);
+      assert.deepEqual(
+        changed.bindings.map((b) => b.image),
+        document.page.native.page.image_vectors,
+      );
+      changed.bindings[1].image[0]++;
+    }
+    const target = interactionNotesTarget(document);
+    assert.throws(
+      () => prepareInteractionNotes({ target, notes: [changed] }, document),
+      { code: "invalid-input" },
+    );
+    assert.throws(
+      () =>
+        prepareInteractionNotes(
+          { target, notes: [{ ...whole, bindings: whole.bindings.slice(1) }] },
+          document,
+        ),
+      { code: "invalid-input" },
+    );
+  }
 });

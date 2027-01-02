@@ -163,6 +163,7 @@ function explainRefusal(error) {
     return "Choose a complete JSON file saved by MolSysSketcher.";
   if (error instanceof SketcherError) {
     switch (error.path) {
+      case "$.notes":
       case "$.json":
         return error.message;
       case "$.summary":
@@ -730,6 +731,9 @@ function mountObservationFilter(panel, view, ready) {
   }
   return {
     refresh,
+    get pendingText() {
+      return notes?.pendingText;
+    },
     get changed() {
       return notes?.changed;
     },
@@ -1395,7 +1399,7 @@ function mountMolecularSession(
       const returning = !parent && !request;
       const keepReference = !returning && pinned && !original;
       if (
-        !keepReference &&
+        (!keepReference || detail.notes?.pendingText) &&
         detail.notes?.changed &&
         !(await confirmAnnotations(false))
       ) {
@@ -1506,6 +1510,12 @@ function mountMolecularSession(
   mountEditor(initialDraft);
   refresh();
   return {
+    get pendingLabel() {
+      return detail.notes?.pendingText;
+    },
+    get pendingNote() {
+      return contactTools.pendingText;
+    },
     get marksChanged() {
       return detail.notes?.changed || original?.marksChanged;
     },
@@ -1727,7 +1737,7 @@ async function openStructure(diagram, signal, revisit) {
   signal.addEventListener("abort", cancel, { once: true });
   try {
     let candidate = diagram;
-    if (!revisit && session.notesChanged) {
+    if ((!revisit && session.notesChanged) || session.pendingNote) {
       const leave = await confirmAnnotations(false, true, false);
       signal.throwIfAborted();
       if (!leave || workspace.views.interaction !== interaction) return false;
@@ -2038,8 +2048,29 @@ function showSaveProblem(error, combined) {
   return separate;
 }
 
+// Only committed annotations belong in files. Apply the same check to
+// toolbar, recovery and editor saves, including a save from the draft guard.
+function readyToSave(pane) {
+  const pending = [];
+  if (pane !== "interaction" && session.pendingLabel)
+    pending.push("molecular label");
+  if (pane !== "molecular" && session.pendingNote) pending.push("contact note");
+  if (!pending.length) return true;
+  const message =
+    "Finish or cancel the " + pending.join(" and ") + " before saving.";
+  if (guard.open) element("draft-guard-status").textContent = message;
+  else {
+    element("save-problem").textContent = message;
+    element("save-separately").hidden = true;
+    recovery.hidden = false;
+    recovery.scrollIntoView({ block: "nearest" });
+  }
+  return false;
+}
+
 async function saveDraft(draft, molecularOnly) {
   const combined = !onlyPane && !molecularOnly;
+  if (!readyToSave(combined ? undefined : "molecular")) return "failed";
   const schemaVersion = molecularDraftVersion(
     workspace.views.molecular.state.accepted.document,
     draft.graph,
@@ -2098,6 +2129,7 @@ async function saveDraft(draft, molecularOnly) {
 element("save-active-draft").onclick = () => mountedDraft?.save?.();
 element("save-draft-only").onclick = () => mountedDraft?.save?.(true);
 function saveSources(pane) {
+  if (!readyToSave(pane)) return;
   try {
     const data = pane
       ? workspace.views[pane].exportSnapshot()
@@ -2107,14 +2139,14 @@ function saveSources(pane) {
       (pane ?? "workspace") + ".json",
       "application/json",
     );
-    if (!pane) recovery.hidden = true;
+    if (!pane || element("save-separately").hidden) recovery.hidden = true;
   } catch (error) {
     showSaveProblem(error, !pane);
   }
 }
 element("save").onclick = () => saveSources(onlyPane);
 element("save-session").onclick = () => {
-  if (!catalogue) return;
+  if (!catalogue || !readyToSave()) return;
   try {
     const snapshot = catalogue.saveSession(workspace.views, {
       layout: layout.value,
@@ -2141,6 +2173,7 @@ element("save-molecule-only").onclick = () => saveSources("molecular");
 element("save-diagram-only").onclick = () => saveSources("interaction");
 element("molecular-svg").onclick = () => {
   element("figure-tools").hidePopover();
+  if (!readyToSave("molecular")) return;
   download(
     workspace.views.molecular.exportFigureSvg(),
     "molecular.svg",
@@ -2149,6 +2182,7 @@ element("molecular-svg").onclick = () => {
 };
 element("interaction-svg").onclick = () => {
   element("figure-tools").hidePopover();
+  if (!readyToSave("interaction")) return;
   download(
     workspace.views.interaction.exportFigureSvg({
       draftContext: draftInteractionContext,

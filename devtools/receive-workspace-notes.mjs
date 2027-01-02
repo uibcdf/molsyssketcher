@@ -76,6 +76,23 @@ export async function receiveNotes(ctx) {
         heading: get("contact-notes").querySelector("summary").textContent,
       };
     });
+  const blockedSave = async (selector) => {
+    await page.evaluate(
+      () => (document.querySelector("#save-recovery").hidden = true),
+    );
+    await click(selector);
+    await page.waitForFunction(
+      () => !document.querySelector("#save-recovery").hidden,
+    );
+    return page.evaluate(
+      () =>
+        document
+          .querySelector("#save-problem")
+          .textContent.includes("contact note") &&
+        document.querySelector("#save-separately").hidden &&
+        document.querySelector("[data-note-text]").value === "Pending note",
+    );
+  };
   const guard = async () => {
     await page.waitForFunction(
       () => document.querySelector("#annotation-guard").open,
@@ -126,13 +143,19 @@ export async function receiveNotes(ctx) {
     "whole_contact",
     first.notes.notes[0].participantIndex === null &&
       first.notes.notes[0].occurrenceIndex === 3 &&
-      first.schema === 6,
+      first.schema === 7,
   );
   check(
     "preserve_other_view",
     same(first.molecule, original.molecule) &&
       first.generation === original.generation,
   );
+  await type("Pending note");
+  check(
+    "workspace_blocks_pending_note",
+    (await blockedSave("#save")) && same((await state()).notes, first.notes),
+  );
+  check("svg_blocks_pending_note", await blockedSave("#interaction-svg"));
   await add("O accepts");
   await choose(3, 2);
   await add("N accepts");
@@ -217,6 +240,15 @@ export async function receiveNotes(ctx) {
       same(filtered.notes, saved.notes) &&
       filtered.heading.includes("2 visible of 3"),
   );
+  await click("[data-note-list] li:nth-child(2) [data-note-edit]");
+  await type("Pending note");
+  check(
+    "hidden_role_blocks_pair_save",
+    (await blockedSave("#save")) &&
+      (await state()).target.includes("Occurrence 4"),
+  );
+  await click("[data-note-cancel]");
+  check("hidden_role_cancel_preserves_history", same(filtered, await state()));
   await save("[data-save-noted-diagram]", "interaction.json");
   await save("#save", "workspace.json");
   await save("#interaction-svg", "interaction.svg");
@@ -265,17 +297,56 @@ export async function receiveNotes(ctx) {
     same((await state()).filter, [3]) &&
       same((await state()).notes, saved.notes),
   );
+  await choose(3, 2);
+  const beforeRefusal = await state();
+  const swapped = structuredClone(pair.interaction);
+  const atoms = swapped.document.page.native.page.participant_atoms;
+  [atoms[2], atoms[5]] = [atoms[5], atoms[2]];
+  const legacy = structuredClone(pair.interaction);
+  legacy.schemaVersion = 6;
+  for (const note of legacy.notes.notes) delete note.bindings;
+  for (const field of ["parents", "query", "frames"])
+    delete legacy.notes.target[field];
   const bad = structuredClone(pair.interaction);
   bad.notes.notes[0].relationIndex += 100;
-  writeFileSync(join(output, "bad.json"), JSON.stringify(bad));
-  await load("#open-file", join(output, "bad.json"));
-  await page.waitForFunction(
-    () => !!document.querySelector("#open-problem").textContent,
-  );
-  check(
-    "reject_bad_note",
-    same((await state()).notes, saved.notes) && (await state()).undo,
-  );
+  for (const [name, copy] of [
+    ["swapped", swapped],
+    ["legacy", legacy],
+    ["bad", bad],
+  ]) {
+    const path = join(output, name + ".json");
+    writeFileSync(path, JSON.stringify(copy));
+    // The native picker can acknowledge a file before its asynchronous read.
+    await page.evaluate(
+      () => (document.querySelector("#open-problem").textContent = ""),
+    );
+    await load("#open-file", path);
+    await page.waitForFunction(
+      () =>
+        !!document.querySelector("#open-problem").textContent &&
+        document.querySelector("#cancel").disabled,
+    );
+    const kept = await state();
+    check(
+      "reject_" + name,
+      same(kept, beforeRefusal) &&
+        kept.undo &&
+        kept.role === "acceptor" &&
+        kept.picked === 3 &&
+        same(kept.filter, [3]) &&
+        (await page.evaluate(
+          (legacy) =>
+            document
+              .querySelector("#open-problem")
+              .textContent.includes(
+                legacy
+                  ? "older notes without exact bindings"
+                  : "original participant bindings",
+              ),
+          name === "legacy",
+        )),
+    );
+  }
   await reset();
   await load("#open-file", join(output, "interaction.json"));
   await guard();
@@ -346,6 +417,12 @@ export async function receiveNotes(ctx) {
   await page.waitForFunction(
     () => !document.querySelector("#draft-undo").disabled,
   );
+  await type("Pending note");
+  check(
+    "paired_draft_blocks_pending_note",
+    await blockedSave("#save-active-draft"),
+  );
+  await click("[data-note-cancel]");
   await save("#save-active-draft", "marked-draft.json");
   await save("#interaction-svg", "historical.svg");
   const draft = read("marked-draft.json");
@@ -379,11 +456,14 @@ export async function receiveNotes(ctx) {
   await choose(0, 0);
   await add("Historical donor");
   const history = await state();
+  await type("Pending note");
+  check("session_blocks_pending_note", await blockedSave("#save-session"));
+  await click("[data-note-cancel]");
   await save("#save-session", "session.json");
   check(
     "system_session_preserves_note",
     same(read("session.json").interaction.notes, history.notes) &&
-      read("session.json").interaction.schemaVersion === 6,
+      read("session.json").interaction.schemaVersion === 7,
   );
   await click("#system-later");
   await guard();
