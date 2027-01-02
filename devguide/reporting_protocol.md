@@ -1967,6 +1967,39 @@ all 12 cross-host topologies reopen. The [January receipt](evidence/draft_integr
 records the finite sample. The [Recorda review](WORKSPACE.md#review-recorda-coverage)
 covers the unchanged capture boundary.
 
+## Verify bounded draft worker reuse
+
+Use the [draft integrity procedure](#verify-draft-integrity-and-measure-preparation)
+on a fresh stage. Use the two `draft-profile` directories and the
+archive produced by that stage. In addition to the two-host controls
+and cross-host readback, run these focused checks.
+
+```bash
+node --test --test-isolation=none devtools/draft-worker-route.test.mjs \
+  devtools/system-inventory-route.test.mjs
+python -B -m pytest --receptor=llm -p no:cacheprovider \
+  devtools/tests/test_rdkit_worker_archive.py devtools/tests/test_draft_chemical_export.py \
+  devtools/molsysmt_adapter/tests/test_system_worker.py
+python -B -m devtools.compare_draft_workers "$work/browser" \
+  "$work/app/molsyssketcher_desktop/draft-preparer.pyz" > "$work/batch.json"
+```
+
+Compare the complete bytes of the eleven fresh replies with the source
+and archive streams. The host controls include malformed frames,
+wrong revisions, oversized replies, cancellation, shutdown and idle
+expiry. Test page and draft submissions in both orders. Check the
+one-shot worker as well as the stream. Use the same source graph for
+each comparison, with its original context and the chosen revision.
+
+Compare `phases.json` for the first opening, each replacement and the
+explicit checks. The first and seventeenth calls start new workers.
+The [worker receipt](evidence/draft_worker_20270102.json) records a
+fresh Chromium stage, a pilot and the repeated stage. The [earlier
+Qt profile](evidence/draft_integrity_20270101.json) is a separate
+measurement. Keep the host round trip separate from the quiet period
+and the DOM update. Do not infer a physical display budget from these
+measurements.
+
 ## Reading study
 
 The [#80 proposal](pending_proposals/reading_workspace.md) is a frozen

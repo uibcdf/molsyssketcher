@@ -136,9 +136,57 @@ used the exact same fluorine request. Three fresh source calls took
 process spent 40 ms starting, 124 ms importing and 120 ms on its first
 preparation, including lazy imports. Three repeated preparations in
 that process took 1.5–2.1 ms. All ten results matched byte for byte.
-These are local controls for one small graph. The two hosts still use
-fresh workers. The [repeat procedure](reporting_protocol.md#verify-draft-integrity-and-measure-preparation)
+These were local controls for one small graph. Both hosts used
+fresh workers in that run. The [repeat procedure](reporting_protocol.md#verify-draft-integrity-and-measure-preparation)
 records the measurement boundaries.
+
+## Reusing the draft worker
+
+The [worker receipt](evidence/draft_worker_20270102.json) records
+#135 through #144, with the staged Linux workspace and the same
+editor profile. The loopback server and standalone Qt application
+each retain one draft worker for up to 16 replies or 15 seconds of
+inactivity. A request still carries its complete original source,
+graph and revision. The worker validates each request separately.
+Only the draft path uses the stream. Source preparation, page checks
+and structure reading retain their own workers.
+
+The private `--draft-stream` route accepts one base64-encoded request
+per line and returns one JSON line. The 1,000,000-byte input limit
+applies to the decoded bytes. The host limits each response to
+2,000,000 bytes including the newline. This preserves the original
+JSON for duplicate-member checks. Each job has a ten-second deadline.
+Cancellation, timeout, a foreign revision or malformed output
+retires the process. The next request starts fresh. The server
+awaits worker exit on shutdown. Qt retains the existing one-reader
+queue and retires its draft process on window close.
+
+The comparison used eleven requests, including source openings,
+nitrogen and the four terminal halogens, chlorine removal, two
+refusals and a repeated nitrogen validation. The full replies matched
+byte for byte between eleven separate archive invocations and each
+of the two streams. The fresh calls totaled 3.39 s. The source stream
+took 335 ms and the archive stream 343 ms. These times include starting
+and exiting Python.
+
+The [host procedure](reporting_protocol.md#verify-bounded-draft-worker-reuse)
+measured six automatic substitutions and six explicit validations
+per host. Median request times in milliseconds include the provider
+and communication. The initial shortcut remains a fresh call.
+
+| Host | First opening | Replacement | Explicit validation |
+| --- | ---: | ---: | ---: |
+| Chromium, fresh workers | 389.2 | 368.3 | 381.0 |
+| Chromium, bounded reuse | 345.6 | 25.3 | 19.5 |
+| Qt, bounded reuse | 460.0 | 8.6 | 9.9 |
+
+The earlier Qt measurement above used fresh workers in a separate
+run. The automatic path still waits about 120 ms after the edit.
+The six replacements include the new worker after the first 16
+replies. A single replacement then took 340 ms in Chromium and
+372 ms in Qt. These staged samples describe one small-graph profile.
+A physical workstation and a representative distribution remain
+necessary for adopting a performance budget.
 
 ## Timings and installation
 

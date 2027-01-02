@@ -1,0 +1,1550 @@
+{
+  "schemaVersion": 1,
+  "date": "2027-01-02",
+  "source": "9457e752b94a82ca95a019778416de8d4b2c05fe",
+  "base": "fdd21a5689b645152518fb62d4795a727a7b8a8c",
+  "scope": "Ixtlilton Linux x86-64 MolI_dev@3.14. Development checks from January 1 to January 2, CDMX. Staged Chromium headless and Qt WebEngine offscreen. No physical display or release qualification.",
+  "issues": [
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/135",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/136",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/137",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/138",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/139",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/140",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/141",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/142",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/143",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/144"
+  ],
+  "selector": "devguide/reporting_protocol.md#verify-bounded-draft-worker-reuse",
+  "limits": {
+    "cpuQuotaPercent": 100,
+    "memoryHighMiB": 1536,
+    "memoryMaxMiB": 2048,
+    "swap": 0,
+    "maxTasks": 128,
+    "gpu": 0
+  },
+  "runtime": {
+    "python": "3.14.10",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "packages": {
+      "PySide6": "6.11.2",
+      "pyunitwizard": "0.29.8+1.g0185077",
+      "molsysmt": "0.25.0+240.g02cc0e455",
+      "pint": "0.25.3",
+      "rdkit": "2026.9.2",
+      "pytest-receptor": "1.2.3+7.g894c3b6",
+      "recorda": "0.3.3",
+      "bindingmt": "0.5.0+33.g69d88cc5"
+    },
+    "editableSources": {
+      "molsysmt": {
+        "head": "40181ef12c724cecde4c51634eb09daa3db368ee",
+        "changed": {}
+      },
+      "pyunitwizard": {
+        "head": "0185077ff7654830a2f58be71b4d999e76f034a1",
+        "changed": {}
+      },
+      "sabueso": {
+        "head": "2da0a7a264daac1c2c9117777bf5293ab3c41e78",
+        "changed": {
+          "sabueso/core/deck_exploration.py": "0b5a2b4e5cc107fb71a755d4d059b66210dc73ad67f3948d9dc73525b95f561c",
+          "sabueso/core/knowledge_store.py": "6aa61adcf5beb03ebb802fcb64a4c420f1743e6aa02152191f7bb6988c5e92f5",
+          "sabueso/mappings/foldseek.py": "e9ec2fd6ce3daae5a5617b297da45c0d1fe4199ef830d250ece0620ff7b4c1b5",
+          "sabueso/tools/_pdb_assembly_tiles.py": "ebfbdf264f96e803a515d65ddd79cdfaf9b1476a158eefb3c1850940c839f534"
+        }
+      },
+      "bindingmt": {
+        "head": "69d88cc557c39a9027f72260fbaf8d3111451a2e",
+        "changed": {}
+      }
+    },
+    "sourceNote": "Checkout heads at receipt assembly. MolSysMT was under concurrent development. The final cross-host readback used the checkout observed at 240f0494 and 40181ef1, with no package differences between those two heads."
+  },
+  "protocol": {
+    "maxRequests": 16,
+    "idleMilliseconds": 15000,
+    "deadlineMilliseconds": 10000,
+    "inputBytes": 1000000,
+    "outputBytes": 2000000
+  },
+  "manifestSha256": "84ed684b9e67c25bf023773148040ec00323ff49d069e5f4aeb393acc47b9824",
+  "baselineManifestSha256": "69138419ce27c5f98d25eee867da1362eaaaf010bce3ab9226229aa96d29042d",
+  "pilotManifestSha256": "3850d9ca37212f1adae62eca3fd08119071dd11acb39b09cfd1af8be4692239d",
+  "samplesSha256": "ee6d5197539e1742583c81df3ee5225bcc0595b788b62c6c46f071f6ea06fb80",
+  "baselineChromium": {
+    "medianMs": {
+      "draft-apply-replacement": {
+        "samples": 6,
+        "waitMs": 121.75,
+        "transportMs": 368.3,
+        "drawingMs": 1.85,
+        "readyMs": 4.8
+      },
+      "draft-attach": {
+        "samples": 1,
+        "waitMs": 122.8,
+        "transportMs": 368.4,
+        "drawingMs": 3.4,
+        "readyMs": 6.1
+      },
+      "draft-remove-atom": {
+        "samples": 1,
+        "waitMs": 121.6,
+        "transportMs": 402,
+        "drawingMs": 1.1,
+        "readyMs": 4.5
+      },
+      "draft-start": {
+        "samples": 6,
+        "waitMs": 0.4,
+        "transportMs": 288.3,
+        "drawingMs": 2.0,
+        "readyMs": 2.2
+      },
+      "draft-validate": {
+        "samples": 6,
+        "waitMs": 1.5,
+        "transportMs": 380.95,
+        "drawingMs": 2.0,
+        "readyMs": 5.5
+      },
+      "shortcut": {
+        "samples": 1,
+        "waitMs": 146.4,
+        "transportMs": 389.2,
+        "drawingMs": 8.7,
+        "readyMs": 24
+      }
+    },
+    "wallMs": {
+      "replaceAndRefresh": [
+        1019,
+        691,
+        854,
+        856,
+        843,
+        650
+      ],
+      "reopen": [
+        168,
+        107,
+        138,
+        77,
+        133,
+        175
+      ],
+      "validate": [
+        484,
+        518,
+        551,
+        541,
+        527,
+        544
+      ],
+      "save": [
+        177,
+        183,
+        170,
+        145
+      ]
+    },
+    "phasesMs": [
+      {
+        "action": "shortcut",
+        "submitted": false,
+        "waitMs": 146.4,
+        "transportMs": 389.2,
+        "drawingMs": 8.7,
+        "readyMs": 24
+      },
+      {
+        "action": "draft-apply-replacement",
+        "submitted": true,
+        "waitMs": 125.3,
+        "transportMs": 381.1,
+        "drawingMs": 4.3,
+        "readyMs": 7.3
+      },
+      {
+        "action": "draft-apply-replacement",
+        "submitted": true,
+        "waitMs": 121.7,
+        "transportMs": 374.6,
+        "drawingMs": 2.3,
+        "readyMs": 4.9
+      },
+      {
+        "action": "draft-validate",
+        "submitted": true,
+        "waitMs": 1.2,
+        "transportMs": 381.8,
+        "drawingMs": 2.8,
+        "readyMs": 5.8
+      },
+      {
+        "action": "draft-start",
+        "submitted": false,
+        "waitMs": 0.2,
+        "transportMs": 304,
+        "drawingMs": 2.4,
+        "readyMs": 2.6
+      },
+      {
+        "action": "draft-attach",
+        "submitted": true,
+        "waitMs": 122.8,
+        "transportMs": 368.4,
+        "drawingMs": 3.4,
+        "readyMs": 6.1
+      },
+      {
+        "action": "draft-start",
+        "submitted": false,
+        "waitMs": 0.4,
+        "transportMs": 298.3,
+        "drawingMs": 1.9,
+        "readyMs": 1.9
+      },
+      {
+        "action": "draft-apply-replacement",
+        "submitted": true,
+        "waitMs": 121.5,
+        "transportMs": 363.9,
+        "drawingMs": 1.9,
+        "readyMs": 5.4
+      },
+      {
+        "action": "draft-validate",
+        "submitted": true,
+        "waitMs": 1.6,
+        "transportMs": 372.5,
+        "drawingMs": 1.7,
+        "readyMs": 4.8
+      },
+      {
+        "action": "draft-start",
+        "submitted": false,
+        "waitMs": 0.5,
+        "transportMs": 276,
+        "drawingMs": 1.7,
+        "readyMs": 1.7
+      },
+      {
+        "action": "draft-apply-replacement",
+        "submitted": true,
+        "waitMs": 121.8,
+        "transportMs": 365.5,
+        "drawingMs": 1.7,
+        "readyMs": 4.2
+      },
+      {
+        "action": "draft-validate",
+        "submitted": true,
+        "waitMs": 1.7,
+        "transportMs": 390.1,
+        "drawingMs": 3.1,
+        "readyMs": 6.1
+      },
+      {
+        "action": "draft-start",
+        "submitted": false,
+        "waitMs": 0.3,
+        "transportMs": 274.9,
+        "drawingMs": 2.3,
+        "readyMs": 2.5
+      },
+      {
+        "action": "draft-apply-replacement",
+        "submitted": true,
+        "waitMs": 121.8,
+        "transportMs": 362,
+        "drawingMs": 1.8,
+        "readyMs": 4.1
+      },
+      {
+        "action": "draft-validate",
+        "submitted": true,
+        "waitMs": 1.2,
+        "transportMs": 380.1,
+        "drawingMs": 2.3,
+        "readyMs": 5.9
+      },
+      {
+        "action": "draft-start",
+        "submitted": false,
+        "waitMs": 0.4,
+        "transportMs": 278.7,
+        "drawingMs": 1.7,
+        "readyMs": 1.8
+      },
+      {
+        "action": "draft-apply-replacement",
+        "submitted": true,
+        "waitMs": 121.5,
+        "transportMs": 371.1,
+        "drawingMs": 1.4,
+        "readyMs": 4.7
+      },
+      {
+        "action": "draft-validate",
+        "submitted": true,
+        "waitMs": 1.4,
+        "transportMs": 374.9,
+        "drawingMs": 1.5,
+        "readyMs": 5.2
+      },
+      {
+        "action": "draft-start",
+        "submitted": false,
+        "waitMs": 3.9,
+        "transportMs": 297.9,
+        "drawingMs": 2.1,
+        "readyMs": 19
+      },
+      {
+        "action": "draft-remove-atom",
+        "submitted": true,
+        "waitMs": 121.6,
+        "transportMs": 402,
+        "drawingMs": 1.1,
+        "readyMs": 4.5
+      },
+      {
+        "action": "draft-validate",
+        "submitted": true,
+        "waitMs": 1.9,
+        "transportMs": 439,
+        "drawingMs": 1.2,
+        "readyMs": 3.7
+      }
+    ]
+  },
+  "priorFreshQt": "draft_integrity_20270101.json, separate run for the same profile",
+  "hosts": {
+    "Chromium": {
+      "browser": "159.0.8154.112",
+      "checks": {
+        "profile": {
+          "checks": 27,
+          "receiptSha256": "8aa2f631a24632bcdec71c9b92954097d981ac5c1edae92f97c1c7e05a601b80"
+        },
+        "refusals": {
+          "checks": 27,
+          "receiptSha256": "6bff22d66303c4f85140261469a78f440884183f4a4c2cb2cf19c6c6a751235d"
+        },
+        "cross": {
+          "checks": 16,
+          "receiptSha256": "84781b0a4c0c401019603881f9ea1cc9e00b02524c6234a3426dfd9bfc7b34c2"
+        },
+        "editor": {
+          "checks": 59,
+          "receiptSha256": "cefbba26515292727e0a8d357254af1bd2a6fd693d14e133b15daaa923f7e4fc"
+        }
+      },
+      "current": {
+        "medianMs": {
+          "draft-apply-replacement": {
+            "samples": 6,
+            "waitMs": 123.0,
+            "transportMs": 25.3,
+            "drawingMs": 2.3,
+            "readyMs": 4.95
+          },
+          "draft-attach": {
+            "samples": 1,
+            "waitMs": 121.7,
+            "transportMs": 16.7,
+            "drawingMs": 2.8,
+            "readyMs": 5.1
+          },
+          "draft-remove-atom": {
+            "samples": 1,
+            "waitMs": 121.7,
+            "transportMs": 10.2,
+            "drawingMs": 2.8,
+            "readyMs": 4.1
+          },
+          "draft-start": {
+            "samples": 6,
+            "waitMs": 0.4,
+            "transportMs": 59.0,
+            "drawingMs": 1.85,
+            "readyMs": 3.75
+          },
+          "draft-validate": {
+            "samples": 6,
+            "waitMs": 1.45,
+            "transportMs": 19.55,
+            "drawingMs": 1.85,
+            "readyMs": 5.65
+          },
+          "shortcut": {
+            "samples": 1,
+            "waitMs": 154.8,
+            "transportMs": 345.6,
+            "drawingMs": 9.2,
+            "readyMs": 28.2
+          }
+        },
+        "wallMs": {
+          "replaceAndRefresh": [
+            811,
+            325,
+            516,
+            461,
+            496,
+            832
+          ],
+          "reopen": [
+            161,
+            132,
+            145,
+            153,
+            137,
+            47
+          ],
+          "validate": [
+            135,
+            198,
+            175,
+            265,
+            173,
+            317
+          ],
+          "save": [
+            173,
+            203,
+            150,
+            210
+          ]
+        },
+        "phasesMs": [
+          {
+            "action": "shortcut",
+            "submitted": false,
+            "waitMs": 154.8,
+            "transportMs": 345.6,
+            "drawingMs": 9.2,
+            "readyMs": 28.2
+          },
+          {
+            "action": "draft-apply-replacement",
+            "submitted": true,
+            "waitMs": 129.5,
+            "transportMs": 115.3,
+            "drawingMs": 8,
+            "readyMs": 13.2
+          },
+          {
+            "action": "draft-apply-replacement",
+            "submitted": true,
+            "waitMs": 122.1,
+            "transportMs": 14.9,
+            "drawingMs": 2.5,
+            "readyMs": 4.9
+          },
+          {
+            "action": "draft-validate",
+            "submitted": true,
+            "waitMs": 1.3,
+            "transportMs": 20.1,
+            "drawingMs": 2.6,
+            "readyMs": 7.5
+          },
+          {
+            "action": "draft-start",
+            "submitted": false,
+            "waitMs": 0.4,
+            "transportMs": 58.6,
+            "drawingMs": 1.6,
+            "readyMs": 6.4
+          },
+          {
+            "action": "draft-attach",
+            "submitted": true,
+            "waitMs": 121.7,
+            "transportMs": 16.7,
+            "drawingMs": 2.8,
+            "readyMs": 5.1
+          },
+          {
+            "action": "draft-start",
+            "submitted": false,
+            "waitMs": 0.4,
+            "transportMs": 13.7,
+            "drawingMs": 3.9,
+            "readyMs": 3.9
+          },
+          {
+            "action": "draft-apply-replacement",
+            "submitted": true,
+            "waitMs": 122.9,
+            "transportMs": 27,
+            "drawingMs": 2.1,
+            "readyMs": 5
+          },
+          {
+            "action": "draft-validate",
+            "submitted": true,
+            "waitMs": 1.5,
+            "transportMs": 19,
+            "drawingMs": 2.1,
+            "readyMs": 5.4
+          },
+          {
+            "action": "draft-start",
+            "submitted": false,
+            "waitMs": 0.4,
+            "transportMs": 60.6,
+            "drawingMs": 2,
+            "readyMs": 3.2
+          },
+          {
+            "action": "draft-apply-replacement",
+            "submitted": true,
+            "waitMs": 124.3,
+            "transportMs": 13.4,
+            "drawingMs": 2.6,
+            "readyMs": 5.2
+          },
+          {
+            "action": "draft-validate",
+            "submitted": true,
+            "waitMs": 1.8,
+            "transportMs": 58.6,
+            "drawingMs": 2.5,
+            "readyMs": 5.9
+          },
+          {
+            "action": "draft-start",
+            "submitted": false,
+            "waitMs": 0.4,
+            "transportMs": 18.3,
+            "drawingMs": 3.6,
+            "readyMs": 3.6
+          },
+          {
+            "action": "draft-apply-replacement",
+            "submitted": true,
+            "waitMs": 123,
+            "transportMs": 23.6,
+            "drawingMs": 1.8,
+            "readyMs": 4.2
+          },
+          {
+            "action": "draft-validate",
+            "submitted": true,
+            "waitMs": 1.4,
+            "transportMs": 59.8,
+            "drawingMs": 1.6,
+            "readyMs": 5.4
+          },
+          {
+            "action": "draft-start",
+            "submitted": false,
+            "waitMs": 0.3,
+            "transportMs": 61.6,
+            "drawingMs": 1.6,
+            "readyMs": 1.6
+          },
+          {
+            "action": "draft-apply-replacement",
+            "submitted": true,
+            "waitMs": 123,
+            "transportMs": 339.9,
+            "drawingMs": 1.6,
+            "readyMs": 4.2
+          },
+          {
+            "action": "draft-validate",
+            "submitted": true,
+            "waitMs": 1.7,
+            "transportMs": 16.9,
+            "drawingMs": 1.3,
+            "readyMs": 6.4
+          },
+          {
+            "action": "draft-start",
+            "submitted": false,
+            "waitMs": 0.8,
+            "transportMs": 59.4,
+            "drawingMs": 1.7,
+            "readyMs": 13.8
+          },
+          {
+            "action": "draft-remove-atom",
+            "submitted": true,
+            "waitMs": 121.7,
+            "transportMs": 10.2,
+            "drawingMs": 2.8,
+            "readyMs": 4.1
+          },
+          {
+            "action": "draft-validate",
+            "submitted": true,
+            "waitMs": 1,
+            "transportMs": 17.6,
+            "drawingMs": 1.2,
+            "readyMs": 3.6
+          }
+        ]
+      },
+      "pilot": {
+        "medianMs": {
+          "draft-apply-replacement": {
+            "samples": 6,
+            "waitMs": 121.65,
+            "transportMs": 18.2,
+            "drawingMs": 1.95,
+            "readyMs": 5.0
+          },
+          "draft-attach": {
+            "samples": 1,
+            "waitMs": 121.8,
+            "transportMs": 13.8,
+            "drawingMs": 2.5,
+            "readyMs": 4.8
+          },
+          "draft-remove-atom": {
+            "samples": 1,
+            "waitMs": 121.4,
+            "transportMs": 11.5,
+            "drawingMs": 2.6,
+            "readyMs": 4
+          },
+          "draft-start": {
+            "samples": 6,
+            "waitMs": 0.3,
+            "transportMs": 20.3,
+            "drawingMs": 2.35,
+            "readyMs": 2.5
+          },
+          "draft-validate": {
+            "samples": 6,
+            "waitMs": 1.55,
+            "transportMs": 18.9,
+            "drawingMs": 2.1,
+            "readyMs": 5.9
+          },
+          "shortcut": {
+            "samples": 1,
+            "waitMs": 156.1,
+            "transportMs": 395.9,
+            "drawingMs": 7,
+            "readyMs": 23.8
+          }
+        },
+        "wallMs": {
+          "replaceAndRefresh": [
+            764,
+            297,
+            527,
+            256,
+            605,
+            734
+          ],
+          "reopen": [
+            170,
+            98,
+            150,
+            85,
+            138,
+            162
+          ],
+          "validate": [
+            191,
+            338,
+            264,
+            246,
+            204,
+            230
+          ],
+          "save": [
+            176,
+            180,
+            161,
+            208
+          ]
+        },
+        "phasesMs": [
+          {
+            "action": "shortcut",
+            "submitted": false,
+            "waitMs": 156.1,
+            "transportMs": 395.9,
+            "drawingMs": 7,
+            "readyMs": 23.8
+          },
+          {
+            "action": "draft-apply-replacement",
+            "submitted": true,
+            "waitMs": 122.1,
+            "transportMs": 99.8,
+            "drawingMs": 6.3,
+            "readyMs": 8.6
+          },
+          {
+            "action": "draft-apply-replacement",
+            "submitted": true,
+            "waitMs": 121.6,
+            "transportMs": 14.9,
+            "drawingMs": 2.1,
+            "readyMs": 4.2
+          },
+          {
+            "action": "draft-validate",
+            "submitted": true,
+            "waitMs": 1.3,
+            "transportMs": 61.9,
+            "drawingMs": 2.2,
+            "readyMs": 6.9
+          },
+          {
+            "action": "draft-start",
+            "submitted": false,
+            "waitMs": 0.2,
+            "transportMs": 24,
+            "drawingMs": 1.7,
+            "readyMs": 2.1
+          },
+          {
+            "action": "draft-attach",
+            "submitted": true,
+            "waitMs": 121.8,
+            "transportMs": 13.8,
+            "drawingMs": 2.5,
+            "readyMs": 4.8
+          },
+          {
+            "action": "draft-start",
+            "submitted": false,
+            "waitMs": 0.3,
+            "transportMs": 13.7,
+            "drawingMs": 4,
+            "readyMs": 4.1
+          },
+          {
+            "action": "draft-apply-replacement",
+            "submitted": true,
+            "waitMs": 121.6,
+            "transportMs": 21.1,
+            "drawingMs": 1.8,
+            "readyMs": 5.1
+          },
+          {
+            "action": "draft-validate",
+            "submitted": true,
+            "waitMs": 1.7,
+            "transportMs": 21.1,
+            "drawingMs": 2,
+            "readyMs": 5
+          },
+          {
+            "action": "draft-start",
+            "submitted": false,
+            "waitMs": 0.4,
+            "transportMs": 16.6,
+            "drawingMs": 1.9,
+            "readyMs": 1.9
+          },
+          {
+            "action": "draft-apply-replacement",
+            "submitted": true,
+            "waitMs": 121.5,
+            "transportMs": 14,
+            "drawingMs": 7,
+            "readyMs": 9.5
+          },
+          {
+            "action": "draft-validate",
+            "submitted": true,
+            "waitMs": 2.9,
+            "transportMs": 63,
+            "drawingMs": 3.2,
+            "readyMs": 6.8
+          },
+          {
+            "action": "draft-start",
+            "submitted": false,
+            "waitMs": 0.3,
+            "transportMs": 62.2,
+            "drawingMs": 2.8,
+            "readyMs": 2.9
+          },
+          {
+            "action": "draft-apply-replacement",
+            "submitted": true,
+            "waitMs": 121.7,
+            "transportMs": 15.3,
+            "drawingMs": 1.8,
+            "readyMs": 4.9
+          },
+          {
+            "action": "draft-validate",
+            "submitted": true,
+            "waitMs": 2.1,
+            "transportMs": 13.4,
+            "drawingMs": 5.8,
+            "readyMs": 9.3
+          },
+          {
+            "action": "draft-start",
+            "submitted": false,
+            "waitMs": 0.3,
+            "transportMs": 54.3,
+            "drawingMs": 1.9,
+            "readyMs": 2
+          },
+          {
+            "action": "draft-apply-replacement",
+            "submitted": true,
+            "waitMs": 121.9,
+            "transportMs": 385.7,
+            "drawingMs": 1.6,
+            "readyMs": 3.5
+          },
+          {
+            "action": "draft-validate",
+            "submitted": true,
+            "waitMs": 1.4,
+            "transportMs": 16.7,
+            "drawingMs": 1.9,
+            "readyMs": 4.1
+          },
+          {
+            "action": "draft-start",
+            "submitted": false,
+            "waitMs": 1.1,
+            "transportMs": 10.1,
+            "drawingMs": 9.3,
+            "readyMs": 17
+          },
+          {
+            "action": "draft-remove-atom",
+            "submitted": true,
+            "waitMs": 121.4,
+            "transportMs": 11.5,
+            "drawingMs": 2.6,
+            "readyMs": 4
+          },
+          {
+            "action": "draft-validate",
+            "submitted": true,
+            "waitMs": 1.2,
+            "transportMs": 14.8,
+            "drawingMs": 1.1,
+            "readyMs": 3.7
+          }
+        ]
+      }
+    },
+    "Qt": {
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "MolSysSketcher/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "checks": {
+        "profile": {
+          "checks": 30,
+          "receiptSha256": "c60c82b7c3c9709e0458bda79103ad05df4f5fde37da6f803258943e896336d4"
+        },
+        "refusals": {
+          "checks": 29,
+          "receiptSha256": "7c8bfc59dce08699889cc8d8d42c4b7e9210879f3a638b51d8cde90b41b50128"
+        },
+        "cross": {
+          "checks": 18,
+          "receiptSha256": "158d75d6beba2087b04763e656fb09ba9611be8261cabe92529eaf82270807e8"
+        },
+        "editor": {
+          "checks": 51,
+          "receiptSha256": "cd020aa11edb6bf3c5de61b27c885b305a658a97a33bb4f7836d903e2b1c8ca4"
+        }
+      },
+      "current": {
+        "medianMs": {
+          "draft-apply-replacement": {
+            "samples": 6,
+            "waitMs": 122.25,
+            "transportMs": 8.6,
+            "drawingMs": 4.45,
+            "readyMs": 9.0
+          },
+          "draft-attach": {
+            "samples": 1,
+            "waitMs": 122.6,
+            "transportMs": 9,
+            "drawingMs": 8.6,
+            "readyMs": 18
+          },
+          "draft-remove-atom": {
+            "samples": 1,
+            "waitMs": 122.2,
+            "transportMs": 11.7,
+            "drawingMs": 5.8,
+            "readyMs": 11.1
+          },
+          "draft-start": {
+            "samples": 6,
+            "waitMs": 0.5,
+            "transportMs": 9.45,
+            "drawingMs": 5.05,
+            "readyMs": 5.2
+          },
+          "draft-validate": {
+            "samples": 6,
+            "waitMs": 5.1,
+            "transportMs": 9.85,
+            "drawingMs": 6.3,
+            "readyMs": 17.4
+          },
+          "shortcut": {
+            "samples": 1,
+            "waitMs": 132.5,
+            "transportMs": 460,
+            "drawingMs": 5.4,
+            "readyMs": 14.6
+          }
+        },
+        "wallMs": {
+          "replaceAndRefresh": [
+            341,
+            228,
+            181,
+            181,
+            258,
+            534
+          ],
+          "reopen": [
+            288,
+            227,
+            281,
+            282,
+            214,
+            190
+          ],
+          "validate": [
+            136,
+            134,
+            44,
+            51,
+            54,
+            52
+          ],
+          "save": [
+            189,
+            191,
+            182,
+            219
+          ]
+        },
+        "phasesMs": [
+          {
+            "action": "shortcut",
+            "submitted": false,
+            "waitMs": 132.5,
+            "transportMs": 460,
+            "drawingMs": 5.4,
+            "readyMs": 14.6
+          },
+          {
+            "action": "draft-apply-replacement",
+            "submitted": true,
+            "waitMs": 123.3,
+            "transportMs": 131.7,
+            "drawingMs": 6.3,
+            "readyMs": 10.6
+          },
+          {
+            "action": "draft-apply-replacement",
+            "submitted": true,
+            "waitMs": 122.1,
+            "transportMs": 4.3,
+            "drawingMs": 4.7,
+            "readyMs": 8.5
+          },
+          {
+            "action": "draft-validate",
+            "submitted": true,
+            "waitMs": 5.2,
+            "transportMs": 21.1,
+            "drawingMs": 11.1,
+            "readyMs": 22.7
+          },
+          {
+            "action": "draft-start",
+            "submitted": false,
+            "waitMs": 0.6,
+            "transportMs": 7.2,
+            "drawingMs": 2.7,
+            "readyMs": 2.8
+          },
+          {
+            "action": "draft-attach",
+            "submitted": true,
+            "waitMs": 122.6,
+            "transportMs": 9,
+            "drawingMs": 8.6,
+            "readyMs": 18
+          },
+          {
+            "action": "draft-start",
+            "submitted": false,
+            "waitMs": 0.5,
+            "transportMs": 9.4,
+            "drawingMs": 5.7,
+            "readyMs": 5.9
+          },
+          {
+            "action": "draft-apply-replacement",
+            "submitted": true,
+            "waitMs": 122.1,
+            "transportMs": 4.3,
+            "drawingMs": 5.5,
+            "readyMs": 9.3
+          },
+          {
+            "action": "draft-validate",
+            "submitted": true,
+            "waitMs": 10,
+            "transportMs": 13.4,
+            "drawingMs": 12,
+            "readyMs": 21
+          },
+          {
+            "action": "draft-start",
+            "submitted": false,
+            "waitMs": 0.5,
+            "transportMs": 9.5,
+            "drawingMs": 2.5,
+            "readyMs": 2.6
+          },
+          {
+            "action": "draft-apply-replacement",
+            "submitted": true,
+            "waitMs": 121.9,
+            "transportMs": 11.4,
+            "drawingMs": 2.3,
+            "readyMs": 8.7
+          },
+          {
+            "action": "draft-validate",
+            "submitted": true,
+            "waitMs": 6,
+            "transportMs": 8.4,
+            "drawingMs": 2.7,
+            "readyMs": 11.7
+          },
+          {
+            "action": "draft-start",
+            "submitted": false,
+            "waitMs": 0.4,
+            "transportMs": 9.7,
+            "drawingMs": 4.4,
+            "readyMs": 4.5
+          },
+          {
+            "action": "draft-apply-replacement",
+            "submitted": true,
+            "waitMs": 122.4,
+            "transportMs": 5.8,
+            "drawingMs": 4.2,
+            "readyMs": 9.7
+          },
+          {
+            "action": "draft-validate",
+            "submitted": true,
+            "waitMs": 2.2,
+            "transportMs": 10.8,
+            "drawingMs": 2.3,
+            "readyMs": 17.5
+          },
+          {
+            "action": "draft-start",
+            "submitted": false,
+            "waitMs": 0.4,
+            "transportMs": 9.7,
+            "drawingMs": 10.1,
+            "readyMs": 10.3
+          },
+          {
+            "action": "draft-apply-replacement",
+            "submitted": true,
+            "waitMs": 124,
+            "transportMs": 371.7,
+            "drawingMs": 2.9,
+            "readyMs": 7.3
+          },
+          {
+            "action": "draft-validate",
+            "submitted": true,
+            "waitMs": 5,
+            "transportMs": 8.9,
+            "drawingMs": 9.9,
+            "readyMs": 17.3
+          },
+          {
+            "action": "draft-start",
+            "submitted": false,
+            "waitMs": 0.6,
+            "transportMs": 3.7,
+            "drawingMs": 7.2,
+            "readyMs": 22.7
+          },
+          {
+            "action": "draft-remove-atom",
+            "submitted": true,
+            "waitMs": 122.2,
+            "transportMs": 11.7,
+            "drawingMs": 5.8,
+            "readyMs": 11.1
+          },
+          {
+            "action": "draft-validate",
+            "submitted": true,
+            "waitMs": 5,
+            "transportMs": 8.2,
+            "drawingMs": 2.6,
+            "readyMs": 15.6
+          }
+        ]
+      },
+      "pilot": {
+        "medianMs": {
+          "draft-apply-replacement": {
+            "samples": 6,
+            "waitMs": 122.1,
+            "transportMs": 8.0,
+            "drawingMs": 4.8,
+            "readyMs": 8.35
+          },
+          "draft-attach": {
+            "samples": 1,
+            "waitMs": 122.3,
+            "transportMs": 9.5,
+            "drawingMs": 6.9,
+            "readyMs": 12.9
+          },
+          "draft-remove-atom": {
+            "samples": 1,
+            "waitMs": 121.8,
+            "transportMs": 12.8,
+            "drawingMs": 2.8,
+            "readyMs": 9.4
+          },
+          "draft-start": {
+            "samples": 6,
+            "waitMs": 0.5,
+            "transportMs": 8.85,
+            "drawingMs": 3.55,
+            "readyMs": 4.55
+          },
+          "draft-validate": {
+            "samples": 6,
+            "waitMs": 2.4,
+            "transportMs": 9.4,
+            "drawingMs": 4.9,
+            "readyMs": 18.35
+          },
+          "shortcut": {
+            "samples": 1,
+            "waitMs": 110.8,
+            "transportMs": 334.7,
+            "drawingMs": 5.4,
+            "readyMs": 13.9
+          }
+        },
+        "wallMs": {
+          "replaceAndRefresh": [
+            261,
+            145,
+            177,
+            156,
+            264,
+            463
+          ],
+          "reopen": [
+            254,
+            232,
+            226,
+            287,
+            233,
+            191
+          ],
+          "validate": [
+            51,
+            54,
+            58,
+            57,
+            46,
+            49
+          ],
+          "save": [
+            190,
+            197,
+            182,
+            228
+          ]
+        },
+        "phasesMs": [
+          {
+            "action": "shortcut",
+            "submitted": false,
+            "waitMs": 110.8,
+            "transportMs": 334.7,
+            "drawingMs": 5.4,
+            "readyMs": 13.9
+          },
+          {
+            "action": "draft-apply-replacement",
+            "submitted": true,
+            "waitMs": 125.1,
+            "transportMs": 100.9,
+            "drawingMs": 6.1,
+            "readyMs": 9.5
+          },
+          {
+            "action": "draft-apply-replacement",
+            "submitted": true,
+            "waitMs": 122.1,
+            "transportMs": 4,
+            "drawingMs": 5.3,
+            "readyMs": 8.4
+          },
+          {
+            "action": "draft-validate",
+            "submitted": true,
+            "waitMs": 1.7,
+            "transportMs": 7.7,
+            "drawingMs": 13.1,
+            "readyMs": 24.4
+          },
+          {
+            "action": "draft-start",
+            "submitted": false,
+            "waitMs": 0.5,
+            "transportMs": 9.6,
+            "drawingMs": 3.1,
+            "readyMs": 3.2
+          },
+          {
+            "action": "draft-attach",
+            "submitted": true,
+            "waitMs": 122.3,
+            "transportMs": 9.5,
+            "drawingMs": 6.9,
+            "readyMs": 12.9
+          },
+          {
+            "action": "draft-start",
+            "submitted": false,
+            "waitMs": 0.4,
+            "transportMs": 6.9,
+            "drawingMs": 8.5,
+            "readyMs": 8.7
+          },
+          {
+            "action": "draft-apply-replacement",
+            "submitted": true,
+            "waitMs": 121.8,
+            "transportMs": 4.1,
+            "drawingMs": 5.6,
+            "readyMs": 9.1
+          },
+          {
+            "action": "draft-validate",
+            "submitted": true,
+            "waitMs": 5.8,
+            "transportMs": 8.4,
+            "drawingMs": 3.8,
+            "readyMs": 21.3
+          },
+          {
+            "action": "draft-start",
+            "submitted": false,
+            "waitMs": 0.5,
+            "transportMs": 11.8,
+            "drawingMs": 3.8,
+            "readyMs": 4
+          },
+          {
+            "action": "draft-apply-replacement",
+            "submitted": true,
+            "waitMs": 122.9,
+            "transportMs": 11,
+            "drawingMs": 2.8,
+            "readyMs": 8.3
+          },
+          {
+            "action": "draft-validate",
+            "submitted": true,
+            "waitMs": 2.7,
+            "transportMs": 9.4,
+            "drawingMs": 3.7,
+            "readyMs": 23.7
+          },
+          {
+            "action": "draft-start",
+            "submitted": false,
+            "waitMs": 0.5,
+            "transportMs": 8.1,
+            "drawingMs": 5,
+            "readyMs": 5.1
+          },
+          {
+            "action": "draft-apply-replacement",
+            "submitted": true,
+            "waitMs": 122.1,
+            "transportMs": 5,
+            "drawingMs": 4.3,
+            "readyMs": 7.9
+          },
+          {
+            "action": "draft-validate",
+            "submitted": true,
+            "waitMs": 2.1,
+            "transportMs": 12.8,
+            "drawingMs": 7.7,
+            "readyMs": 15.4
+          },
+          {
+            "action": "draft-start",
+            "submitted": false,
+            "waitMs": 0.4,
+            "transportMs": 13.5,
+            "drawingMs": 2,
+            "readyMs": 2.2
+          },
+          {
+            "action": "draft-apply-replacement",
+            "submitted": true,
+            "waitMs": 122,
+            "transportMs": 317.5,
+            "drawingMs": 2.6,
+            "readyMs": 6.9
+          },
+          {
+            "action": "draft-validate",
+            "submitted": true,
+            "waitMs": 2.1,
+            "transportMs": 18.3,
+            "drawingMs": 6,
+            "readyMs": 15.2
+          },
+          {
+            "action": "draft-start",
+            "submitted": false,
+            "waitMs": 0.7,
+            "transportMs": 7.3,
+            "drawingMs": 3.3,
+            "readyMs": 18.6
+          },
+          {
+            "action": "draft-remove-atom",
+            "submitted": true,
+            "waitMs": 121.8,
+            "transportMs": 12.8,
+            "drawingMs": 2.8,
+            "readyMs": 9.4
+          },
+          {
+            "action": "draft-validate",
+            "submitted": true,
+            "waitMs": 4.8,
+            "transportMs": 9.4,
+            "drawingMs": 1.7,
+            "readyMs": 10.2
+          }
+        ]
+      }
+    }
+  },
+  "batch": {
+    "workerSha256": "33ac16bdb9322385f95e1db0b84aeb5841324cd687ef14d9af5a427f985ec39b",
+    "cases": [
+      {
+        "case": "nitrogen-opening",
+        "requestSha256": "d18ec7fcc99584bce9b46fd2065e7f7d85930a53d54180665ce397d220bf3e11",
+        "replySha256": "17062d5b49c92233fe85ed0ec2ed684d59837d38b9404d2702aa6450176dc5b8",
+        "freshNs": 241605645,
+        "failure": null
+      },
+      {
+        "case": "nitrogen",
+        "requestSha256": "9dc1e730bb060ef54a59c6d84504dc33b3b7fd78ecd28e1552760d41b9621aa3",
+        "replySha256": "e9f128e437abdb8af6272856b3112be9324de7476c486774ffe0a1ddb0bba4ba",
+        "freshNs": 355306420,
+        "failure": null
+      },
+      {
+        "case": "F",
+        "requestSha256": "368f4c5e88efe5f6aee4caaa87c0fb1819d5a0c94ff0378d70035a984ef4d0cc",
+        "replySha256": "ca155469c1068d6c93916d699e5927ff0c3e22fdd6bfbbf580af1c65712909a3",
+        "freshNs": 333314437,
+        "failure": null
+      },
+      {
+        "case": "foreign-identity",
+        "requestSha256": "936d169b05498d9a88cbfdc0430031f6208e55651386b756fa93a7d44692ca9d",
+        "replySha256": "a1cba415c01cd03986bef481f9149c0f86d5ed6593383f6d0a3e1a0f222db76c",
+        "freshNs": 251445926,
+        "failure": "MSS-RDKIT-UNSUPPORTED"
+      },
+      {
+        "case": "Cl",
+        "requestSha256": "6f07e68da8a1c27da966c3b39114fa687c69395c5a9826fa55ecf45ef6866b8a",
+        "replySha256": "9e8c6b089e126902593b9637f47069c04f14bf4afc839bdf916e31cf6e00f748",
+        "freshNs": 344465705,
+        "failure": null
+      },
+      {
+        "case": "stereo",
+        "requestSha256": "d24e5513aa35511c5639da9e1254a063da5fa4d620db173dc1bc8e4d468fb098",
+        "replySha256": "6cbcec2b42679deb1f787fffee8baaca6c82ef9db44df4d364f2f17317b1012b",
+        "freshNs": 265226841,
+        "failure": "MSS-RDKIT-DRAFT-STEREO"
+      },
+      {
+        "case": "Br",
+        "requestSha256": "499437c924171dbeab7e05047a3d4a6ee7af52f784ae74a2fefe4b718babe0f0",
+        "replySha256": "c61d6f1aff1cfb1b2add5b155ab5e4fd97b90084e0b0a56e2887993b69705020",
+        "freshNs": 367381383,
+        "failure": null
+      },
+      {
+        "case": "I",
+        "requestSha256": "392202ef66ca765f22b9f058c40905c1e8a2619aea424d2330c8941a893015a4",
+        "replySha256": "1964fb596de9ee3a78d6c88753fe37fd7f0a0204f4895f489b45199f19686355",
+        "freshNs": 338343437,
+        "failure": null
+      },
+      {
+        "case": "source-halogen-opening",
+        "requestSha256": "9454197c7fdb3a993a1b9c57f9d2c09e7a99b09c9f2a41a073657d3784e457f4",
+        "replySha256": "e3bd1fc12d534a309e2ff3d355cd0335626cb6d0346aa6b09e319b75d47d9861",
+        "freshNs": 242773862,
+        "failure": null
+      },
+      {
+        "case": "source-halogen",
+        "requestSha256": "5fa3497850a352d6a10dcf1de53a3389803b970fb26b148366b1c904e913d18d",
+        "replySha256": "f5bfe23843e221e73b1070bcbe08d3c0752a3ea7e78d2e7aac169c30e3b79565",
+        "freshNs": 329332584,
+        "failure": null
+      },
+      {
+        "case": "nitrogen",
+        "requestSha256": "9dc1e730bb060ef54a59c6d84504dc33b3b7fd78ecd28e1552760d41b9621aa3",
+        "replySha256": "e9f128e437abdb8af6272856b3112be9324de7476c486774ffe0a1ddb0bba4ba",
+        "freshNs": 325432054,
+        "failure": null
+      }
+    ],
+    "sourceBatchNs": 335352129,
+    "archiveBatchNs": 342992572
+  },
+  "measurement": "One run per stage and host. The pilot preceded the final HTTP shutdown guard. The last stage includes the full retirement checks. Host round trip includes worker execution, transport and reply handling. The first call and the 17th call need a fresh process. The comparison uses identical bytes for the fresh archive and the two stream routes, including the repeated nitrogen case.",
+  "checks": {
+    "pytestReceptor": 70,
+    "nodeHostTests": 2,
+    "recorda": 5,
+    "ownerReadback": "18 file pairs, eight original and 12 cross-host H5MSM 1.0 topologies. Both hosts wrote identical editor draft, SMILES and MOL bytes.",
+    "lifecycle": "A deliberately stalled worker tested cancellation, busy, timeout and shutdown. Synthetic malformed, oversized, wrong-revision and multiple replies retired the active process. The queue controls covered both read orders and the legacy one-shot and stream routes."
+  },
+  "digests": {
+    "F.json": [
+      "ecfbd3869b429bab9f9cafebd4f135fec79ac057c645f9e2c515b4f21ef73945",
+      "ecfbd3869b429bab9f9cafebd4f135fec79ac057c645f9e2c515b4f21ef73945"
+    ],
+    "F-owner.json": [
+      "56da673d5fdfa7bee781f4094873f524ce9b7090728e176a4c7fd05de22c5760",
+      "428f27f1a75a0bba2c3487eb3afaa9a52cf845137f4e1144a5af5c9259d131ae"
+    ],
+    "F.smi": [
+      "7b988f71f424208c81eaf4f64652e1656516ff788298e2b13672fc87eed083d8",
+      "7b988f71f424208c81eaf4f64652e1656516ff788298e2b13672fc87eed083d8"
+    ],
+    "F.mol": [
+      "fa7cf28a75781c4171033986aaedc6616a3d0fe29867a3b4cb7ab7fe0aebfab5",
+      "fa7cf28a75781c4171033986aaedc6616a3d0fe29867a3b4cb7ab7fe0aebfab5"
+    ],
+    "Cl.json": [
+      "0d1389007b8efb3932209e1a8d1856b41b8e2315d121883b8a90da97f1807436",
+      "0d1389007b8efb3932209e1a8d1856b41b8e2315d121883b8a90da97f1807436"
+    ],
+    "Cl-owner.json": [
+      "43586df80e6646c0309ec26788b36a3be884adce6d3644747cfb727c84e78071",
+      "be67462f41ff4661ec35f857015b15672dc494630d0ab791cc9fc555dd7ca957"
+    ],
+    "Cl.smi": [
+      "fb3f717c80c13febe6d0a3653685d1b703905a3e834a89e1e3d90c17107852f4",
+      "fb3f717c80c13febe6d0a3653685d1b703905a3e834a89e1e3d90c17107852f4"
+    ],
+    "Cl.mol": [
+      "a5c99e50cfd5c45843e105ce1497c1d223b70c7ca54426ea702279ab010491a2",
+      "a5c99e50cfd5c45843e105ce1497c1d223b70c7ca54426ea702279ab010491a2"
+    ],
+    "Br.json": [
+      "15a8971c15dded928331a69d0bdf0699d0ad83bbe410500c481ad9b2049680b7",
+      "15a8971c15dded928331a69d0bdf0699d0ad83bbe410500c481ad9b2049680b7"
+    ],
+    "Br-owner.json": [
+      "a766514190a2c730953cbae88e79cb558e1fd18d8e3a425b1f291caf647c0091",
+      "87ee49d0f46a259ff15056910d5e3a6a1c2bdf2397b63ee3d83c9f3bd3f0aa09"
+    ],
+    "Br.smi": [
+      "63125b1508e1ee0c782f5b461dda1d701a5f4de65e981c92296ef48922cdf022",
+      "63125b1508e1ee0c782f5b461dda1d701a5f4de65e981c92296ef48922cdf022"
+    ],
+    "Br.mol": [
+      "8fcabd2a1b08c9a90a40675a6603bf575328a030a71341dee1a390f1ec8f961e",
+      "8fcabd2a1b08c9a90a40675a6603bf575328a030a71341dee1a390f1ec8f961e"
+    ],
+    "I.json": [
+      "6cffeb1ad1fd50d09957a23233a6fd33040d6dae9df6950f53ff0ce868200d5f",
+      "6cffeb1ad1fd50d09957a23233a6fd33040d6dae9df6950f53ff0ce868200d5f"
+    ],
+    "I-owner.json": [
+      "a5b75dbcf826703d3093ed926852c372e3675fc08b28f62d4885505aa4eab48d",
+      "1cabd94851a44827b08703f2fdc2a75ca134f37df4b7290e9167c9e9effa48da"
+    ],
+    "I.smi": [
+      "95a44079f5814be874f011f23f0d77c0ec2e62fca55794514f30de3c13d339bc",
+      "95a44079f5814be874f011f23f0d77c0ec2e62fca55794514f30de3c13d339bc"
+    ],
+    "I.mol": [
+      "8fad5e9423aa6f10f00ab80780270978bd6b45ac2ddc995a0c08f23ebfb5a4e7",
+      "8fad5e9423aa6f10f00ab80780270978bd6b45ac2ddc995a0c08f23ebfb5a4e7"
+    ],
+    "nitrogen.json": [
+      "5768b25a33a949a1bcb9292fa3c2b1ccdeb80507bace8a8063c35a7168ae19a0",
+      "5768b25a33a949a1bcb9292fa3c2b1ccdeb80507bace8a8063c35a7168ae19a0"
+    ],
+    "source-halogen.json": [
+      "5a7dcccfe13508528ca19dbf35ca7af142533a25283e9f5b5f2d51a2972663b4",
+      "6000c13dcdb90b311430c71016d2dba802971f4baa658408d0ad1816ddd090ca"
+    ],
+    "chromium/nitrogen": "0b09aa23b576c20bb483794c938210b8c9130c497275e354e88c2bc876285bd3",
+    "chromium/F": "a1611c4ca7da72bc53818094f8faf910696147f7f53f787725b2d6b617eca5df",
+    "chromium/Cl": "6f6a1a5491512d37754b5789939516981e8619c290eadf520808cfb8485d0ee9",
+    "chromium/Br": "94c1a6264dc7fd3c6e91370555bb696279727f1b6fc5b84cc706ac425acf4edf",
+    "chromium/I": "3161d9eb65d0dfbace7fdb02509c00464e45e4dae49ef2988f6122b56e2a58ef",
+    "chromium/source-halogen": "a74f2e5188c1c18b9b97e47db1ae5ce79aa35e0198dfdf5a0efa2a7311a3f52d",
+    "qt/nitrogen": "e5af78282412aa2f85e32117615d4f5f9e2d2bcd32b02bcfd6219ac498975cc4",
+    "qt/F": "c5768fbc96616aae74f396b688b55532103da15d5764cc9f6dcac04a12f33b45",
+    "qt/Cl": "c1b83ff59f7b3ae589de430e73e6a208ad24692473bfcea437cff7d522226897",
+    "qt/Br": "26ecf0feb1594aa5755b9b0a0ba9fcd8687c7b1230629801657874aece222fce",
+    "qt/I": "bf38c1cb42473d2a3c2baefc25b3c7419b40ec8c28804563b165bf4e75266f9d",
+    "qt/source-halogen": "92cdeeb724236a1ca45276aeedbf25a1c245a6d3990b711320b2ba1082ce7c7a"
+  },
+  "attempts": [
+    "The first comparison changed an atom ID without updating its incident bond. The provider correctly rejected the malformed graph before checking identity. The repeated control changed the endpoint too and isolated the foreign-identity refusal."
+  ]
+}

@@ -6,6 +6,20 @@ GitHub access and mirroring are paused. Cite internal work as
 `uibcdf/molsyssketcher#number` in existing source records. Numbers cited in the
 imported source text retain their GitHub meaning.
 
+## Draft worker lifetime
+
+[Input selection #135](https://git.uibcdf.org/MolI/molsyssketcher/issues/135),
+[stream #136](https://git.uibcdf.org/MolI/molsyssketcher/issues/136)
+and [fresh comparison #137](https://git.uibcdf.org/MolI/molsyssketcher/issues/137)
+cover the native route. [Loopback #138](https://git.uibcdf.org/MolI/molsyssketcher/issues/138)
+and [shutdown #139](https://git.uibcdf.org/MolI/molsyssketcher/issues/139)
+cover the server. [Qt #140](https://git.uibcdf.org/MolI/molsyssketcher/issues/140),
+[queue #141](https://git.uibcdf.org/MolI/molsyssketcher/issues/141)
+and [faults #142](https://git.uibcdf.org/MolI/molsyssketcher/issues/142)
+cover host ownership. [Timing #143](https://git.uibcdf.org/MolI/molsyssketcher/issues/143)
+and [reopening #144](https://git.uibcdf.org/MolI/molsyssketcher/issues/144)
+link the [technical receipt](evidence/draft_worker_20270102.json).
+
 ## Draft integrity and timing
 
 [Host timing #125](https://git.uibcdf.org/MolI/molsyssketcher/issues/125)

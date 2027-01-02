@@ -1,8 +1,16 @@
 # Current checkpoint
 
-Updated **2027-01-01** · Forgejo `main` · Linux `MolI_dev@3.14`
+Updated **2027-01-02** · Forgejo `main` · Linux `MolI_dev@3.14`
 
 ## Restart from here
+
+**Draft worker.** The [bounded reuse checks](EDITOR_SCOPE.md#reusing-the-draft-worker)
+cover #135 through #144 at `9457e75`. The [Linux receipt](evidence/draft_worker_20270102.json)
+records matching fresh and streamed responses, retirement on failure,
+the independent reader queue and the repeated editor timings.
+Use the [procedure](reporting_protocol.md#verify-bounded-draft-worker-reuse)
+for the current development profile. The first request and each new
+batch still include startup. Physical reviews remain separate.
 
 **Draft integrity.** The [editor follow-up](EDITOR_SCOPE.md#draft-integrity-and-response-time)
 covers #125 through #134 at `91c8b81`. The [January receipt](evidence/draft_integrity_20270101.json)
