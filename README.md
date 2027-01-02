@@ -8,7 +8,9 @@
 The [0.2.0 source milestone](https://git.uibcdf.org/MolI/molsyssketcher/src/tag/0.2.0)
 completes both views and the scoped editor for the accepted development
 profiles. GitHub access, mirroring and new package publication remain paused.
-See the [checkpoint](devguide/CHECKPOINT.md) for the current Linux scope.
+The [0.3.0 development tag](https://git.uibcdf.org/MolI/molsyssketcher/src/tag/0.3.0) pins `c0bdf4e`.
+See the [checkpoint](devguide/CHECKPOINT.md#restart-from-here) for later
+changes on `main` and the outstanding reviews.
 
 **Try a contact.** Choose **1IEP · Hydrogen bonds** on the starting page
 or open **1IEP · ligand STI** from **Examples**. Pressing Enter on the

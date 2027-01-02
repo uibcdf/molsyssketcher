@@ -25,9 +25,9 @@ the original W14 candidate. Keep its review inputs fixed.
 The [annotation integrity receipt](evidence/annotation_integrity_20270101.json) records both corrections.
 W06 and W11 retain the original ordered role bindings in schema 7.
 W04 now protects unfinished notes and labels through replacement,
-pinned visits and the respective save paths. D61 allows a development
-source tag after the exact Linux checks. W14 still requires the
-maintainer's physical screen review.
+pinned visits and the respective save paths. Under D61 the [0.3.0 development tag](https://git.uibcdf.org/MolI/molsyssketcher/src/tag/0.3.0)
+pins `c0bdf4e` after the [Linux checks #114](https://git.uibcdf.org/MolI/molsyssketcher/issues/114). W14 still requires the
+maintainer's physical screen review of `d1075f9`.
 
 The [author note follow-up](WORKSPACE_DESIGN.md#annotate-a-contact)
 extends W06 and W08 with contact and participant anchors. The

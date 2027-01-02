@@ -73,9 +73,11 @@ The MolSysSketcher data directory is
 `/fast_data_2/MolI/molsyssketcher/local_data/`. The local alias
 `/storage/ssd-work/MolI/molsyssketcher/local_data/` reaches the same directory.
 On another authorized mount, set `MOLI_DEV_DATA_ROOT` to the shared root
-above `molsyssketcher/`. The repository and data directories use group
-`moli-users` with setgid mode `2770`. Use `umask 0007` for collaborative
-creation. The pinned files have group access with mode `0660`.
+above `molsyssketcher/`. On 2027-01-02 both paths resolved to the same directory on Ixtlilton.
+All 30 directories and 178 files, including `SHA256SUMS`, belonged to
+`moli-users` (GID 2002) on the host. Directories had setgid mode `2770`
+and files had mode `0660`. Use `umask 0007` for collaborative creation.
+Verify read access from the account and mount that will run the check.
 [MolI convention](https://git.uibcdf.org/MolI/MolI/issues/73) ·
 [Ixtlilton permissions and mount](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/2)
 
@@ -99,7 +101,11 @@ The D49 qualification records their identities and historical inputs.
 | Two saved sessions for maintainer review | `benchmark/system-session-20261226/` | 50,276 | The [S14 writers](evidence/system_session_20261226.json) produced identical `ionic.json` and `temporal.json` in both clients. [Prepare a review copy](RESUMING.md#prepare-the-system-session-review) using the existing MolSysMT archive. |
 | Laboratory review kit | `benchmark/lab-review-20261230.zip` | 6,551,615 | Four staged sites, the two original R6 files and the S16 archive. [Verify and extract](RESUMING.md#laboratory-reviews) into private scratch. |
 
-The catalog has 177 paths with 165 distinct payloads. Byte-identical archives
+On 2027-01-02 all 177 paths (165 distinct payloads) matched the Git
+manifest. The shared `SHA256SUMS` covers the original 156 paths from
+December 4. Use the Git manifest for the complete inventory. The
+[preflight](RESUMING.md#clean-checkout-preflight) also verified the 464
+laboratory kit members in a fresh private extraction. Byte-identical archives
 and capture receipts share storage. The offline Conda inputs document the
 preflight under its historical scope. D53 governs current package activity.
 The two BindingMT 1IEP files and its four-ion source are tracked by BindingMT
@@ -142,7 +148,7 @@ npm run build
 )
 ```
 
-Integrity checks can also use the full manifest from the base of `local_data/`.
+Verify the full inventory against the Git manifest from the base of `local_data/`.
 Keep generated build trees and extracted caches in task-owned scratch. Use
 per-run copies for any test that changes a fixture or indexes a package channel.
 On 2026-12-04, an isolated clone verified all 156 paths and passed four native

@@ -1,6 +1,6 @@
 # Roadmap
 
-**2026-12-31** · [Current checkpoint](CHECKPOINT.md#restart-from-here)
+**2027-01-02** · [Current checkpoint](CHECKPOINT.md#restart-from-here)
 
 ## Accepted source milestone
 
@@ -31,7 +31,8 @@ workspace can run without a 3D runtime.
 
 ## Minimum versus full capability
 
-The proposed **0.3.0** cycle starts with a frequent research task.
+The [0.3.0 development tag](https://git.uibcdf.org/MolI/molsyssketcher/src/tag/0.3.0) records the workspace at `c0bdf4e`
+after the [Linux checks #114](https://git.uibcdf.org/MolI/molsyssketcher/issues/114). Its first research task remains the same.
 Identify what the two panes show, inspect a participant in its exact
 chemical context, return to a reference and save a reproducible result.
 [Design](WORKSPACE_DESIGN.md) · [Steps and acceptance](WORKSPACE_PLAN.md)
@@ -57,7 +58,8 @@ The [reading plan](READING_PLAN.md) has delivered a
 [comparisons of hydrogen bonds and water bridge legs](READING_PLAN.md#r4-in-the-live-workspace).
 [Independent embedding and scientific output](READING_PLAN.md#r5-in-the-library-and-hosts)
 passed the Linux checks. Run the [unguided comparison](READING_PLAN.md#unguided-review)
-before choosing the default.
+before choosing the default. Run the [usability audit](READING_PLAN.md#repeat-the-usability-audit)
+after R6, using the current source.
 The [five-case study](pending_proposals/reading_workspace.md) is available
 for design review. This proposal leaves W14 and S16 open and makes no
 version commitment.
@@ -69,7 +71,7 @@ These are possible priorities for discussion. The versions are provisional.
 | Horizon | Question to answer before expanding scope |
 | --- | --- |
 | 0.5.0 | [Development scope](EDITOR_SCOPE.md) for terminal atom replacement and neutral halogens. Review the new controls and compatibility boundaries before accepting the extension. |
-| 0.6.0 | [Linux measurements](TESTS_AND_VALIDATION.md#first-pages-and-the-installed-workspace) cover prepared pages and the [editor](EDITOR_SCOPE.md#timings-and-installation). Repeat with representative input distributions before setting performance targets or expanding installation support. |
+| 0.6.0 | [Linux measurements](TESTS_AND_VALIDATION.md#first-pages-and-the-installed-workspace) cover prepared pages and the [editor](EDITOR_SCOPE.md#reusing-the-draft-worker). Repeat with representative input distributions before setting performance targets or expanding installation support. |
 
 [First-page receiving](reporting_protocol.md#time-and-reopen-a-prepared-page)
 now separates the five S12 catalogue and page actions, the host verification

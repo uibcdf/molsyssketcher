@@ -2,6 +2,15 @@
 
 2027-01-01 · [Development source 947ecf6](https://git.uibcdf.org/MolI/molsyssketcher/commit/947ecf64ab2314b67255ef20eebd9bbf7faa9ede)
 
+**Follow-up, 2027-01-02.** The original findings below describe `947ecf6`.
+The [annotation fixes](evidence/annotation_integrity_20270101.json)
+closed #112 and #113. D61 separated the [0.3.0 development tag](https://git.uibcdf.org/MolI/molsyssketcher/src/tag/0.3.0)
+and its [Linux checks #114](https://git.uibcdf.org/MolI/molsyssketcher/issues/114) from W14. Subsequent changes addressed
+[contact navigation](evidence/contact_round_trip_20270101.json),
+[draft integrity](evidence/draft_integrity_20270101.json) and
+[worker reuse](evidence/draft_worker_20270102.json). The
+[checkpoint](CHECKPOINT.md#restart-from-here) gives the outstanding review order.
+
 ## Decision
 
 Prioritize reliable saving and exact note identity before expanding the

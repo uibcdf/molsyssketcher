@@ -8,6 +8,10 @@ imported source text retain their GitHub meaning.
 
 ## Draft worker lifetime
 
+Forgejo closed #135–#144 after the [bounded worker checks](EDITOR_SCOPE.md#reusing-the-draft-worker)
+at `9457e75`. The [recording review #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1)
+retains the deferred capture scope.
+
 [Input selection #135](https://git.uibcdf.org/MolI/molsyssketcher/issues/135),
 [stream #136](https://git.uibcdf.org/MolI/molsyssketcher/issues/136)
 and [fresh comparison #137](https://git.uibcdf.org/MolI/molsyssketcher/issues/137)
@@ -49,6 +53,17 @@ and [group members #123](https://git.uibcdf.org/MolI/molsyssketcher/issues/123)
 cover the transitions. [Verification #124](https://git.uibcdf.org/MolI/molsyssketcher/issues/124)
 links the [two-host receipt](evidence/contact_round_trip_20270101.json).
 R6 and the reader audit stay open under #80 and #85.
+
+## Development source checkpoint
+
+[Linux checks #114](https://git.uibcdf.org/MolI/molsyssketcher/issues/114) closed with the [0.3.0 development tag](https://git.uibcdf.org/MolI/molsyssketcher/src/tag/0.3.0) at `c0bdf4e`.
+The subsequent navigation, draft integrity and worker changes are on `main`.
+[W14 #66](https://git.uibcdf.org/MolI/molsyssketcher/issues/66),
+[S16 #67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67),
+[R6 #80](https://git.uibcdf.org/MolI/molsyssketcher/issues/80) and the
+[usability audit #85](https://git.uibcdf.org/MolI/molsyssketcher/issues/85)
+remain open. Use the [laboratory kit](RESUMING.md#laboratory-reviews)
+for the three frozen reviews.
 
 ## January technical audit
 

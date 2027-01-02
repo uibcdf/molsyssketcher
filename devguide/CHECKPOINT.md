@@ -4,6 +4,25 @@ Updated **2027-01-02** · Forgejo `main` · Linux `MolI_dev@3.14`
 
 ## Restart from here
 
+The last implementation on `main` is `9457e75` with the evidence
+in `5c33f6f`. The [0.3.0 development tag](https://git.uibcdf.org/MolI/molsyssketcher/src/tag/0.3.0) pins `c0bdf4e`.
+The [Linux checks #114](https://git.uibcdf.org/MolI/molsyssketcher/issues/114) apply to that tagged source. Follow the
+[restart commands](RESUMING.md#recover-environment-and-evidence-locally)
+and [shared data register](WORKSPACE.md#shared-development-data-on-ixtlilton)
+to reproduce a check from a clean clone.
+
+| Work | State | Next action |
+| --- | --- | --- |
+| [Foundations and editor](IMPLEMENTATION_PLAN.md) | 69/69 | Use the accepted 0.2.0 profiles as the baseline. |
+| [Workspace](WORKSPACE_PLAN.md) | 13/14 | [W14 on Nauta](WORKSPACE_DESIGN.md#review-on-nauta) with `d1075f9`. Record the physical review in [#66](https://git.uibcdf.org/MolI/molsyssketcher/issues/66). |
+| [Prepared systems](SYSTEMS_PLAN.md) | 15/16 | [S16](RESUMING.md#laboratory-reviews) with `15262e9` and the original reader. Record the interpretation of both sessions in [#67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67). |
+| [Reading](READING_PLAN.md) | 5/6 | Collect [R6 first answers](READING_PLAN.md#unguided-review) in [#80](https://git.uibcdf.org/MolI/molsyssketcher/issues/80) before running the [audit #85](https://git.uibcdf.org/MolI/molsyssketcher/issues/85) on the then-current source. |
+
+The maintainer deferred all three human reviews until the next laboratory
+visit. The [verified kit](RESUMING.md#laboratory-reviews) preserves each
+candidate independently. For development work use the [current selectors](reporting_protocol.md#verify-bounded-draft-worker-reuse)
+and [issue ledger](ISSUE_TRACKING.md#draft-worker-lifetime).
+
 **Draft worker.** The [bounded reuse checks](EDITOR_SCOPE.md#reusing-the-draft-worker)
 cover #135 through #144 at `9457e75`. The [Linux receipt](evidence/draft_worker_20270102.json)
 records matching fresh and streamed responses, retirement on failure,
@@ -20,20 +39,12 @@ identities and both files. The editor retains the drawing on a failed
 retry of an unchanged graph. The [technical procedure](reporting_protocol.md#verify-draft-integrity-and-measure-preparation)
 keeps the measurements separate from the deferred human reviews.
 
-**Contact navigation.** The [0.3.0 development tag](https://git.uibcdf.org/MolI/molsyssketcher/src/tag/0.3.0)
-pins `c0bdf4e`. The [source checks](https://git.uibcdf.org/MolI/molsyssketcher/issues/114)
-passed on Linux. After that tag the [navigation follow-up](READING_PLAN.md#returning-from-an-atom-to-a-contact)
+**Contact navigation.** After the 0.3.0 tag the [navigation follow-up](READING_PLAN.md#returning-from-an-atom-to-a-contact)
 reduced the 1IEP keyboard path from 18 to 7 presses. Use the
 [walkthrough](WORKSPACE_DESIGN.md#read-a-contact) and
 [technical receipt](evidence/contact_round_trip_20270101.json)
 for the current workspace. The [issue ledger](ISSUE_TRACKING.md#contact-navigation-after-030)
 covers #115 through #124.
-
-**Laboratory session.** The maintainer deferred human reviews until the
-next visit. Use the [verified review kit](RESUMING.md#laboratory-reviews)
-for the frozen R6 pair, S16 sessions and W14 gallery. The
-[preflight receipt](evidence/lab_review_20261230.json) records the
-technical checks. Collect R6 answers before the audit with the same readers.
 
 **Technical audit.** The [January review](TECHNICAL_AUDIT_20270101.md)
 led to the fixes in `2bd29dc`. The [annotation integrity receipt](evidence/annotation_integrity_20270101.json)
@@ -120,8 +131,7 @@ the current workspace. Preserve the earlier review kit and its providers.
 covers [terminal replacement and neutral halogens](EDITOR_SCOPE.md).
 The [Linux receipt](evidence/draft_profile_20261231.json) records both
 hosts, schema compatibility and the native topology checks. The provisional
-0.5.0 and 0.6.0 horizons have development evidence. The 0.3.0 source
-milestone follows the exact-source checks in D61. W14 remains open.
+0.5.0 and 0.6.0 horizons have development evidence. W14 remains open.
 
 **Session opening during editing.** [Forgejo #93](https://git.uibcdf.org/MolI/molsyssketcher/issues/93)
 coordinates the Qt draft and session requests. The [audit preflight](READING_PLAN.md#repeat-the-usability-audit)
@@ -430,5 +440,5 @@ The proposed [0.3.0 scientific workspace plan](WORKSPACE_PLAN.md) records
   mirroring remain paused.
 - Use the [shared data register](WORKSPACE.md#shared-development-data-on-ixtlilton),
   [cleanup procedure](WORKSPACE.md#temporary-development-resources) and
-  [current follow-ups](ISSUE_TRACKING.md#workspace-review--2026-12-11).
+  [current follow-ups](ISSUE_TRACKING.md#draft-worker-lifetime).
   Keep the three ledgers and their evidence separate.

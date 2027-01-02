@@ -1,9 +1,13 @@
 # Resuming development on Forgejo
 
-Status on **2027-01-01**. The 69-step plan is complete for the documented
-profiles. The [annotated tag `0.2.0`](https://git.uibcdf.org/MolI/molsyssketcher/src/tag/0.2.0)
-pins the accepted source milestone. Forgejo `main` carries the proposed
-[workspace plan](WORKSPACE_PLAN.md) and [prepared systems plan](SYSTEMS_PLAN.md).
+Status on **2027-01-02**. The [0.2.0 tag](https://git.uibcdf.org/MolI/molsyssketcher/src/tag/0.2.0)
+pins the completed 69-step plan. The [0.3.0 tag](https://git.uibcdf.org/MolI/molsyssketcher/src/tag/0.3.0)
+pins `c0bdf4e` with the [Linux checks in #114](https://git.uibcdf.org/MolI/molsyssketcher/issues/114).
+Forgejo `main` includes later [contact navigation](READING_PLAN.md#returning-from-an-atom-to-a-contact),
+[draft integrity](EDITOR_SCOPE.md#draft-integrity-and-response-time)
+and [worker reuse](EDITOR_SCOPE.md#reusing-the-draft-worker).
+The [laboratory kit](#laboratory-reviews) preserves the earlier candidates for
+W14, S16 and R6. Use those candidates for the corresponding human reviews.
 D53 records the local Linux development profile with the
 shared editable Sabueso installation. Start with the
 [checkpoint priorities](CHECKPOINT.md#restart-from-here) and the
@@ -15,18 +19,19 @@ Do not contact GitHub or mirror there. Dated pause evidence remains historical.
 Read root `AGENTS.md`, the guide's `AGENTS.md`, the repository README, this guide's
 README, CHECKPOINT.md and IMPLEMENTATION_PLAN.md. For the current cycle read
 [the system inventory](SYSTEMS_PROFILE.md) and [its plan](SYSTEMS_PLAN.md).
-For the pending 0.3.0 review read [the workspace design](WORKSPACE_DESIGN.md)
+For the pending W14 review read [the workspace design](WORKSPACE_DESIGN.md)
 and [the workspace plan](WORKSPACE_PLAN.md).
 Read INTERACTION_LAYOUT_PROFILE.md and its receipt before changing I2.3.
 
 Check the local clone and its Forgejo references.
 
 ```bash
-git status --short --branch
+git status --short --branch --ignored --untracked-files=all
 git remote get-url --push origin
 git rev-parse HEAD
 git ls-remote origin refs/heads/main 'refs/tags/0.3.0^{}' 'refs/tags/0.2.0^{}'
 git log --oneline refs/remotes/origin/main..HEAD
+git rev-list --branches --tags --not --remotes=origin --count
 node --version
 npm --version
 python --version
@@ -60,20 +65,51 @@ npm --version
 ```
 
 Use the existing source editables in `repos@MolI` and preserve the shared
-prefix. The source milestone used Python 3.14.10, Node 24.22.1 and npm
-11.19.1. On 2026-12-10 the active shell reported Python 3.14.10, Node
-24.22.3 and npm 12.2.3. Check the versions before running gates and use a
-task-owned toolchain to match the project's Node and npm pins. The
-[shared-data manifest](shared-development-inputs.sha256) identifies
-`nodejs-24.22.1-h5bd7f29_0.conda`, which bundles both pinned tools. The
-[adoption receipt](evidence/typescript_adoption_20261116.json) records the
-upstream Node and npm archives and digests.
+prefix. The Linux development checks used Python 3.14.10, Node 24.22.1
+and npm 11.19.1. Check the active binaries. On 2027-01-02 the shared
+environment selected Node 24.22.3 and npm 12.2.3. Use a task-owned
+toolchain to match the pins. The [shared-data manifest](shared-development-inputs.sha256)
+identifies `nodejs-24.22.1-h5bd7f29_0.conda` and its runtime libraries.
+The [adoption receipt](evidence/typescript_adoption_20261116.json)
+records the upstream Node and npm archives.
 
-Restore development dependencies with `npm ci` and a task-owned cache.
-Use its offline form when the cache is populated. The migration receipt's
-705 dependency entries describe the earlier recovered dependency tree.
-See [temporary development resources](WORKSPACE.md#temporary-development-resources)
-for regeneration and cleanup.
+### Clean checkout preflight
+
+From the repository root, verify the shared data and extract the frozen
+review kit into private scratch. Run the following in a subshell with the
+pinned binaries available. Set `MOLI_DEV_DATA_ROOT` for another authorized
+mount. The subshell removes the extraction when it exits.
+
+```bash
+(
+  set -euo pipefail
+  umask 0077
+  checkout=$(git rev-parse --show-toplevel)
+  cd "$checkout"
+  data_root="${MOLI_DEV_DATA_ROOT:-/fast_data_2/MolI}"
+  shared="$data_root/molsyssketcher/local_data"
+  (
+    cd "$shared"
+    sha256sum --check --strict --quiet "$checkout/devguide/shared-development-inputs.sha256"
+  )
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  python -B -m devtools.lab_review "$work/lab"
+)
+```
+
+For a documentation check, use a disposable source copy with the current
+files, including any edits under review. In that copy set `work` to the
+absolute path of the private run directory and use a task-owned npm cache.
+Use `--offline` if the four Linux dependencies are already cached there.
+[Cleanup and input locations](WORKSPACE.md#temporary-development-resources)
+
+```bash
+npm ci --cache "$work/npm-cache"
+npm run check:docs
+npm run check:reports
+npm run check:version
+```
 
 The [retained evidence](evidence/pause_20261115/README.md) is self-contained in this
 clone. Verify ZIP and member SHA256 hashes against the manifest before extracting
@@ -118,7 +154,10 @@ P2.5 uses its separate `.experiment/` build output.
 
 ### Development editor and private Linux installation
 
-For the terminal replacement and halogen controls, use the
+For the current draft worker, start with the [stream and host checks](reporting_protocol.md#verify-bounded-draft-worker-reuse)
+and [January receipt](evidence/draft_worker_20270102.json). The first
+request and each new batch include interpreter startup. For the terminal
+replacement and halogen controls, use the
 [profile selector](reporting_protocol.md#terminal-editing-and-file-compatibility)
 and [receipt](evidence/draft_profile_20261231.json). The installed route
 uses the same provider environment as the staged route. Keep the README
@@ -141,7 +180,7 @@ scope. Confirm site headroom and an operator window for subsequent full runs.
 [Prior withdrawal](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1#issuecomment-12153) ·
 [Current site queue](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
 
-The December candidate's task-owned directory holds the verified source
+The December candidate's task-owned directory held the verified source
 export, 122 verified builder archives and all 29 runtime archive entries.
 Pinned Node and npm restore the four locked Linux dependencies offline
 using the private cache. The intake receipt gives the local path and the
@@ -152,8 +191,10 @@ The offline preflight restores Conda and conda-build 25.11.1 in a task-owned
 `builder` prefix, indexes all 29 recipe archives under `channel` and seeds
 `recipe-cache`. Libmamba resolves Node 24.22.1 and Python 3.14.9 for the build
 and Node 24.22.1 for the recipe test. The resulting 29- and 15-package
-plans match the local archive hashes. Reuse the three paths under
-`preparedWorkspace` from the receipt when the site admits the turn. The
+plans match the local archive hashes. Treat `preparedWorkspace` in
+the receipt as historical. For a new authorized run, recover the archives
+from the [shared register](WORKSPACE.md#shared-development-data-on-ixtlilton)
+and create separate writable copies in scratch. The
 recipe procedure documents the build and separate original-archive test.
 [Prepared offline builder](evidence/ixtlilton_candidate_offline_preflight_20261202.json) ·
 [Recipe procedure](../devtools/conda-build/README.md#build-and-test-the-private-recipe) ·
@@ -253,14 +294,16 @@ file inside the review session and stop the server when the session ends.
 Use the [verified kit](evidence/lab_review_20261230.json) on Ixtlilton
 or an authorized mount. The four sites are ready to serve. The kit
 contains only their declared files, two R6 inputs and the S16 archive.
-Keep the review files private. Use the pinned Node and Python tools
-and a new directory for each session.
+Keep the review files private. Use the pinned Node and Python tools.
+From the repository root set `work` to a fresh private directory for
+this session. The extraction verifies 464 members and creates `lab`.
 
 ```bash
 python -B -m devtools.lab_review "$work/lab"
 ```
 
-For R6 use `r6-first` and `r6-second` with the files in `r6-inputs`.
+For R6 ([#80](https://git.uibcdf.org/MolI/molsyssketcher/issues/80))
+use `r6-first` and `r6-second` with the files in `r6-inputs`.
 Assign the first reader `a.json` in the first site and `b.json` in the
 second. For the next reader reverse the order of the sites. For the
 following two readers exchange the file assignments and repeat both
@@ -272,27 +315,42 @@ the first answers before help or the later audit. Follow the
 Start the relevant site's `server.mjs` with the
 [private access procedure](#browser-workspace-for-remote-review).
 For example, start the first R6 site from the checkout with
-`node "$work/lab/r6-first/server.mjs"`. For W14 use `w14` with
-`MOLSYSSKETCHER_PROVIDER_ROOT` pointing at a disposable source copy
-of `d1075f9`. On Nauta follow the
-[physical review](WORKSPACE_DESIGN.md#review-on-nauta).
+`node "$work/lab/r6-first/server.mjs"`.
 
-For S16 use the `s16` site with the original reader and
-`$work/lab/system-review.zip`. The site was staged from `15262e9`.
+For W14 ([#66](https://git.uibcdf.org/MolI/molsyssketcher/issues/66)),
+follow the [physical review](WORKSPACE_DESIGN.md#review-on-nauta) on Nauta.
+For the browser, run the frozen site with its matching provider source
+from the checkout root.
+
+```bash
+(
+  set -euo pipefail
+  mkdir "$work/w14-source"
+  git archive d1075f998e3ffa2b4daec2f7cd69a82553a7bdbb | tar -xf - -C "$work/w14-source"
+  MOLSYSSKETCHER_PROVIDER_ROOT="$work/w14-source" node "$work/lab/w14/server.mjs"
+)
+```
+
+For S16 ([#67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67))
+use the `s16` site with the original reader and `$work/lab/system-review.zip`.
+The site was staged from `15262e9`.
+Follow the [reader and file instructions](#prepare-the-system-session-review)
+with the supplied ZIP.
 For the [usability audit](READING_PLAN.md#repeat-the-usability-audit),
 stage the then-current revision after R6 with fresh inputs. Stop the
 servers and remove the private extraction after the session.
 
 ## Prepare the system session review
 
-The maintainer can use a local Qt app or a remote browser. Use the
-current `--systems` workspace. The [S14 commands](reporting_protocol.md#executable-selectors)
+The maintainer can use a local Qt app or a remote browser. For S16 use
+the [frozen site and archive](#laboratory-reviews). For a separate
+development repeat, use the current `--systems` workspace. The [S14 commands](reporting_protocol.md#executable-selectors)
 stage both versions from the same source. For remote use, run
 `node "$work/session-site/server.mjs"` and use the forwarding procedure
 above with the reported access URL.
 
-From the checkout on Ixtlilton, create a new ZIP in a private working
-directory. The only inputs are the [two pinned session files and
+To reconstruct the inputs separately, create a new ZIP from the checkout
+on Ixtlilton in a private working directory. The only inputs are the [two pinned session files and
 the original MolSysMT archive](WORKSPACE.md#shared-development-data-on-ixtlilton).
 
 ```bash
@@ -337,7 +395,7 @@ and [optional MolSysViewer selection](SYSTEMS_PROFILE.md#inspect-a-role-in-3d).
 Use the [S14 session files](SYSTEMS_PROFILE.md#resume-a-system-session)
 to repeat cross-host reopening and native readback. S15 covers
 independent processes, disposal and separate embedded Sabueso checks.
-Continue with the [S16 review](#prepare-the-system-session-review).
+Continue with the [frozen S16 review](#laboratory-reviews).
 The current build [starts empty](SYSTEMS_PROFILE.md#start-with-one-view).
 Reuse the [integrity controls](evidence/workspace_integrity_20261226.json)
 when checking the four sources and larger paged interface. Recheck the
@@ -388,7 +446,7 @@ D61 separates the 0.3.0 source checkpoint from the physical review.
 Use the [workspace plan](WORKSPACE_PLAN.md) and
 [annotation checks](reporting_protocol.md#verify-contact-notes)
 for the post-audit changes. The development packages retain `0.0.0`.
-D53 defers new Conda package builds and publication and macOS and Windows CI.
+D53 defers new Conda package builds, publication and remote CI.
 [Development decision D53](DECISIONS.md)
 [BTS worker #149](https://git.uibcdf.org/MolI/sabueso/issues/149) ·
 [Inspector accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
