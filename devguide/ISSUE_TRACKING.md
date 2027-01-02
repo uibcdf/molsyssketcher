@@ -6,6 +6,21 @@ GitHub access and mirroring are paused. Cite internal work as
 `uibcdf/molsyssketcher#number` in existing source records. Numbers cited in the
 imported source text retain their GitHub meaning.
 
+## Draft integrity and timing
+
+[Host timing #125](https://git.uibcdf.org/MolI/molsyssketcher/issues/125)
+and [worker timing #126](https://git.uibcdf.org/MolI/molsyssketcher/issues/126)
+separate the measured phases. [Atom #127](https://git.uibcdf.org/MolI/molsyssketcher/issues/127)
+and [bond #128](https://git.uibcdf.org/MolI/molsyssketcher/issues/128)
+cover native identity. [Receipt #129](https://git.uibcdf.org/MolI/molsyssketcher/issues/129),
+[drawing #130](https://git.uibcdf.org/MolI/molsyssketcher/issues/130)
+and [exports #131](https://git.uibcdf.org/MolI/molsyssketcher/issues/131)
+cover admission. [Revalidation #132](https://git.uibcdf.org/MolI/molsyssketcher/issues/132),
+[diagnostics #133](https://git.uibcdf.org/MolI/molsyssketcher/issues/133)
+and [cross-host exchange #134](https://git.uibcdf.org/MolI/molsyssketcher/issues/134)
+cover recovery and reopening. See the [January receipt](evidence/draft_integrity_20270101.json)
+and [recording boundary](WORKSPACE.md#review-recorda-coverage).
+
 ## Contact navigation after 0.3.0
 
 [Baseline #115](https://git.uibcdf.org/MolI/molsyssketcher/issues/115),

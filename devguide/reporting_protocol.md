@@ -1921,6 +1921,52 @@ Require the same refusal from `prepareMolecularViewDraftSnapshot` for
 `source-halogen.json`. The older Python `receive_validated_draft` must
 raise `DraftSnapshotError` for the four `*-owner.json` inputs.
 
+## Verify draft integrity and measure preparation
+
+Use the [terminal profile](#terminal-editing-and-file-compatibility)
+through the two staged `draft-profile` runs. Use an empty absolute
+directory for each output. The checks below use those two exact sets
+of files and the same staged worker under `$work/app`. Run from the
+development checkout with the pinned tools and Linux Python profile.
+
+```bash
+site="$work/app/molsyssketcher_desktop/site"
+python -B -m devtools.profile_draft_worker "$work/browser/F-owner.json" \
+  "$work/app/molsyssketcher_desktop/draft-preparer.pyz" > "$work/worker.json"
+node devtools/receive-system-catalogue.mjs "$site" "$work/browser-refusals" "$work/inputs" draft-refusals
+node devtools/receive-desktop-draft.mjs "$work/app" "$work/qt-refusals" "$SABUESO" \
+  draft-refusals "$work/inputs" --staged
+node devtools/receive-system-catalogue.mjs "$site" "$work/browser-open" "$work/qt" draft-profile-open
+node devtools/receive-desktop-draft.mjs "$work/app" "$work/qt-open" "$SABUESO" \
+  draft-profile-open "$work/browser" --staged
+python -B -m devtools.check_draft_profile "$work/browser" "$work/qt" "$work/readback" \
+  --cross "$work/browser-open" "$work/qt-open"
+node devtools/receive-workspace-draft.mjs chromium "$site" "$work/browser-draft"
+node devtools/receive-desktop-draft.mjs "$work/app" "$work/qt-draft" "$SABUESO" --staged
+cmp "$work/browser-draft/molecular-draft.json" "$work/qt-draft/molecular-draft.json"
+python -B -m pytest --receptor=llm -p no:cacheprovider \
+  devtools/tests/test_draft_chemical_export.py \
+  devtools/molsysmt_adapter/tests/test_workspace_draft_handoff.py \
+  devtools/molsysmt_adapter/tests/test_validated_draft.py \
+  devtools/molsysmt_adapter/tests/test_system_worker.py -k 'draft or worker'
+```
+
+The timed host route writes `phases.json` alongside `elapsed-ms.json`.
+The application clock runs from the click to host submission, then
+to the decoded HTTP reply or Qt signal. The drawing and readiness
+intervals both start at receipt and end at observed DOM changes.
+The separate Python control keeps one request fixed for three fresh
+source calls, three fresh archive calls and four preparations within
+one diagnostic process. Compare all result hashes. The first preparation
+includes lazy imports.
+
+The refusal receiver modifies real responses in the test page. Check
+the retained drawing and selection, unavailable exports and a successful
+retry. Confirm the owner files match the saved source and graph and that
+all 12 cross-host topologies reopen. The [January receipt](evidence/draft_integrity_20270101.json)
+records the finite sample. The [Recorda review](WORKSPACE.md#review-recorda-coverage)
+covers the unchanged capture boundary.
+
 ## Reading study
 
 The [#80 proposal](pending_proposals/reading_workspace.md) is a frozen

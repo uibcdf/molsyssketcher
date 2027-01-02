@@ -1,0 +1,831 @@
+{
+  "schemaVersion": 1,
+  "date": "2027-01-01",
+  "source": "91c8b813d13b3b5f0a24db0fce231cb0f66f0af1",
+  "base": "9277b7331f765febd5253967172146d32f16baba",
+  "scope": "Ixtlilton Linux x86-64, MolI_dev@3.14. Development stage only. Chromium headless and Qt WebEngine offscreen with the editor and systems. No connected display or public artifact.",
+  "issues": [
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/125",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/126",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/127",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/128",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/129",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/130",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/131",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/132",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/133",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/134",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/1"
+  ],
+  "selector": "devguide/reporting_protocol.md#verify-draft-integrity-and-measure-preparation",
+  "limits": {
+    "cpuQuotaPercent": 100,
+    "memoryHighMiB": 1536,
+    "memoryMaxMiB": 2048,
+    "swap": 0,
+    "maxTasks": 128,
+    "gpu": 0
+  },
+  "runtime": {
+    "python": "3.14.10",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "packages": {
+      "PySide6": "6.11.2",
+      "pyunitwizard": "0.29.8+1.g0185077",
+      "molsysmt": "0.25.0+240.g02cc0e455",
+      "pint": "0.25.3",
+      "rdkit": "2026.9.2",
+      "pytest-receptor": "1.2.3+7.g894c3b6",
+      "recorda": "0.3.3",
+      "bindingmt": "0.5.0+33.g69d88cc5"
+    },
+    "editableSources": {
+      "molsysmt": {
+        "head": "89717147730e23021375331ffdbca5a5eb174f7d",
+        "changed": {
+          "molsysmt/form/_coordinate_iterator.py": "a6194d04abdd4200722ac8b3590e4e1a37cde5a3a8bb4183389a0e6077d3a3f3",
+          "molsysmt/form/_mdtraj_hdf5_query.py": "7f7ee17f5a360839ce155f13ea73b6ae4d2c055a5762cc93965d6d31c902718b",
+          "molsysmt/form/_mdtraj_trajectory.py": "1488cfc6d525e37478fe1f709658fa5c8e867546943f5114ceaa5165e244c58c",
+          "molsysmt/form/file_h5md/__init__.py": "93606c35f891ee8acc053573239383f8c89ebc4dcaa4e1994c1c4546bd588624",
+          "molsysmt/form/file_trr/__init__.py": "bd19e6b081a828ededc5493c57bf76a9a48384193943fbb691093af9581ab0ac",
+          "molsysmt/form/mdtraj_GroTrajectoryFile/__init__.py": "fc38936eb8093e742c3fcf1b29f85c99467afa2864e736ea93611564a1a68bb8",
+          "molsysmt/form/mdtraj_GroTrajectoryFile/get_structural_attributes.py": "b3998888a39151510c31e2f0232a12edc386b0bfbe6f2d99f1fb23f950fbfc7a",
+          "molsysmt/form/mdtraj_GroTrajectoryFile/iterators.py": "3d48048a392d6b3dd14701799ec4b697acb410438e567895af294ef0b0c64e78",
+          "molsysmt/form/mdtraj_HDF5TrajectoryFile/iterators.py": "9ece8685e8e1c5b2a97da09c5ce2df1ae0e6a28654bc65c0b8cb21255ac2c313",
+          "molsysmt/form/mmcif_PdbxContainers_DataContainer/_structure_observations.py": "da866d24e263e99660db2bc5086370406506b4a6a240044a5450b707fd4c4407",
+          "molsysmt/form/mmcif_PdbxContainers_DataContainer/to_molsysmt_MolSys.py": "eb24841bec1d6e927b8cad10d69b21f20fe4510c712067949533efa9e350a9ff"
+        }
+      },
+      "pyunitwizard": {
+        "head": "0185077ff7654830a2f58be71b4d999e76f034a1",
+        "changed": {}
+      },
+      "sabueso": {
+        "head": "2da0a7a264daac1c2c9117777bf5293ab3c41e78",
+        "changed": {}
+      },
+      "bindingmt": {
+        "head": "69d88cc557c39a9027f72260fbaf8d3111451a2e",
+        "changed": {}
+      }
+    },
+    "sourceNote": "Heads and changed package files observed at assembly. MolSysMT and Sabueso were active checkouts. The Sabueso standalone probe was unchanged across observed heads."
+  },
+  "baselineManifestSha256": "2ec3bb4d737cf070c827c1ae4f08c1444e8d0a66e860d08ca6e9ec96a42aed2f",
+  "manifestSha256": "69138419ce27c5f98d25eee867da1362eaaaf010bce3ab9226229aa96d29042d",
+  "samplesSha256": "ee6d5197539e1742583c81df3ee5225bcc0595b788b62c6c46f071f6ea06fb80",
+  "worker": {
+    "requestSha256": "c298cbbd4635a274d16d12fce82c82cc6794b98216075bfb3be189cdd1867cc4",
+    "workerSha256": "e397098297c92cc6fe91971798ab63280ebf9115bf310eed3917a4deb6950df2",
+    "resultSha256": "a0bd3b036e0287ee87715cabe5bfd1b7c62f057e6f961f43795e65e48b5003ec",
+    "freshProcessNs": {
+      "source": [
+        397545404,
+        351720835,
+        328257510
+      ],
+      "archive": [
+        333531817,
+        340592620,
+        348081475
+      ]
+    },
+    "inProcessControl": {
+      "startupNs": 40350308,
+      "importsNs": 123630322,
+      "calls": [
+        {
+          "decodeNs": 40411,
+          "prepareNs": 120416330,
+          "encodeNs": 116100,
+          "sha256": "a0bd3b036e0287ee87715cabe5bfd1b7c62f057e6f961f43795e65e48b5003ec"
+        },
+        {
+          "decodeNs": 50129,
+          "prepareNs": 2111971,
+          "encodeNs": 97276,
+          "sha256": "a0bd3b036e0287ee87715cabe5bfd1b7c62f057e6f961f43795e65e48b5003ec"
+        },
+        {
+          "decodeNs": 28940,
+          "prepareNs": 1549013,
+          "encodeNs": 79664,
+          "sha256": "a0bd3b036e0287ee87715cabe5bfd1b7c62f057e6f961f43795e65e48b5003ec"
+        },
+        {
+          "decodeNs": 29354,
+          "prepareNs": 1611888,
+          "encodeNs": 78197,
+          "sha256": "a0bd3b036e0287ee87715cabe5bfd1b7c62f057e6f961f43795e65e48b5003ec"
+        }
+      ]
+    }
+  },
+  "hosts": {
+    "Chromium": {
+      "browser": "159.0.8154.112",
+      "routes": {
+        "profile": {
+          "checks": 27,
+          "receiptSha256": "9a9e40244de0113c17b44585d629a0b389cf05d20af431efcc386a191e7b03e9"
+        },
+        "refusals": {
+          "checks": 27,
+          "receiptSha256": "ae2d9bdc6301f5eeed2748e0786f186a933a7b1b27ad37cf0c58348d1be33f89"
+        },
+        "cross": {
+          "checks": 16,
+          "receiptSha256": "44d9607027ffd2a0e82726c1a34760d9a2b76befc8f928b773a6c6d7e064d7d9"
+        },
+        "editor": {
+          "checks": 59,
+          "receiptSha256": "520fa70c16652a4138d82067aacfd45d1638f6530e63a337095e0a0ac1431281"
+        }
+      },
+      "baselineWallMs": {
+        "replaceAndRefresh": [
+          1149,
+          834,
+          847,
+          791,
+          600,
+          681
+        ],
+        "reopen": [
+          130,
+          121,
+          77,
+          122,
+          158,
+          39
+        ],
+        "validate": [
+          496,
+          522,
+          463,
+          527,
+          491,
+          679
+        ],
+        "save": [
+          172,
+          181,
+          195,
+          173
+        ]
+      },
+      "currentWallMs": {
+        "replaceAndRefresh": [
+          1125,
+          684,
+          946,
+          857,
+          695,
+          678
+        ],
+        "reopen": [
+          164,
+          152,
+          149,
+          138,
+          73,
+          272
+        ],
+        "validate": [
+          502,
+          547,
+          465,
+          525,
+          714,
+          823
+        ],
+        "save": [
+          185,
+          51,
+          161,
+          198
+        ]
+      },
+      "byActionMedianMs": {
+        "draft-apply-replacement": {
+          "samples": 6,
+          "waitMs": 121.55,
+          "transportMs": 397.2,
+          "drawingMs": 1.85,
+          "readyMs": 5.25
+        },
+        "draft-attach": {
+          "samples": 1,
+          "waitMs": 121.9,
+          "transportMs": 398.6,
+          "drawingMs": 3.1,
+          "readyMs": 5.7
+        },
+        "draft-remove-atom": {
+          "samples": 1,
+          "waitMs": 121.4,
+          "transportMs": 387.7,
+          "drawingMs": 2.6,
+          "readyMs": 4.6
+        },
+        "draft-start": {
+          "samples": 6,
+          "waitMs": 0.35,
+          "transportMs": 301.65,
+          "drawingMs": 2.0,
+          "readyMs": 2.35
+        },
+        "draft-validate": {
+          "samples": 6,
+          "waitMs": 1.6,
+          "transportMs": 408.55,
+          "drawingMs": 1.75,
+          "readyMs": 5.1
+        },
+        "shortcut": {
+          "samples": 1,
+          "waitMs": 177.5,
+          "transportMs": 466.9,
+          "drawingMs": 3.4,
+          "readyMs": 15.7
+        }
+      },
+      "phasesMs": [
+        {
+          "action": "shortcut",
+          "submitted": false,
+          "waitMs": 177.5,
+          "transportMs": 466.9,
+          "drawingMs": 3.4,
+          "readyMs": 15.7
+        },
+        {
+          "action": "draft-apply-replacement",
+          "submitted": true,
+          "waitMs": 122.7,
+          "transportMs": 422.8,
+          "drawingMs": 8.5,
+          "readyMs": 15.1
+        },
+        {
+          "action": "draft-apply-replacement",
+          "submitted": true,
+          "waitMs": 121.5,
+          "transportMs": 391.8,
+          "drawingMs": 1.9,
+          "readyMs": 5.3
+        },
+        {
+          "action": "draft-validate",
+          "submitted": true,
+          "waitMs": 1.9,
+          "transportMs": 397.8,
+          "drawingMs": 2.1,
+          "readyMs": 6.3
+        },
+        {
+          "action": "draft-start",
+          "submitted": false,
+          "waitMs": 0.3,
+          "transportMs": 301.5,
+          "drawingMs": 1.5,
+          "readyMs": 2.2
+        },
+        {
+          "action": "draft-attach",
+          "submitted": true,
+          "waitMs": 121.9,
+          "transportMs": 398.6,
+          "drawingMs": 3.1,
+          "readyMs": 5.7
+        },
+        {
+          "action": "draft-start",
+          "submitted": false,
+          "waitMs": 0.4,
+          "transportMs": 318.7,
+          "drawingMs": 2.4,
+          "readyMs": 2.5
+        },
+        {
+          "action": "draft-apply-replacement",
+          "submitted": true,
+          "waitMs": 121.5,
+          "transportMs": 371.8,
+          "drawingMs": 2.5,
+          "readyMs": 4.8
+        },
+        {
+          "action": "draft-validate",
+          "submitted": true,
+          "waitMs": 1.5,
+          "transportMs": 375.9,
+          "drawingMs": 1.7,
+          "readyMs": 9
+        },
+        {
+          "action": "draft-start",
+          "submitted": false,
+          "waitMs": 0.3,
+          "transportMs": 310.9,
+          "drawingMs": 2.4,
+          "readyMs": 2.5
+        },
+        {
+          "action": "draft-apply-replacement",
+          "submitted": true,
+          "waitMs": 121.4,
+          "transportMs": 410.3,
+          "drawingMs": 1.6,
+          "readyMs": 5.2
+        },
+        {
+          "action": "draft-validate",
+          "submitted": true,
+          "waitMs": 1.7,
+          "transportMs": 422.4,
+          "drawingMs": 1.8,
+          "readyMs": 4.4
+        },
+        {
+          "action": "draft-start",
+          "submitted": false,
+          "waitMs": 0.3,
+          "transportMs": 299.3,
+          "drawingMs": 1.6,
+          "readyMs": 1.6
+        },
+        {
+          "action": "draft-apply-replacement",
+          "submitted": true,
+          "waitMs": 122,
+          "transportMs": 400.3,
+          "drawingMs": 1.8,
+          "readyMs": 6.9
+        },
+        {
+          "action": "draft-validate",
+          "submitted": true,
+          "waitMs": 1.4,
+          "transportMs": 376.2,
+          "drawingMs": 2.6,
+          "readyMs": 5.5
+        },
+        {
+          "action": "draft-start",
+          "submitted": false,
+          "waitMs": 0.4,
+          "transportMs": 283.8,
+          "drawingMs": 1.4,
+          "readyMs": 1.5
+        },
+        {
+          "action": "draft-apply-replacement",
+          "submitted": true,
+          "waitMs": 121.6,
+          "transportMs": 394.1,
+          "drawingMs": 1.5,
+          "readyMs": 4.4
+        },
+        {
+          "action": "draft-validate",
+          "submitted": true,
+          "waitMs": 1.8,
+          "transportMs": 419.3,
+          "drawingMs": 1.7,
+          "readyMs": 4.7
+        },
+        {
+          "action": "draft-start",
+          "submitted": false,
+          "waitMs": 0.6,
+          "transportMs": 301.8,
+          "drawingMs": 3.3,
+          "readyMs": 13.1
+        },
+        {
+          "action": "draft-remove-atom",
+          "submitted": true,
+          "waitMs": 121.4,
+          "transportMs": 387.7,
+          "drawingMs": 2.6,
+          "readyMs": 4.6
+        },
+        {
+          "action": "draft-validate",
+          "submitted": true,
+          "waitMs": 1.2,
+          "transportMs": 454.2,
+          "drawingMs": 1.7,
+          "readyMs": 4.6
+        }
+      ]
+    },
+    "Qt": {
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "MolSysSketcher/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "routes": {
+        "profile": {
+          "checks": 30,
+          "receiptSha256": "81e50d45395c2c962b865d2747429e890309f3b18db5c4e2cce2bab2eab2b659"
+        },
+        "refusals": {
+          "checks": 29,
+          "receiptSha256": "52a7c5ec8baf320ca0c2cfc94a0fe067f58a911ed76109b47a04ac7682365039"
+        },
+        "cross": {
+          "checks": 18,
+          "receiptSha256": "2e7aec5f09cb7230dfc81a03025f29cac946bdd3803337295c607c8c0d48cf4b"
+        },
+        "editor": {
+          "checks": 51,
+          "receiptSha256": "db4fef8eff8dcaba5ac440f81ec5e670d64f450a08c1b1ad517120d04de3e39b"
+        }
+      },
+      "baselineWallMs": {
+        "replaceAndRefresh": [
+          559,
+          528,
+          860,
+          561,
+          563,
+          564
+        ],
+        "reopen": [
+          305,
+          227,
+          202,
+          210,
+          202,
+          199
+        ],
+        "validate": [
+          427,
+          536,
+          459,
+          445,
+          450,
+          549
+        ],
+        "save": [
+          190,
+          194,
+          204,
+          236
+        ]
+      },
+      "currentWallMs": {
+        "replaceAndRefresh": [
+          560,
+          535,
+          873,
+          565,
+          548,
+          559
+        ],
+        "reopen": [
+          300,
+          233,
+          297,
+          226,
+          216,
+          200
+        ],
+        "validate": [
+          441,
+          548,
+          447,
+          527,
+          464,
+          457
+        ],
+        "save": [
+          184,
+          178,
+          244,
+          205
+        ]
+      },
+      "byActionMedianMs": {
+        "draft-apply-replacement": {
+          "samples": 6,
+          "waitMs": 122.1,
+          "transportMs": 381.0,
+          "drawingMs": 3.2,
+          "readyMs": 7.75
+        },
+        "draft-attach": {
+          "samples": 1,
+          "waitMs": 122.5,
+          "transportMs": 379.4,
+          "drawingMs": 3.3,
+          "readyMs": 7.9
+        },
+        "draft-remove-atom": {
+          "samples": 1,
+          "waitMs": 122.8,
+          "transportMs": 391,
+          "drawingMs": 3.4,
+          "readyMs": 6.4
+        },
+        "draft-start": {
+          "samples": 6,
+          "waitMs": 0.5,
+          "transportMs": 345.9,
+          "drawingMs": 2.75,
+          "readyMs": 3.05
+        },
+        "draft-validate": {
+          "samples": 6,
+          "waitMs": 2.25,
+          "transportMs": 432.85,
+          "drawingMs": 2.8,
+          "readyMs": 7.85
+        },
+        "shortcut": {
+          "samples": 1,
+          "waitMs": 125.2,
+          "transportMs": 364.2,
+          "drawingMs": 5.8,
+          "readyMs": 14.7
+        }
+      },
+      "phasesMs": [
+        {
+          "action": "shortcut",
+          "submitted": false,
+          "waitMs": 125.2,
+          "transportMs": 364.2,
+          "drawingMs": 5.8,
+          "readyMs": 14.7
+        },
+        {
+          "action": "draft-apply-replacement",
+          "submitted": true,
+          "waitMs": 123.3,
+          "transportMs": 374.2,
+          "drawingMs": 6.4,
+          "readyMs": 11.1
+        },
+        {
+          "action": "draft-apply-replacement",
+          "submitted": true,
+          "waitMs": 122.1,
+          "transportMs": 387.8,
+          "drawingMs": 4.2,
+          "readyMs": 8.2
+        },
+        {
+          "action": "draft-validate",
+          "submitted": true,
+          "waitMs": 3.4,
+          "transportMs": 411.7,
+          "drawingMs": 3.2,
+          "readyMs": 9.5
+        },
+        {
+          "action": "draft-start",
+          "submitted": false,
+          "waitMs": 0.6,
+          "transportMs": 355.9,
+          "drawingMs": 2.7,
+          "readyMs": 3.8
+        },
+        {
+          "action": "draft-attach",
+          "submitted": true,
+          "waitMs": 122.5,
+          "transportMs": 379.4,
+          "drawingMs": 3.3,
+          "readyMs": 7.9
+        },
+        {
+          "action": "draft-start",
+          "submitted": false,
+          "waitMs": 0.5,
+          "transportMs": 329.4,
+          "drawingMs": 3.1,
+          "readyMs": 3.2
+        },
+        {
+          "action": "draft-apply-replacement",
+          "submitted": true,
+          "waitMs": 122.1,
+          "transportMs": 359.3,
+          "drawingMs": 2.9,
+          "readyMs": 7
+        },
+        {
+          "action": "draft-validate",
+          "submitted": true,
+          "waitMs": 2.1,
+          "transportMs": 441.9,
+          "drawingMs": 3.7,
+          "readyMs": 8.8
+        },
+        {
+          "action": "draft-start",
+          "submitted": false,
+          "waitMs": 0.5,
+          "transportMs": 339.4,
+          "drawingMs": 2.7,
+          "readyMs": 2.8
+        },
+        {
+          "action": "draft-apply-replacement",
+          "submitted": true,
+          "waitMs": 122.5,
+          "transportMs": 374.2,
+          "drawingMs": 2.8,
+          "readyMs": 7.3
+        },
+        {
+          "action": "draft-validate",
+          "submitted": true,
+          "waitMs": 2.4,
+          "transportMs": 395.7,
+          "drawingMs": 2.9,
+          "readyMs": 7.3
+        },
+        {
+          "action": "draft-start",
+          "submitted": false,
+          "waitMs": 0.5,
+          "transportMs": 324.1,
+          "drawingMs": 2.7,
+          "readyMs": 2.7
+        },
+        {
+          "action": "draft-apply-replacement",
+          "submitted": true,
+          "waitMs": 122,
+          "transportMs": 400.6,
+          "drawingMs": 3.5,
+          "readyMs": 8.2
+        },
+        {
+          "action": "draft-validate",
+          "submitted": true,
+          "waitMs": 1.6,
+          "transportMs": 432.5,
+          "drawingMs": 2.7,
+          "readyMs": 7.4
+        },
+        {
+          "action": "draft-start",
+          "submitted": false,
+          "waitMs": 0.5,
+          "transportMs": 373.4,
+          "drawingMs": 2.8,
+          "readyMs": 2.9
+        },
+        {
+          "action": "draft-apply-replacement",
+          "submitted": true,
+          "waitMs": 122.1,
+          "transportMs": 387.8,
+          "drawingMs": 2.8,
+          "readyMs": 7
+        },
+        {
+          "action": "draft-validate",
+          "submitted": true,
+          "waitMs": 3.4,
+          "transportMs": 435.6,
+          "drawingMs": 2.7,
+          "readyMs": 8.3
+        },
+        {
+          "action": "draft-start",
+          "submitted": false,
+          "waitMs": 0.9,
+          "transportMs": 352.4,
+          "drawingMs": 3.1,
+          "readyMs": 10.8
+        },
+        {
+          "action": "draft-remove-atom",
+          "submitted": true,
+          "waitMs": 122.8,
+          "transportMs": 391,
+          "drawingMs": 3.4,
+          "readyMs": 6.4
+        },
+        {
+          "action": "draft-validate",
+          "submitted": true,
+          "waitMs": 1.7,
+          "transportMs": 433.2,
+          "drawingMs": 2,
+          "readyMs": 5.7
+        }
+      ]
+    }
+  },
+  "measurement": "One staged process per host for each profile. Wait starts on activation and ends at the host request, including the 120 ms quiet period for automatic edits. Transport includes worker execution and IPC up to the Qt signal or decoded HTTP response. Drawing and ready are cumulative from reply to SVG insertion and readiness observed by the DOM observer. These intervals can overlap. The separate four-call Python control includes lazy RDKit imports in its first call. Fresh-worker timing includes process exit.",
+  "checks": {
+    "node": 12,
+    "pytestReceptor": 67,
+    "recordaSelection": "Five passed in a separate focused run. These checks overlap the provider selection.",
+    "ruff": "check and format passed",
+    "ownerReadback": "18 matched file pairs, eight original and 12 cross-host H5MSM 1.0 topologies with zero structures. Both directions reopened nitrogen, F, Cl, Br, I and the chlorine removal from the single-view source.",
+    "draftBytes": "The two editor draft files were byte-identical.",
+    "identity": "Before correction, invented source IDs, zero, leading zero and out-of-range allocations were accepted in the native provider. Repeated controls now reject these and preserve legitimate order changes.",
+    "refusals": "Controlled mutations of real replies. A failed revalidation of the same graph retains the previous drawing and selection while exports stay unavailable. Graph edits retire obsolete drawings."
+  },
+  "digests": {
+    "F.json": [
+      "ecfbd3869b429bab9f9cafebd4f135fec79ac057c645f9e2c515b4f21ef73945",
+      "ecfbd3869b429bab9f9cafebd4f135fec79ac057c645f9e2c515b4f21ef73945"
+    ],
+    "F-owner.json": [
+      "c2f094649424492138c72e78ca4ceca9e25e3e9c3f74b91aba0c79b99a4d4b8f",
+      "50cb9b5528a24d7f42548c1a733ff569aad67f076879439aa7d9d19435688d8a"
+    ],
+    "F.smi": [
+      "7b988f71f424208c81eaf4f64652e1656516ff788298e2b13672fc87eed083d8",
+      "7b988f71f424208c81eaf4f64652e1656516ff788298e2b13672fc87eed083d8"
+    ],
+    "F.mol": [
+      "fa7cf28a75781c4171033986aaedc6616a3d0fe29867a3b4cb7ab7fe0aebfab5",
+      "fa7cf28a75781c4171033986aaedc6616a3d0fe29867a3b4cb7ab7fe0aebfab5"
+    ],
+    "Cl.json": [
+      "0d1389007b8efb3932209e1a8d1856b41b8e2315d121883b8a90da97f1807436",
+      "0d1389007b8efb3932209e1a8d1856b41b8e2315d121883b8a90da97f1807436"
+    ],
+    "Cl-owner.json": [
+      "b5ce531eb192f471c8dbeb9e97699faecae26159985ff753858640259b939986",
+      "4c4ac49737ff05c94e5695074d0b5e363dcfe158fec754c3380fa7c4838522bc"
+    ],
+    "Cl.smi": [
+      "fb3f717c80c13febe6d0a3653685d1b703905a3e834a89e1e3d90c17107852f4",
+      "fb3f717c80c13febe6d0a3653685d1b703905a3e834a89e1e3d90c17107852f4"
+    ],
+    "Cl.mol": [
+      "a5c99e50cfd5c45843e105ce1497c1d223b70c7ca54426ea702279ab010491a2",
+      "a5c99e50cfd5c45843e105ce1497c1d223b70c7ca54426ea702279ab010491a2"
+    ],
+    "Br.json": [
+      "15a8971c15dded928331a69d0bdf0699d0ad83bbe410500c481ad9b2049680b7",
+      "15a8971c15dded928331a69d0bdf0699d0ad83bbe410500c481ad9b2049680b7"
+    ],
+    "Br-owner.json": [
+      "c6b0f0f6cb1783e60b5784e4c41c907cd2a1bd067f01366b524cdad19cc22882",
+      "581afa34a8d25ac34322779d8e0273f769e1952702415c0d26f78f2dc44a7b39"
+    ],
+    "Br.smi": [
+      "63125b1508e1ee0c782f5b461dda1d701a5f4de65e981c92296ef48922cdf022",
+      "63125b1508e1ee0c782f5b461dda1d701a5f4de65e981c92296ef48922cdf022"
+    ],
+    "Br.mol": [
+      "8fcabd2a1b08c9a90a40675a6603bf575328a030a71341dee1a390f1ec8f961e",
+      "8fcabd2a1b08c9a90a40675a6603bf575328a030a71341dee1a390f1ec8f961e"
+    ],
+    "I.json": [
+      "6cffeb1ad1fd50d09957a23233a6fd33040d6dae9df6950f53ff0ce868200d5f",
+      "6cffeb1ad1fd50d09957a23233a6fd33040d6dae9df6950f53ff0ce868200d5f"
+    ],
+    "I-owner.json": [
+      "4540803f2ab14f4f8fc760e4596139d7b285d7608c8367b95e0f89e3b03d9fbc",
+      "bc928d423c09364ecd735fcdfbc1e8d9640aa2274dac21c56e84977a7169d7c3"
+    ],
+    "I.smi": [
+      "95a44079f5814be874f011f23f0d77c0ec2e62fca55794514f30de3c13d339bc",
+      "95a44079f5814be874f011f23f0d77c0ec2e62fca55794514f30de3c13d339bc"
+    ],
+    "I.mol": [
+      "8fad5e9423aa6f10f00ab80780270978bd6b45ac2ddc995a0c08f23ebfb5a4e7",
+      "8fad5e9423aa6f10f00ab80780270978bd6b45ac2ddc995a0c08f23ebfb5a4e7"
+    ],
+    "nitrogen.json": [
+      "5768b25a33a949a1bcb9292fa3c2b1ccdeb80507bace8a8063c35a7168ae19a0",
+      "5768b25a33a949a1bcb9292fa3c2b1ccdeb80507bace8a8063c35a7168ae19a0"
+    ],
+    "source-halogen.json": [
+      "266c3710fdf932a554f3964c1cd220023c0eab91625a80255c27797095bf933f",
+      "45cb4e650f82c67ec91c5eb88de46045cdb3721d040f24700eb2f3e73690091e"
+    ],
+    "chromium/nitrogen": "ac7b1df1fbb6702bac10501c904a3be7814cba82f88bbdf614cb828b1cde9bbd",
+    "chromium/F": "d034a1dce296b76a241acefe3a6bc8ed30cf57c7d0d3387c0e1d558ad073656f",
+    "chromium/Cl": "f0ac192151a73b23f795250cac9ec852febaebbca6ad60d691c17b803b9669da",
+    "chromium/Br": "6272137e33c685fa71aee52f415b5b01f3fac022c9a634667fff67a4156aab1e",
+    "chromium/I": "530370ff7f139dd8dc0266334bfe53761a5417043e33a989e44c3db73cf63118",
+    "chromium/source-halogen": "4a34e69196b6758daf562d47940d1c9e474167009f22ad6fb27af5e479862b0d",
+    "qt/nitrogen": "cbed6dbe3f9c515a6d05ffd190b8c559503386a1964507afd34bea0e349e495a",
+    "qt/F": "7f9df330ab43b6a9fdcb4485fa2e42e6c8607e59bf41f8c4223d203f5c301cd9",
+    "qt/Cl": "18ff2c9b2662f94ea37ca97cfa2cfbe5ca850d3f90bccb7e8972d4a831080812",
+    "qt/Br": "209157d3f50cd8e7ffdc8062dd69ec3d1cc3333e1fba74253d11eceee34dc574",
+    "qt/I": "cf5207c3d1fce8a05bfd52b2065ffe6a4658c502cbda046b7ca99e800aef2c73",
+    "qt/source-halogen": "9e5152196b7847f2f3aa3103830bbe905e69478aa77dcf3c942b78b14efb3205"
+  },
+  "attempts": [
+    "The first refusal receiver expected selection of a removed atom. It now selects a surviving atom before revalidation. The Qt test bridge now passes through the native save completion signal. Both hosts passed the revised controls."
+  ]
+}

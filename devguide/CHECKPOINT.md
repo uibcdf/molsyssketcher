@@ -4,6 +4,14 @@ Updated **2027-01-01** · Forgejo `main` · Linux `MolI_dev@3.14`
 
 ## Restart from here
 
+**Draft integrity.** The [editor follow-up](EDITOR_SCOPE.md#draft-integrity-and-response-time)
+covers #125 through #134 at `91c8b81`. The [January receipt](evidence/draft_integrity_20270101.json)
+records the source and archive comparison, explicit refusals and
+the 12 cross-host H5MSM readbacks. The native worker checks draft
+identities and both files. The editor retains the drawing on a failed
+retry of an unchanged graph. The [technical procedure](reporting_protocol.md#verify-draft-integrity-and-measure-preparation)
+keeps the measurements separate from the deferred human reviews.
+
 **Contact navigation.** The [0.3.0 development tag](https://git.uibcdf.org/MolI/molsyssketcher/src/tag/0.3.0)
 pins `c0bdf4e`. The [source checks](https://git.uibcdf.org/MolI/molsyssketcher/issues/114)
 passed on Linux. After that tag the [navigation follow-up](READING_PLAN.md#returning-from-an-atom-to-a-contact)

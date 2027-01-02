@@ -356,8 +356,12 @@ exports return automatically. A newer edit cancels the previous request.
 
 If RDKit refuses the graph, use the fields to correct it or undo the
 edit. The original and the draft remain available. **Validate with RDKit**
-starts an immediate check or retries a failed preparation. Reopening a
-draft and restoring history still require an explicit check for exports.
+starts an immediate check or retries a failed preparation. If the graph
+is unchanged, the previous drawing stays available during a retry.
+Export needs a successful response for that revision. Reopening a draft
+and restoring history still require an explicit check for exports.
+The [integrity checks](EDITOR_SCOPE.md#draft-integrity-and-response-time)
+cover the source identities, revision and native files.
 See the [two-edit walkthrough](READING_PLAN.md#consecutive-edits-on-the-drawing).
 
 Use **Show original** to inspect the source. **Go to draft** returns to

@@ -92,9 +92,57 @@ generated topologies after checking them.
 python -B -m devtools.editor_scope "$work/editor-scope"
 ```
 
+## Draft integrity and response time
+
+The [January receipt](evidence/draft_integrity_20270101.json) covers #125 through #134 on Linux.
+The native worker now checks that a retained ID belongs to its source.
+A new atom or bond must use its own `draft-atom:` or `draft-bond:`
+namespace and a positive decimal ordinal without leading zeros. The
+ordinal must leave room for the next safe integer. The workspace file
+also checks the saved counters. A retained bond keeps its endpoints
+while its order may change. The worker reads both exports and checks
+the ordered native graph before returning them. The MolSysMT receiver
+independently revalidates each submitted handoff.
+
+The editor checks the response fields and the provider, then binds the
+molecule, original MOL reference, chemical state, preparation and
+depiction to the requested revision. It compares provider indices with
+the submitted graph. When the graph is unchanged, a failed revalidation
+preserves the accepted drawing and selection, with exports disabled.
+A chemical edit immediately retires the previous drawing.
+
+Chromium and Qt exchanged the version 1 nitrogen draft, all four version
+2 terminal replacements and the single-view chlorine removal. Each
+reopened file needed fresh validation. MolSysMT read the 12 handoffs
+and reopened the corresponding H5MSM 1.0 topologies with zero structures.
+
+The following medians are milliseconds for six substitutions and six
+explicit checks per host in one staged run. The intervals start at
+button activation, request submission and provider reply respectively.
+The final interval includes checking the response and making the drawing
+and exports ready.
+
+| Host and action | Before submission | Host round trip | Reply to readiness |
+| --- | ---: | ---: | ---: |
+| Chromium replacement | 121.5 | 397.2 | 5.2 |
+| Qt replacement | 122.1 | 381.0 | 7.8 |
+| Chromium validation | 1.6 | 408.6 | 5.1 |
+| Qt validation | 2.2 | 432.8 | 7.9 |
+
+The automatic delay includes 120 ms for grouping edits. The host round
+trip includes worker execution and communication. A separate control
+used the exact same fluorine request. Three fresh source calls took
+328–398 ms, and three archive calls took 334–348 ms. A diagnostic Python
+process spent 40 ms starting, 124 ms importing and 120 ms on its first
+preparation, including lazy imports. Three repeated preparations in
+that process took 1.5–2.1 ms. All ten results matched byte for byte.
+These are local controls for one small graph. The two hosts still use
+fresh workers. The [repeat procedure](reporting_protocol.md#verify-draft-integrity-and-measure-preparation)
+records the measurement boundaries.
+
 ## Timings and installation
 
-The [profile selector](reporting_protocol.md#terminal-editing-and-file-compatibility)
+The December [profile selector](reporting_protocol.md#terminal-editing-and-file-compatibility)
 ran three fresh processes per host in Ixtlilton with one CPU of quota.
 Times in milliseconds include the automation, dialog handling and wait
 for the resulting UI state. The replacement includes the automatic
@@ -108,9 +156,8 @@ These are development measurements for small graphs.
 | Reopen draft | 18 | 75 (31–105) | 236 (188–336) |
 | Validate and enable owner export | 18 | 577 (491–686) | 638.5 (524–694) |
 
-The refresh and validation paths account for the longest waits.
-Measure process startup, native preparation and drawing separately before
-choosing an optimization. The observed ranges include a first fluorine
+The refresh and validation paths accounted for the longest waits.
+The January measurement above separates startup, preparation and drawing. The observed ranges include a first fluorine
 replacement above one second in each host.
 
 The development installation uses Node 24.22.1, npm 11.19.1 and
