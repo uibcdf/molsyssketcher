@@ -1,3 +1,4 @@
+import type { InteractionMembership } from "./interaction-topology.js";
 import type {
   InteractionDiagramPick,
   InteractionDiagramScene,
@@ -70,6 +71,29 @@ export function interactionAtomSource(
     };
   }
   return undefined;
+}
+
+/** Keep parent identity and native atom mapping together across the
+ * inspector and the printed key, including repeated atoms in different roles. */
+export function participantLabels(
+  scene: InteractionDiagramScene,
+  atoms: InteractionMembership["atoms"],
+) {
+  const parent = (index: number) =>
+    scene.document.parents.find((p) => p.parentIndex === index)!;
+  const labels = atoms.map(({ parentIndex, atomId, index }) => {
+    const fragment = parent(parentIndex);
+    const atom =
+      "molecule" in fragment
+        ? fragment.molecule.atoms.find(({ id }) => id === atomId)
+        : undefined;
+    let label = `${fragment.label} ${atomId}`;
+    if (atom && atom.isotope !== null)
+      label += `, element ${atom.element}, isotope ${atom.isotope}`;
+    const mapping = interactionAtomSource(scene, index)?.description;
+    return mapping ? `${label} (${mapping})` : label;
+  });
+  return labels;
 }
 
 /** Accessible description of a target already resolved in this scene. */
@@ -166,18 +190,7 @@ export function describeInteractionTarget(
   }
   if (pick.member) {
     const { atoms, role, occurrenceIndex } = pick.member;
-    const labels = atoms.map(({ parentIndex, atomId, index }) => {
-      const fragment = parent(parentIndex);
-      const atom =
-        "molecule" in fragment
-          ? fragment.molecule.atoms.find(({ id }) => id === atomId)
-          : undefined;
-      let label = `${fragment.label} ${atomId}`;
-      if (atom && atom.isotope !== null)
-        label += `, element ${atom.element}, isotope ${atom.isotope}`;
-      const mapping = interactionAtomSource(scene, index)?.description;
-      return mapping ? `${label} (${mapping})` : label;
-    });
+    const labels = participantLabels(scene, atoms);
     return `${role.replaceAll("_", " ")}, occurrence ${occurrenceIndex}, ${labels.join(", ")}`;
   }
   const observation = scene.topology.observations.find(

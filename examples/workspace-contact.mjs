@@ -3,6 +3,7 @@ import {
   describeInteractionMeasurementField,
   getInteractionObservationMeasurements,
   interactionAtomSource,
+  interactionTypeLabel,
   sameMolecularContext,
 } from "./assets/share/molsyssketcher/dist/index.js";
 
@@ -130,6 +131,240 @@ export function selectedOccurrence(accepted, pick) {
     ? accepted?.scene.observations.find((row) => row.id === pick.visualId)
         ?.occurrenceIndex
     : pick?.member?.occurrenceIndex;
+}
+
+// Index the retained page once. A filter relayout changes visual IDs, so
+// actions resolve native occurrence and participant keys at activation.
+export function contactRows(scene) {
+  const parents = new Map(
+    scene.document.parents.map((p) => [p.parentIndex, p]),
+  );
+  const atoms = new Map();
+  function describe(binding) {
+    const { index, parentIndex, atomId, sourceIndex } = binding;
+    if (atoms.has(index)) return atoms.get(index);
+    const parent = parents.get(parentIndex);
+    const origin = interactionAtomSource(scene, index);
+    const atom = parent.molecule?.atoms.find((a) => a.id === atomId);
+    const element = atom?.element ?? origin?.element;
+    const isotope = atom?.isotope ?? origin?.isotope;
+    const symbol = element ? (isotope ?? "") + element : "";
+    const name = origin?.name;
+    const text = [parent.label, name, symbol, atomId]
+      .filter(Boolean)
+      .join(" · ");
+    const terms = [
+      parent.label,
+      atomId,
+      name,
+      symbol,
+      element,
+      origin?.depositedId,
+      "native " + index,
+      "source " + sourceIndex,
+      origin?.topology != null && "prepared " + origin.topology,
+      origin?.deposited != null && "deposited " + origin.deposited,
+    ];
+    const result = { text, terms, mapping: origin?.description };
+    atoms.set(index, result);
+    return result;
+  }
+  return scene.topology.observations.map((row) => {
+    const id = row.occurrenceIndex;
+    const type = interactionTypeLabel(row.interactionType);
+    const reading = getInteractionObservationMeasurements(
+      scene.document.page,
+      id,
+    ).map(
+      (m) =>
+        describeInteractionMeasurementField(m.field) +
+        " " +
+        m.value +
+        " " +
+        m.unit,
+    );
+    const roles = row.participants.map((member) => {
+      const role = member.role.replaceAll("_", " ");
+      const members = member.atoms.map(describe);
+      return {
+        index: member.participantIndex,
+        label: role + " · " + members.map((a) => a.text).join(" + "),
+        mapping: members
+          .map((a) => a.mapping)
+          .filter(Boolean)
+          .join(" · "),
+        terms: [role, member.role, ...members.flatMap((a) => a.terms)],
+      };
+    });
+    const terms = [type, row.interactionType, ...roles.flatMap((r) => r.terms)];
+    return {
+      id,
+      type,
+      roles,
+      reading,
+      terms: terms.filter(Boolean).map((v) => v.toLowerCase()),
+    };
+  });
+}
+
+export function matchesContact(row, query) {
+  const term = query.trim().toLowerCase();
+  if (/^\d+$/u.test(term)) return String(row.id) === term;
+  if (/^atom:\d+$/u.test(term)) return row.terms.includes(term);
+  if (/^(native|source|prepared|deposited) \d+$/u.test(term))
+    return row.terms.includes(term);
+  return !term || row.terms.some((text) => text.includes(term));
+}
+
+export function mountContactList(filter, scene, select) {
+  const get = (name) => filter.querySelector("[data-" + name + "]");
+  const query = get("contact-query");
+  const visibility = get("contact-visibility");
+  const items = get("choices");
+  const find = get("find-contact");
+  const reset = get("clear-query");
+  const show = get("apply-query");
+  const rows = contactRows(scene);
+  let current, shown, listed;
+  items.replaceChildren();
+  function action(row, text, role) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = text;
+    button.onclick = () => {
+      if (button.isConnected) select(row.id, role);
+    };
+    return button;
+  }
+  for (const row of rows) {
+    const card = document.createElement("div");
+    card.dataset.contactRow = row.id;
+    const label = document.createElement("label");
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.value = String(row.id);
+    label.append(box, "Occurrence " + row.id + " · " + row.type);
+    const values = document.createElement("span");
+    values.dataset.values = "";
+    values.textContent = row.reading.join(" · ") || "No measurement supplied";
+    const roles = document.createElement("div");
+    roles.dataset.roles = "";
+    for (const role of row.roles) {
+      const button = action(row, role.label, role.index);
+      button.dataset.participant = role.index;
+      button.dataset.mapping = role.mapping;
+
+      roles.append(button);
+    }
+    const button = action(row, "Inspect");
+    button.dataset.inspectContact = "";
+    card.append(label, values, button, roles);
+    items.append(card);
+    row.card = card;
+    row.button = button;
+    row.box = box;
+  }
+  function update() {
+    if (!shown) return;
+    listed = rows.filter(
+      (row) =>
+        matchesContact(row, query.value) &&
+        (!visibility.value ||
+          (visibility.value === "visible") === shown.has(row.id)),
+    );
+    for (const row of rows) row.card.hidden = !listed.includes(row);
+    find.disabled = current === undefined;
+    reset.disabled = !query.value && !visibility.value;
+    show.disabled =
+      !listed.length ||
+      (listed.length === shown.size &&
+        listed.every((row) => shown.has(row.id)));
+    const outside =
+      current !== undefined && !listed.some((row) => row.id === current);
+    get("contact-count").textContent =
+      (listed.length ? listed.length + " listed" : "No matching contacts") +
+      " · " +
+      shown.size +
+      " visible · " +
+      rows.length +
+      " retained" +
+      (outside ? " · Selected contact outside list" : "");
+  }
+  function clear() {
+    query.value = visibility.value = "";
+    update();
+  }
+  query.oninput = visibility.onchange = update;
+  reset.onclick = clear;
+  find.onclick = () => {
+    const row = rows.find((r) => r.id === current);
+    if (!row) return;
+    if (row.card.hidden) clear();
+    row.button.focus();
+  };
+  query.onkeydown = (event) => {
+    if (event.isComposing || !listed.length) return;
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      listed[0].button.focus();
+    } else if (event.key === "Enter" && listed.length === 1) {
+      event.preventDefault();
+      listed[0].button.click();
+    }
+  };
+  items.onkeydown = (event) => {
+    if (
+      !event.target.matches("[data-inspect-contact]") ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey
+    )
+      return;
+    const index = listed.findIndex((row) => row.button === event.target);
+    const target = {
+      ArrowDown: index + 1,
+      ArrowUp: index - 1,
+      Home: 0,
+      End: listed.length - 1,
+    }[event.key];
+    if (target === undefined) return;
+    event.preventDefault();
+    listed[target]?.button.focus();
+  };
+  clear();
+  return {
+    indices: () => listed.map((row) => row.id),
+    refresh(accepted, pick) {
+      current = selectedOccurrence(accepted, pick);
+      shown = new Set(
+        accepted.scene.observations.map((o) => o.occurrenceIndex),
+      );
+      for (const row of rows) {
+        const visible = shown.has(row.id);
+        row.box.checked = visible;
+        row.button.textContent = visible ? "Inspect" : "Show and inspect";
+        row.card.toggleAttribute("data-current", row.id === current);
+        for (const button of row.card.querySelectorAll("button")) {
+          const same =
+            button === row.button
+              ? !pick?.member
+              : button.dataset.participant ===
+                String(pick?.member?.participantIndex);
+          if (row.id === current && same)
+            button.setAttribute("aria-current", "true");
+          else button.removeAttribute("aria-current");
+          const hint = button.dataset.mapping || "Occurrence " + row.id;
+          button.title = visible
+            ? hint
+            : "Show occurrence " + row.id + " · " + hint;
+        }
+      }
+      update();
+      get("contact-verification").textContent = accepted.pageVerifiedByHost
+        ? "Page quantities verified by host"
+        : "Page quantities unverified";
+    },
+  };
 }
 
 function showSelectedMeasurements(panel, accepted, row, role, coordinates) {

@@ -126,6 +126,60 @@ def _workspace(directory, inputs):
     print("Workspace and complete figures retain exact owner records, source, and presentation.")
 
 
+def _contacts(directory, inputs):
+    from .check_system_interface import _printed_participants, _printed_readings
+
+    original = inputs["1iep-bts"]
+    saved = _read(directory / "contacts.json")
+    assert saved["molecular"] == original["molecular"]
+    diagram = original["interaction"]["document"]
+    interaction = saved["interaction"]
+    assert interaction["document"] == diagram
+    assert interaction["filter"] == {"occurrenceIndices": [3]}
+    native = diagram["page"]["native"]["page"]
+    assert native["occurrence_indices"] == [3, 4]
+    _page(interaction, diagram)
+    for name in ("contacts.svg", "reopened.svg"):
+        path = directory / name
+        figure = _read(path)
+        _page(figure, diagram)
+        assert figure["inspection"]["display"]["visibleOccurrenceIndices"] == [3]
+        assert figure["inspection"]["display"]["hiddenOccurrenceIndices"] == [4]
+        _printed_readings(path, native, [3], verified=False)
+        _printed_participants(path, diagram, [3])
+
+    def rows(name):
+        with (directory / name).open(encoding="utf-8", newline="") as stream:
+            for row in csv.DictReader(stream):
+                assert row["occurrence_index"] == "3"
+                assert row["relation_index"] == str(native["relation_indices"][0])
+                assert row["retained"] == "2" and row["visible"] == "1"
+                assert row["page_quantities"] == "unverified"
+                yield row
+
+    for row, (field, values) in zip(
+        rows("measurements.csv"), native["measurements"].items(), strict=True
+    ):
+        assert row["field"] == field and row["unit"] == native["measure_units"][field]
+        assert float(row["value"]) == values[0]
+    bindings = {a["index"]: a for a in diagram["page"]["correspondence"]["atoms"]}
+    catalog = native["relation_catalog_indices"].index(native["relation_indices"][0])
+    start, stop = native["relation_participant_offsets"][catalog : catalog + 2]
+    for row, slot in zip(rows("participants.csv"), range(start, stop), strict=True):
+        assert row["participant_index"] == str(slot - start)
+        assert row["role"] == native["participant_roles"][slot]
+        offset = native["participant_atom_offsets"][slot]
+        assert native["participant_atom_offsets"][slot + 1] == offset + 1
+        atom = bindings[native["participant_atoms"][offset]]
+        assert row["atom_id"] == atom["atomId"]
+        assert row["parent_index"] == str(atom["parentIndex"])
+        assert row["source_atom_index"] == str(atom["sourceIndex"])
+        assert row["atom_index"] == str(atom["index"])
+    print(
+        "1IEP occurrence 3, 5 measurements and 3 participants verified across both figures and tables."
+    )
+
+
 def _annotations(directory, inputs):
     """Read the exported BTS tables against the independent, staged reference."""
     reference = inputs["1iep-bts"]
@@ -763,6 +817,7 @@ def main():
             "open-fragments",
             "workspace",
             "annotations",
+            "contacts",
             "stereo-interface",
             "topology",
             "real-interface",
@@ -782,6 +837,7 @@ def main():
         "open-fragments": _open_fragments,
         "workspace": _workspace,
         "annotations": _annotations,
+        "contacts": _contacts,
         "stereo-interface": _stereo_interface,
         "topology": _topology,
         "real-interface": _real_interface,

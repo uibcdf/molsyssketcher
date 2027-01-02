@@ -31,6 +31,7 @@ import {
 import { mountDepositedBoundaries } from "./deposited-boundaries.mjs";
 import {
   mountContact,
+  mountContactList,
   renderMeasurements,
   selectedOccurrence,
   selectionCaption,
@@ -123,6 +124,10 @@ function revealReading(target) {
   let end;
   if (target.matches(".contact-scope select"))
     end = target.closest(".diagram-key");
+  else if (target.matches("[data-contact-query], [data-contact-visibility]"))
+    end = target
+      .closest("[data-observation-filter]")
+      .querySelector("[data-contact-count]");
   else if (target.matches("[data-properties] input, [data-properties] select"))
     end = target.closest("[data-properties]").querySelector(".property-rows");
   else if (inspector && target.matches('input[type="search"], select'))
@@ -532,29 +537,20 @@ function mountObservationFilter(panel, view, ready) {
   const warning = filter.querySelector("[data-warning]");
   panel.querySelector(".diagram-legend").append(filter);
 
-  let generation;
+  const undo = filter.querySelector("[data-restore-filter]");
+  let generation, list, previous, last;
   function refresh() {
     const { accepted, selection } = view.state;
     const rows = accepted?.scene.topology.observations ?? [];
     menu.hidden = filter.hidden = !rows.length;
     if (generation !== accepted?.documentGeneration) {
       generation = accepted?.documentGeneration;
-      items.replaceChildren();
       warning.hidden = true;
-      for (const row of rows) {
-        const label = document.createElement("label");
-        const check = document.createElement("input");
-        check.type = "checkbox";
-        check.value = String(row.occurrenceIndex);
-        label.append(
-          check,
-          "Occurrence " +
-            check.value +
-            " · " +
-            interactionTypeLabel(row.interactionType),
-        );
-        items.append(label);
-      }
+      previous = last = undefined;
+      list = rows.length
+        ? mountContactList(filter, accepted.scene, inspect)
+        : undefined;
+      if (!list) items.replaceChildren();
     }
     if (!rows.length) return;
     const shown = accepted.scene.observations.map((o) => o.occurrenceIndex);
@@ -568,8 +564,9 @@ function mountObservationFilter(panel, view, ready) {
       group.querySelector("strong").textContent = shown.length
         ? "CSV · visible observations only"
         : "Show an observation to export CSV.";
-    for (const box of items.querySelectorAll("input"))
-      box.checked = shown.includes(Number(box.value));
+    list.refresh(accepted, selection);
+    if (last !== accepted.scene.filter) previous = undefined;
+    undo.disabled = !previous;
     const selected = selectedOccurrence(accepted, selection);
     only.textContent =
       selected === undefined
@@ -578,7 +575,7 @@ function mountObservationFilter(panel, view, ready) {
     only.disabled = selected === undefined || shown.length < 2;
     all.disabled = accepted.scene.filter.occurrenceIndices === null;
   }
-  function apply(indices) {
+  function apply(indices, { restoring = false, target } = {}) {
     const { accepted, selection } = view.state;
     if (!filter.isConnected || workspace.views.interaction !== view) return;
     if (
@@ -620,27 +617,48 @@ function mountObservationFilter(panel, view, ready) {
     }
     // A relayout retires the old pick. Resolve a still visible role or
     // observation again, only on the same page and the new scene.
-    if (
-      occurrence === undefined ||
-      !indices.includes(occurrence) ||
-      view.state.accepted !== next
-    )
-      return;
-    const target = selection.member
-      ? next.scene.incidences.find(
-          ({ member }) =>
-            member.occurrenceIndex === occurrence &&
-            member.participantIndex === selection.member.participantIndex,
-        )
-      : next.scene.observations.find(
-          (row) => row.occurrenceIndex === occurrence,
-        );
-    if (target) {
-      view.setSelection(target.id, next.scene.generation);
-      const table = panel.querySelector("fieldset details[data-measurements]");
-      if (table && tableOpen) table.open = true;
-    }
+    if (view.state.accepted !== next) return;
+    last = next.scene.filter;
+    previous = restoring
+      ? undefined
+      : scene.observations.map((o) => o.occurrenceIndex);
+    undo.disabled = !previous;
+    const id = target?.id ?? occurrence;
+    if (id === undefined || !indices.includes(id)) return;
+    select(
+      next.scene,
+      id,
+      target ? target.participant : selection.member?.participantIndex,
+    );
+    const table = panel.querySelector("fieldset details[data-measurements]");
+    if (table && tableOpen) table.open = true;
   }
+  function select(scene, id, participant) {
+    const target =
+      participant === undefined
+        ? scene.observations.find((o) => o.occurrenceIndex === id)
+        : scene.incidences.find(
+            ({ member }) =>
+              member.occurrenceIndex === id &&
+              member.participantIndex === participant,
+          );
+    if (target) view.setSelection(target.id, scene.generation);
+  }
+  function inspect(id, participant) {
+    if (!filter.isConnected || !ready() || !element("system-cancel").disabled)
+      return;
+    const { scene } = view.state.accepted;
+    const shown = scene.observations.map((o) => o.occurrenceIndex);
+    if (shown.includes(id)) select(scene, id, participant);
+    else apply([...shown, id], { target: { id, participant } });
+  }
+  filter.querySelector("[data-apply-query]").onclick = () => {
+    const listed = list.indices();
+    if (listed.length) apply(listed);
+  };
+  undo.onclick = () => {
+    if (previous) apply(previous, { restoring: true });
+  };
   const ids = (selector) =>
     Array.from(items.querySelectorAll(selector), (box) => Number(box.value));
   items.onchange = () => apply(ids("input:checked"));

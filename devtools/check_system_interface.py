@@ -95,6 +95,54 @@ def _identities(document, layers, case):
             assert native["participant_atoms"][-3:] == [2267, 2268, 896]
 
 
+def _printed_participants(path, document, visible):
+    """Resolve each printed role against native offsets, not the displayed row number."""
+    page = document["page"]
+    native = page["native"]["page"]
+    bindings = {a["index"]: a for a in page["correspondence"]["atoms"]}
+    parents = {p["parentIndex"]: p for p in document["parents"]}
+    origins = {
+        atom["index"]: atom
+        for p in parents.values()
+        for atom in p.get("summary", {}).get("provenance", {}).get("h5msmAtoms", [])
+    }
+    legend = ElementTree.parse(path).find(".//*[@data-layer='figure-legend']")
+    printed = legend.findall("./*[@data-participant]")
+    expected = []
+    for occurrence in visible:
+        position = native["occurrence_indices"].index(occurrence)
+        relation = native["relation_indices"][position]
+        index = native["relation_catalog_indices"].index(relation)
+        start, stop = native["relation_participant_offsets"][index : index + 2]
+        for participant, slot in enumerate(range(start, stop)):
+            role = native["participant_roles"][slot].replace("_", " ")
+            a, b = native["participant_atom_offsets"][slot : slot + 2]
+            for offset, atom in enumerate(native["participant_atoms"][a:b]):
+                expected.append((occurrence, participant, role, offset, b - a, atom))
+    for node, (occurrence, participant, role, offset, count, index) in zip(
+        printed, expected, strict=True
+    ):
+        assert node.get("data-occurrence") == str(occurrence)
+        assert node.get("data-participant") == str(participant)
+        assert node.get("data-atom-position") == str(offset)
+        prefix = f"{participant} · {role} · "
+        if count > 1:
+            prefix += f"atom {offset + 1} of {count} · "
+        text = " ".join("".join(node.itertext()).split())
+        assert text.startswith(prefix)
+        label = text[len(prefix) :]
+        binding = bindings[index]
+        parent = parents[binding["parentIndex"]]
+        assert label.startswith(parent["label"] + " " + binding["atomId"])
+        if index in origins:
+            source = origins[index]
+            assert f"prepared atom {source['topologyIndex']}" in label
+            if source["isotope"] is not None:
+                assert f"isotope {source['isotope']}" in label
+            if source["depositedIndex"] is not None:
+                assert f"deposited atom {source['depositedIndex']}" in label
+
+
 def _printed_readings(path, native, visible, *, verified=True):
     """Read the printed columns independently of tooltips and embedded records."""
     (legend,) = ElementTree.parse(path).findall(".//*[@data-layer='figure-legend']")
@@ -231,6 +279,7 @@ def verify(inputs, outputs, locate=()):
             _, lines = _verify_system_figure(path, interaction, svg)
             native = page["native"]["page"]
             _printed_readings(svg, native, native["occurrence_indices"])
+            _printed_participants(svg, document, native["occurrence_indices"])
             if case in ("ionic", "bridge"):
                 _tables(output, case, document, native["occurrence_indices"])
             if case == "first":
@@ -261,6 +310,7 @@ def verify(inputs, outputs, locate=()):
                     figure = output / (name + ".svg")
                     _verify_system_figure(path, subset, figure)
                     _printed_readings(figure, native, ids)
+                    _printed_participants(figure, document, ids)
                 before, after = (_read(output / f"{name}.svg") for name in ("filtered", "column"))
                 assert before["layout"] != after["layout"] == "between-source-summaries@1"
                 assert before["inspection"]["observations"] == after["inspection"]["observations"]

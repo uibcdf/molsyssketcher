@@ -1428,8 +1428,45 @@
     }
     [data-observation-filter] [data-choices] {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.35rem;
       margin-bottom: 0.4rem;
+    }
+    [data-observation-filter] {
+      overflow-wrap: anywhere;
+    }
+    [data-observation-filter] input[type="search"] {
+      width: 100%;
+      min-width: 0;
+      padding: 0.35rem;
+    }
+    [data-contact-row] {
+      background: white;
+      border: 1px solid #bbd4d6;
+      border-radius: 5px;
+      padding: 0.4rem;
+    }
+    [data-contact-row][data-current] {
+      border-color: #15486c;
+      box-shadow: inset 3px 0 #15486c;
+    }
+    [data-contact-row] button {
+      max-width: 100%;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+    [data-contact-row] button[aria-current] {
+      color: white;
+      background: #15486c;
+    }
+    [data-contact-row] [data-values] {
+      display: block;
+      font-variant-numeric: tabular-nums;
+    }
+    [data-contact-row] [data-roles] {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2rem;
     }
     [data-observation-filter] label {
       display: flex;
@@ -2142,13 +2179,34 @@
         <button type="button" data-only>Show only selected</button>
         <button type="button" data-all>Show all on page</button>
       </div>
+      <label>
+        Find contacts
+        <input
+          type="search"
+          data-contact-query
+          placeholder="Occurrence, role, parent or atom"
+        />
+      </label>
+      <div role="group" aria-label="List contacts">
+        <select aria-label="List by visibility" data-contact-visibility>
+          <option value="">All retained</option>
+          <option value="visible">Visible</option>
+          <option value="hidden">Hidden</option>
+        </select>
+        <button type="button" data-find-contact>Find selected</button>
+        <button type="button" data-clear-query>Reset list</button>
+        <button type="button" data-apply-query>Show listed only</button>
+        <button type="button" data-restore-filter>Undo filter</button>
+      </div>
+      <p data-contact-count></p>
+      <p data-contact-verification></p>
+      <p data-warning hidden></p>
       <div data-choices></div>
       <div role="group" aria-label="Export visible observations" data-tables>
         <strong>CSV · visible observations only</strong>
         <button type="button" data-csv="measurements">Measurements CSV</button>
         <button type="button" data-csv="participants">Participants CSV</button>
       </div>
-      <p data-warning hidden></p>
     </details>
   </template>
   <template id="molecular-figure-tools">

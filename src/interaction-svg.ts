@@ -20,7 +20,10 @@ import type {
   ObservedFeatureFamily,
 } from "./interaction-pharmacophore.js";
 
-import { inspectInteractionDiagram } from "./interaction-inspection.js";
+import {
+  inspectInteractionDiagram,
+  participantLabels,
+} from "./interaction-inspection.js";
 import type { InteractionDiagramInspection } from "./interaction-inspection.js";
 import {
   getInteractionObservationMeasurements,
@@ -961,6 +964,46 @@ export function renderInteractionFigure(
       y += 21;
       line(text, 24, 13);
     }
+  if (visible.length) {
+    const heading = "Visible participants · occurrence and role";
+    y += 28;
+    line(heading, 24, 16);
+    details.push(heading);
+    for (const row of visible) {
+      const name =
+        "Occurrence " +
+        row.occurrenceIndex +
+        " · " +
+        interactionTypeLabel(row.interactionType);
+      y += 24;
+      line(name, 24, 14);
+      details.push(name);
+      for (const member of row.participants) {
+        const role =
+          member.participantIndex + " · " + member.role.replaceAll("_", " ");
+        const atoms = participantLabels(scene, member.atoms);
+        // Keep each atom in a group addressable even when the combined
+        // label would exceed the caption limit.
+        for (const [position, atom] of atoms.entries()) {
+          const prefix =
+            atoms.length === 1
+              ? role
+              : role + " · atom " + (position + 1) + " of " + atoms.length;
+          const label = prefix + " · " + atom;
+          y += 21;
+          line(label, 40, 13);
+          const entry = print.lastElementChild!;
+          entry.setAttribute("data-occurrence", String(row.occurrenceIndex));
+          entry.setAttribute(
+            "data-participant",
+            String(member.participantIndex),
+          );
+          entry.setAttribute("data-atom-position", String(position));
+          details.push(label);
+        }
+      }
+    }
+  }
   if (pharmacophore) {
     const { evaluated_families, coverage } = pharmacophore.native.payload;
     const model =
